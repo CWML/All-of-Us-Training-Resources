@@ -623,6 +623,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#what-we-found" id="toc-what-we-found" class="nav-link" data-scroll-target="#what-we-found">What we found</a>
   <ul class="collapse">
   <li><a href="#the-cohort-and-the-genomes" id="toc-the-cohort-and-the-genomes" class="nav-link" data-scroll-target="#the-cohort-and-the-genomes">The cohort and the genomes</a></li>
+  <li><a href="#how-sure-are-we-of-each-persons-group-1" id="toc-how-sure-are-we-of-each-persons-group-1" class="nav-link" data-scroll-target="#how-sure-are-we-of-each-persons-group-1">How sure are we of each person’s group?</a></li>
   <li><a href="#genetic-ancestry-of-our-sample" id="toc-genetic-ancestry-of-our-sample" class="nav-link" data-scroll-target="#genetic-ancestry-of-our-sample">Genetic ancestry of our sample</a></li>
   <li><a href="#rs7903146" id="toc-rs7903146" class="nav-link" data-scroll-target="#rs7903146">rs7903146</a></li>
   </ul></li>
@@ -1100,6 +1101,48 @@ acaf_threshold.chr10.psam   the people: one row each</code></pre>
 </table>
 <p><strong>535,662</strong> people had a short-read genome. Chromosome 10 was <strong>80 GB</strong> in the PLINK 2 format and <strong>846 GB</strong> in PLINK 1. PLINK extracted the <em>TCF7L2</em> region for our 5,000 people in about <strong>10 seconds</strong>: <strong>14,430 variants</strong>.</p>
 <p><strong>💬 Discuss:</strong> most people in our cohort have a genome, but not all. Who might be missing, and could that matter?</p>
+</section>
+<section id="how-sure-are-we-of-each-persons-group-1" class="level3">
+<h3 class="anchored" data-anchor-id="how-sure-are-we-of-each-persons-group-1">How sure are we of each person’s group?</h3>
+<p>From a second test run, in November 2026, on the whole cohort (before choosing the sample):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th>People</th>
+<th>Share</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cases: a type 2 diabetes code on 2 or more days</td>
+<td>66,945</td>
+<td>83%</td>
+</tr>
+<tr class="even">
+<td>Cases: a code on <strong>1 day only</strong></td>
+<td>13,974</td>
+<td>17%</td>
+</tr>
+<tr class="odd">
+<td>Controls: 1 or more years of records</td>
+<td>289,780</td>
+<td>87%</td>
+</tr>
+<tr class="even">
+<td>Controls: <strong>under 1 year</strong> of records</td>
+<td>42,132</td>
+<td>13%</td>
+</tr>
+</tbody>
+</table>
+<p>The median length of health records was <strong>10.8 years</strong> for cases and <strong>8.3</strong> for controls.</p>
+<ul>
+<li>About <strong>1 case in 6</strong> rests on a single day’s code. Some of these may be coding errors or “rule-out” tests.</li>
+<li>About <strong>1 control in 8</strong> had less than a year of records: little time to be diagnosed.</li>
+<li>Cases had <strong>more health care</strong>. People who see doctors more get more diagnoses of everything, so part of any difference between the groups could be health care, not diabetes.</li>
+</ul>
+<p>4.2 checks whether this matters, with a stricter definition: rs7903146’s odds ratio barely changed.</p>
 </section>
 <section id="genetic-ancestry-of-our-sample" class="level3">
 <h3 class="anchored" data-anchor-id="genetic-ancestry-of-our-sample">Genetic ancestry of our sample</h3>

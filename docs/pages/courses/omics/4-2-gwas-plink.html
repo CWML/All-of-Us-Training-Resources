@@ -1014,6 +1014,10 @@ window.Quarto = {
 <td>Unadjusted vs adjusted (rs7903146)</td>
 <td>OR 1.17 → <strong>1.25</strong>; p 5.6 × 10⁻⁴ → 3.3 × 10⁻⁶</td>
 </tr>
+<tr class="odd">
+<td>Strict phenotype (rs7903146; November 2026)</td>
+<td>kept 2,049 cases and 2,202 controls; OR <strong>1.26</strong>, p = 7.4 × 10⁻⁶: about the same</td>
+</tr>
 </tbody>
 </table>
 <p><strong>💬 Discuss:</strong></p>
@@ -1021,6 +1025,7 @@ window.Quarto = {
 <li>The top hit is a <strong>repeat</strong>, which is harder to sequence than single-letter variants. Why should a result like that be treated with caution? (Check that nearby SNPs show the same signal: here they did.)</li>
 <li>Adjusting <strong>raised</strong> the odds ratio. How? Cases include more people of African and Admixed American ancestry, and the T allele’s frequency differs by ancestry: mixing groups pulled the unadjusted estimate toward 1. Adding a strong predictor (age) also sharpens the other estimates.</li>
 <li>In the Q-Q plot, the <strong>unadjusted</strong> p-values were inflated across the board (confounding by ancestry); the <strong>adjusted</strong> ones followed the diagonal until the real signal at the end.</li>
+<li><strong>The stricter phenotype</strong> (cases with a code on 2 or more days; controls with at least a year of records) left out 749 people, and the odds ratio stayed at 1.26: the finding doesn’t depend on how we defined diabetes. The p-value grew a little: fewer people, less power.</li>
 <li>rs7903146 isn’t genome-wide significant with 5,000 people. The published finding came from tens of thousands: <strong>power</strong>.</li>
 </ul>
 <section id="the-plots" class="level3">
