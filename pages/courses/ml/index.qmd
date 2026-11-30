@@ -48,7 +48,7 @@ About **77%** of people with type 2 diabetes in *All of Us* were diagnosed **bef
 | **7.1** | about **$1 to $2**: the cohort query, and one query for everyone's enrollment data, priced first with `run_if_cheap()` |
 | **7.2** | **$0**: it reads the file 7.1 saved |
 | **7.3** | the cohort query only (cents to under $1): age, sex, and BMI come from 7.1's file, and the proteins are files |
-| **7.4** | about **$1**: the cohort query and the Fitbit baseline query (as in 6.2) |
+| **7.4** | under **$1**: the cohort query and the Fitbit baseline query (6.5 GB, \$0.04 in our test run) |
 | **First run** | up to **15 minutes** to install tidymodels, and 10 more for ranger and xgboost (once per app) |
 | **The app, while running** | about **$0.27 an hour** |
 | **The app's disk** | about **$0.70 a day**, even while the app is stopped |

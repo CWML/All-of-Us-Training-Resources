@@ -716,7 +716,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#protecting-counts-that-add-up-to-a-total" id="toc-protecting-counts-that-add-up-to-a-total" class="nav-link" data-scroll-target="#protecting-counts-that-add-up-to-a-total">Protecting counts that add up to a total</a></li>
   <li><a href="#whos-left-for-any-combination-of-data" id="toc-whos-left-for-any-combination-of-data" class="nav-link" data-scroll-target="#whos-left-for-any-combination-of-data">Who’s left, for any combination of data</a></li>
   </ul></li>
-  <li><a href="#what-we-found" id="toc-what-we-found" class="nav-link" data-scroll-target="#what-we-found">What we found</a></li>
+  <li><a href="#what-we-found" id="toc-what-we-found" class="nav-link" data-scroll-target="#what-we-found">What we found</a>
+  <ul class="collapse">
+  <li><a href="#does-the-model-work-for-everyone" id="toc-does-the-model-work-for-everyone" class="nav-link" data-scroll-target="#does-the-model-work-for-everyone">Does the model work for everyone?</a></li>
+  <li><a href="#whos-left-when-we-combine-data" id="toc-whos-left-when-we-combine-data" class="nav-link" data-scroll-target="#whos-left-when-we-combine-data">Who’s left when we combine data?</a></li>
+  <li><a href="#do-fitbit-steps-add-anything" id="toc-do-fitbit-steps-add-anything" class="nav-link" data-scroll-target="#do-fitbit-steps-add-anything">Do Fitbit steps add anything?</a></li>
+  </ul></li>
   <li><a href="#instructor-notes" id="toc-instructor-notes" class="nav-link" data-scroll-target="#instructor-notes">Instructor notes</a></li>
   <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways">Key takeaways</a></li>
   <li><a href="#the-series-in-one-table" id="toc-the-series-in-one-table" class="nav-link" data-scroll-target="#the-series-in-one-table">The series, in one table</a></li>
@@ -824,7 +829,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td>💰 <strong>Cost</strong></td>
-<td>about <strong>$1</strong>: the cohort query and the Fitbit baseline query (as in 6.2)</td>
+<td>under <strong>$1</strong>: the cohort query and the Fitbit baseline query (6.5 GB, $0.04 in our test run)</td>
 </tr>
 <tr class="even">
 <td>📋 <strong>Before class</strong></td>
@@ -1084,7 +1089,277 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="what-we-found" class="level2">
 <h2 class="anchored" data-anchor-id="what-we-found">What we found</h2>
-<p><em>Results will be added after the first test run in the Workbench.</em></p>
+<p>From our test run in the Workbench (November 2026). 7.1’s model 3 on its test set: 38,147 people, 2,078 new cases, AUC <strong>0.743</strong>, as in 7.1.</p>
+<section id="does-the-model-work-for-everyone" class="level3">
+<h3 class="anchored" data-anchor-id="does-the-model-work-for-everyone">Does the model work for everyone?</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/7-4-auc-by-group.png" class="img-fluid figure-img" alt="Dot plot of the AUC within each group with 95% confidence intervals, against a dashed line at 0.743 for everyone. Highest: ages 18 to 39 at 0.785. Lowest, all about 0.68: ages 75 and older, incomes under 25k, and Black or African American participants."></p>
+<figcaption>The AUC within each group, with 95% bootstrap intervals. Redrawn from the summary table.</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Group</th>
+<th>New cases</th>
+<th>AUC (95% CI)</th>
+<th>Observed ÷ expected</th>
+<th>Cases reached by the top 10%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Female</td>
+<td>1,198</td>
+<td>0.754 (0.741 to 0.764)</td>
+<td>0.97</td>
+<td>27.5%</td>
+</tr>
+<tr class="even">
+<td>Male</td>
+<td>880</td>
+<td>0.722 (0.706 to 0.739)</td>
+<td>0.99</td>
+<td>33.6%</td>
+</tr>
+<tr class="odd">
+<td>18 to 39</td>
+<td>299</td>
+<td>0.785 (0.762 to 0.808)</td>
+<td><strong>0.82</strong></td>
+<td>19.7%</td>
+</tr>
+<tr class="even">
+<td>40 to 59</td>
+<td>882</td>
+<td>0.726 (0.709 to 0.742)</td>
+<td>1.07</td>
+<td>30.3%</td>
+</tr>
+<tr class="odd">
+<td>60 to 74</td>
+<td>727</td>
+<td>0.720 (0.701 to 0.739)</td>
+<td>1.00</td>
+<td>34.0%</td>
+</tr>
+<tr class="even">
+<td>75 and older</td>
+<td>170</td>
+<td>0.682 (0.638 to 0.721)</td>
+<td><strong>0.79</strong></td>
+<td>30.6%</td>
+</tr>
+<tr class="odd">
+<td>Income $100k or more</td>
+<td>257</td>
+<td>0.773 (0.748 to 0.798)</td>
+<td>0.98</td>
+<td>9.7%</td>
+</tr>
+<tr class="even">
+<td>Income $50k to $100k</td>
+<td>300</td>
+<td>0.762 (0.737 to 0.782)</td>
+<td>0.97</td>
+<td>21.7%</td>
+</tr>
+<tr class="odd">
+<td>Income $25k to $50k</td>
+<td>303</td>
+<td>0.751 (0.724 to 0.777)</td>
+<td>1.00</td>
+<td>36.3%</td>
+</tr>
+<tr class="even">
+<td>Income under $25k</td>
+<td>649</td>
+<td><strong>0.682</strong> (0.659 to 0.699)</td>
+<td>0.95</td>
+<td>38.7%</td>
+</tr>
+<tr class="odd">
+<td>Income: prefer not to answer</td>
+<td>311</td>
+<td>0.716 (0.686 to 0.742)</td>
+<td>0.98</td>
+<td>35.7%</td>
+</tr>
+<tr class="even">
+<td>Income missing</td>
+<td>258</td>
+<td>0.734 (0.702 to 0.765)</td>
+<td>1.01</td>
+<td>24.4%</td>
+</tr>
+<tr class="odd">
+<td>Asian</td>
+<td>50</td>
+<td>0.777 (0.728 to 0.827)</td>
+<td><strong>1.55</strong></td>
+<td>hidden</td>
+</tr>
+<tr class="even">
+<td>Black or African American</td>
+<td>494</td>
+<td><strong>0.681</strong> (0.660 to 0.706)</td>
+<td>1.01</td>
+<td>34.8%</td>
+</tr>
+<tr class="odd">
+<td>Hispanic</td>
+<td>396</td>
+<td>0.710 (0.689 to 0.732)</td>
+<td><strong>1.23</strong></td>
+<td>29.8%</td>
+</tr>
+<tr class="even">
+<td>More than one population</td>
+<td>147</td>
+<td>0.773 (0.739 to 0.811)</td>
+<td>1.07</td>
+<td>32.7%</td>
+</tr>
+<tr class="odd">
+<td>White</td>
+<td>879</td>
+<td>0.760 (0.744 to 0.775)</td>
+<td><strong>0.83</strong></td>
+<td>28.2%</td>
+</tr>
+<tr class="even">
+<td>Smaller groups, combined</td>
+<td>112</td>
+<td>0.742 (0.697 to 0.779)</td>
+<td><strong>1.29</strong></td>
+<td>hidden</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Sex:</strong> right on average for both; the AUC was a little lower for men.</li>
+<li><strong>Age:</strong> the AUC fell from 0.785 to 0.682 with age, as expected (see Key concepts). The model <strong>over</strong>-predicted for the youngest and oldest groups.</li>
+<li><strong>Income</strong> is in the model, so the average risk was right in every group. But it <strong>ranked</strong> people with incomes under $25k much less well than those with $100k or more: the intervals don’t overlap.</li>
+<li><strong>Race and ethnicity</strong> are <strong>not</strong> in the model, and calibration showed it. The model <strong>under</strong>-predicted for Asian participants (2.8% predicted, 4.3% diagnosed), Hispanic participants, and the smaller groups, and over-predicted for White participants. For Asian participants this fits a known pattern: diabetes appears at a lower BMI, which is why US screening guidance uses a lower BMI cut-off for Asian Americans. But 50 cases is few: treat 1.55 as a warning, not a precise figure.</li>
+<li><strong>Black participants:</strong> right on average, but ranked least well (0.681).</li>
+<li><strong>“Cases reached”</strong> mostly follows risk: the top 10% held 20% of the people on low incomes and 2% of those on $100k or more, so it reached 39% and 10% of their future cases. A program using one cut-off for everyone would <strong>miss</strong> most future cases among younger and better-off people. Whether that’s fair depends on the program’s aim.</li>
+<li><strong>“Hidden”</strong> counts were 1 to 20, or could have been worked out from the other groups.</li>
+</ul>
+</section>
+<section id="whos-left-when-we-combine-data" class="level3">
+<h3 class="anchored" data-anchor-id="whos-left-when-we-combine-data">Who’s left when we combine data?</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Data</th>
+<th>People</th>
+<th>New cases</th>
+<th>Female</th>
+<th>Age 60+</th>
+<th>Income under $25k</th>
+<th>BMI 30+</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Enrollment data (7.1)</td>
+<td>152,586</td>
+<td>8,487 (5.56%)</td>
+<td>63.7%</td>
+<td>38.1%</td>
+<td>22.2%</td>
+<td>38.9%</td>
+</tr>
+<tr class="even">
+<td>+ Fitbit</td>
+<td>7,277</td>
+<td>389 (5.35%)</td>
+<td>74.2%</td>
+<td>39.6%</td>
+<td>7.2%</td>
+<td>39.7%</td>
+</tr>
+<tr class="odd">
+<td>+ proteomics (7.3)</td>
+<td>3,886</td>
+<td>150 (3.86%)</td>
+<td>54.7%</td>
+<td>32.7%</td>
+<td>21.8%</td>
+<td>31.1%</td>
+</tr>
+<tr class="even">
+<td>+ Fitbit + proteomics</td>
+<td>117</td>
+<td>hidden (1 to 20)</td>
+<td>55.6%</td>
+<td>26.5%</td>
+<td>hidden</td>
+<td>31.6%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Rows 1 and 3 matched 7.1 and 7.3: the same rules give the same people.</li>
+<li><strong>59,700</strong> people in <em>All of Us</em> had a Fitbit baseline; only <strong>7,277</strong> were left. We didn’t count each step. Two reasons are likely: some aren’t in 7.1’s file, and time zero is now the <strong>end</strong> of the first 6 months of Fitbit data, often years after enrollment, with 2 years of follow-up needed after it.</li>
+<li><strong>Fitbit users were different:</strong> more often women, and far less often on low incomes (7% vs 22%). A Fitbit model describes a better-off population.</li>
+<li><strong>Fitbit + proteomics:</strong> too few new cases for any model.</li>
+</ul>
+</section>
+<section id="do-fitbit-steps-add-anything" class="level3">
+<h3 class="anchored" data-anchor-id="do-fitbit-steps-add-anything">Do Fitbit steps add anything?</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>People</th>
+<th>New cases</th>
+<th>AUC: enrollment data</th>
+<th>AUC: + steps</th>
+<th>Gain (95% CI)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>7,277</td>
+<td>389</td>
+<td>0.771</td>
+<td>0.781</td>
+<td><strong>0.010</strong> (0.002 to 0.019)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Steps add a little</strong>, and the interval is above 0. That’s a sixth of what proteins added in 7.3 (0.062).</li>
+<li><strong>A strong association:</strong> the odds ratio was <strong>0.892 per 1,000 steps a day</strong> (0.857 to 0.927), about 11% lower odds per 1,000 steps at the same age, BMI, and general health.</li>
+<li><strong>Association isn’t prediction:</strong> steps mostly repeat what BMI, age, and general health already say.</li>
+<li>Don’t compare 0.771 with 7.1’s 0.743: these are different people, tested by cross-validation, not the test set.</li>
+</ul>
+<p><strong>The lesson:</strong> an overall AUC of 0.743 hid a model that was <strong>wrong on average</strong> for some groups and <strong>ranked</strong> others less well. Each new data type cost people, and changed <strong>who</strong> was left. Report all of it.</p>
+</section>
 </section>
 <section id="instructor-notes" class="level2">
 <h2 class="anchored" data-anchor-id="instructor-notes">Instructor notes</h2>
@@ -1130,7 +1405,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td><strong>7.4</strong></td>
-<td>Check every group, count who’s left, and report it all</td>
+<td>The model was right on average, but not for every group; Fitbit kept 5% of the people and added 0.01</td>
 </tr>
 </tbody>
 </table>

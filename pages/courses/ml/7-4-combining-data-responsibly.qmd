@@ -42,7 +42,7 @@ A model with a good AUC isn't finished. Before anyone uses it, three questions r
 |---|---|
 | ⏱️ **Class time** | 95 minutes |
 | ⏱️ **Run time** | about 10 minutes |
-| 💰 **Cost** | about **$1**: the cohort query and the Fitbit baseline query (as in 6.2) |
+| 💰 **Cost** | under **$1**: the cohort query and the Fitbit baseline query (6.5 GB, \$0.04 in our test run) |
 | 📋 **Before class** | run **7.1** to the end in the same workspace |
 
 ## Class plan
@@ -155,7 +155,67 @@ eligible(base %>% filter(has_fitbit) %>% mutate(time_zero = pmax(enroll_date, ba
 
 ## What we found
 
-*Results will be added after the first test run in the Workbench.*
+From our test run in the Workbench (November 2026). 7.1's model 3 on its test set: 38,147 people, 2,078 new cases, AUC **0.743**, as in 7.1.
+
+### Does the model work for everyone?
+
+![The AUC within each group, with 95% bootstrap intervals. Redrawn from the summary table.](images/7-4-auc-by-group.png){fig-alt="Dot plot of the AUC within each group with 95% confidence intervals, against a dashed line at 0.743 for everyone. Highest: ages 18 to 39 at 0.785. Lowest, all about 0.68: ages 75 and older, incomes under 25k, and Black or African American participants."}
+
+| Group | New cases | AUC (95% CI) | Observed ÷ expected | Cases reached by the top 10% |
+|---|---|---|---|---|
+| Female | 1,198 | 0.754 (0.741 to 0.764) | 0.97 | 27.5% |
+| Male | 880 | 0.722 (0.706 to 0.739) | 0.99 | 33.6% |
+| 18 to 39 | 299 | 0.785 (0.762 to 0.808) | **0.82** | 19.7% |
+| 40 to 59 | 882 | 0.726 (0.709 to 0.742) | 1.07 | 30.3% |
+| 60 to 74 | 727 | 0.720 (0.701 to 0.739) | 1.00 | 34.0% |
+| 75 and older | 170 | 0.682 (0.638 to 0.721) | **0.79** | 30.6% |
+| Income \$100k or more | 257 | 0.773 (0.748 to 0.798) | 0.98 | 9.7% |
+| Income \$50k to \$100k | 300 | 0.762 (0.737 to 0.782) | 0.97 | 21.7% |
+| Income \$25k to \$50k | 303 | 0.751 (0.724 to 0.777) | 1.00 | 36.3% |
+| Income under \$25k | 649 | **0.682** (0.659 to 0.699) | 0.95 | 38.7% |
+| Income: prefer not to answer | 311 | 0.716 (0.686 to 0.742) | 0.98 | 35.7% |
+| Income missing | 258 | 0.734 (0.702 to 0.765) | 1.01 | 24.4% |
+| Asian | 50 | 0.777 (0.728 to 0.827) | **1.55** | hidden |
+| Black or African American | 494 | **0.681** (0.660 to 0.706) | 1.01 | 34.8% |
+| Hispanic | 396 | 0.710 (0.689 to 0.732) | **1.23** | 29.8% |
+| More than one population | 147 | 0.773 (0.739 to 0.811) | 1.07 | 32.7% |
+| White | 879 | 0.760 (0.744 to 0.775) | **0.83** | 28.2% |
+| Smaller groups, combined | 112 | 0.742 (0.697 to 0.779) | **1.29** | hidden |
+
+- **Sex:** right on average for both; the AUC was a little lower for men.
+- **Age:** the AUC fell from 0.785 to 0.682 with age, as expected (see Key concepts). The model **over**-predicted for the youngest and oldest groups.
+- **Income** is in the model, so the average risk was right in every group. But it **ranked** people with incomes under \$25k much less well than those with \$100k or more: the intervals don't overlap.
+- **Race and ethnicity** are **not** in the model, and calibration showed it. The model **under**-predicted for Asian participants (2.8% predicted, 4.3% diagnosed), Hispanic participants, and the smaller groups, and over-predicted for White participants. For Asian participants this fits a known pattern: diabetes appears at a lower BMI, which is why US screening guidance uses a lower BMI cut-off for Asian Americans. But 50 cases is few: treat 1.55 as a warning, not a precise figure.
+- **Black participants:** right on average, but ranked least well (0.681).
+- **"Cases reached"** mostly follows risk: the top 10% held 20% of the people on low incomes and 2% of those on \$100k or more, so it reached 39% and 10% of their future cases. A program using one cut-off for everyone would **miss** most future cases among younger and better-off people. Whether that's fair depends on the program's aim.
+- **"Hidden"** counts were 1 to 20, or could have been worked out from the other groups.
+
+### Who's left when we combine data?
+
+| Data | People | New cases | Female | Age 60+ | Income under \$25k | BMI 30+ |
+|---|---|---|---|---|---|---|
+| Enrollment data (7.1) | 152,586 | 8,487 (5.56%) | 63.7% | 38.1% | 22.2% | 38.9% |
+| + Fitbit | 7,277 | 389 (5.35%) | 74.2% | 39.6% | 7.2% | 39.7% |
+| + proteomics (7.3) | 3,886 | 150 (3.86%) | 54.7% | 32.7% | 21.8% | 31.1% |
+| + Fitbit + proteomics | 117 | hidden (1 to 20) | 55.6% | 26.5% | hidden | 31.6% |
+
+- Rows 1 and 3 matched 7.1 and 7.3: the same rules give the same people.
+- **59,700** people in *All of Us* had a Fitbit baseline; only **7,277** were left. We didn't count each step. Two reasons are likely: some aren't in 7.1's file, and time zero is now the **end** of the first 6 months of Fitbit data, often years after enrollment, with 2 years of follow-up needed after it.
+- **Fitbit users were different:** more often women, and far less often on low incomes (7% vs 22%). A Fitbit model describes a better-off population.
+- **Fitbit + proteomics:** too few new cases for any model.
+
+### Do Fitbit steps add anything?
+
+| People | New cases | AUC: enrollment data | AUC: + steps | Gain (95% CI) |
+|---|---|---|---|---|
+| 7,277 | 389 | 0.771 | 0.781 | **0.010** (0.002 to 0.019) |
+
+- **Steps add a little**, and the interval is above 0. That's a sixth of what proteins added in 7.3 (0.062).
+- **A strong association:** the odds ratio was **0.892 per 1,000 steps a day** (0.857 to 0.927), about 11% lower odds per 1,000 steps at the same age, BMI, and general health.
+- **Association isn't prediction:** steps mostly repeat what BMI, age, and general health already say.
+- Don't compare 0.771 with 7.1's 0.743: these are different people, tested by cross-validation, not the test set.
+
+**The lesson:** an overall AUC of 0.743 hid a model that was **wrong on average** for some groups and **ranked** others less well. Each new data type cost people, and changed **who** was left. Report all of it.
 
 ## Instructor notes
 
@@ -180,4 +240,4 @@ eligible(base %>% filter(has_fitbit) %>% mutate(time_zero = pmax(enroll_date, ba
 | [7.1](7-1-first-prediction-model.qmd) | Time zero and leakage come first; logistic regression is a strong baseline |
 | [7.2](7-2-trees-and-boosting.qmd) | Flexible models found real curves, but added little (0.008 AUC) |
 | [7.3](7-3-protein-signature.qmd) | New **data** (proteins) added more (0.06), with an unstable panel and a small sample |
-| **7.4** | Check every group, count who's left, and report it all |
+| **7.4** | The model was right on average, but not for every group; Fitbit kept 5% of the people and added 0.01 |
