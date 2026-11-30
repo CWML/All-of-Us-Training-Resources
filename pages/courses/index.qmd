@@ -7,12 +7,26 @@ Each course is a **series of classes**. Every class is a Jupyter notebook you ru
 
 All the series share **one research question**, type 2 diabetes, and one cohort definition, so what you learn in one carries over to the next.
 
+**Why *All of Us*?** The program was built for **precision medicine**: care tailored to each person's genes, environment, and way of life. [Precision Medicine: where our classes fit](precision-medicine.qmd) explains what that means, how each series connects to the program's goals, and what our group-level results can and can't say about one person.
+
 | Series | Classes | Status |
 |---|---|---|
 | [**Core: Cohorts to Analysis**](core/index.qmd) | 1.1–3.4: build a cohort with SQL; clean, reshape, and join; Table One, regression, survival analysis | Notebooks and companion pages ready |
 | [**Omics**](omics/index.qmd) | 4.1–4.7: genomes, GWAS with PLINK and Hail, PheWAS, RNA-seq, proteomics | Notebooks and companion pages ready |
 | [**Surveys**](surveys/index.qmd) | 5.1–5.3: survey structure, family history and lifestyle, social factors | Notebooks and companion pages ready |
-| **Wearables** | 6.1–6.3: Fitbit basics, steps, sleep and heart rate | Planned |
+| [**Wearables**](wearables/index.qmd) | 6.1–6.3: Fitbit and Apple HealthKit basics, steps, sleep and heart rate | Notebooks and companion pages ready |
+
+## Skills classes and guides
+
+These aren't tied to one series: they teach skills you'll use in **all** of them. They live under **Optional Extras**.
+
+| Class or guide | What you learn | Time |
+|---|---|---|
+| [**Coding with AI and GitHub**](../extras/ai-coding.qmd) | Write and fix *All of Us* code with an AI assistant on your own computer, carry it to the Workbench with GitHub, and run it there. The AI sees code, never data. With [five exercises and prompt cards](../extras/ai-coding-exercises.qmd) | 90 min class |
+| [**GitHub Guide**](../extras/github-guide.qmd) | Move notebooks and scripts between the Workbench and GitHub, with safety nets that keep data and outputs out | guide, at your own pace |
+| [**Workflows for Beginners**](../extras/workflows-for-beginners.qmd) and [**Running Workflows**](../extras/workflows-dsub.qmd) | What workflows are and when you need one; then run a GWAS on all 22 chromosomes at once with dsub, and where Cromwell and Nextflow fit | reading, then a 110 min class (after [4.2](omics/4-2-gwas-plink.qmd)) |
+
+**Where to start:** take **Coding with AI and GitHub** early if you'll write your own code; it uses the **GitHub Guide** for the Git steps. **Running Workflows** is only for jobs too big for one app.
 
 ## How a class works
 
