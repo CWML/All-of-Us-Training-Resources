@@ -652,6 +652,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#variants-and-genotypes" id="toc-variants-and-genotypes" class="nav-link" data-scroll-target="#variants-and-genotypes">Variants and genotypes</a></li>
   <li><a href="#how-the-genomic-files-are-organised" id="toc-how-the-genomic-files-are-organised" class="nav-link" data-scroll-target="#how-the-genomic-files-are-organised">How the genomic files are organised</a></li>
   <li><a href="#why-remove-related-people-and-adjust-for-ancestry" id="toc-why-remove-related-people-and-adjust-for-ancestry" class="nav-link" data-scroll-target="#why-remove-related-people-and-adjust-for-ancestry">Why remove related people, and adjust for ancestry?</a></li>
+  <li><a href="#how-sure-are-we-of-each-persons-group" id="toc-how-sure-are-we-of-each-persons-group" class="nav-link" data-scroll-target="#how-sure-are-we-of-each-persons-group">How sure are we of each person’s group?</a></li>
   </ul></li>
   <li><a href="#follow-along-in-the-workbench" id="toc-follow-along-in-the-workbench" class="nav-link" data-scroll-target="#follow-along-in-the-workbench">Follow along in the Workbench</a>
   <ul class="collapse">
@@ -667,6 +668,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#what-we-found" id="toc-what-we-found" class="nav-link" data-scroll-target="#what-we-found">What we found</a>
   <ul class="collapse">
   <li><a href="#the-cohort-and-the-genomes" id="toc-the-cohort-and-the-genomes" class="nav-link" data-scroll-target="#the-cohort-and-the-genomes">The cohort and the genomes</a></li>
+  <li><a href="#how-sure-are-we-of-each-persons-group-1" id="toc-how-sure-are-we-of-each-persons-group-1" class="nav-link" data-scroll-target="#how-sure-are-we-of-each-persons-group-1">How sure are we of each person’s group?</a></li>
   <li><a href="#genetic-ancestry-of-our-sample" id="toc-genetic-ancestry-of-our-sample" class="nav-link" data-scroll-target="#genetic-ancestry-of-our-sample">Genetic ancestry of our sample</a></li>
   <li><a href="#rs7903146" id="toc-rs7903146" class="nav-link" data-scroll-target="#rs7903146">rs7903146</a></li>
   </ul></li>
@@ -816,7 +818,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td>0:35</td>
-<td><strong>3. The cohort, and who has a genome</strong>: the cohort query, matching IDs, removing related people, the sample</td>
+<td><strong>3. The cohort, and who has a genome</strong>: the cohort query, how sure we are of each group, matching IDs, removing related people, the sample</td>
 <td>run the cells; ✋ <strong>Try It Out 2</strong> (5 min)</td>
 </tr>
 <tr class="even">
@@ -892,6 +894,10 @@ acaf_threshold.chr10.psam   the people: one row each</code></pre>
 <li><strong>Relatives</strong> share long stretches of DNA, which makes results look more certain than they are. <em>All of Us</em> provides a list of people to remove so that no two remaining people are closely related.</li>
 <li><strong>Genetic ancestry</strong> affects both allele frequencies and disease rates. Without accounting for it, a variant can look linked to a disease just because both are more common in one group (<strong>confounding</strong>). <em>All of Us</em> provides each person’s ancestry group and <strong>principal components (PCs)</strong>: a few numbers that summarise their genetic ancestry, used as covariates from 4.2 on.</li>
 </ul>
+</section>
+<section id="how-sure-are-we-of-each-persons-group" class="level3">
+<h3 class="anchored" data-anchor-id="how-sure-are-we-of-each-persons-group">How sure are we of each person’s group?</h3>
+<p>Cases and controls come from <strong>diagnosis codes</strong>, which aren’t perfect. A “case” may rest on one code on one day (possibly an error), and a “control” may have only a few months of records (possibly undiagnosed). People who see doctors more often also collect more diagnoses of everything. When the groups are blurred, real differences <strong>shrink toward no effect</strong>. Part 3 counts how much evidence each group rests on, using columns the cohort query already has (<code>t2d_code_days</code>, and the first and last EHR visit dates); 4.2 reruns the GWAS with a stricter definition. See also <a href="../../../pages/courses/omics/omics-for-beginners.html#confounders-in-omics">Confounders in omics</a>.</p>
 </section>
 </section>
 <section id="follow-along-in-the-workbench" class="level2">
@@ -1141,6 +1147,48 @@ acaf_threshold.chr10.psam   the people: one row each</code></pre>
 <p><strong>535,662</strong> people had a short-read genome. Chromosome 10 was <strong>80 GB</strong> in the PLINK 2 format and <strong>846 GB</strong> in PLINK 1. PLINK extracted the <em>TCF7L2</em> region for our 5,000 people in about <strong>10 seconds</strong>: <strong>14,430 variants</strong>.</p>
 <p><strong>💬 Discuss:</strong> most people in our cohort have a genome, but not all. Who might be missing, and could that matter?</p>
 </section>
+<section id="how-sure-are-we-of-each-persons-group-1" class="level3">
+<h3 class="anchored" data-anchor-id="how-sure-are-we-of-each-persons-group-1">How sure are we of each person’s group?</h3>
+<p>From a second test run, in November 2026, on the whole cohort (before choosing the sample):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th>People</th>
+<th>Share</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cases: a type 2 diabetes code on 2 or more days</td>
+<td>66,945</td>
+<td>83%</td>
+</tr>
+<tr class="even">
+<td>Cases: a code on <strong>1 day only</strong></td>
+<td>13,974</td>
+<td>17%</td>
+</tr>
+<tr class="odd">
+<td>Controls: 1 or more years of records</td>
+<td>289,780</td>
+<td>87%</td>
+</tr>
+<tr class="even">
+<td>Controls: <strong>under 1 year</strong> of records</td>
+<td>42,132</td>
+<td>13%</td>
+</tr>
+</tbody>
+</table>
+<p>The median length of health records was <strong>10.8 years</strong> for cases and <strong>8.3</strong> for controls.</p>
+<ul>
+<li>About <strong>1 case in 6</strong> rests on a single day’s code. Some of these may be coding errors or “rule-out” tests.</li>
+<li>About <strong>1 control in 8</strong> had less than a year of records: little time to be diagnosed.</li>
+<li>Cases had <strong>more health care</strong>. People who see doctors more get more diagnoses of everything, so part of any difference between the groups could be health care, not diabetes.</li>
+</ul>
+<p>4.2 checks whether this matters, with a stricter definition: rs7903146’s odds ratio barely changed.</p>
+</section>
 <section id="genetic-ancestry-of-our-sample" class="level3">
 <h3 class="anchored" data-anchor-id="genetic-ancestry-of-our-sample">Genetic ancestry of our sample</h3>
 <table class="caption-top table">
@@ -1271,6 +1319,7 @@ acaf_threshold.chr10.psam   the people: one row each</code></pre>
 <li><em>All of Us</em> genomes are huge: <strong>read only the region you need</strong></li>
 <li>The <strong>participant ID</strong> links genomes to health records; IDs must be the <strong>same type</strong> (text) to match</li>
 <li>Use the ready-made <strong>relatedness</strong> and <strong>ancestry</strong> files instead of computing your own</li>
+<li>Check <strong>how sure</strong> you are of each person’s group: codes on how many days, and how much health-record history</li>
 <li>Always check <strong>which allele</strong> a result counts</li>
 </ul>
 </section>
