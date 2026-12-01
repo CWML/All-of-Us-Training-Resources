@@ -608,6 +608,10 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#how-the-classes-connect" id="toc-how-the-classes-connect" class="nav-link" data-scroll-target="#how-the-classes-connect">How the classes connect</a></li>
   <li><a href="#the-cohort" id="toc-the-cohort" class="nav-link" data-scroll-target="#the-cohort">The cohort</a></li>
   <li><a href="#what-you-need" id="toc-what-you-need" class="nav-link" data-scroll-target="#what-you-need">What you need</a></li>
+  <li><a href="#teaching-it-in-2-hour-sessions" id="toc-teaching-it-in-2-hour-sessions" class="nav-link" data-scroll-target="#teaching-it-in-2-hour-sessions">Teaching it in 2-hour sessions</a>
+  <ul class="collapse">
+  <li><a href="#session-1-building-the-cohort-1.1-with-the-data-explorer-and-1.2" id="toc-session-1-building-the-cohort-1.1-with-the-data-explorer-and-1.2" class="nav-link" data-scroll-target="#session-1-building-the-cohort-1.1-with-the-data-explorer-and-1.2">Session 1: building the cohort (1.1, with the Data Explorer and 1.2)</a></li>
+  </ul></li>
   <li><a href="#what-it-costs" id="toc-what-it-costs" class="nav-link" data-scroll-target="#what-it-costs">What it costs</a></li>
   <li><a href="#what-youll-find-along-the-way" id="toc-what-youll-find-along-the-way" class="nav-link" data-scroll-target="#what-youll-find-along-the-way">What you’ll find along the way</a></li>
   <li><a href="#keep-all-of-us-data-in-the-workbench" id="toc-keep-all-of-us-data-in-the-workbench" class="nav-link" data-scroll-target="#keep-all-of-us-data-in-the-workbench">Keep All of Us data in the Workbench</a></li>
@@ -765,6 +769,78 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Notebook 0.0 setup</strong>, run once.</li>
 <li>The default <strong>AoU Jupyter</strong> app. No extra packages beyond those <code>aou_setup.R</code> installs.</li>
 </ul>
+</section>
+<section id="teaching-it-in-2-hour-sessions" class="level2">
+<h2 class="anchored" data-anchor-id="teaching-it-in-2-hour-sessions">Teaching it in 2-hour sessions</h2>
+<p>The classes add up to about 13 hours. In a 2-hour session, teach the key parts live; participants run the rest of the notebooks afterwards, at their own pace.</p>
+<section id="session-1-building-the-cohort-1.1-with-the-data-explorer-and-1.2" class="level3">
+<h3 class="anchored" data-anchor-id="session-1-building-the-cohort-1.1-with-the-data-explorer-and-1.2">Session 1: building the cohort (1.1, with the Data Explorer and 1.2)</h3>
+<p><strong>Before the session</strong>, each participant needs (send this a week ahead):</p>
+<ol type="1">
+<li>A <strong>Controlled Tier</strong> workspace with a bucket, and the <strong>AoU Jupyter</strong> app created (see <a href="../../../pages/get-started/about.html">Get Started</a>).</li>
+<li>The course notebooks cloned into the app (see the <a href="../../../pages/examples/notebooks.html">Notebooks</a> page), and <strong>0.0 setup</strong> run once.</li>
+<li>The app <strong>started 10 minutes before</strong> the session: it takes a few minutes to start.</li>
+</ol>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>Part</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0:00</td>
+<td><strong>Welcome</strong>: is everyone’s app running?</td>
+<td>helpers fix setup problems in a breakout room</td>
+</tr>
+<tr class="even">
+<td>0:05</td>
+<td><strong>Key concepts</strong>: the CDR, OMOP tables, concept IDs, the hierarchy, our cohort (1.1 Part 1)</td>
+<td>slides or the 1.1 page</td>
+</tr>
+<tr class="odd">
+<td>0:20</td>
+<td><strong>The Data Explorer</strong>: build the cases, show the SQL it writes (the <a href="../../../pages/courses/core/data-explorer-cohort.html">Data Explorer page</a>, steps 1 and 2)</td>
+<td>instructor demonstrates; participants watch</td>
+</tr>
+<tr class="even">
+<td>0:35</td>
+<td><strong>1.1 Parts 2 and 3</strong>: setup; start the cohort query, then read the SQL while it runs</td>
+<td>everyone runs; ✋ Try It Out 1</td>
+</tr>
+<tr class="odd">
+<td>1:00</td>
+<td>☕ <strong>Break</strong> (5 min)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>1:05</td>
+<td><strong>1.1 Part 4</strong>: choose a sample</td>
+<td>everyone runs</td>
+</tr>
+<tr class="odd">
+<td>1:15</td>
+<td><strong>1.1 Parts 5 and 6</strong>: survey answers; measurements and their units</td>
+<td>everyone runs; ✋ Try It Out 2</td>
+</tr>
+<tr class="even">
+<td>1:40</td>
+<td><strong>1.2 in 10 minutes</strong>: time zero, event, censoring; why follow-up ends at the last record</td>
+<td>draw the three timelines; no code</td>
+</tr>
+<tr class="odd">
+<td>1:50</td>
+<td><strong>Wrap-up and homework</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Homework:</strong> run <strong>1.2</strong> (about 3 minutes of running; it saves <code>ckd_dates.csv</code>, which <strong>2.3</strong> needs). Stop the app when done.</p>
+<p><strong>What to cut if time runs short:</strong> Try It Out 2, then the Data Explorer demonstration (point to its page instead). <strong>Don’t cut</strong> saving the files in Parts 4 to 6: every later class reads them.</p>
+<p><strong>Cost per participant:</strong> about $3 in queries (1.1 and 1.2), plus the app (about $0.27 an hour).</p>
+</section>
 </section>
 <section id="what-it-costs" class="level2">
 <h2 class="anchored" data-anchor-id="what-it-costs">What it costs</h2>
