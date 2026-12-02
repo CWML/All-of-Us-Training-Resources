@@ -1,0 +1,233 @@
+---
+title: "OMOP CDM in All of Us"
+description: "How All of Us health data is organized: the OMOP Common Data Model, concepts and vocabularies, standard vs source codes, the hierarchy, and looking concepts up in Athena"
+code-annotations: below
+---
+
+**Core series, companion class** · R + SQL · 120 minutes
+
+[Open the notebook on GitHub](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/core/omop_cdm.ipynb){.btn .btn-outline-primary .btn-sm}
+[Core series overview](index.qmd){.btn .btn-outline-secondary .btn-sm}
+[Athena](https://athena.ohdsi.org/search-terms/start){.btn .btn-outline-secondary .btn-sm}
+
+## Overview
+
+Every *All of Us* query in this course reads tables like `condition_occurrence` and joins them to `concept`. This class explains **why** the data is shaped that way, and how to find what you need yourself: the **OMOP Common Data Model**, its **concepts** and **vocabularies**, and **Athena**, the free website for looking concepts up.
+
+### Why this class matters
+
+Most mistakes in health-record research start with the **codes**: one concept where a whole family was needed (people missed), a name search that catches the wrong things, or the source column where the standard one belonged. Knowing the model lets you choose codes you can defend, and check them.
+
+### By the end you'll be able to
+
+1. Explain why *All of Us* uses a **common data model**, and how the OMOP tables are organized
+2. Read any **concept**: its domain, vocabulary, class, and whether it's **standard**
+3. Search for concepts in **Athena**, and check them in the *All of Us* data
+4. Explain **standard** vs **source** concepts, and follow a **"Maps to"** link from an ICD code
+5. Use the **hierarchy** (`concept_ancestor`) for conditions and drugs
+6. Recognize the tables *All of Us* adds to OMOP (`_ext`, `ds_`, `cb_`)
+
+### Analysis at a glance
+
+| | |
+|---|---|
+| ❓ **Question** | How is *All of Us* health data organized, and how do I find the right codes for my question? |
+| 🧪 **The analysis** | A tour of the tables; concept look-ups; ICD codes mapped to standard concepts; the type 2 diabetes and metformin hierarchies; where visits come from |
+| 🎯 **Why** | The codes decide who is in a study |
+| ✅ **What we conclude** | How many codes, vocabularies, and people sit behind one idea like "type 2 diabetes" |
+| ⚠️ **What it can't tell us** | Whether a code is **correct** for a patient: codes record billing and care, not truth |
+| 🔗 **Connections** | **1.1** (the cohort query uses all of this); **1.2** (checking a concept ID); **4.4** (ICD codes for PheWAS); [the Data Explorer](data-explorer-cohort.qmd) |
+
+### Time and cost
+
+| | |
+|---|---|
+| ⏱️ **Class time** | 120 minutes |
+| ⏱️ **Run time** | about 5 minutes |
+| 💰 **Cost** | under **\$0.50**: concept look-ups cost almost nothing; four queries on clinical tables, each priced first |
+| 📋 **Before class** | **0.0 setup** run once; **1.1** helps but isn't needed. Open [Athena](https://athena.ohdsi.org/search-terms/start) in a second browser tab |
+
+## Class plan
+
+| Time | Part | You do |
+|---|---|---|
+| 0:00 | **1. Key concepts**: why a common data model; the tables; anatomy of a row | listen, discuss |
+| 0:20 | **2. A tour of the tables** | run the cells |
+| 0:30 | **3. Concepts, and Athena** | run the cells; search Athena |
+| 0:50 | **4. Standard and source concepts** | run the cells |
+| 1:05 | ☕ **Break** (5 min) | |
+| 1:10 | **5. The hierarchy** | run the cells; Athena's hierarchy |
+| 1:25 | **6. Drugs, measurements, and surveys** | run the cells |
+| 1:40 | **7. What *All of Us* adds** | run the cells |
+| 1:45 | ✋ **Your turn** | find a condition from scratch |
+| 1:55 | **Wrap-up** | discuss |
+
+## Key concepts
+
+### Why a common data model?
+
+Each hospital stores records its own way, and codes the same diagnosis differently:
+
+| Source | Records type 2 diabetes as |
+|---|---|
+| Hospital A | ICD-10-CM `E11.9`, in a table called `DIAGNOSES` |
+| Hospital B (older records) | ICD-9-CM `250.00`, in `problem_list` |
+| Clinic C | a SNOMED code, in `encounter_dx` |
+
+A **common data model** puts every source into the **same tables** and **columns**, and adds a **standard concept** to each record. Then **one query** works on all of them, and on any other OMOP database. *All of Us* uses the **OMOP CDM**, from the OHDSI community.
+
+### Two kinds of tables
+
+| Kind | Holds | Main tables |
+|---|---|---|
+| **Clinical** | what happened to whom, and when: one row per event | `person`, `visit_occurrence`, `condition_occurrence`, `drug_exposure`, `procedure_occurrence`, `measurement`, `observation`, `device_exposure`, `death` |
+| **Vocabulary** | the dictionary: what every code means, and how codes relate | `concept`, `concept_relationship`, `concept_ancestor` |
+
+### The anatomy of a row
+
+| Column in `condition_occurrence` | Holds |
+|---|---|
+| `condition_concept_id` | the **standard** concept: use this for most analyses |
+| `condition_source_value` | the code as the hospital recorded it, as text (e.g. `E11.9`) |
+| `condition_source_concept_id` | the concept for that **original** code |
+| `condition_type_concept_id` | where the record came from |
+
+Every clinical table follows the same pattern: `drug_concept_id`, `drug_source_value` …; `measurement_concept_id` ….
+
+### Domains and standard vocabularies
+
+| Domain | Standard vocabularies | Source (non-standard) examples |
+|---|---|---|
+| Condition | SNOMED | ICD-9-CM, ICD-10-CM |
+| Drug | RxNorm, RxNorm Extension, CVX | NDC |
+| Measurement | LOINC, SNOMED | local lab codes |
+| Procedure | SNOMED, CPT4, HCPCS, ICD10PCS | |
+| Observation | SNOMED; *All of Us*'s **PPI** vocabulary for survey questions and answers | |
+
+Source: [*The Book of OHDSI*](https://ohdsi.github.io/TheBookOfOhdsi/StandardizedVocabularies.html), chapter 5.
+
+### Standard and source concepts
+
+```
+ICD-9-CM 250.00  ─┐
+                  ├── "Maps to" ──►  a standard SNOMED concept   ← condition_concept_id
+ICD-10-CM E11.9  ─┘
+     ↑
+condition_source_concept_id
+```
+
+Each source code **maps to** a standard concept. *All of Us* keeps both in every row: the standard one for analysis, the source one for when you need the original code (as PheWAS does in [4.4](../omics/4-4-phewas.qmd)).
+
+### The hierarchy
+
+Standard concepts form a tree. *Type 2 diabetes mellitus* (201826) sits under *Diabetes mellitus* (201820), and dozens of more specific concepts sit under it. `concept_ancestor` lists every ancestor–descendant pair, so one join finds a concept **and everything under it**. Drugs work the same way: the ingredient *metformin* sits above every product that contains it.
+
+## Athena: looking up concepts
+
+[**Athena**](https://athena.ohdsi.org/search-terms/start) is OHDSI's free website for searching the OMOP vocabularies. Searching doesn't need an account (only downloading the vocabulary files does).
+
+### Find a concept
+
+1. Open [athena.ohdsi.org](https://athena.ohdsi.org/search-terms/start), and search for `type 2 diabetes mellitus`.
+2. Narrow the results with the **filters** on the left: **Domain** = Condition, **Concept** = Standard, **Vocabulary** = SNOMED.
+3. The results table shows each concept's **ID** (the `concept_id`), **code**, **name**, **class**, whether it's **standard**, its **domain**, and its **vocabulary**.
+4. Click a result to open its page: its details, its **relationships** (such as *Maps to*, *Mapped from*, *Is a*, *Subsumes*), and its place in the **hierarchy**.
+
+Every concept's page has an address ending in its ID, so you can link to it: [athena.ohdsi.org/search-terms/terms/201826](https://athena.ohdsi.org/search-terms/terms/201826).
+
+### Follow a source code
+
+Search for `E11.9`, with **Vocabulary** = ICD10CM. Its concept is **non-standard**; on its page, the **Maps to** relationship shows the standard concept it's recorded under.
+
+### Athena and the *All of Us* data
+
+| | Athena | The CDR's `concept` table |
+|---|---|---|
+| Vocabulary release | the **latest** | the one the CDR was built with |
+| Good for | **finding** concepts; browsing relationships and the hierarchy | **checking** concepts before you use them |
+| Shows counts of people? | no | yes, by joining to the clinical tables |
+
+Occasionally a concept differs between the two (new, renamed, or no longer standard). **Find** in Athena; **check** in the CDR.
+
+::: {.callout-note}
+Athena's layout changes from time to time. If a filter or section has moved, look for the same idea under a nearby label.
+:::
+
+## Follow along in the Workbench
+
+1. Open your workspace → **Apps** → start your **AoU Jupyter** app → **Open**.
+2. In a **Terminal**, get the newest notebooks:
+   ```bash
+   cd ~/repos/All-of-Us-Training-Resources
+   git checkout -- notebooks/
+   git pull
+   ```
+3. Open `notebooks/core/omop_cdm.ipynb` with the **R** kernel.
+
+## ✋ Your turn · 10 minutes
+
+1. **Find a condition from scratch.** In Athena, find the standard concept for **essential hypertension**. Check it in the CDR's `concept` table, then count the people with it or anything under it.
+2. **Follow the map backwards.** Which ICD-10-CM codes **map to** it?
+3. **Another drug.** Count the people with **atorvastatin**, starting from the ingredient.
+
+The notebook has the answers.
+
+## Code walk-through
+
+### A concept and everything under it
+
+```sql
+SELECT COUNT(DISTINCT co.person_id) AS people
+FROM `{CURRENT_DATASET}.condition_occurrence` AS co
+JOIN `{CURRENT_DATASET}.concept_ancestor` AS ca          -- <1>
+  ON co.condition_concept_id = ca.descendant_concept_id  -- <2>
+WHERE ca.ancestor_concept_id = 201826                    -- <3>
+```
+1. `concept_ancestor`: one row for every ancestor–descendant pair, including each concept with itself.
+2. Match each diagnosis's **standard** concept to a descendant…
+3. …of type 2 diabetes. Without the join, `WHERE condition_concept_id = 201826` would miss everyone recorded with a more specific concept.
+
+### Look up, don't type in
+
+```r
+metformin <- run_query(str_glue("
+  SELECT concept_id, concept_name
+  FROM `{CURRENT_DATASET}.concept`
+  WHERE LOWER(concept_name) = 'metformin'
+    AND vocabulary_id = 'RxNorm' AND concept_class_id = 'Ingredient'
+    AND standard_concept = 'S'"))
+
+stopifnot(nrow(metformin) == 1)   # <1>
+```
+1. Stop if the look-up finds no concept, or more than one. A concept ID copied by hand can be wrong by one digit and still be a real concept, for something else.
+
+## What we found
+
+*Results will be added after the first test run in the Workbench.*
+
+## Instructor notes
+
+::: {.callout-tip collapse="true"}
+## Instructor tip: timing and pitfalls
+
+- **Have Athena open in a second tab** throughout. In Parts 3 and 5, ask the class to search before you do.
+- **Part 4 is the heart of the class**: two codes from two decades, one model. Draw the "Maps to" diagram on the board.
+- **Concept lists are public information** (the same as Athena), so they can be shown freely. Counts of **people** still follow the 1-to-20 rule.
+- **Connect to 1.1:** reopen `sql/t2d_cohort.sql` at the end, and ask the class to explain each join.
+:::
+
+## Key takeaways
+
+- *All of Us* uses the **OMOP CDM**: the same tables for every source, with **standard concepts** that make one query work everywhere
+- Every concept has a **domain** and a **vocabulary**; analyses use **standard** concepts
+- Source codes **map to** standard concepts; both are kept in each row
+- Use the **hierarchy** to include everything under a concept
+- **Find** concepts in **Athena**; **check** them in the CDR
+- *All of Us* adds `_ext`, `ds_`, and `cb_` tables: use `_ext` and `ds_`; avoid `cb_` for research
+
+## Further reading
+
+- [Athena](https://athena.ohdsi.org/search-terms/start): search the OMOP vocabularies
+- [*The Book of OHDSI*](https://ohdsi.github.io/TheBookOfOhdsi/): chapter 4 (the Common Data Model) and chapter 5 (Standardized Vocabularies)
+- [OMOP CDM documentation](https://ohdsi.github.io/CommonDataModel/): every table and column
+- [*All of Us* Data Browser](https://databrowser.researchallofus.org/): public counts for concepts in *All of Us*, without logging in

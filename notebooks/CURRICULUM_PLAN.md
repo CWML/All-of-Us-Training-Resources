@@ -210,3 +210,11 @@ Each step is tested in the Workbench before the next one starts.
   - **Computable phenotypes:** combining codes, medications and labs raises PPV; requiring 2+ codes lowers sensitivity; plot phenotype counts by date to catch coding drift.
   - **Fitbit:** valid day = fewer than 200 missing minutes; use data from 2018 onward for sleep (algorithm changed in 2017); don't naively pool "bring your own device" and WEAR participants; leave a gap (e.g. 30 days) before diagnosis. Steps were among the strongest links for obesity and diabetes.
 - Not yet checked: the proteomics folder, `rnaseq_metadata.tsv`, the microarray files, `ancestry_preds.tsv` columns, and how many cases and controls have each data type.
+
+## OMOP CDM companion class (2026-12-02)
+
+- `notebooks/core/omop_cdm.ipynb` + `pages/courses/core/omop-cdm.qmd`, for the Feb 8, 2027 class (2 hours). Not numbered: a companion to the core series, like the Data Explorer page; needs only 0.0 setup.
+- Parts: why a CDM; table tour (`__TABLES__`, free); concept 201826's fields; name search (like Athena); "Maps to" for ICD-9 `250.00` and ICD-10 `E11.9`; source vocabularies behind type 2 diabetes records; top 10 source codes; ancestors/descendants of 201826; exactly-201826 vs with descendants; metformin ingredient (looked up by name, `stopifnot` one row) and its descendants; people with metformin; LOINC/PPI look-ups (3038553, 3004410 from 1.1; 1585711 from 5.1); visit sources from `visit_occurrence_ext.src_id`; Your turn: essential hypertension, atorvastatin (looked up by name).
+- Only IDs already verified in other notebooks are typed in; everything else is looked up by name. Athena's API blocks scripts, so Athena UI labels on the page are general ("look for the same idea"): confirm in the first test run.
+- Privacy: concept lists are public; people counts hidden at 1 to 20; the exactly-vs-below gap hides the first count if it's 1 to 20.
+- To check in the test run: which concept `250.00` maps to (same as `E11.9`?); the PPI/LOINC vocabularies; Athena's filter and tab labels.
