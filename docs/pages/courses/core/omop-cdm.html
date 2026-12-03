@@ -665,6 +665,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#athena-looking-up-concepts" id="toc-athena-looking-up-concepts" class="nav-link" data-scroll-target="#athena-looking-up-concepts">Athena: looking up concepts</a>
   <ul class="collapse">
   <li><a href="#find-a-concept" id="toc-find-a-concept" class="nav-link" data-scroll-target="#find-a-concept">Find a concept</a></li>
+  <li><a href="#read-a-concepts-page" id="toc-read-a-concepts-page" class="nav-link" data-scroll-target="#read-a-concepts-page">Read a concept’s page</a></li>
   <li><a href="#follow-a-source-code" id="toc-follow-a-source-code" class="nav-link" data-scroll-target="#follow-a-source-code">Follow a source code</a></li>
   <li><a href="#athena-and-the-all-of-us-data" id="toc-athena-and-the-all-of-us-data" class="nav-link" data-scroll-target="#athena-and-the-all-of-us-data">Athena and the <em>All of Us</em> data</a></li>
   </ul></li>
@@ -675,7 +676,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#a-concept-and-everything-under-it" id="toc-a-concept-and-everything-under-it" class="nav-link" data-scroll-target="#a-concept-and-everything-under-it">A concept and everything under it</a></li>
   <li><a href="#look-up-dont-type-in" id="toc-look-up-dont-type-in" class="nav-link" data-scroll-target="#look-up-dont-type-in">Look up, don’t type in</a></li>
   </ul></li>
-  <li><a href="#what-we-found" id="toc-what-we-found" class="nav-link" data-scroll-target="#what-we-found">What we found</a></li>
+  <li><a href="#what-we-found" id="toc-what-we-found" class="nav-link" data-scroll-target="#what-we-found">What we found</a>
+  <ul class="collapse">
+  <li><a href="#the-tables" id="toc-the-tables" class="nav-link" data-scroll-target="#the-tables">The tables</a></li>
+  <li><a href="#one-idea-many-codes" id="toc-one-idea-many-codes" class="nav-link" data-scroll-target="#one-idea-many-codes">One idea, many codes</a></li>
+  <li><a href="#the-hierarchy-matters" id="toc-the-hierarchy-matters" class="nav-link" data-scroll-target="#the-hierarchy-matters">The hierarchy matters</a></li>
+  <li><a href="#drugs-measurements-surveys-visits" id="toc-drugs-measurements-surveys-visits" class="nav-link" data-scroll-target="#drugs-measurements-surveys-visits">Drugs, measurements, surveys, visits</a></li>
+  </ul></li>
   <li><a href="#instructor-notes" id="toc-instructor-notes" class="nav-link" data-scroll-target="#instructor-notes">Instructor notes</a></li>
   <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways">Key takeaways</a></li>
   <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">Further reading</a></li>
@@ -984,12 +991,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td>Observation</td>
-<td>SNOMED; <em>All of Us</em>’s <strong>PPI</strong> vocabulary for survey questions and answers</td>
-<td></td>
+<td>SNOMED</td>
+<td><em>All of Us</em>’s <strong>PPI</strong> vocabulary for survey questions and answers</td>
 </tr>
 </tbody>
 </table>
-<p>Source: <a href="https://ohdsi.github.io/TheBookOfOhdsi/StandardizedVocabularies.html"><em>The Book of OHDSI</em></a>, chapter 5.</p>
+<p>Source: <a href="https://ohdsi.github.io/TheBookOfOhdsi/StandardizedVocabularies.html"><em>The Book of OHDSI</em></a>, chapter 5. In our test run, the PPI survey question we looked up was <strong>non-standard</strong>, so survey answers are found through the <strong>source</strong> columns (<code>observation_source_concept_id</code>).</p>
 </section>
 <section id="standard-and-source-concepts" class="level3">
 <h3 class="anchored" data-anchor-id="standard-and-source-concepts">Standard and source concepts</h3>
@@ -998,11 +1005,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 ICD-10-CM E11.9  ─┘
      ↑
 condition_source_concept_id</code></pre>
-<p>Each source code <strong>maps to</strong> a standard concept. <em>All of Us</em> keeps both in every row: the standard one for analysis, the source one for when you need the original code (as PheWAS does in <a href="../../../pages/courses/omics/4-4-phewas.html">4.4</a>).</p>
+<p>Each source code <strong>maps to</strong> a standard concept. <em>All of Us</em> keeps both in every row: the standard one for analysis, the source one for when you need the original code (as PheWAS does in <a href="../../../pages/courses/omics/4-4-phewas.html">4.4</a>). In Athena, both <code>250.00</code> and <code>E11.9</code> map to the same concept, <em>Type 2 diabetes mellitus</em> (201826).</p>
 </section>
 <section id="the-hierarchy" class="level3">
 <h3 class="anchored" data-anchor-id="the-hierarchy">The hierarchy</h3>
-<p>Standard concepts form a tree. <em>Type 2 diabetes mellitus</em> (201826) sits under <em>Diabetes mellitus</em> (201820), and dozens of more specific concepts sit under it. <code>concept_ancestor</code> lists every ancestor–descendant pair, so one join finds a concept <strong>and everything under it</strong>. Drugs work the same way: the ingredient <em>metformin</em> sits above every product that contains it.</p>
+<p>Standard concepts are arranged by <strong>“is a”</strong> links. <em>Type 2 diabetes mellitus</em> (201826) <strong>is a</strong> <em>Diabetes mellitus</em> (201820), and more specific concepts, such as <em>Type 2 diabetes mellitus in obese</em>, sit under it. <code>concept_ancestor</code> lists every ancestor–descendant pair, so one join finds a concept <strong>and everything under it</strong>. Drugs work the same way: the ingredient <em>metformin</em> sits above every product that contains it.</p>
+<p>Two surprises:</p>
+<ul>
+<li>A concept can have <strong>more than one</strong> parent. Two steps above 201826 are both <em>Disorder of endocrine system</em> and <em>Disorder of glucose metabolism</em>.</li>
+<li><strong>Complications aren’t under it.</strong> <em>Chronic kidney disease due to type 2 diabetes mellitus</em> is linked to 201826 by <strong>“due to”</strong>, not “is a”, so it isn’t among its descendants.</li>
+</ul>
 </section>
 </section>
 <section id="athena-looking-up-concepts" class="level2">
@@ -1012,15 +1024,94 @@ condition_source_concept_id</code></pre>
 <h3 class="anchored" data-anchor-id="find-a-concept">Find a concept</h3>
 <ol type="1">
 <li>Open <a href="https://athena.ohdsi.org/search-terms/start">athena.ohdsi.org</a>, and search for <code>type 2 diabetes mellitus</code>.</li>
-<li>Narrow the results with the <strong>filters</strong> on the left: <strong>Domain</strong> = Condition, <strong>Concept</strong> = Standard, <strong>Vocabulary</strong> = SNOMED.</li>
+<li>Narrow the results with the <strong>filters</strong> on the left: <strong>Domain</strong> = Condition, <strong>Vocabulary</strong> = SNOMED. When we checked, there was <strong>no filter for standard concepts</strong>: read the <strong>Concept</strong> column of the results instead.</li>
 <li>The results table shows each concept’s <strong>ID</strong> (the <code>concept_id</code>), <strong>code</strong>, <strong>name</strong>, <strong>class</strong>, whether it’s <strong>standard</strong>, its <strong>domain</strong>, and its <strong>vocabulary</strong>.</li>
-<li>Click a result to open its page: its details, its <strong>relationships</strong> (such as <em>Maps to</em>, <em>Mapped from</em>, <em>Is a</em>, <em>Subsumes</em>), and its place in the <strong>hierarchy</strong>.</li>
+<li>Click a result to open its page.</li>
 </ol>
 <p>Every concept’s page has an address ending in its ID, so you can link to it: <a href="https://athena.ohdsi.org/search-terms/terms/201826">athena.ohdsi.org/search-terms/terms/201826</a>.</p>
 </section>
+<section id="read-a-concepts-page" class="level3">
+<h3 class="anchored" data-anchor-id="read-a-concepts-page">Read a concept’s page</h3>
+<p>The page opens with a <strong>Details</strong> box: the same fields as a row of the CDR’s <code>concept</code> table.</p>
+<p><img src="images/omop-athena-details.png" class="img-fluid" style="width:85.0%" alt="Athena's page for Type 2 diabetes mellitus. The Details box lists Domain ID Condition, Concept Class ID Disorder, Vocabulary ID SNOMED, Concept ID 201826, Concept code 44054006, Validity Valid, and Concept Standard."></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Athena shows</th>
+<th>The <code>concept</code> table’s column</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Domain ID</td>
+<td><code>domain_id</code></td>
+</tr>
+<tr class="even">
+<td>Concept Class ID</td>
+<td><code>concept_class_id</code></td>
+</tr>
+<tr class="odd">
+<td>Vocabulary ID</td>
+<td><code>vocabulary_id</code></td>
+</tr>
+<tr class="even">
+<td>Concept ID</td>
+<td><code>concept_id</code></td>
+</tr>
+<tr class="odd">
+<td>Concept code</td>
+<td><code>concept_code</code></td>
+</tr>
+<tr class="even">
+<td>Validity</td>
+<td><code>invalid_reason</code> (empty = valid)</td>
+</tr>
+<tr class="odd">
+<td>Concept: Standard</td>
+<td><code>standard_concept = 'S'</code></td>
+</tr>
+</tbody>
+</table>
+<p>Below it are the concept’s <strong>synonyms</strong> (other names, in several languages), then <strong>Term connections</strong>: every relationship to another concept, with a <strong>Hierarchy</strong> view beside it. For 201826 there were 435 connections. The ones to know:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Athena’s relationship</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Is a</strong></td>
+<td>its parent: <em>Diabetes mellitus</em> (201820)</td>
+</tr>
+<tr class="even">
+<td><strong>Subsumes</strong></td>
+<td>its children: the more specific concepts under it</td>
+</tr>
+<tr class="odd">
+<td><strong>Standard to Non-standard map (OMOP)</strong></td>
+<td>the source codes that <strong>map to</strong> it, such as ICD-9-CM <code>250.00</code> and ICD-10-CM <code>E11.9</code></td>
+</tr>
+<tr class="even">
+<td><strong>Non-standard to Standard map (OMOP)</strong></td>
+<td>what it maps <strong>to</strong> (for a source code, its standard concept; “Maps to” in the CDR)</td>
+</tr>
+<tr class="odd">
+<td><strong>Due to of</strong></td>
+<td>conditions caused by it, such as <em>Chronic kidney disease due to type 2 diabetes mellitus</em>: <strong>not</strong> in the hierarchy</td>
+</tr>
+</tbody>
+</table>
+<p><img src="images/omop-athena-subsumes.png" class="img-fluid" style="width:85.0%" alt="Part of the Term connections list on Athena's page for 201826. The Subsumes relationship lists Brittle type 2 diabetes mellitus, Diabetes mellitus type 2 without retinopathy, Exacerbation of type 2 diabetes mellitus (OMOP Extension), Insulin treated type 2 diabetes mellitus, Ketosis-resistant diabetes mellitus, Pre-existing type 2 diabetes mellitus, Pregnancy and type 2 diabetes mellitus, and Type 2 diabetes mellitus in nonobese, each with its concept ID and vocabulary."></p>
+</section>
 <section id="follow-a-source-code" class="level3">
 <h3 class="anchored" data-anchor-id="follow-a-source-code">Follow a source code</h3>
-<p>Search for <code>E11.9</code>, with <strong>Vocabulary</strong> = ICD10CM. Its concept is <strong>non-standard</strong>; on its page, the <strong>Maps to</strong> relationship shows the standard concept it’s recorded under.</p>
+<p>Search for <code>E11.9</code>, with <strong>Vocabulary</strong> = ICD10CM. Its concept is <strong>non-standard</strong>. On its page, the <em>Non-standard to Standard map (OMOP)</em> relationship shows the standard concept its records are stored under.</p>
 </section>
 <section id="athena-and-the-all-of-us-data" class="level3">
 <h3 class="anchored" data-anchor-id="athena-and-the-all-of-us-data">Athena and the <em>All of Us</em> data</h3>
@@ -1055,7 +1146,11 @@ condition_source_concept_id</code></pre>
 </tr>
 </tbody>
 </table>
-<p>Occasionally a concept differs between the two (new, renamed, or no longer standard). <strong>Find</strong> in Athena; <strong>check</strong> in the CDR.</p>
+<p>Occasionally a concept differs between the two (new, renamed, or no longer standard). <strong>Find</strong> in Athena; <strong>check</strong> in the CDR. Two examples from our test run:</p>
+<ul>
+<li>Concept 43531588 is <em>Angina <strong>associated with</strong> type 2 diabetes mellitus</em> in the CDR, and <em>Angina <strong>due to</strong> type 2 diabetes mellitus</em> in Athena: same ID, renamed.</li>
+<li>Athena says 201826 <strong>replaces</strong> 4193704 (<em>Type 2 diabetes mellitus without complication</em>). In the CDR, 4193704 is still a standard concept, under 201826.</li>
+</ul>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1085,7 +1180,7 @@ Note
 <section id="your-turn-10-minutes" class="level2">
 <h2 class="anchored" data-anchor-id="your-turn-10-minutes">✋ Your turn · 10 minutes</h2>
 <ol type="1">
-<li><strong>Find a condition from scratch.</strong> In Athena, find the standard concept for <strong>essential hypertension</strong>. Check it in the CDR’s <code>concept</code> table, then count the people with it or anything under it.</li>
+<li><strong>Find a condition from scratch.</strong> In Athena, find the standard concept for <strong>essential hypertension</strong> (filter Domain = Condition; check that the <strong>Concept</strong> column says <em>Standard</em>). Check it in the CDR’s <code>concept</code> table, then count the people with it or anything under it.</li>
 <li><strong>Follow the map backwards.</strong> Which ICD-10-CM codes <strong>map to</strong> it?</li>
 <li><strong>Another drug.</strong> Count the people with <strong>atorvastatin</strong>, starting from the ingredient.</li>
 </ol>
@@ -1135,7 +1230,101 @@ Note
 </section>
 <section id="what-we-found" class="level2">
 <h2 class="anchored" data-anchor-id="what-we-found">What we found</h2>
-<p><em>Results will be added after the first test run in the Workbench.</em></p>
+<p>From our test run (CDR v9, December 2026). None of the counts of people is 20 or fewer.</p>
+<section id="the-tables" class="level3">
+<h3 class="anchored" data-anchor-id="the-tables">The tables</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>Tables in the dataset</td>
+<td>about 130: 53 clinical and other, 8 vocabulary, and the <em>All of Us</em> families <code>_ext</code> (27), <code>ds_</code> (34), and <code>cb_</code> (12)</td>
+</tr>
+<tr class="even">
+<td>Biggest family</td>
+<td><code>cb_</code> (Data Explorer), about 21 TB</td>
+</tr>
+<tr class="odd">
+<td>Biggest core table</td>
+<td><code>measurement</code>: 720 million rows, 89 GB, $0.56 to read whole</td>
+</tr>
+<tr class="even">
+<td>The vocabulary tables</td>
+<td>about 6 GB in all: cheap to search</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Read the output:</strong> the tables you query most are a small part of the dataset, and the <code>cb_</code> tables you shouldn’t use are the biggest.</p>
+</section>
+<section id="one-idea-many-codes" class="level3">
+<h3 class="anchored" data-anchor-id="one-idea-many-codes">One idea, many codes</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Source vocabulary of type 2 diabetes records</th>
+<th>Records</th>
+<th>People</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ICD-10-CM</td>
+<td>about 2.7 million</td>
+<td>82,124</td>
+</tr>
+<tr class="even">
+<td>ICD-9-CM</td>
+<td>about 0.9 million</td>
+<td>41,598</td>
+</tr>
+<tr class="odd">
+<td>SNOMED</td>
+<td>about 200,000</td>
+<td>5,766</td>
+</tr>
+<tr class="even">
+<td>no source concept</td>
+<td>about 150,000</td>
+<td>9,691</td>
+</tr>
+</tbody>
+</table>
+<p>The most common original codes: ICD-10 <code>E11.9</code> (77,481 people), ICD-9 <code>250.00</code> (40,498), <code>E11.65</code> <em>with hyperglycemia</em> (26,143), and <code>E11.22</code> <em>with diabetic chronic kidney disease</em> (13,328).</p>
+<p><strong>Read the output:</strong> one person can be in several rows. Searching for ICD-10 <code>E11</code> codes in the <strong>source</strong> column would miss the ICD-9 and SNOMED records; the <strong>standard</strong> column finds them all.</p>
+</section>
+<section id="the-hierarchy-matters" class="level3">
+<h3 class="anchored" data-anchor-id="the-hierarchy-matters">The hierarchy matters</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Query</th>
+<th>People</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>condition_concept_id = 201826</code> exactly</td>
+<td>46,771</td>
+</tr>
+<tr class="even">
+<td>201826 <strong>or anything under it</strong></td>
+<td>94,074</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Read the output:</strong> about half the people with type 2 diabetes would be missed without <code>concept_ancestor</code>, even though only <strong>20</strong> concepts sit under 201826.</p>
+</section>
+<section id="drugs-measurements-surveys-visits" class="level3">
+<h3 class="anchored" data-anchor-id="drugs-measurements-surveys-visits">Drugs, measurements, surveys, visits</h3>
+<ul>
+<li><strong>Metformin</strong> (1503297, RxNorm ingredient) has about 8,200 concepts under it, in 16 classes; 61,768 people have a metformin record.</li>
+<li><strong>BMI</strong> and <strong>HbA1c</strong> are standard <strong>LOINC</strong> concepts. The <em>general health</em> survey question is a <strong>PPI</strong> concept, and <strong>non-standard</strong>.</li>
+<li><strong>Visits:</strong> about 78 million from EHR sites (381,006 people), about 7 million shared by participants (78,002 people), and about 620,000 <em>All of Us</em> program visits (600,836 people: nearly one each).</li>
+</ul>
+</section>
 </section>
 <section id="instructor-notes" class="level2">
 <h2 class="anchored" data-anchor-id="instructor-notes">Instructor notes</h2>
@@ -1154,6 +1343,7 @@ Note
 <ul>
 <li><strong>Have Athena open in a second tab</strong> throughout. In Parts 3 and 5, ask the class to search before you do.</li>
 <li><strong>Part 4 is the heart of the class</strong>: two codes from two decades, one model. Draw the “Maps to” diagram on the board.</li>
+<li><strong>Part 5’s surprise:</strong> only 20 concepts sit under 201826, yet they double the count of people. Then show 201826’s Athena page: <em>Subsumes</em> (in the hierarchy) vs <em>Due to of</em> (the complications, not in it).</li>
 <li><strong>Concept lists are public information</strong> (the same as Athena), so they can be shown freely. Counts of <strong>people</strong> still follow the 1-to-20 rule.</li>
 <li><strong>Connect to 1.1:</strong> reopen <code>sql/t2d_cohort.sql</code> at the end, and ask the class to explain each join.</li>
 </ul>
