@@ -27,6 +27,8 @@ website:
         href: index.qmd
       - text: "Get Started"
         href: pages/get-started/about.qmd
+      - text: "Precision Medicine"
+        href: pages/courses/precision-medicine.qmd
       - text: "Your Workspace"
         href: pages/workspace/workspaces.qmd
       - text: "Data"
@@ -53,7 +55,7 @@ website:
         href: pages/resources.qmd
     right:
       - icon: envelope
-        text: "Feedback"
+        aria-label: "Send feedback by email"   # icon only, so the menu fits on one line
         href: "mailto:maximilian.wegener@yale.edu?subject=All%20of%20Us%20training%20site%20feedback"
       - icon: github
         href: https://github.com/CWML/All-of-Us-Training-Resources
@@ -64,88 +66,143 @@ website:
       title: "Get Started"
       style: docked
       contents:
-        - pages/get-started/about.qmd
-        - pages/get-started/whats-new.qmd
-        - pages/get-started/access.qmd
-        - pages/get-started/billing.qmd
+        - text: "About All of Us"
+          href: pages/get-started/about.qmd
+        - text: "What's new in 2.0"
+          href: pages/get-started/whats-new.qmd
+        - text: "Getting access"
+          href: pages/get-started/access.qmd
+        - text: "Billing"
+          href: pages/get-started/billing.qmd
     - id: workspace
       title: "Your Workspace"
       style: docked
       contents:
-        - pages/workspace/workspaces.qmd
-        - pages/workspace/setup.qmd
-        - pages/workspace/research-use-statement.qmd
-        - pages/workspace/resources.qmd
-        - pages/workspace/apps.qmd
-        - pages/workspace/storage-costs.qmd
-        - pages/workspace/workflows.qmd
+        - text: "Workspaces"
+          href: pages/workspace/workspaces.qmd
+        - text: "Set up a workspace"
+          href: pages/workspace/setup.qmd
+        - text: "Research use statement"
+          href: pages/workspace/research-use-statement.qmd
+        - text: "Overview & Resources tabs"
+          href: pages/workspace/resources.qmd
+        - text: "Apps"
+          href: pages/workspace/apps.qmd
+        - text: "Storage and costs"
+          href: pages/workspace/storage-costs.qmd
+        - text: "Workflows tab"
+          href: pages/workspace/workflows.qmd
     - id: data
       title: "Data"
       style: docked
       contents:
-        - pages/data/data-collections.qmd
-        - pages/data/data-explorer.qmd
+        - text: "Data collections"
+          href: pages/data/data-collections.qmd
+        - text: "Data Explorer"
+          href: pages/data/data-explorer.qmd
     - id: examples
       title: "Learn by Example"
       style: docked
       contents:
-        - pages/examples/tutorial-workspaces.qmd
-        - pages/examples/notebooks.qmd
+        - text: "Tutorial workspaces"
+          href: pages/examples/tutorial-workspaces.qmd
+        - text: "Example notebooks"
+          href: pages/examples/notebooks.qmd
     - id: courses
       title: "Courses"
       style: docked
+      collapse-level: 1   # only the series you're in stays open
       contents:
-        - pages/courses/index.qmd
-        - pages/courses/get-notebooks.qmd
-        - pages/courses/precision-medicine.qmd
+        - text: "All courses"
+          href: pages/courses/index.qmd
+        - section: "Before the classes"
+          contents:
+            - text: "Get the course notebooks"
+              href: pages/courses/get-notebooks.qmd
+            - text: "OMOP CDM in All of Us"
+              href: pages/courses/core/omop-cdm.qmd
         - section: "Core"
           contents:
-            - pages/courses/core/index.qmd
-            - pages/courses/core/1-1-build-cohorts.qmd
-            - pages/courses/core/data-explorer-cohort.qmd
-            - pages/courses/core/omop-cdm.qmd
-            - pages/courses/core/1-2-survival-data.qmd
-            - pages/courses/core/2-1-clean.qmd
-            - pages/courses/core/2-2-reshape.qmd
-            - pages/courses/core/2-3-join-and-bind.qmd
-            - pages/courses/core/3-1-table-one.qmd
-            - pages/courses/core/3-2-logistic-regression.qmd
-            - pages/courses/core/3-3-linear-regression.qmd
-            - pages/courses/core/3-4-survival-analysis.qmd
+            - text: "Overview"
+              href: pages/courses/core/index.qmd
+            - text: "1.1 Cohort with code"
+              href: pages/courses/core/1-1-build-cohorts.qmd
+            - text: "1.1 Cohort in Data Explorer"
+              href: pages/courses/core/data-explorer-cohort.qmd
+            - text: "1.2 Survival data"
+              href: pages/courses/core/1-2-survival-data.qmd
+            - text: "2.1 Clean"
+              href: pages/courses/core/2-1-clean.qmd
+            - text: "2.2 Reshape"
+              href: pages/courses/core/2-2-reshape.qmd
+            - text: "2.3 Join and bind"
+              href: pages/courses/core/2-3-join-and-bind.qmd
+            - text: "3.1 Table One"
+              href: pages/courses/core/3-1-table-one.qmd
+            - text: "3.2 Logistic regression"
+              href: pages/courses/core/3-2-logistic-regression.qmd
+            - text: "3.3 Linear regression"
+              href: pages/courses/core/3-3-linear-regression.qmd
+            - text: "3.4 Survival analysis"
+              href: pages/courses/core/3-4-survival-analysis.qmd
         - section: "Omics"
           contents:
-            - pages/courses/omics/index.qmd
-            - pages/courses/omics/omics-for-beginners.qmd
-            - pages/courses/omics/omics-data-map.qmd
-            - pages/courses/omics/4-1-dna-intro.qmd
-            - pages/courses/omics/4-2-gwas-plink.qmd
-            - pages/courses/omics/4-3-gwas-hail.qmd
-            - pages/courses/omics/4-4-phewas.qmd
-            - pages/courses/omics/4-5-rnaseq.qmd
-            - pages/courses/omics/4-6-proteomics.qmd
-            - pages/courses/omics/4-7-rnaseq-proteomics.qmd
+            - text: "Overview"
+              href: pages/courses/omics/index.qmd
+            - text: "Omics for beginners"
+              href: pages/courses/omics/omics-for-beginners.qmd
+            - text: "4.1 Genomic data basics"
+              href: pages/courses/omics/4-1-dna-intro.qmd
+            - text: "4.2 GWAS with PLINK"
+              href: pages/courses/omics/4-2-gwas-plink.qmd
+            - text: "4.3 GWAS with Hail"
+              href: pages/courses/omics/4-3-gwas-hail.qmd
+            - text: "4.4 PheWAS"
+              href: pages/courses/omics/4-4-phewas.qmd
+            - text: "4.5 RNA-seq"
+              href: pages/courses/omics/4-5-rnaseq.qmd
+            - text: "4.6 Proteomics"
+              href: pages/courses/omics/4-6-proteomics.qmd
+            - text: "4.7 RNA and protein"
+              href: pages/courses/omics/4-7-rnaseq-proteomics.qmd
+            - text: "Where the data lives"
+              href: pages/courses/omics/omics-data-map.qmd
         - section: "Surveys"
           contents:
-            - pages/courses/surveys/index.qmd
-            - pages/courses/surveys/5-1-survey-basics.qmd
-            - pages/courses/surveys/5-2-family-history-lifestyle.qmd
-            - pages/courses/surveys/5-3-social-factors.qmd
+            - text: "Overview"
+              href: pages/courses/surveys/index.qmd
+            - text: "5.1 Survey basics"
+              href: pages/courses/surveys/5-1-survey-basics.qmd
+            - text: "5.2 Family history"
+              href: pages/courses/surveys/5-2-family-history-lifestyle.qmd
+            - text: "5.3 Social factors"
+              href: pages/courses/surveys/5-3-social-factors.qmd
         - section: "Wearables"
           contents:
-            - pages/courses/wearables/index.qmd
-            - pages/courses/wearables/6-1-wearables-basics.qmd
-            - pages/courses/wearables/6-2-steps-and-t2d.qmd
-            - pages/courses/wearables/6-3-sleep-and-heart-rate.qmd
+            - text: "Overview"
+              href: pages/courses/wearables/index.qmd
+            - text: "6.1 Wearables basics"
+              href: pages/courses/wearables/6-1-wearables-basics.qmd
+            - text: "6.2 Steps and diabetes"
+              href: pages/courses/wearables/6-2-steps-and-t2d.qmd
+            - text: "6.3 Sleep and heart rate"
+              href: pages/courses/wearables/6-3-sleep-and-heart-rate.qmd
     - id: extras
       title: "Optional Extras"
       style: docked
       contents:
-        - pages/extras/extras.qmd
-        - pages/extras/github-guide.qmd
-        - pages/extras/ai-coding.qmd
-        - pages/extras/ai-coding-exercises.qmd
-        - pages/extras/workflows-for-beginners.qmd
-        - pages/extras/workflows-dsub.qmd
+        - text: "Overview"
+          href: pages/extras/extras.qmd
+        - text: "GitHub guide"
+          href: pages/extras/github-guide.qmd
+        - text: "AI and GitHub"
+          href: pages/extras/ai-coding.qmd
+        - text: "AI exercises"
+          href: pages/extras/ai-coding-exercises.qmd
+        - text: "Workflows for beginners"
+          href: pages/extras/workflows-for-beginners.qmd
+        - text: "Running workflows"
+          href: pages/extras/workflows-dsub.qmd
 
   page-footer:
     left: "Cushing/Whitney Medical Library, Yale School of Medicine"
