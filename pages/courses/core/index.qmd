@@ -61,35 +61,7 @@ Race and ethnicity are **described**, never used to choose people.
 - **Notebook 0.0 setup**, run once.
 - The default **AoU Jupyter** app. No extra packages beyond those `aou_setup.R` installs.
 
-## Teaching it in 2-hour sessions
-
-The classes add up to about 13 hours. In a 2-hour session, teach the key parts live; participants run the rest of the notebooks afterwards, at their own pace.
-
-### Session 1: building the cohort (1.1, with the Data Explorer and 1.2)
-
-**Before the session**, each participant needs (send this a week ahead):
-
-1. A **Controlled Tier** workspace with a bucket, and the **AoU Jupyter** app created (see [Get Started](../../get-started/about.qmd)).
-2. The course notebooks cloned into the app (see [Get the course notebooks](../get-notebooks.qmd)), and **0.0 setup** run once.
-3. The app **started 10 minutes before** the session: it takes a few minutes to start.
-
-| Time | Part | How |
-|---|---|---|
-| 0:00 | **Welcome**: is everyone's app running? | helpers fix setup problems in a breakout room |
-| 0:05 | **Key concepts**: the CDR, OMOP tables, concept IDs, the hierarchy, our cohort (1.1 Part 1) | slides or the 1.1 page |
-| 0:20 | **The Data Explorer**: build the cases, show the SQL it writes (the [Data Explorer page](data-explorer-cohort.qmd), steps 1 and 2) | instructor demonstrates; participants watch |
-| 0:35 | **1.1 Parts 2 and 3**: setup; start the cohort query, then read the SQL while it runs | everyone runs; ✋ Try It Out 1 |
-| 1:00 | ☕ **Break** (5 min) | |
-| 1:05 | **1.1 Part 4**: choose a sample | everyone runs |
-| 1:15 | **1.1 Parts 5 and 6**: survey answers; measurements and their units | everyone runs; ✋ Try It Out 2 |
-| 1:40 | **1.2 in 10 minutes**: time zero, event, censoring; why follow-up ends at the last record | draw the three timelines; no code |
-| 1:50 | **Wrap-up and homework** | |
-
-**Homework:** run **1.2** (about 3 minutes of running; it saves `ckd_dates.csv`, which **2.3** needs). Stop the app when done.
-
-**What to cut if time runs short:** Try It Out 2, then the Data Explorer demonstration (point to its page instead). **Don't cut** saving the files in Parts 4 to 6: every later class reads them.
-
-**Cost per participant:** about \$3 in queries (1.1 and 1.2), plus the app (about \$0.27 an hour).
+**Teaching this series?** The 2-hour session plan, what to send participants a week ahead, and what to cut are on the [For instructors](../../instructors.qmd#core-series-in-2-hour-sessions) page.
 
 ## What it costs
 

@@ -4,24 +4,32 @@ subtitle: "Training materials from the Yale Cushing/Whitney Medical Library"
 toc: false
 ---
 
-These pages walk you through the [*All of Us* Researcher Workbench 2.0](https://workbench.verily.com/) (powered by Verily), from logging in to running an analysis. They're the reference version of our introductory training session.
+Training materials for the [*All of Us* Researcher Workbench 2.0](https://workbench.verily.com/) (powered by Verily): how to use the Workbench, and hands-on classes that analyse real *All of Us* data. Start with the box that fits you.
 
-## What you'll learn
+## Where to start
 
-- Explain the All of Us Research Program and its key data sources
-- Describe what changed between the classic Workbench and Workbench 2.0
-- Create a workspace and add an All of Us data collection
-- Build a cohort and dataset with Data Explorer
-- Launch an analysis app and find your exported data
-- Manage storage and costs
+### New to *All of Us*? Learn the Workbench
 
-## Start here
+From logging in to running an analysis: the reference version of our introductory training session.
 
 1. **[About All of Us](pages/get-started/about.qmd):** the program, its data, and the access tiers
 2. **[Getting Access](pages/get-started/access.qmd)** and **[Billing](pages/get-started/billing.qmd):** what to set up before you begin
 3. **[Setting Up a Workspace](pages/workspace/setup.qmd):** create a workspace and add an *All of Us* data collection
 4. **[Data Explorer](pages/data/data-explorer.qmd):** build a cohort and save a data snapshot
-5. **[Apps](pages/workspace/apps.qmd):** launch an analysis app and work with your data
+5. **[Apps](pages/workspace/apps.qmd):** launch an analysis app and work with your data; manage storage and costs
+
+### Taking a class? Go to the courses
+
+1. **[Get the course notebooks](pages/courses/get-notebooks.qmd)** into your app (about 5 minutes, once)
+2. Before the classes: **[OMOP CDM in *All of Us*](pages/courses/core/omop-cdm.qmd)**, how the health data is organized
+3. Pick a series: **[Core](pages/courses/core/index.qmd)** (cohorts to analysis) · **[Omics](pages/courses/omics/index.qmd)** · **[Surveys](pages/courses/surveys/index.qmd)** · **[Wearables](pages/courses/wearables/index.qmd)** · **[Skills classes](pages/courses/index.qmd#skills-classes-and-guides)**, or see **[all courses](pages/courses/index.qmd)**
+
+Why the program exists, and where each class fits: **[Precision Medicine](pages/courses/precision-medicine.qmd)**.
+
+### Used the classic Workbench? See what changed
+
+- **[What's new in Workbench 2.0](pages/get-started/whats-new.qmd):** classic vs 2.0, side by side
+- **[Tutorial workspaces](pages/examples/tutorial-workspaces.qmd):** moving your work, and the *All of Us* tutorial workspaces
 
 Throughout, we use an example workspace called **`intro-to-AoU`**, set up for instruction only.
 Some screenshots come from another training workspace, **`CWML_AoU_training`**. The steps are the same.
@@ -61,9 +69,9 @@ Maximilian Wegener, MPH, Biomedical Informatics Librarian, Cushing/Whitney Medic
 
 Email: [maximilian.wegener@yale.edu](mailto:maximilian.wegener@yale.edu)
 
-**Feedback is welcome.** Found something unclear, out of date, or broken? [Send us your feedback](mailto:maximilian.wegener@yale.edu?subject=All%20of%20Us%20training%20site%20feedback), or use the **Feedback** link at the top of every page.
+**Feedback is welcome.** Found something unclear, out of date, or broken? [Send us your feedback](mailto:maximilian.wegener@yale.edu?subject=All%20of%20Us%20training%20site%20feedback), or use the **envelope icon** at the top of every page.
 
 <!-- section-nav -->
 ::: {.section-nav}
-[Next section: Get Started →](pages/get-started/about.qmd){.section-nav-next}
+[Next: Workbench Basics →](pages/get-started/about.qmd){.section-nav-next}
 :::

@@ -83,7 +83,7 @@ R and Python notebooks in **series**, in `notebooks/`: each notebook does one th
 
 - **`notebooks/core/`** (1.1–3.4): one study from start to finish, people **with type 2 diabetes** vs **without diabetes**, including time to chronic kidney disease (CKD): build the cohort with SQL; clean, reshape, and join; Table 1, logistic and linear regression, survival analysis.
 - **`notebooks/omics/`** (4.1–4.7): genomes, GWAS with PLINK and Hail, PheWAS, RNA-seq, and proteomics, around type 2 diabetes and the *TCF7L2* variant rs7903146.
-- **`notebooks/workflows/`** (Optional Extras): run one analysis on many files at once with **dsub**, e.g. the 4.2 GWAS on all 22 chromosomes, with the settings *All of Us* needs.
+- **`notebooks/workflows/`** (skills class): run one analysis on many files at once with **dsub**, e.g. the 4.2 GWAS on all 22 chromosomes, with the settings *All of Us* needs.
 - Planned: **surveys** (5.x) and **wearables** (6.x).
 
 Every series uses the same cohort query, `notebooks/sql/t2d_cohort.sql`.

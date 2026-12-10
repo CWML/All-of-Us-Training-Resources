@@ -25,14 +25,10 @@ website:
     left:
       - text: "Home"
         href: index.qmd
-      - text: "Get Started"
+      - text: "Workbench Basics"
         href: pages/get-started/about.qmd
       - text: "Precision Medicine"
         href: pages/courses/precision-medicine.qmd
-      - text: "Your Workspace"
-        href: pages/workspace/workspaces.qmd
-      - text: "Data"
-        href: pages/data/data-collections.qmd
       - text: "Courses"
         menu:
           - text: "All courses"
@@ -47,11 +43,9 @@ website:
             href: pages/courses/surveys/index.qmd
           - text: "Wearables series"
             href: pages/courses/wearables/index.qmd
-      - text: "Learn by Example"
-        href: pages/examples/tutorial-workspaces.qmd
-      - text: "Optional Extras"
-        href: pages/extras/extras.qmd
-      - text: "Resources"
+          - text: "Skills classes"
+            href: pages/extras/ai-coding.qmd
+      - text: "Help & Links"
         href: pages/resources.qmd
     right:
       - icon: envelope
@@ -62,52 +56,47 @@ website:
         aria-label: "Source code on GitHub"
 
   sidebar:
-    - id: get-started
-      title: "Get Started"
+    - id: basics
+      title: "Workbench Basics"
       style: docked
+      collapse-level: 1   # only the section you're in stays open
       contents:
-        - text: "About All of Us"
-          href: pages/get-started/about.qmd
-        - text: "What's new in 2.0"
-          href: pages/get-started/whats-new.qmd
-        - text: "Getting access"
-          href: pages/get-started/access.qmd
-        - text: "Billing"
-          href: pages/get-started/billing.qmd
-    - id: workspace
-      title: "Your Workspace"
-      style: docked
-      contents:
-        - text: "Workspaces"
-          href: pages/workspace/workspaces.qmd
-        - text: "Set up a workspace"
-          href: pages/workspace/setup.qmd
-        - text: "Research use statement"
-          href: pages/workspace/research-use-statement.qmd
-        - text: "Overview & Resources tabs"
-          href: pages/workspace/resources.qmd
-        - text: "Apps"
-          href: pages/workspace/apps.qmd
-        - text: "Storage and costs"
-          href: pages/workspace/storage-costs.qmd
-        - text: "Workflows tab"
-          href: pages/workspace/workflows.qmd
-    - id: data
-      title: "Data"
-      style: docked
-      contents:
-        - text: "Data collections"
-          href: pages/data/data-collections.qmd
-        - text: "Data Explorer"
-          href: pages/data/data-explorer.qmd
-    - id: examples
-      title: "Learn by Example"
-      style: docked
-      contents:
-        - text: "Tutorial workspaces"
-          href: pages/examples/tutorial-workspaces.qmd
-        - text: "Example notebooks"
-          href: pages/examples/notebooks.qmd
+        - section: "Get started"
+          contents:
+            - text: "About All of Us"
+              href: pages/get-started/about.qmd
+            - text: "What's new in 2.0"
+              href: pages/get-started/whats-new.qmd
+            - text: "Getting access"
+              href: pages/get-started/access.qmd
+            - text: "Billing"
+              href: pages/get-started/billing.qmd
+        - section: "Your workspace"
+          contents:
+            - text: "Workspaces"
+              href: pages/workspace/workspaces.qmd
+            - text: "Set up a workspace"
+              href: pages/workspace/setup.qmd
+            - text: "Research use statement"
+              href: pages/workspace/research-use-statement.qmd
+            - text: "Overview & Resources tabs"
+              href: pages/workspace/resources.qmd
+            - text: "References and reusing data"
+              href: pages/workspace/references.qmd
+            - text: "Apps"
+              href: pages/workspace/apps.qmd
+            - text: "Storage and costs"
+              href: pages/workspace/storage-costs.qmd
+        - section: "Data"
+          contents:
+            - text: "Data collections"
+              href: pages/data/data-collections.qmd
+            - text: "Data Explorer"
+              href: pages/data/data-explorer.qmd
+        - section: "Examples"
+          contents:
+            - text: "Tutorial workspaces"
+              href: pages/examples/tutorial-workspaces.qmd
     - id: courses
       title: "Courses"
       style: docked
@@ -187,23 +176,36 @@ website:
               href: pages/courses/wearables/6-2-steps-and-t2d.qmd
             - text: "6.3 Sleep and heart rate"
               href: pages/courses/wearables/6-3-sleep-and-heart-rate.qmd
-    - id: extras
-      title: "Optional Extras"
+        - section: "Skills classes"
+          contents:
+            - text: "AI and GitHub"
+              href: pages/extras/ai-coding.qmd
+            - text: "AI setups on your computer"
+              href: pages/extras/ai-setups.qmd
+            - text: "AI exercises"
+              href: pages/extras/ai-coding-exercises.qmd
+            - text: "GitHub guide"
+              href: pages/extras/github-guide.qmd
+            - text: "Test a branch"
+              href: pages/extras/test-a-branch.qmd
+            - text: "Workflows for beginners"
+              href: pages/extras/workflows-for-beginners.qmd
+            - text: "Running workflows"
+              href: pages/extras/workflows-dsub.qmd
+            - text: "Cromwell and Nextflow"
+              href: pages/extras/cromwell-nextflow.qmd
+            - text: "Workflows tab"
+              href: pages/workspace/workflows.qmd
+    - id: help
+      title: "Help & Links"
       style: docked
       contents:
-        - text: "Overview"
+        - text: "Good habits and links"
+          href: pages/resources.qmd
+        - text: "Practice and tips"
           href: pages/extras/extras.qmd
-        - text: "GitHub guide"
-          href: pages/extras/github-guide.qmd
-        - text: "AI and GitHub"
-          href: pages/extras/ai-coding.qmd
-        - text: "AI exercises"
-          href: pages/extras/ai-coding-exercises.qmd
-        - text: "Workflows for beginners"
-          href: pages/extras/workflows-for-beginners.qmd
-        - text: "Running workflows"
-          href: pages/extras/workflows-dsub.qmd
-
+        - text: "For instructors"
+          href: pages/instructors.qmd
   page-footer:
     left: "Cushing/Whitney Medical Library, Yale School of Medicine"
     center: "Questions or feedback? Email [maximilian.wegener@yale.edu](mailto:maximilian.wegener@yale.edu?subject=All%20of%20Us%20training%20site%20feedback)"
