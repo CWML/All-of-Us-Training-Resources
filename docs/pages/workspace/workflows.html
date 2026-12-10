@@ -87,6 +87,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/bootstrap/bootstrap-e5e84f5a70260acdabf710505354887c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../../site_libs/bootstrap/bootstrap-dark-4143a9d5f9d8f9deb4202a6d60211dcc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../site_libs/bootstrap/bootstrap-e5e84f5a70260acdabf710505354887c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -298,7 +301,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
-    <span class="navbar-title">All of Us Workbench 2.0 Training</span>
+    <span class="navbar-title">All of Us Workbench 2.0</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -494,7 +497,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="workflows-tab" class="level2">
 <h2 class="anchored" data-anchor-id="workflows-tab">Workflows Tab</h2>
 <div class="annotated">
-<p><img src="../../Intro to workbench 2.0/images/wf_tab.png" class="img-fluid" alt="Workspace Workflows tab highlighted, with the Setup and Job status sub-tabs and the Add workflow button marked as options."></p>
+<p><a href="../../Intro to workbench 2.0/images/wf_tab.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="../../Intro to workbench 2.0/images/wf_tab.png" class="img-fluid" alt="Workspace Workflows tab highlighted, with the Setup and Job status sub-tabs and the Add workflow button marked as options."></a></p>
 <div class="red-circle" style="left: 16.4%; top: 3.0%; width: 8.0%; height: 36.0%;">
 
 </div>
@@ -577,7 +580,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="grid">
 <div class="g-col-12 g-col-md-6">
 <div class="annotated">
-<p><img src="../../Intro to workbench 2.0/images/wf_add.png" class="img-fluid" alt="Adding workflow dialog with the workflow source options marked, and the bucket name field and Next button highlighted."></p>
+<p><a href="../../Intro to workbench 2.0/images/wf_add.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="../../Intro to workbench 2.0/images/wf_add.png" class="img-fluid" alt="Adding workflow dialog with the workflow source options marked, and the bucket name field and Next button highlighted."></a></p>
 <div class="green-box" style="left: 1.2%; top: 16.4%; width: 98.4%; height: 9.8%;">
 
 </div>
@@ -655,7 +658,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="g-col-12 g-col-md-6">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="../../Intro to workbench 2.0/images/wf-job-inputs.png" class="img-fluid figure-img" alt="Creating new job dialog, step 2 Prepare inputs: an input form with the keys plink_freq.bed, .bim, and .fam (type File) and plink_freq.docker_image (type String), each filled in with a gs:// path or the image address."></p>
+<p><a href="../../Intro to workbench 2.0/images/wf-job-inputs.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="The input form"><img src="../../Intro to workbench 2.0/images/wf-job-inputs.png" class="img-fluid figure-img" alt="Creating new job dialog, step 2 Prepare inputs: an input form with the keys plink_freq.bed, .bim, and .fam (type File) and plink_freq.docker_image (type String), each filled in with a gs:// path or the image address."></a></p>
 <figcaption>The input form</figcaption>
 </figure>
 </div>
@@ -663,7 +666,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="g-col-12 g-col-md-6">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="../../Intro to workbench 2.0/images/wf-job-status.png" class="img-fluid figure-img" alt="Workflows tab, Job status sub-tab: one WDL job named plink_freq_job with status Completed, its job ID, and the time it was last updated."></p>
+<p><a href="../../Intro to workbench 2.0/images/wf-job-status.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Job status: finished"><img src="../../Intro to workbench 2.0/images/wf-job-status.png" class="img-fluid figure-img" alt="Workflows tab, Job status sub-tab: one WDL job named plink_freq_job with status Completed, its job ID, and the time it was last updated."></a></p>
 <figcaption>Job status: finished</figcaption>
 </figure>
 </div>
@@ -1167,6 +1170,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

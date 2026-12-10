@@ -87,6 +87,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../site_libs/bootstrap/bootstrap-e5e84f5a70260acdabf710505354887c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../../../site_libs/bootstrap/bootstrap-dark-4143a9d5f9d8f9deb4202a6d60211dcc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../../site_libs/bootstrap/bootstrap-e5e84f5a70260acdabf710505354887c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -298,7 +301,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../../index.html">
-    <span class="navbar-title">All of Us Workbench 2.0 Training</span>
+    <span class="navbar-title">All of Us Workbench 2.0</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -1015,7 +1018,7 @@ excluded: anyone with type 2 diabetes before the end of baseline</code></pre>
 <li><strong>54,158</strong> Fitbit users had a sleep baseline: a median of <strong>6.7 hours</strong> asleep a night. 79% had sleep stages, with a median of 20% REM and 15% deep sleep, in the usual healthy range.</li>
 <li><strong>24,507</strong> were followed: <strong>1,251</strong> new cases of type 2 diabetes over 91,514 person-years (median 2.9 years).</li>
 </ul>
-<p><img src="images/6-3-sleep-rates.png" class="img-fluid" alt="Bar chart of new type 2 diabetes per 1,000 person-years by hours asleep a night, unadjusted. Under 6 hours: 21.5. 6 to 7 hours: 13.2. 7 to 8 hours: 10.8, the lowest. 8 hours or more: 11.6."></p>
+<p><a href="images/6-3-sleep-rates.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="images/6-3-sleep-rates.png" class="img-fluid" alt="Bar chart of new type 2 diabetes per 1,000 person-years by hours asleep a night, unadjusted. Under 6 hours: 21.5. 6 to 7 hours: 13.2. 7 to 8 hours: 10.8, the lowest. 8 hours or more: 11.6."></a></p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -1610,6 +1613,38 @@ excluded: anyone with type 2 diabetes before the end of baseline</code></pre>
 </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

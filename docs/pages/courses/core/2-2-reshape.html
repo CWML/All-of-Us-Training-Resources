@@ -299,7 +299,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../../index.html">
-    <span class="navbar-title">All of Us Workbench 2.0 Training</span>
+    <span class="navbar-title">All of Us Workbench 2.0</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -655,25 +655,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a>
-  <ul class="collapse">
-  <li><a href="#why-this-class-matters" id="toc-why-this-class-matters" class="nav-link" data-scroll-target="#why-this-class-matters">Why this class matters</a></li>
-  <li><a href="#by-the-end-youll-be-able-to" id="toc-by-the-end-youll-be-able-to" class="nav-link" data-scroll-target="#by-the-end-youll-be-able-to">By the end you’ll be able to</a></li>
-  <li><a href="#analysis-at-a-glance" id="toc-analysis-at-a-glance" class="nav-link" data-scroll-target="#analysis-at-a-glance">Analysis at a glance</a></li>
-  <li><a href="#time-and-cost" id="toc-time-and-cost" class="nav-link" data-scroll-target="#time-and-cost">Time and cost</a></li>
-  </ul></li>
-  <li><a href="#class-plan" id="toc-class-plan" class="nav-link" data-scroll-target="#class-plan">Class plan</a></li>
-  <li><a href="#key-concepts" id="toc-key-concepts" class="nav-link" data-scroll-target="#key-concepts">Key concepts</a>
+  <li><a href="#before-you-start" id="toc-before-you-start" class="nav-link active" data-scroll-target="#before-you-start">Before you start</a></li>
+  <li><a href="#part-1" id="toc-part-1" class="nav-link" data-scroll-target="#part-1">Part 1. Long and wide</a></li>
+  <li><a href="#part-2-3" id="toc-part-2-3" class="nav-link" data-scroll-target="#part-2-3">Parts 2–3. Load; survey answers to wide</a></li>
+  <li><a href="#part-4" id="toc-part-4" class="nav-link" data-scroll-target="#part-4">Part 4. One value per person</a>
   <ul class="collapse">
   <li><a href="#which-value" id="toc-which-value" class="nav-link" data-scroll-target="#which-value">Which value?</a></li>
-  </ul></li>
-  <li><a href="#follow-along-in-the-workbench" id="toc-follow-along-in-the-workbench" class="nav-link" data-scroll-target="#follow-along-in-the-workbench">Follow along in the Workbench</a></li>
-  <li><a href="#try-it-out" id="toc-try-it-out" class="nav-link" data-scroll-target="#try-it-out">Try It Out</a></li>
-  <li><a href="#code-walk-through" id="toc-code-walk-through" class="nav-link" data-scroll-target="#code-walk-through">Code walk-through</a></li>
   <li><a href="#what-we-found" id="toc-what-we-found" class="nav-link" data-scroll-target="#what-we-found">What we found</a></li>
-  <li><a href="#instructor-notes" id="toc-instructor-notes" class="nav-link" data-scroll-target="#instructor-notes">Instructor notes</a></li>
+  </ul></li>
+  <li><a href="#part-5" id="toc-part-5" class="nav-link" data-scroll-target="#part-5">Part 5. Measurements to wide</a></li>
+  <li><a href="#part-6" id="toc-part-6" class="nav-link" data-scroll-target="#part-6">Part 6. Wide to long, for a plot</a></li>
+  <li><a href="#after-class" id="toc-after-class" class="nav-link" data-scroll-target="#after-class">After class</a>
+  <ul class="collapse">
   <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways">Key takeaways</a></li>
   <li><a href="#next" id="toc-next" class="nav-link" data-scroll-target="#next">Next</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -707,89 +703,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <p><strong>Core series, class 4 of 9</strong> · R · 70 minutes</p>
 <p><a href="https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/core/2.2%20reshape.ipynb" class="btn btn-outline-primary btn-sm">Open the notebook on GitHub</a> <a href="../../../pages/courses/core/index.html" class="btn btn-outline-secondary btn-sm">Core series overview</a></p>
-<section id="overview" class="level2">
-<h2 class="anchored" data-anchor-id="overview">Overview</h2>
 <p>Our clean measurements have <strong>many rows per person</strong>: every blood pressure reading, every BMI. Models and tables need <strong>one row per person</strong>, with one column per variable. This class chooses <strong>one value per person</strong> for each measure, and turns tables from <strong>long</strong> to <strong>wide</strong> (and back).</p>
-<section id="why-this-class-matters" class="level3">
-<h3 class="anchored" data-anchor-id="why-this-class-matters">Why this class matters</h3>
-<p>Reshaping looks like a technical step, but one part of it is a <strong>research decision</strong>: <em>which</em> value to keep when someone has 46 blood pressure readings. The choice changes the results, and the class shows exactly how (it explains the surprising LDL result in 3.2).</p>
-</section>
-<section id="by-the-end-youll-be-able-to" class="level3">
-<h3 class="anchored" data-anchor-id="by-the-end-youll-be-able-to">By the end you’ll be able to</h3>
-<ol type="1">
-<li>Tell <strong>long</strong> from <strong>wide</strong> data, and say when each is useful</li>
-<li>Choose <strong>one value per person</strong>, and explain the choice</li>
-<li>Use <code>pivot_wider()</code> and <code>pivot_longer()</code></li>
-<li>Fix the most common <code>pivot_wider()</code> problem: values that aren’t unique</li>
-</ol>
-</section>
-<section id="analysis-at-a-glance" class="level3">
-<h3 class="anchored" data-anchor-id="analysis-at-a-glance">Analysis at a glance</h3>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<tbody>
-<tr class="odd">
-<td>❓ <strong>Question</strong></td>
-<td>How do we get from many measurements per person to one row per person?</td>
-</tr>
-<tr class="even">
-<td>🧪 <strong>The analysis</strong></td>
-<td>Per-person summaries (<code>slice_max()</code>), then <code>pivot_wider()</code>; <code>pivot_longer()</code> for plotting</td>
-</tr>
-<tr class="odd">
-<td>🎯 <strong>Why</strong></td>
-<td>Models need one row per person; <strong>which</strong> value we keep is a research decision</td>
-</tr>
-<tr class="even">
-<td>✅ <strong>What we conclude</strong></td>
-<td>One row per person with BMI, SBP, HbA1c, and LDL, and one with the PTSD answers</td>
-</tr>
-<tr class="odd">
-<td>⚠️ <strong>What it can’t tell us</strong></td>
-<td>Whether the kept value was measured at a <strong>meaningful time</strong> (e.g.&nbsp;before diagnosis)</td>
-</tr>
-<tr class="even">
-<td>🔗 <strong>Connections</strong></td>
-<td>Uses <strong>2.1</strong>’s clean files; <strong>2.3</strong> joins the wide tables</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="time-and-cost" class="level3">
-<h3 class="anchored" data-anchor-id="time-and-cost">Time and cost</h3>
-<table class="caption-top table">
-<tbody>
-<tr class="odd">
-<td>⏱️ <strong>Class time</strong></td>
-<td>70 minutes</td>
-</tr>
-<tr class="even">
-<td>⏱️ <strong>Run time</strong></td>
-<td>about 1 minute</td>
-</tr>
-<tr class="odd">
-<td>💰 <strong>Cost</strong></td>
-<td>about <strong>$0.35</strong>: no queries, only app time</td>
-</tr>
-<tr class="even">
-<td>📋 <strong>Before class</strong></td>
-<td>run <strong>2.1</strong></td>
-</tr>
-</tbody>
-</table>
-</section>
-</section>
-<section id="class-plan" class="level2">
-<h2 class="anchored" data-anchor-id="class-plan">Class plan</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Time</th>
@@ -800,39 +715,124 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td>0:00</td>
-<td><strong>1. Key concepts</strong>: long and wide</td>
+<td><a href="#part-1"><strong>1. Long and wide</strong></a></td>
 <td>listen, ask</td>
 </tr>
 <tr class="even">
 <td>0:10</td>
-<td><strong>2–3. Load; survey answers to wide</strong></td>
+<td><a href="#part-2-3"><strong>2–3. Load; survey answers to wide</strong></a></td>
 <td>run the cells</td>
 </tr>
 <tr class="odd">
 <td>0:25</td>
-<td><strong>4. One value per person</strong>: the choices and their pitfalls</td>
+<td><a href="#part-4"><strong>4. One value per person</strong></a></td>
 <td>discuss</td>
 </tr>
 <tr class="even">
 <td>0:45</td>
-<td><strong>5. Measurements to wide</strong></td>
+<td><a href="#part-5"><strong>5. Measurements to wide</strong></a></td>
 <td>✋ <strong>Try It Out</strong> (5 min)</td>
 </tr>
 <tr class="odd">
 <td>0:55</td>
-<td><strong>6. Wide to long, for a plot</strong></td>
+<td><a href="#part-6"><strong>6. Wide to long, for a plot</strong></a></td>
 <td>run the cells</td>
 </tr>
 <tr class="even">
 <td>1:05</td>
-<td><strong>Wrap-up</strong></td>
+<td><a href="#after-class"><strong>Wrap-up</strong></a></td>
 <td></td>
 </tr>
 </tbody>
 </table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>About this class: why it matters, goals, time and cost
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Why this class matters.</strong> Reshaping looks like a technical step, but one part of it is a <strong>research decision</strong>: <em>which</em> value to keep when someone has 46 blood pressure readings. The choice changes the results, and the class shows exactly how (it explains the surprising LDL result in 3.2).</p>
+<p><strong>By the end you’ll be able to:</strong></p>
+<ol type="1">
+<li>Tell <strong>long</strong> from <strong>wide</strong> data, and say when each is useful</li>
+<li>Choose <strong>one value per person</strong>, and explain the choice</li>
+<li>Use <code>pivot_wider()</code> and <code>pivot_longer()</code></li>
+<li>Fix the most common <code>pivot_wider()</code> problem: values that aren’t unique</li>
+</ol>
+<p><strong>Analysis at a glance</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Question</strong></td>
+<td>How do we get from many measurements per person to one row per person?</td>
+</tr>
+<tr class="even">
+<td><strong>The analysis</strong></td>
+<td>Per-person summaries (<code>slice_max()</code>), then <code>pivot_wider()</code>; <code>pivot_longer()</code> for plotting</td>
+</tr>
+<tr class="odd">
+<td><strong>Why</strong></td>
+<td>Models need one row per person; <strong>which</strong> value we keep is a research decision</td>
+</tr>
+<tr class="even">
+<td><strong>What we conclude</strong></td>
+<td>One row per person with BMI, SBP, HbA1c, and LDL, and one with the PTSD answers</td>
+</tr>
+<tr class="odd">
+<td><strong>What it can’t tell us</strong></td>
+<td>Whether the kept value was measured at a <strong>meaningful time</strong> (e.g.&nbsp;before diagnosis)</td>
+</tr>
+<tr class="even">
+<td><strong>Connections</strong></td>
+<td>Uses <strong>2.1</strong>’s clean files; <strong>2.3</strong> joins the wide tables</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Time and cost</strong></p>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td><strong>Class time</strong></td>
+<td>70 minutes</td>
+</tr>
+<tr class="even">
+<td><strong>Run time</strong></td>
+<td>about 1 minute</td>
+</tr>
+<tr class="odd">
+<td><strong>Cost</strong></td>
+<td>about <strong>$0.35</strong>: no queries, only app time</td>
+</tr>
+<tr class="even">
+<td><strong>Before class</strong></td>
+<td>run <strong>2.1</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<section id="before-you-start" class="level2">
+<h2 class="anchored" data-anchor-id="before-you-start">Before you start</h2>
+<p><strong>First time?</strong> <a href="../../../pages/courses/get-notebooks.html">Get the course notebooks</a> into your app first (about 5 minutes, once).</p>
+<ol type="1">
+<li>Start your app and pull the newest notebooks, as in <a href="../../../pages/courses/core/1-1-build-cohorts.html#follow-along-in-the-workbench">1.1</a>.</li>
+<li>Open <code>notebooks/core/2.2 reshape.ipynb</code>, with the <strong>R</strong> kernel.</li>
+</ol>
 </section>
-<section id="key-concepts" class="level2">
-<h2 class="anchored" data-anchor-id="key-concepts">Key concepts</h2>
+<section id="part-1" class="level2">
+<h2 class="anchored" data-anchor-id="part-1">Part 1. Long and wide</h2>
+<p><em>0:00 · 10 minutes · listen, ask</em></p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -855,6 +855,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
+</section>
+<section id="part-2-3" class="level2">
+<h2 class="anchored" data-anchor-id="part-2-3">Parts 2–3. Load; survey answers to wide</h2>
+<p><em>0:10 · 15 minutes · run the cells</em></p>
+<p>Run Parts 2 and 3 in the notebook. The result is one row per person, with the PTSD answers as columns.</p>
+<p><strong>Always check</strong> that a wide table has <strong>one row per person</strong>: <code>nrow()</code> equals <code>n_distinct(person_id)</code>.</p>
+</section>
+<section id="part-4" class="level2">
+<h2 class="anchored" data-anchor-id="part-4">Part 4. One value per person</h2>
+<p><em>0:25 · 20 minutes · discuss</em></p>
 <section id="which-value" class="level3">
 <h3 class="anchored" data-anchor-id="which-value">Which value?</h3>
 <table class="caption-top table">
@@ -894,45 +904,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <p>This series uses the <strong>latest</strong> value: simple, and everyone has one. Its weakness shows up in 3.2.</p>
-</section>
-</section>
-<section id="follow-along-in-the-workbench" class="level2">
-<h2 class="anchored" data-anchor-id="follow-along-in-the-workbench">Follow along in the Workbench</h2>
-<p><strong>First time?</strong> <a href="../../../pages/courses/get-notebooks.html">Get the course notebooks</a> into your app first (about 5 minutes, once).</p>
-<ol type="1">
-<li>Start your app and pull the newest notebooks, as in <a href="../../../pages/courses/core/1-1-build-cohorts.html#follow-along-in-the-workbench">1.1</a>.</li>
-<li>Open <code>notebooks/core/2.2 reshape.ipynb</code>, with the <strong>R</strong> kernel.</li>
-</ol>
-</section>
-<section id="try-it-out" class="level2">
-<h2 class="anchored" data-anchor-id="try-it-out">Try It Out</h2>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>✋ Try It Out · 5 minutes · Part 5, “Your turn”
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>What happens if you <strong>skip</strong> the one-value-per-person step and pivot the measurements directly? Try it on 5 people.</p>
-<p><strong>✅ Check:</strong> a warning that values are <strong>not uniquely identified</strong>, and cells holding a <strong>list</strong> of values (<code>&lt;dbl [37]&gt;</code>).</p>
-</div>
-</div>
-</section>
-<section id="code-walk-through" class="level2">
-<h2 class="anchored" data-anchor-id="code-walk-through">Code walk-through</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-1"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-1-1"><a href="#annotated-cell-1-1" aria-hidden="true" tabindex="-1"></a>measurement_latest <span class="ot">&lt;-</span> measurement_clean <span class="sc">%&gt;%</span></span>
 <a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-1-2" class="code-annotation-target"><a href="#annotated-cell-1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(person_id, measure) <span class="sc">%&gt;%</span></span>
 <a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-1-3" class="code-annotation-target"><a href="#annotated-cell-1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>(measurement_date, <span class="at">n =</span> <span class="dv">1</span>, <span class="at">with_ties =</span> <span class="cn">FALSE</span>) <span class="sc">%&gt;%</span></span>
-<span id="annotated-cell-1-4"><a href="#annotated-cell-1-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span>
-<span id="annotated-cell-1-5"><a href="#annotated-cell-1-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-1-6"><a href="#annotated-cell-1-6" aria-hidden="true" tabindex="-1"></a>measurements_wide <span class="ot">&lt;-</span> measurement_latest <span class="sc">%&gt;%</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-1-7" class="code-annotation-target"><a href="#annotated-cell-1-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">id_cols =</span> person_id, <span class="at">names_from =</span> measure,</span>
-<span id="annotated-cell-1-8"><a href="#annotated-cell-1-8" aria-hidden="true" tabindex="-1"></a>              <span class="at">values_from =</span> value_as_number)</span>
-<span id="annotated-cell-1-9"><a href="#annotated-cell-1-9" aria-hidden="true" tabindex="-1"></a></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-1-10" class="code-annotation-target"><a href="#annotated-cell-1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(measurements_wide) <span class="sc">==</span> <span class="fu">n_distinct</span>(measurements_wide<span class="sc">$</span>person_id)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="annotated-cell-1-4"><a href="#annotated-cell-1-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <dl class="code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-1" data-target-annotation="1">1</dt>
 <dd>
@@ -942,18 +917,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <dd>
 <span data-code-cell="annotated-cell-1" data-code-lines="3" data-code-annotation="2">Keep the row with the <strong>latest</strong> date in each group; <code>with_ties = FALSE</code> keeps just one if two share a date.</span>
 </dd>
-<dt data-target-cell="annotated-cell-1" data-target-annotation="3">3</dt>
-<dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="7" data-code-annotation="3">Turn the values of <code>measure</code> (BMI, SBP, …) into <strong>column names</strong>, filled with the values.</span>
-</dd>
-<dt data-target-cell="annotated-cell-1" data-target-annotation="4">4</dt>
-<dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="10" data-code-annotation="4">Always check: <strong>one row per person</strong> (<code>TRUE</code>).</span>
-</dd>
 </dl>
 </section>
-<section id="what-we-found" class="level2">
-<h2 class="anchored" data-anchor-id="what-we-found">What we found</h2>
+<section id="what-we-found" class="level3">
+<h3 class="anchored" data-anchor-id="what-we-found">What we found</h3>
 <p>Results from our test run in October 2026 (CDR v9).</p>
 <table class="caption-top table">
 <thead>
@@ -989,27 +956,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Some people had <strong>thousands</strong> of blood pressure readings. (We don’t show each measure’s maximum: a maximum describes a single person, which the <em>All of Us</em> rules on small counts don’t allow.)</p>
 <p>Keeping the latest value took the clean measurements from <strong>1,544,092 rows to 32,099</strong>: at most four per person.</p>
 <p><strong>💬 Discuss:</strong> people with thousands of blood pressure readings were probably monitored continuously during hospital stays. Would their <strong>latest</strong> reading be typical of them? Would the <strong>median</strong> be a better choice?</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Screenshots: none to share
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>The histograms in Part 6 count <strong>people</strong>, and their tails can include counts of 1 to 20. Keep them in the notebook.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="instructor-notes" class="level2">
-<h2 class="anchored" data-anchor-id="instructor-notes">Instructor notes</h2>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1018,29 +966,112 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<ul>
-<li>The “which value?” table is worth a full discussion: ask students which they’d choose for a study of <strong>risk</strong> (baseline, before diagnosis) vs of <strong>current control</strong> (latest).</li>
-<li>The Try It Out error (list-columns) is one of the most common R questions online: worth seeing once on purpose.</li>
-</ul>
+<p>The “which value?” table is worth a full discussion: ask students which they’d choose for a study of <strong>risk</strong> (baseline, before diagnosis) vs of <strong>current control</strong> (latest).</p>
 </div>
 </div>
 </div>
 </section>
-<section id="key-takeaways" class="level2">
-<h2 class="anchored" data-anchor-id="key-takeaways">Key takeaways</h2>
+</section>
+<section id="part-5" class="level2">
+<h2 class="anchored" data-anchor-id="part-5">Part 5. Measurements to wide</h2>
+<p><em>0:45 · 10 minutes · ✋ Try It Out</em></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-2"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-2-1"><a href="#annotated-cell-2-1" aria-hidden="true" tabindex="-1"></a>measurements_wide <span class="ot">&lt;-</span> measurement_latest <span class="sc">%&gt;%</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-2-2" class="code-annotation-target"><a href="#annotated-cell-2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">id_cols =</span> person_id, <span class="at">names_from =</span> measure,</span>
+<span id="annotated-cell-2-3"><a href="#annotated-cell-2-3" aria-hidden="true" tabindex="-1"></a>              <span class="at">values_from =</span> value_as_number)</span>
+<span id="annotated-cell-2-4"><a href="#annotated-cell-2-4" aria-hidden="true" tabindex="-1"></a></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-2-5" class="code-annotation-target"><a href="#annotated-cell-2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(measurements_wide) <span class="sc">==</span> <span class="fu">n_distinct</span>(measurements_wide<span class="sc">$</span>person_id)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-2" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-2" data-code-lines="2" data-code-annotation="1">Turn the values of <code>measure</code> (BMI, SBP, …) into <strong>column names</strong>, filled with the values.</span>
+</dd>
+<dt data-target-cell="annotated-cell-2" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-2" data-code-lines="5" data-code-annotation="2">Always check: <strong>one row per person</strong> (<code>TRUE</code>).</span>
+</dd>
+</dl>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>✋ Try It Out · 5 minutes · Part 5, “Your turn”
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>What happens if you <strong>skip</strong> the one-value-per-person step and pivot the measurements directly? Try it on 5 people.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>A warning that values are <strong>not uniquely identified</strong>, and cells holding a <strong>list</strong> of values (<code>&lt;dbl [37]&gt;</code>).</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Instructor tip
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The Try It Out error (list-columns) is one of the most common R questions online: worth seeing once on purpose.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="part-6" class="level2">
+<h2 class="anchored" data-anchor-id="part-6">Part 6. Wide to long, for a plot</h2>
+<p><em>0:55 · 10 minutes · run the cells</em></p>
+<p>ggplot2 likes <strong>long</strong> data: to draw one histogram per measure, it needs the values in <strong>one</strong> column and the measure name in another. <code>pivot_longer()</code> turns the wide table back.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>No screenshots to share
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The histograms in Part 6 count <strong>people</strong>, and their tails can include counts of 1 to 20. Keep them in the notebook.</p>
+</div>
+</div>
+</section>
+<section id="after-class" class="level2">
+<h2 class="anchored" data-anchor-id="after-class">After class</h2>
+<section id="key-takeaways" class="level3">
+<h3 class="anchored" data-anchor-id="key-takeaways">Key takeaways</h3>
 <ul>
 <li><strong>Long</strong> for storing, summarising, and plotting; <strong>wide</strong> for tables and models</li>
 <li>Choosing <strong>one value per person</strong> is a research decision: say which and why</li>
 <li>After <code>pivot_wider()</code>, check <strong>one row per person</strong></li>
 </ul>
 </section>
-<section id="next" class="level2">
-<h2 class="anchored" data-anchor-id="next">Next</h2>
+<section id="next" class="level3">
+<h3 class="anchored" data-anchor-id="next">Next</h3>
 <p><strong><a href="../../../pages/courses/core/2-3-join-and-bind.html">2.3 Join and bind</a></strong>: combine everything into one analysis table.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

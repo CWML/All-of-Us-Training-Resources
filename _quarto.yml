@@ -20,6 +20,7 @@ website:
   page-navigation: true
 
   navbar:
+    title: "All of Us Workbench 2.0"   # short, so it isn't cut off next to the menu; the full title stays in the browser tab
     collapse-below: xl   # hamburger menu below 1200px, so the title isn't squeezed
     left:
       - text: "Home"
@@ -158,5 +159,6 @@ format:
       dark: darkly
     respect-user-color-scheme: true
     css: styles.css
+    lightbox: auto   # click a screenshot to see it full size
     toc: true
     toc-title: "On this page"

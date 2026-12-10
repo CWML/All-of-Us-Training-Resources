@@ -3347,117 +3347,84 @@
     "href": "pages/courses/core/2-2-reshape.html",
     "title": "2.2 Reshape",
     "section": "",
-    "text": "Core series, class 4 of 9 · R · 70 minutes\nOpen the notebook on GitHub Core series overview",
+    "text": "Core series, class 4 of 9 · R · 70 minutes\nOpen the notebook on GitHub Core series overview\nOur clean measurements have many rows per person: every blood pressure reading, every BMI. Models and tables need one row per person, with one column per variable. This class chooses one value per person for each measure, and turns tables from long to wide (and back).",
     "crumbs": [
       "Core",
       "2.2 Reshape"
     ]
   },
   {
-    "objectID": "pages/courses/core/2-2-reshape.html#overview",
-    "href": "pages/courses/core/2-2-reshape.html#overview",
+    "objectID": "pages/courses/core/2-2-reshape.html#before-you-start",
+    "href": "pages/courses/core/2-2-reshape.html#before-you-start",
     "title": "2.2 Reshape",
-    "section": "Overview",
-    "text": "Overview\nOur clean measurements have many rows per person: every blood pressure reading, every BMI. Models and tables need one row per person, with one column per variable. This class chooses one value per person for each measure, and turns tables from long to wide (and back).\n\nWhy this class matters\nReshaping looks like a technical step, but one part of it is a research decision: which value to keep when someone has 46 blood pressure readings. The choice changes the results, and the class shows exactly how (it explains the surprising LDL result in 3.2).\n\n\nBy the end you’ll be able to\n\nTell long from wide data, and say when each is useful\nChoose one value per person, and explain the choice\nUse pivot_wider() and pivot_longer()\nFix the most common pivot_wider() problem: values that aren’t unique\n\n\n\nAnalysis at a glance\n\n\n\n\n\n\n\n❓ Question\nHow do we get from many measurements per person to one row per person?\n\n\n🧪 The analysis\nPer-person summaries (slice_max()), then pivot_wider(); pivot_longer() for plotting\n\n\n🎯 Why\nModels need one row per person; which value we keep is a research decision\n\n\n✅ What we conclude\nOne row per person with BMI, SBP, HbA1c, and LDL, and one with the PTSD answers\n\n\n⚠️ What it can’t tell us\nWhether the kept value was measured at a meaningful time (e.g. before diagnosis)\n\n\n🔗 Connections\nUses 2.1’s clean files; 2.3 joins the wide tables\n\n\n\n\n\nTime and cost\n\n\n\n⏱️ Class time\n70 minutes\n\n\n⏱️ Run time\nabout 1 minute\n\n\n💰 Cost\nabout $0.35: no queries, only app time\n\n\n📋 Before class\nrun 2.1",
+    "section": "Before you start",
+    "text": "Before you start\nFirst time? Get the course notebooks into your app first (about 5 minutes, once).\n\nStart your app and pull the newest notebooks, as in 1.1.\nOpen notebooks/core/2.2 reshape.ipynb, with the R kernel.",
     "crumbs": [
       "Core",
       "2.2 Reshape"
     ]
   },
   {
-    "objectID": "pages/courses/core/2-2-reshape.html#class-plan",
-    "href": "pages/courses/core/2-2-reshape.html#class-plan",
+    "objectID": "pages/courses/core/2-2-reshape.html#part-1",
+    "href": "pages/courses/core/2-2-reshape.html#part-1",
     "title": "2.2 Reshape",
-    "section": "Class plan",
-    "text": "Class plan\n\n\n\n\n\n\n\n\nTime\nPart\nYou do\n\n\n\n\n0:00\n1. Key concepts: long and wide\nlisten, ask\n\n\n0:10\n2–3. Load; survey answers to wide\nrun the cells\n\n\n0:25\n4. One value per person: the choices and their pitfalls\ndiscuss\n\n\n0:45\n5. Measurements to wide\n✋ Try It Out (5 min)\n\n\n0:55\n6. Wide to long, for a plot\nrun the cells\n\n\n1:05\nWrap-up",
+    "section": "Part 1. Long and wide",
+    "text": "Part 1. Long and wide\n0:00 · 10 minutes · listen, ask\n\n\n\n\n\n\n\nLong: one row per observation\nWide: one row per person\n\n\n\n\nperson_id · measure · value\nperson_id · BMI · SBP · …\n\n\ngood for storing, summarising, and plots\ngood for tables and models",
     "crumbs": [
       "Core",
       "2.2 Reshape"
     ]
   },
   {
-    "objectID": "pages/courses/core/2-2-reshape.html#key-concepts",
-    "href": "pages/courses/core/2-2-reshape.html#key-concepts",
+    "objectID": "pages/courses/core/2-2-reshape.html#part-2-3",
+    "href": "pages/courses/core/2-2-reshape.html#part-2-3",
     "title": "2.2 Reshape",
-    "section": "Key concepts",
-    "text": "Key concepts\n\n\n\n\n\n\n\nLong: one row per observation\nWide: one row per person\n\n\n\n\nperson_id · measure · value\nperson_id · BMI · SBP · …\n\n\ngood for storing, summarising, and plots\ngood for tables and models\n\n\n\n\nWhich value?\n\n\n\n\n\n\n\n\nChoice\nGood for\nWatch out for\n\n\n\n\nLatest\n“current” status\nfor cases, usually after diagnosis and treatment\n\n\nFirst\nthe earliest picture\nold measurements, different eras\n\n\nMedian\na stable typical value\nmixes before and after events\n\n\nClosest before a date\na baseline before a diagnosis\nneeds a date for everyone\n\n\n\nThis series uses the latest value: simple, and everyone has one. Its weakness shows up in 3.2.",
+    "section": "Parts 2–3. Load; survey answers to wide",
+    "text": "Parts 2–3. Load; survey answers to wide\n0:10 · 15 minutes · run the cells\nRun Parts 2 and 3 in the notebook. The result is one row per person, with the PTSD answers as columns.\nAlways check that a wide table has one row per person: nrow() equals n_distinct(person_id).",
     "crumbs": [
       "Core",
       "2.2 Reshape"
     ]
   },
   {
-    "objectID": "pages/courses/core/2-2-reshape.html#follow-along-in-the-workbench",
-    "href": "pages/courses/core/2-2-reshape.html#follow-along-in-the-workbench",
+    "objectID": "pages/courses/core/2-2-reshape.html#part-4",
+    "href": "pages/courses/core/2-2-reshape.html#part-4",
     "title": "2.2 Reshape",
-    "section": "Follow along in the Workbench",
-    "text": "Follow along in the Workbench\nFirst time? Get the course notebooks into your app first (about 5 minutes, once).\n\nStart your app and pull the newest notebooks, as in 1.1.\nOpen notebooks/core/2.2 reshape.ipynb, with the R kernel.",
+    "section": "Part 4. One value per person",
+    "text": "Part 4. One value per person\n0:25 · 20 minutes · discuss\n\nWhich value?\n\n\n\n\n\n\n\n\nChoice\nGood for\nWatch out for\n\n\n\n\nLatest\n“current” status\nfor cases, usually after diagnosis and treatment\n\n\nFirst\nthe earliest picture\nold measurements, different eras\n\n\nMedian\na stable typical value\nmixes before and after events\n\n\nClosest before a date\na baseline before a diagnosis\nneeds a date for everyone\n\n\n\nThis series uses the latest value: simple, and everyone has one. Its weakness shows up in 3.2.\nmeasurement_latest &lt;- measurement_clean %&gt;%\n1  group_by(person_id, measure) %&gt;%\n2  slice_max(measurement_date, n = 1, with_ties = FALSE) %&gt;%\n  ungroup()\n\n1\n\nOne group per person per measure.\n\n2\n\nKeep the row with the latest date in each group; with_ties = FALSE keeps just one if two share a date.\n\n\n\n\nWhat we found\nResults from our test run in October 2026 (CDR v9).\n\n\n\nMeasure\nPeople with a value\nMedian results per person\n\n\n\n\nBMI\n9,860\n13\n\n\nSBP\n9,882\n46\n\n\nHbA1c\n5,822\n4\n\n\nLDL\n6,535\n5\n\n\n\nSome people had thousands of blood pressure readings. (We don’t show each measure’s maximum: a maximum describes a single person, which the All of Us rules on small counts don’t allow.)\nKeeping the latest value took the clean measurements from 1,544,092 rows to 32,099: at most four per person.\n💬 Discuss: people with thousands of blood pressure readings were probably monitored continuously during hospital stays. Would their latest reading be typical of them? Would the median be a better choice?\n\n\n\n\n\n\nTipInstructor tip\n\n\n\n\n\nThe “which value?” table is worth a full discussion: ask students which they’d choose for a study of risk (baseline, before diagnosis) vs of current control (latest).",
     "crumbs": [
       "Core",
       "2.2 Reshape"
     ]
   },
   {
-    "objectID": "pages/courses/core/2-2-reshape.html#try-it-out",
-    "href": "pages/courses/core/2-2-reshape.html#try-it-out",
+    "objectID": "pages/courses/core/2-2-reshape.html#part-5",
+    "href": "pages/courses/core/2-2-reshape.html#part-5",
     "title": "2.2 Reshape",
-    "section": "Try It Out",
-    "text": "Try It Out\n\n\n\n\n\n\nTip✋ Try It Out · 5 minutes · Part 5, “Your turn”\n\n\n\nWhat happens if you skip the one-value-per-person step and pivot the measurements directly? Try it on 5 people.\n✅ Check: a warning that values are not uniquely identified, and cells holding a list of values (&lt;dbl [37]&gt;).",
+    "section": "Part 5. Measurements to wide",
+    "text": "Part 5. Measurements to wide\n0:45 · 10 minutes · ✋ Try It Out\nmeasurements_wide &lt;- measurement_latest %&gt;%\n1  pivot_wider(id_cols = person_id, names_from = measure,\n              values_from = value_as_number)\n\n2nrow(measurements_wide) == n_distinct(measurements_wide$person_id)\n\n1\n\nTurn the values of measure (BMI, SBP, …) into column names, filled with the values.\n\n2\n\nAlways check: one row per person (TRUE).\n\n\n\n\n\n\n\n\nTip✋ Try It Out · 5 minutes · Part 5, “Your turn”\n\n\n\nWhat happens if you skip the one-value-per-person step and pivot the measurements directly? Try it on 5 people.\n\n\n\n\n\n\nNoteCheck your answer\n\n\n\n\n\nA warning that values are not uniquely identified, and cells holding a list of values (&lt;dbl [37]&gt;).\n\n\n\n\n\n\n\n\n\n\n\nTipInstructor tip\n\n\n\n\n\nThe Try It Out error (list-columns) is one of the most common R questions online: worth seeing once on purpose.",
     "crumbs": [
       "Core",
       "2.2 Reshape"
     ]
   },
   {
-    "objectID": "pages/courses/core/2-2-reshape.html#code-walk-through",
-    "href": "pages/courses/core/2-2-reshape.html#code-walk-through",
+    "objectID": "pages/courses/core/2-2-reshape.html#part-6",
+    "href": "pages/courses/core/2-2-reshape.html#part-6",
     "title": "2.2 Reshape",
-    "section": "Code walk-through",
-    "text": "Code walk-through\nmeasurement_latest &lt;- measurement_clean %&gt;%\n1  group_by(person_id, measure) %&gt;%\n2  slice_max(measurement_date, n = 1, with_ties = FALSE) %&gt;%\n  ungroup()\n\nmeasurements_wide &lt;- measurement_latest %&gt;%\n3  pivot_wider(id_cols = person_id, names_from = measure,\n              values_from = value_as_number)\n\n4nrow(measurements_wide) == n_distinct(measurements_wide$person_id)\n\n1\n\nOne group per person per measure.\n\n2\n\nKeep the row with the latest date in each group; with_ties = FALSE keeps just one if two share a date.\n\n3\n\nTurn the values of measure (BMI, SBP, …) into column names, filled with the values.\n\n4\n\nAlways check: one row per person (TRUE).",
+    "section": "Part 6. Wide to long, for a plot",
+    "text": "Part 6. Wide to long, for a plot\n0:55 · 10 minutes · run the cells\nggplot2 likes long data: to draw one histogram per measure, it needs the values in one column and the measure name in another. pivot_longer() turns the wide table back.\n\n\n\n\n\n\nNoteNo screenshots to share\n\n\n\nThe histograms in Part 6 count people, and their tails can include counts of 1 to 20. Keep them in the notebook.",
     "crumbs": [
       "Core",
       "2.2 Reshape"
     ]
   },
   {
-    "objectID": "pages/courses/core/2-2-reshape.html#what-we-found",
-    "href": "pages/courses/core/2-2-reshape.html#what-we-found",
+    "objectID": "pages/courses/core/2-2-reshape.html#after-class",
+    "href": "pages/courses/core/2-2-reshape.html#after-class",
     "title": "2.2 Reshape",
-    "section": "What we found",
-    "text": "What we found\nResults from our test run in October 2026 (CDR v9).\n\n\n\nMeasure\nPeople with a value\nMedian results per person\n\n\n\n\nBMI\n9,860\n13\n\n\nSBP\n9,882\n46\n\n\nHbA1c\n5,822\n4\n\n\nLDL\n6,535\n5\n\n\n\nSome people had thousands of blood pressure readings. (We don’t show each measure’s maximum: a maximum describes a single person, which the All of Us rules on small counts don’t allow.)\nKeeping the latest value took the clean measurements from 1,544,092 rows to 32,099: at most four per person.\n💬 Discuss: people with thousands of blood pressure readings were probably monitored continuously during hospital stays. Would their latest reading be typical of them? Would the median be a better choice?\n\n\n\n\n\n\nNoteScreenshots: none to share\n\n\n\n\n\nThe histograms in Part 6 count people, and their tails can include counts of 1 to 20. Keep them in the notebook.",
-    "crumbs": [
-      "Core",
-      "2.2 Reshape"
-    ]
-  },
-  {
-    "objectID": "pages/courses/core/2-2-reshape.html#instructor-notes",
-    "href": "pages/courses/core/2-2-reshape.html#instructor-notes",
-    "title": "2.2 Reshape",
-    "section": "Instructor notes",
-    "text": "Instructor notes\n\n\n\n\n\n\nTipInstructor tip\n\n\n\n\n\n\nThe “which value?” table is worth a full discussion: ask students which they’d choose for a study of risk (baseline, before diagnosis) vs of current control (latest).\nThe Try It Out error (list-columns) is one of the most common R questions online: worth seeing once on purpose.",
-    "crumbs": [
-      "Core",
-      "2.2 Reshape"
-    ]
-  },
-  {
-    "objectID": "pages/courses/core/2-2-reshape.html#key-takeaways",
-    "href": "pages/courses/core/2-2-reshape.html#key-takeaways",
-    "title": "2.2 Reshape",
-    "section": "Key takeaways",
-    "text": "Key takeaways\n\nLong for storing, summarising, and plotting; wide for tables and models\nChoosing one value per person is a research decision: say which and why\nAfter pivot_wider(), check one row per person",
-    "crumbs": [
-      "Core",
-      "2.2 Reshape"
-    ]
-  },
-  {
-    "objectID": "pages/courses/core/2-2-reshape.html#next",
-    "href": "pages/courses/core/2-2-reshape.html#next",
-    "title": "2.2 Reshape",
-    "section": "Next",
-    "text": "Next\n2.3 Join and bind: combine everything into one analysis table.",
+    "section": "After class",
+    "text": "After class\n\nKey takeaways\n\nLong for storing, summarising, and plotting; wide for tables and models\nChoosing one value per person is a research decision: say which and why\nAfter pivot_wider(), check one row per person\n\n\n\nNext\n2.3 Join and bind: combine everything into one analysis table.",
     "crumbs": [
       "Core",
       "2.2 Reshape"

@@ -88,6 +88,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../site_libs/bootstrap/bootstrap-e5e84f5a70260acdabf710505354887c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../../../site_libs/bootstrap/bootstrap-dark-4143a9d5f9d8f9deb4202a6d60211dcc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../../site_libs/bootstrap/bootstrap-e5e84f5a70260acdabf710505354887c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -299,7 +302,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../../index.html">
-    <span class="navbar-title">All of Us Workbench 2.0 Training</span>
+    <span class="navbar-title">All of Us Workbench 2.0</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -903,13 +906,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="all-by-all-step-by-step">All by All, step by step</h3>
 <p>The browser’s results come from <strong>CDR v8</strong> (about 400,000 samples), an earlier release than the CDR v9 data in our Workbench. That’s why its numbers differ a little from ours.</p>
 <p><strong>1.</strong> Type <code>chr10-112998590-C-T</code> in the search box.</p>
-<p><img src="images/aba-search.png" class="img-fluid" alt="All by All home page with chr10-112998590-C-T typed in the search box. Text below says the dataset is 400,000 samples and 3,500 phenotypes, from CDR v8, February 2025."></p>
+<p><a href="images/aba-search.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="images/aba-search.png" class="img-fluid" alt="All by All home page with chr10-112998590-C-T typed in the search box. Text below says the dataset is 400,000 samples and 3,500 phenotypes, from CDR v8, February 2025."></a></p>
 <p><strong>2.</strong> In the drop-down, click the row under <strong>Variants</strong>.</p>
-<p><img src="images/aba-dropdown.png" class="img-fluid" alt="The All by All search drop-down, listing one variant, chr10-112998590-C-T, with the smallest p-value, 9.7 times 10 to the minus 153, and 55 more associations."></p>
+<p><a href="images/aba-dropdown.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="images/aba-dropdown.png" class="img-fluid" alt="The All by All search drop-down, listing one variant, chr10-112998590-C-T, with the smallest p-value, 9.7 times 10 to the minus 153, and 55 more associations."></a></p>
 <p><strong>3.</strong> On the variant page, find <strong>Variant associations</strong>: the PheWAS plot (p-values on top, betas below) and the table. Click <strong>P-Value</strong> to sort.</p>
-<p><img src="images/aba-variant.png" class="img-fluid" alt="All by All variant page for chr10-112998590-C-T: 56 single-variant associations. A PheWAS plot shows minus log10 p-values by phenotype category, almost all above the red significance line, and betas below, mostly positive. The table sorted by p-value lists Diabetes mellitus, Type 2 diabetes, Type 2 diabetes from the survey, Blood glucose, Hemoglobin A1c, Biguanides, and insulin and other diabetes drugs."></p>
+<p><a href="images/aba-variant.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="images/aba-variant.png" class="img-fluid" alt="All by All variant page for chr10-112998590-C-T: 56 single-variant associations. A PheWAS plot shows minus log10 p-values by phenotype category, almost all above the red significance line, and betas below, mostly positive. The table sorted by p-value lists Diabetes mellitus, Type 2 diabetes, Type 2 diabetes from the survey, Blood glucose, Hemoglobin A1c, Biguanides, and insulin and other diabetes drugs."></a></p>
 <p><strong>4.</strong> For the gene, search <strong><code>TCF7L2</code></strong>. Its page shows <strong>burden tests</strong> (rare variants that break the gene, tested together) and a regional plot.</p>
-<p><img src="images/aba-gene.png" class="img-fluid" alt="All by All gene page for TCF7L2 with the phenotype alkaline phosphatase. A table of gene burden tests shows p-values between 0.13 and 0.83, none significant, and a regional plot of single variants below the dotted significance line, above a map of the TCF7L2 gene."></p>
+<p><a href="images/aba-gene.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="images/aba-gene.png" class="img-fluid" alt="All by All gene page for TCF7L2 with the phenotype alkaline phosphatase. A table of gene burden tests shows p-values between 0.13 and 0.83, none significant, and a regional plot of single variants below the dotted significance line, above a map of the TCF7L2 gene."></a></p>
 </section>
 </section>
 <section id="try-it-out" class="level2">
@@ -1040,7 +1043,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p><img src="images/4-4-phewas.png" class="img-fluid" alt="PheWAS plot of rs7903146 in 20,000 random All of Us participants: one triangle per disease, grouped by disease category along the x-axis, with minus log10 p-value on the y-axis. Diabetes mellitus and type 2 diabetes are highest, near 8.5, followed by insulin pump user and type 2 diabetes with circulatory and neurological complications, just above the dashed Bonferroni line; everything else is below it."></p>
+<p><a href="images/4-4-phewas.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="images/4-4-phewas.png" class="img-fluid" alt="PheWAS plot of rs7903146 in 20,000 random All of Us participants: one triangle per disease, grouped by disease category along the x-axis, with minus log10 p-value on the y-axis. Diabetes mellitus and type 2 diabetes are highest, near 8.5, followed by insulin pump user and type 2 diabetes with circulatory and neurological complications, just above the dashed Bonferroni line; everything else is below it."></a></p>
 <p><strong>💬 Discuss:</strong></p>
 <ul>
 <li>The complications have <strong>larger</strong> ORs than diabetes itself. Why? (They come with longer or harder-to-control diabetes.)</li>
@@ -1535,6 +1538,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

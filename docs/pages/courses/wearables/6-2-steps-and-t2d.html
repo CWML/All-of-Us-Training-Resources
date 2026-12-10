@@ -88,6 +88,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../site_libs/bootstrap/bootstrap-e5e84f5a70260acdabf710505354887c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../../../site_libs/bootstrap/bootstrap-dark-4143a9d5f9d8f9deb4202a6d60211dcc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../../site_libs/bootstrap/bootstrap-e5e84f5a70260acdabf710505354887c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -299,7 +302,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../../index.html">
-    <span class="navbar-title">All of Us Workbench 2.0 Training</span>
+    <span class="navbar-title">All of Us Workbench 2.0</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -1146,7 +1149,7 @@ excluded: anyone with type 2 diabetes (or another kind of diabetes) before the e
 </tr>
 </tbody>
 </table>
-<p><img src="images/6-2-km-steps.png" class="img-fluid" alt="Kaplan-Meier curves of the share still without type 2 diabetes over about 9 years after baseline, by daily steps. All four curves start at 1. The under-5,000 group falls fastest, to about 0.82 by year 8. The 5,000 to 7,499 group falls to about 0.87. The 7,500 to 9,999 and 10,000-or-more groups fall slowest and nearly overlap, ending around 0.91 to 0.92."></p>
+<p><a href="images/6-2-km-steps.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="images/6-2-km-steps.png" class="img-fluid" alt="Kaplan-Meier curves of the share still without type 2 diabetes over about 9 years after baseline, by daily steps. All four curves start at 1. The under-5,000 group falls fastest, to about 0.82 by year 8. The 5,000 to 7,499 group falls to about 0.87. The 7,500 to 9,999 and 10,000-or-more groups fall slowest and nearly overlap, ending around 0.91 to 0.92."></a></p>
 <p>The curves separate from the first year (log-rank chi-square 250, p &lt; 0.001). The biggest gap is between <strong>under 5,000</strong> and the rest; the two highest groups nearly <strong>overlap</strong>. The curves stop where any group has fewer than 50 people still followed.</p>
 </section>
 <section id="hazard-ratios" class="level3">
@@ -1687,6 +1690,38 @@ excluded: anyone with type 2 diabetes (or another kind of diabetes) before the e
 </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

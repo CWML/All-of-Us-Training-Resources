@@ -88,6 +88,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../site_libs/bootstrap/bootstrap-e5e84f5a70260acdabf710505354887c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../../../site_libs/bootstrap/bootstrap-dark-4143a9d5f9d8f9deb4202a6d60211dcc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../../site_libs/bootstrap/bootstrap-e5e84f5a70260acdabf710505354887c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -299,7 +302,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../../index.html">
-    <span class="navbar-title">All of Us Workbench 2.0 Training</span>
+    <span class="navbar-title">All of Us Workbench 2.0</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -1083,8 +1086,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>DNA</strong> tells us about lifelong risk and can help argue about <strong>cause</strong>. <strong>RNA and proteins</strong> show what’s happening <strong>now</strong>, including consequences and treatment. Each layer answers a different question; combining them carefully is how multi-omics studies get closer to how a disease works.</p>
 <section id="the-plots" class="level3">
 <h3 class="anchored" data-anchor-id="the-plots">The plots</h3>
-<p><img src="images/4-7-histogram.png" class="img-fluid" alt="Histogram of Spearman correlations between RNA and protein for each gene-protein pair. The distribution peaks just above zero, with a long tail to the right reaching about 0.75."></p>
-<p><img src="images/4-7-scatter.png" class="img-fluid" alt="Scatter plot of t-statistics for type 2 diabetes in RNA (x-axis) and protein (y-axis), one point per gene-protein pair. The cloud shows no clear diagonal trend and sits mostly above zero on the protein axis; pairs whose RNA and protein correlate above 0.3 are highlighted in blue, and SAT2 and SERPINF1 are labelled at the left."></p>
+<p><a href="images/4-7-histogram.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="images/4-7-histogram.png" class="img-fluid" alt="Histogram of Spearman correlations between RNA and protein for each gene-protein pair. The distribution peaks just above zero, with a long tail to the right reaching about 0.75."></a></p>
+<p><a href="images/4-7-scatter.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="images/4-7-scatter.png" class="img-fluid" alt="Scatter plot of t-statistics for type 2 diabetes in RNA (x-axis) and protein (y-axis), one point per gene-protein pair. The cloud shows no clear diagonal trend and sits mostly above zero on the protein axis; pairs whose RNA and protein correlate above 0.3 are highlighted in blue, and SAT2 and SERPINF1 are labelled at the left."></a></p>
 </section>
 </section>
 <section id="instructor-notes" class="level2">
@@ -1573,6 +1576,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

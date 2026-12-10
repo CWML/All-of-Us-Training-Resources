@@ -88,6 +88,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../site_libs/bootstrap/bootstrap-e5e84f5a70260acdabf710505354887c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../../../site_libs/bootstrap/bootstrap-dark-4143a9d5f9d8f9deb4202a6d60211dcc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../../site_libs/bootstrap/bootstrap-e5e84f5a70260acdabf710505354887c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -299,7 +302,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../../index.html">
-    <span class="navbar-title">All of Us Workbench 2.0 Training</span>
+    <span class="navbar-title">All of Us Workbench 2.0</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -934,23 +937,23 @@ acaf_threshold.chr10.psam   the people: one row each</code></pre>
 <h3 class="anchored" data-anchor-id="what-youll-see">What you’ll see</h3>
 <p><strong>1. The Apps tab:</strong> your app is <em>Running</em>. Click the icon next to its name to open JupyterLab. The row also shows the app’s cost while running.</p>
 <div class="annotated">
-<p><img src="../images/wb-apps-open.png" class="img-fluid" alt="Workspace Apps tab listing one running AoU Jupyter app, with its open-in-new-tab icon outlined next to the app name. The row also shows the Stop button and the current cost, 0.27 dollars per hour."></p>
+<p><a href="../images/wb-apps-open.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="../images/wb-apps-open.png" class="img-fluid" alt="Workspace Apps tab listing one running AoU Jupyter app, with its open-in-new-tab icon outlined next to the app name. The row also shows the Stop button and the current cost, 0.27 dollars per hour."></a></p>
 <div class="red-box" style="left: 28.6%; top: 21.5%; width: 3.4%; height: 6.5%;">
 
 </div>
 </div>
 <p><strong>2. Open a terminal:</strong> <strong>File → New → Terminal</strong>, or the <strong>Terminal</strong> tile on the Launcher (the page JupyterLab opens with).</p>
 <div class="annotated">
-<p><img src="../images/wb-new-terminal.png" class="img-fluid" alt="JupyterLab Launcher with tiles for Notebook, Console, and Other. The Terminal tile, in the Other row, is outlined."></p>
+<p><a href="../images/wb-new-terminal.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="../images/wb-new-terminal.png" class="img-fluid" alt="JupyterLab Launcher with tiles for Notebook, Console, and Other. The Terminal tile, in the Other row, is outlined."></a></p>
 <div class="red-box" style="left: 29.4%; top: 55.8%; width: 7.4%; height: 12.2%;">
 
 </div>
 </div>
 <p><strong>3. Find the notebook</strong> in the file browser on the left: <code>repos</code> → <code>All-of-Us-Training-Resources</code> → <code>notebooks</code> → <code>omics</code>.</p>
-<p><img src="../images/wb-file-browser.png" class="img-fluid" alt="JupyterLab file browser opened to notebooks/omics, listing the seven omics notebooks from 4.1 dna_intro to 4.7 rnaseq_proteomics, and a README."></p>
+<p><a href="../images/wb-file-browser.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="../images/wb-file-browser.png" class="img-fluid" alt="JupyterLab file browser opened to notebooks/omics, listing the seven omics notebooks from 4.1 dna_intro to 4.7 rnaseq_proteomics, and a README."></a></p>
 <p><strong>4. Wrong kernel?</strong> The kernel’s name is at the top right of the notebook. If it isn’t the one you need, use <strong>Kernel → Change Kernel…</strong>.</p>
 <div class="annotated">
-<p><img src="../images/wb-kernel.png" class="img-fluid" alt="JupyterLab Kernel menu open over a notebook, listing Interrupt, Restart, and Shut Down options. The last item, Change Kernel, is outlined."></p>
+<p><a href="../images/wb-kernel.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="../images/wb-kernel.png" class="img-fluid" alt="JupyterLab Kernel menu open over a notebook, listing Interrupt, Restart, and Shut Down options. The last item, Change Kernel, is outlined."></a></p>
 <div class="red-box" style="left: 18.9%; top: 78.0%; width: 11.6%; height: 9.0%;">
 
 </div>
@@ -1800,6 +1803,38 @@ acaf_threshold.chr10.psam   the people: one row each</code></pre>
 </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

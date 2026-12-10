@@ -94,3 +94,30 @@ body.quarto-dark .code-annotation-container-grid code {
 body.quarto-dark .breadcrumb .breadcrumb-item a { color: #dee2e6; }
 /* Light mode: one syntax colour (attributes, e.g. `--` in shell commands) was 4.4:1 */
 body.quarto-light code span.at { color: #55621c; }
+
+/* Teaching from the site (projector): larger code and callout text.
+   Bootstrap's defaults (code 0.875em, callouts 0.9em) were too small to read from the back of a room. */
+pre code, div.sourceCode { font-size: 0.95rem; }
+.callout.callout-style-default .callout-body,
+.callout.callout-style-simple .callout-body { font-size: 1rem; }
+
+/* Projector: hide the "On this page" list below 1200px, so the lesson gets the width.
+   Use the class plan's links to jump between Parts instead. */
+@media (max-width: 1199.98px) {
+  #quarto-margin-sidebar { display: none; }
+}
+
+/* Buttons at the top of class pages: one style, with space between them */
+main .btn-sm {
+  margin: 0 0.4rem 0.4rem 0;
+  border-radius: 6px;
+}
+body.quarto-light .btn-outline-secondary {
+  --bs-btn-color: #1b5fae;
+  --bs-btn-border-color: #1b5fae;
+  --bs-btn-hover-bg: #1b5fae;
+  --bs-btn-hover-border-color: #1b5fae;
+}
+
+/* Dark mode: the current breadcrumb item was 4.4:1 (needs 4.5:1) */
+body.quarto-dark .breadcrumb-item { color: #dee2e6; }

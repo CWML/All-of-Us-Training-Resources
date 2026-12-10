@@ -88,6 +88,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../site_libs/bootstrap/bootstrap-e5e84f5a70260acdabf710505354887c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../../../site_libs/bootstrap/bootstrap-dark-4143a9d5f9d8f9deb4202a6d60211dcc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../../site_libs/bootstrap/bootstrap-e5e84f5a70260acdabf710505354887c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -299,7 +302,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../../index.html">
-    <span class="navbar-title">All of Us Workbench 2.0 Training</span>
+    <span class="navbar-title">All of Us Workbench 2.0</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -1072,7 +1075,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>💬 Discuss:</strong> which of these are <strong>causes</strong> of diabetes, <strong>consequences</strong> (kidney damage), or <strong>treatment</strong> effects? <em>UMOD</em>’s pQTL sits in the <em>UMOD</em> gene, a region also linked to kidney function in large GWAS: an example of how pQTLs help ask about cause (<strong>Mendelian randomization</strong>).</p>
 <section id="the-plot" class="level3">
 <h3 class="anchored" data-anchor-id="the-plot">The plot</h3>
-<p><img src="images/4-6-volcano.png" class="img-fluid" alt="Volcano plot of blood proteins in type 2 diabetes: logFC on the x-axis, minus log10 p-value on the y-axis. Hundreds of proteins pass adjusted p below 0.05, most of them to the right (higher in diabetes). Labelled proteins include NFASC at the top, HAVCR1, LGALS4, ADGRG1, KRT8, IGSF9, MUC13, and PDZK1 on the right, and DMP1 and UMOD on the left."></p>
+<p><a href="images/4-6-volcano.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="images/4-6-volcano.png" class="img-fluid" alt="Volcano plot of blood proteins in type 2 diabetes: logFC on the x-axis, minus log10 p-value on the y-axis. Hundreds of proteins pass adjusted p below 0.05, most of them to the right (higher in diabetes). Labelled proteins include NFASC at the top, HAVCR1, LGALS4, ADGRG1, KRT8, IGSF9, MUC13, and PDZK1 on the right, and DMP1 and UMOD on the left."></a></p>
 <p>The PCA plot, the plate boxplot (some plates hold only a few of our people), and the top-protein boxplot stay in the notebook.</p>
 </section>
 </section>
@@ -1564,6 +1567,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 
