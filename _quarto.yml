@@ -156,7 +156,7 @@ format:
   html:
     theme:
       light: cosmo
-      dark: darkly
+      dark: [darkly, theme-dark.scss]   # adjusted to match cosmo: same font, navbar and blue links
     respect-user-color-scheme: true
     css: styles.css
     lightbox: auto   # click a screenshot to see it full size

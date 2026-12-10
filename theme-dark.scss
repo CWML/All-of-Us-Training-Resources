@@ -1,0 +1,17 @@
+/*-- scss:defaults --*/
+// Dark mode, adjusted to match the light theme (cosmo), so switching modes changes
+// only the colours: same font, same navbar height, blue links instead of green.
+
+// Font: cosmo's Source Sans Pro instead of darkly's Lato
+$web-font-path: "https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;700&display=swap";
+$font-family-sans-serif: "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+$headings-font-weight: 400;
+
+// Navbar: dark grey like the page, not blue; same padding as cosmo
+$navbar-bg: #303030;
+$navbar-fg: #dee2e6;
+$navbar-hl: #ffffff;
+$navbar-padding-y: 0.5rem;
+
+// Links: light blue (7:1 on the dark background), like cosmo's blue links
+$link-color: #8bb9fe;
