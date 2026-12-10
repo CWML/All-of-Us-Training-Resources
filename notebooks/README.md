@@ -81,7 +81,8 @@ Each class starts with a short cohort section, so it works on its own (4.2 and 4
 
 You need an *All of Us* workspace with the **Controlled Tier** data collection and a **bucket** (Resources tab → **+ New resource** → Cloud Storage bucket).
 
-1. **Get the notebooks** into your workspace, either way:
+1. **Get the notebooks** into your workspace (step by step, with troubleshooting: [Get the course notebooks](https://cwml.github.io/All-of-Us-Training-Resources/pages/courses/get-notebooks.html)):
+   - **In a terminal** in your app: `mkdir -p ~/repos && cd ~/repos && git clone https://github.com/CWML/All-of-Us-Training-Resources.git`
    - **Clone this repository:** in your workspace, go to **Apps** → **Git repositories** → **+ Add repository** and enter `https://github.com/CWML/All-of-Us-Training-Resources.git`. It's cloned into apps you create afterward.
    - **Download and upload:** download the whole `notebooks/` folder and upload it to your app **with its subfolders**, so `aou_setup.R` and `sql/` stay one level above the series folders.
 2. **Launch an app**, e.g. AoU Jupyter (it has R and Python kernels).

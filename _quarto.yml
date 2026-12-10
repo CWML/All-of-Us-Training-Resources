@@ -34,6 +34,8 @@ website:
         menu:
           - text: "All courses"
             href: pages/courses/index.qmd
+          - text: "Get the course notebooks"
+            href: pages/courses/get-notebooks.qmd
           - text: "Core series"
             href: pages/courses/core/index.qmd
           - text: "Omics series"
@@ -93,6 +95,7 @@ website:
       style: docked
       contents:
         - pages/courses/index.qmd
+        - pages/courses/get-notebooks.qmd
         - pages/courses/precision-medicine.qmd
         - section: "Core"
           contents:
