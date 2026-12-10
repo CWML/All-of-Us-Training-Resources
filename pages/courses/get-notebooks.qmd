@@ -1,0 +1,122 @@
+---
+title: "Get the course notebooks"
+description: "Copy the course notebooks into your Workbench app in three commands, and update them before each class"
+---
+
+Every class uses notebooks from our GitHub repository. This page shows how to copy them into your Workbench app **once**, and how to update them **before each class**. It takes about 5 minutes.
+
+::: {.callout-note}
+## No data in the repository
+The repository holds **code only**, no *All of Us* data. Copying it is safe, and it's public, so you don't need a GitHub account.
+:::
+
+## Before you start
+
+You need:
+
+- An *All of Us* **Controlled Tier** workspace, with a **bucket** (see [Your Workspace](../workspace/workspaces.qmd))
+- A **Jupyter app** in that workspace, running (see [Apps](../workspace/apps.qmd))
+
+## Step 1: Open a terminal
+
+1. In your workspace, go to **Apps**, start your **AoU Jupyter** app if it's stopped, and click **Open**.
+2. In Jupyter, choose **File → New → Terminal**.
+
+A terminal is a window where you type commands. You'll see a prompt like this:
+
+```
+jupyter@a1b2c3d4e5f6:~$
+```
+
+The `~` means you're in your **home folder**.
+
+## Step 2: Copy the notebooks (one time only)
+
+Copy these three lines, paste them into the terminal, and press **Enter**:
+
+```bash
+mkdir -p ~/repos
+cd ~/repos
+git clone https://github.com/CWML/All-of-Us-Training-Resources.git
+```
+
+What each line does:
+
+| Command | What it does |
+|---|---|
+| `mkdir -p ~/repos` | Makes a folder called `repos` in your home folder. `-p` means "no error if it's already there" |
+| `cd ~/repos` | Moves into that folder (`cd` = *change directory*) |
+| `git clone …` | Downloads a copy of all the course files into a new folder, `All-of-Us-Training-Resources` |
+
+**Read the output:** you should see something like:
+
+```
+Cloning into 'All-of-Us-Training-Resources'...
+remote: Enumerating objects: ...
+Receiving objects: 100% ...
+Resolving deltas: 100% ...
+```
+
+When the prompt comes back, it's done.
+
+## Step 3: Check it worked
+
+```bash
+ls ~/repos/All-of-Us-Training-Resources/notebooks
+```
+
+`ls` *lists* a folder's contents. You should see `0.0 setup.ipynb`, `aou_setup.R`, and the series folders (`core`, `omics`, `surveys`, `wearables`, …).
+
+In Jupyter's **file browser** on the left, you'll also find the files under **repos → All-of-Us-Training-Resources → notebooks**.
+
+## Step 4: Run 0.0 setup (one time only)
+
+Open **`notebooks/0.0 setup.ipynb`** and follow it. It connects the notebooks to **your** bucket, and saves the bucket's name in a file of your own (`my_settings.R`), which updates never overwrite.
+
+## Before each class: get the newest version
+
+We improve the notebooks between classes. Before each class, run these in a terminal:
+
+```bash
+cd ~/repos/All-of-Us-Training-Resources
+git checkout -- notebooks/
+git pull
+```
+
+| Command | What it does |
+|---|---|
+| `cd …` | Moves into the course folder |
+| `git checkout -- notebooks/` | Throws away changes you made to the notebooks (including saved outputs), so the update can't clash with them. Your `my_settings.R` and your files in the bucket are **not** affected |
+| `git pull` | Downloads the newest version |
+
+**Read the output:** `Already up to date.` means you had the newest version. Otherwise you'll see a list of the files that changed.
+
+::: {.callout-warning}
+## Want to keep your own changes?
+`git checkout -- notebooks/` throws away edits you made to the course notebooks. To keep a notebook you've changed, first save a copy under a **new name in the same folder** (in Jupyter: **File → Save Notebook As…**), like `1.1 build_cohorts - my copy.ipynb`. Updates never touch files with new names, and keeping it in the same folder means it still finds `aou_setup.R`.
+:::
+
+## If something goes wrong
+
+| Message | What it means | What to do |
+|---|---|---|
+| `destination path 'All-of-Us-Training-Resources' already exists` | You already have the notebooks (your app may have copied them in for you) | Skip Step 2. Use **Before each class** instead |
+| `No such file or directory` after `cd ~/repos/…` | The notebooks aren't there yet | Do Step 2. Run `ls ~/repos` to see what's there |
+| `Your local changes … would be overwritten` | You changed a notebook, and the update would replace it | Run `git checkout -- notebooks/`, then `git pull` again |
+| `fatal: not a git repository` | You're in the wrong folder | Run `cd ~/repos/All-of-Us-Training-Resources` first |
+
+::: {.callout-tip}
+## Use `~/repos`, not `~/workspace`
+Copy the repository into your home folder, as above. The `workspace` folder is linked to cloud storage, and Git doesn't work well there.
+:::
+
+## Without the terminal
+
+If you'd rather not use the terminal:
+
+- **Point and click:** in your workspace, go to **Apps → Git repositories → + Add repository**, and enter `https://github.com/CWML/All-of-Us-Training-Resources.git`. Apps you create **afterward** get a copy automatically, in the same `~/repos` folder. (For more, see [Optional Extras](../extras/extras.qmd#add-a-repository).)
+- **One notebook at a time:** open the notebook on GitHub (each class page has an **Open the notebook on GitHub** button), click the **Download raw file** button (the downward arrow, top right of the file), and upload it in Jupyter's file browser. Most notebooks also need `aou_setup.R` and the `sql/` folder one level above them, so cloning is easier.
+
+## Next
+
+Go to [All courses](index.qmd), pick a series, and start with its first class.
