@@ -31,3 +31,19 @@ This repository holds **training materials** for the *All of Us* Researcher Work
 ## Writing style
 
 Plain language for beginners: explain **why** before **how**; short sentences; tables for comparisons; a "Read the output" note after each result.
+
+## Class pages (the website is taught from, projected)
+
+The model is `pages/courses/core/2-2-reshape.qmd`. Every class page follows it, top to bottom in teaching order:
+
+1. Header line, buttons, one intro paragraph, then the **class plan** table. Each Part name links to its section (`#part-1`, `#part-2-3`, …), so the plan is the jump menu. Breaks are plain rows, no link.
+2. A collapsed `About this class` callout: why it matters, goals, analysis at a glance, time and cost.
+3. `## Before you start`, visible: open the notebook (Python pages: kernel and package warnings here).
+4. One `## Part N. Name {#part-N}` per notebook Part, with an italic line `*time · minutes · activity*`, then, in this order: concept, code excerpt (with annotations), ✋ Try It Out, What we found, 💬 Discuss, at most one collapsed `Instructor tip` about that Part.
+   - **Try It Out** goes **before** What we found, so the answer isn't on screen. Use `callout-tip icon=false`, titled `✋ Try It Out · N minutes · Part N` (number them if there are several; add "Your turn" only when it is the notebook's exercise). The answer goes in a nested collapsed `Check your answer` callout; if the answer is only in the notebook, say what to look for and "full answer under *Show answer* in the notebook". A discussion with no answer is a 💬 Discuss, not a Try It Out.
+   - **A Part with no page content** still gets its heading, a code excerpt from the notebook, and a "what to look for" line from the notebook's "Read the output". **Never invent results.**
+   - **A results table that spans Parts** stays whole in the later Part; the earlier Part says "see Part N".
+   - **Plots and screenshots** go in the Part that makes them; long screenshot walkthroughs go in a collapsed callout or on a shared page.
+5. `## After class {#after-class}`: a short wrap-up question, key takeaways, then optional challenges, further reading and going further, then the next class.
+
+Nothing is deleted when a page is reworked: content moves or is collapsed. Check the new page against the old one line by line. No emoji in headings or table labels: ✋ only for Try It Out, 💬 for Discuss, ✅/❌ inside tables. Reference pages without a notebook (Omics for Beginners, the GitHub guide) don't follow this model.

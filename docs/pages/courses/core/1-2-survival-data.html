@@ -655,26 +655,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a>
+  <li><a href="#before-you-start" id="toc-before-you-start" class="nav-link active" data-scroll-target="#before-you-start">Before you start</a></li>
+  <li><a href="#part-1" id="toc-part-1" class="nav-link" data-scroll-target="#part-1">Part 1. Key concepts</a></li>
+  <li><a href="#part-2" id="toc-part-2" class="nav-link" data-scroll-target="#part-2">Part 2. Setup</a></li>
+  <li><a href="#part-3" id="toc-part-3" class="nav-link" data-scroll-target="#part-3">Part 3. Check the concept</a></li>
+  <li><a href="#part-4" id="toc-part-4" class="nav-link" data-scroll-target="#part-4">Part 4. First CKD dates</a></li>
+  <li><a href="#part-5" id="toc-part-5" class="nav-link" data-scroll-target="#part-5">Part 5. Time zero, event, censoring</a>
   <ul class="collapse">
-  <li><a href="#why-this-class-matters" id="toc-why-this-class-matters" class="nav-link" data-scroll-target="#why-this-class-matters">Why this class matters</a></li>
-  <li><a href="#by-the-end-youll-be-able-to" id="toc-by-the-end-youll-be-able-to" class="nav-link" data-scroll-target="#by-the-end-youll-be-able-to">By the end you’ll be able to</a></li>
-  <li><a href="#analysis-at-a-glance" id="toc-analysis-at-a-glance" class="nav-link" data-scroll-target="#analysis-at-a-glance">Analysis at a glance</a></li>
-  <li><a href="#time-and-cost" id="toc-time-and-cost" class="nav-link" data-scroll-target="#time-and-cost">Time and cost</a></li>
-  </ul></li>
-  <li><a href="#class-plan" id="toc-class-plan" class="nav-link" data-scroll-target="#class-plan">Class plan</a></li>
-  <li><a href="#key-concepts" id="toc-key-concepts" class="nav-link" data-scroll-target="#key-concepts">Key concepts</a></li>
-  <li><a href="#follow-along-in-the-workbench" id="toc-follow-along-in-the-workbench" class="nav-link" data-scroll-target="#follow-along-in-the-workbench">Follow along in the Workbench</a></li>
-  <li><a href="#try-it-out" id="toc-try-it-out" class="nav-link" data-scroll-target="#try-it-out">Try It Out</a></li>
-  <li><a href="#code-walk-through" id="toc-code-walk-through" class="nav-link" data-scroll-target="#code-walk-through">Code walk-through</a>
-  <ul class="collapse">
-  <li><a href="#first-ckd-dates" id="toc-first-ckd-dates" class="nav-link" data-scroll-target="#first-ckd-dates">First CKD dates</a></li>
-  <li><a href="#time-zero-event-censoring" id="toc-time-zero-event-censoring" class="nav-link" data-scroll-target="#time-zero-event-censoring">Time zero, event, censoring</a></li>
-  </ul></li>
   <li><a href="#what-we-found" id="toc-what-we-found" class="nav-link" data-scroll-target="#what-we-found">What we found</a></li>
-  <li><a href="#instructor-notes" id="toc-instructor-notes" class="nav-link" data-scroll-target="#instructor-notes">Instructor notes</a></li>
+  </ul></li>
+  <li><a href="#after-class" id="toc-after-class" class="nav-link" data-scroll-target="#after-class">After class</a>
+  <ul class="collapse">
   <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways">Key takeaways</a></li>
   <li><a href="#next" id="toc-next" class="nav-link" data-scroll-target="#next">Next</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -708,94 +702,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <p><strong>Core series, class 2 of 9</strong> · R + SQL · 60 minutes</p>
 <p><a href="https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/core/1.2%20survival_data.ipynb" class="btn btn-outline-primary btn-sm">Open the notebook on GitHub</a> <a href="../../../pages/courses/core/index.html" class="btn btn-outline-secondary btn-sm">Core series overview</a></p>
-<section id="overview" class="level2">
-<h2 class="anchored" data-anchor-id="overview">Overview</h2>
 <p>In <strong>3.4</strong> we’ll ask: <strong>after a type 2 diabetes diagnosis, how long until people develop chronic kidney disease (CKD)?</strong> A “how long until” question needs more than who has the disease: it needs <strong>dates</strong>, and a careful idea of how long we could <strong>see</strong> each person in their health records. This class gathers those dates.</p>
-<section id="why-this-class-matters" class="level3">
-<h3 class="anchored" data-anchor-id="why-this-class-matters">Why this class matters</h3>
-<p>Survival analysis is easy to run and easy to get wrong. Most mistakes happen <strong>before</strong> any model: a wrong start date, follow-up that runs past the end of someone’s records, or events that happened before the clock started. This class gets the ingredients right.</p>
-</section>
-<section id="by-the-end-youll-be-able-to" class="level3">
-<h3 class="anchored" data-anchor-id="by-the-end-youll-be-able-to">By the end you’ll be able to</h3>
-<ol type="1">
-<li>Explain <strong>time zero</strong>, <strong>event</strong>, <strong>censoring</strong>, and <strong>follow-up</strong></li>
-<li>Explain why follow-up should end at the <strong>last health record</strong></li>
-<li>Find the first date of a diagnosis with SQL (<code>MIN()</code>, <code>GROUP BY</code>)</li>
-<li><strong>Check a concept ID</strong> before using it</li>
-<li>Describe how many people had the event, and how long they were followed</li>
-</ol>
-</section>
-<section id="analysis-at-a-glance" class="level3">
-<h3 class="anchored" data-anchor-id="analysis-at-a-glance">Analysis at a glance</h3>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<tbody>
-<tr class="odd">
-<td>❓ <strong>Question</strong></td>
-<td>Among people with type 2 diabetes, who developed CKD <strong>after</strong> their diagnosis, and how long was everyone followed?</td>
-</tr>
-<tr class="even">
-<td>🧪 <strong>The analysis</strong></td>
-<td>A SQL query for each person’s <strong>first CKD date</strong>; then, for cases, time from diabetes to CKD or to the end of their records</td>
-</tr>
-<tr class="odd">
-<td>🎯 <strong>Why</strong></td>
-<td>A survival analysis needs a clear start, a clear event, and a fair end for people without the event</td>
-</tr>
-<tr class="even">
-<td>✅ <strong>What we conclude</strong></td>
-<td>How many cases had CKD after diabetes, how many before, and how long people were followed</td>
-</tr>
-<tr class="odd">
-<td>⚠️ <strong>What it can’t tell us</strong></td>
-<td>Risk or what predicts it: that’s <strong>3.4</strong></td>
-</tr>
-<tr class="even">
-<td>🔗 <strong>Connections</strong></td>
-<td>Uses the sample from <strong>1.1</strong>; joined in <strong>2.3</strong>; analysed in <strong>3.4</strong></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="time-and-cost" class="level3">
-<h3 class="anchored" data-anchor-id="time-and-cost">Time and cost</h3>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<tbody>
-<tr class="odd">
-<td>⏱️ <strong>Class time</strong></td>
-<td>60 minutes</td>
-</tr>
-<tr class="even">
-<td>⏱️ <strong>Run time</strong></td>
-<td>about 3 minutes</td>
-</tr>
-<tr class="odd">
-<td>💰 <strong>Cost</strong></td>
-<td>about <strong>$1</strong> per student: two small queries, plus the app</td>
-</tr>
-<tr class="even">
-<td>📋 <strong>Before class</strong></td>
-<td>run <strong>1.1</strong></td>
-</tr>
-</tbody>
-</table>
-</section>
-</section>
-<section id="class-plan" class="level2">
-<h2 class="anchored" data-anchor-id="class-plan">Class plan</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Time</th>
@@ -806,39 +714,125 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td>0:00</td>
-<td><strong>1. Key concepts</strong>: time zero, event, censoring; why EHR dates</td>
+<td><a href="#part-1"><strong>1. Key concepts</strong>: time zero, event, censoring; why EHR dates</a></td>
 <td>listen, ask</td>
 </tr>
 <tr class="even">
 <td>0:20</td>
-<td><strong>2. Setup</strong>: load the sample</td>
+<td><a href="#part-2"><strong>2. Setup</strong>: load the sample</a></td>
 <td>run the cells</td>
 </tr>
 <tr class="odd">
 <td>0:25</td>
-<td><strong>3. Check the concept</strong></td>
+<td><a href="#part-3"><strong>3. Check the concept</strong></a></td>
 <td>run the cells</td>
 </tr>
 <tr class="even">
 <td>0:30</td>
-<td><strong>4. First CKD dates</strong></td>
+<td><a href="#part-4"><strong>4. First CKD dates</strong></a></td>
 <td>run the cells</td>
 </tr>
 <tr class="odd">
 <td>0:40</td>
-<td><strong>5. Time zero, event, censoring</strong></td>
+<td><a href="#part-5"><strong>5. Time zero, event, censoring</strong></a></td>
 <td>✋ <strong>Try It Out</strong> (5 min)</td>
 </tr>
 <tr class="even">
 <td>0:55</td>
-<td><strong>Wrap-up</strong></td>
+<td><a href="#after-class"><strong>Wrap-up</strong></a></td>
 <td>discuss</td>
 </tr>
 </tbody>
 </table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>About this class: why it matters, goals, time and cost
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Why this class matters.</strong> Survival analysis is easy to run and easy to get wrong. Most mistakes happen <strong>before</strong> any model: a wrong start date, follow-up that runs past the end of someone’s records, or events that happened before the clock started. This class gets the ingredients right.</p>
+<p><strong>By the end you’ll be able to:</strong></p>
+<ol type="1">
+<li>Explain <strong>time zero</strong>, <strong>event</strong>, <strong>censoring</strong>, and <strong>follow-up</strong></li>
+<li>Explain why follow-up should end at the <strong>last health record</strong></li>
+<li>Find the first date of a diagnosis with SQL (<code>MIN()</code>, <code>GROUP BY</code>)</li>
+<li><strong>Check a concept ID</strong> before using it</li>
+<li>Describe how many people had the event, and how long they were followed</li>
+</ol>
+<p><strong>Analysis at a glance</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Question</strong></td>
+<td>Among people with type 2 diabetes, who developed CKD <strong>after</strong> their diagnosis, and how long was everyone followed?</td>
+</tr>
+<tr class="even">
+<td><strong>The analysis</strong></td>
+<td>A SQL query for each person’s <strong>first CKD date</strong>; then, for cases, time from diabetes to CKD or to the end of their records</td>
+</tr>
+<tr class="odd">
+<td><strong>Why</strong></td>
+<td>A survival analysis needs a clear start, a clear event, and a fair end for people without the event</td>
+</tr>
+<tr class="even">
+<td><strong>What we conclude</strong></td>
+<td>How many cases had CKD after diabetes, how many before, and how long people were followed</td>
+</tr>
+<tr class="odd">
+<td><strong>What it can’t tell us</strong></td>
+<td>Risk or what predicts it: that’s <strong>3.4</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Connections</strong></td>
+<td>Uses the sample from <strong>1.1</strong>; joined in <strong>2.3</strong>; analysed in <strong>3.4</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Time and cost</strong></p>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td><strong>Class time</strong></td>
+<td>60 minutes</td>
+</tr>
+<tr class="even">
+<td><strong>Run time</strong></td>
+<td>about 3 minutes</td>
+</tr>
+<tr class="odd">
+<td><strong>Cost</strong></td>
+<td>about <strong>$1</strong> per student: two small queries, plus the app</td>
+</tr>
+<tr class="even">
+<td><strong>Before class</strong></td>
+<td>run <strong>1.1</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<section id="before-you-start" class="level2">
+<h2 class="anchored" data-anchor-id="before-you-start">Before you start</h2>
+<p><strong>First time?</strong> <a href="../../../pages/courses/get-notebooks.html">Get the course notebooks</a> into your app first (about 5 minutes, once).</p>
+<ol type="1">
+<li>Start your app and pull the newest notebooks, as in <a href="../../../pages/courses/core/1-1-build-cohorts.html#follow-along-in-the-workbench">1.1</a>.</li>
+<li>Open <code>notebooks/core/1.2 survival_data.ipynb</code>, with the <strong>R</strong> kernel.</li>
+</ol>
 </section>
-<section id="key-concepts" class="level2">
-<h2 class="anchored" data-anchor-id="key-concepts">Key concepts</h2>
+<section id="part-1" class="level2">
+<h2 class="anchored" data-anchor-id="part-1">Part 1. Key concepts</h2>
+<p><em>0:00 · 20 minutes · listen, ask</em></p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -880,21 +874,139 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    │──────────X                  event: CKD here
 CKD ──X  diabetes                excluded: CKD came first</code></pre>
 <p><strong>Why the last EHR visit?</strong> A diagnosis can only appear while someone gets care at a site that shares data with <em>All of Us</em>. After their last visit, CKD elsewhere would be invisible. We don’t use <em>All of Us</em>’s <code>observation_period</code> table, because it also counts <strong>survey</strong> dates, which can stretch follow-up past the last health record.</p>
-</section>
-<section id="follow-along-in-the-workbench" class="level2">
-<h2 class="anchored" data-anchor-id="follow-along-in-the-workbench">Follow along in the Workbench</h2>
-<p><strong>First time?</strong> <a href="../../../pages/courses/get-notebooks.html">Get the course notebooks</a> into your app first (about 5 minutes, once).</p>
-<ol type="1">
-<li>Start your app and pull the newest notebooks, as in <a href="../../../pages/courses/core/1-1-build-cohorts.html#follow-along-in-the-workbench">1.1</a>.</li>
-<li>Open <code>notebooks/core/1.2 survival_data.ipynb</code>, with the <strong>R</strong> kernel.</li>
-</ol>
-</section>
-<section id="try-it-out" class="level2">
-<h2 class="anchored" data-anchor-id="try-it-out">Try It Out</h2>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Instructor tip
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Expect “why not use today’s date as the end?”: because we’d count years when the person may have been getting care elsewhere, unseen.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="part-2" class="level2">
+<h2 class="anchored" data-anchor-id="part-2">Part 2. Setup</h2>
+<p><em>0:20 · 5 minutes · run the cells</em></p>
+<p>Load the settings, then the sample saved in <strong>1.1</strong>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-2"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-2-1"><a href="#annotated-cell-2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"../aou_setup.R"</span>)</span>
+<span id="annotated-cell-2-2"><a href="#annotated-cell-2-2" aria-hidden="true" tabindex="-1"></a></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-2-3" class="code-annotation-target"><a href="#annotated-cell-2-3" aria-hidden="true" tabindex="-1"></a>cohort_sample <span class="ot">&lt;-</span> <span class="fu">load_data</span>(<span class="st">"cohort_sample.csv"</span>, <span class="at">col_types =</span> <span class="fu">cols</span>(<span class="at">person_id =</span> <span class="st">"c"</span>)) <span class="sc">%&gt;%</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-2-4" class="code-annotation-target"><a href="#annotated-cell-2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">c</span>(first_t2d_date, death_date, first_ehr_date, last_ehr_date), as.Date))</span>
+<span id="annotated-cell-2-5"><a href="#annotated-cell-2-5" aria-hidden="true" tabindex="-1"></a>cohort_sample <span class="sc">%&gt;%</span> <span class="fu">count</span>(cohort)</span>
+<span id="annotated-cell-2-6"><a href="#annotated-cell-2-6" aria-hidden="true" tabindex="-1"></a></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-2-7" class="code-annotation-target"><a href="#annotated-cell-2-7" aria-hidden="true" tabindex="-1"></a>ids_sql <span class="ot">&lt;-</span> <span class="fu">str_c</span>(cohort_sample<span class="sc">$</span>person_id, <span class="at">collapse =</span> <span class="st">", "</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-2" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-2" data-code-lines="3" data-code-annotation="1"><code>col_types = cols(person_id = "c")</code> keeps the IDs as text.</span>
+</dd>
+<dt data-target-cell="annotated-cell-2" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-2" data-code-lines="4" data-code-annotation="2">Make sure the date columns are dates, even if a column is all empty.</span>
+</dd>
+<dt data-target-cell="annotated-cell-2" data-target-annotation="3">3</dt>
+<dd>
+<span data-code-cell="annotated-cell-2" data-code-lines="7" data-code-annotation="3">The IDs as one list, for the SQL in Part 4. Don’t print it: it contains IDs.</span>
+</dd>
+</dl>
+<p><strong>What to look for:</strong> the number of cases and controls in your sample.</p>
+</section>
+<section id="part-3" class="level2">
+<h2 class="anchored" data-anchor-id="part-3">Part 3. Check the concept</h2>
+<p><em>0:25 · 5 minutes · run the cells</em></p>
+<p>Before using a concept ID, <strong>look it up</strong>: a typo in one digit gives a completely different disease, and the query would still run.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>CKD_CONCEPT <span class="ot">&lt;-</span> <span class="dv">46271022</span>   <span class="co"># Chronic kidney disease</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">run_query</span>(<span class="fu">str_glue</span>(<span class="st">"</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="st">SELECT concept_id, concept_name, vocabulary_id, standard_concept</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="st">FROM `{CURRENT_DATASET}.concept`</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="st">WHERE concept_id IN ({CKD_CONCEPT}, 201826)</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="st">"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>What to look for:</strong> <code>46271022</code> should be <strong>Chronic kidney disease</strong> (SNOMED, standard <code>S</code>), and <code>201826</code> <strong>Type 2 diabetes mellitus</strong>. If the name isn’t what you expect, <strong>stop</strong> and check the ID at <a href="https://athena.ohdsi.org/">athena.ohdsi.org</a>.</p>
+<p><strong>What we found:</strong> concept 46271022 is <em>Chronic kidney disease</em> (SNOMED, standard): confirmed before use.</p>
+</section>
+<section id="part-4" class="level2">
+<h2 class="anchored" data-anchor-id="part-4">Part 4. First CKD dates</h2>
+<p><em>0:30 · 10 minutes · run the cells</em></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-4"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-4-1"><a href="#annotated-cell-4-1" aria-hidden="true" tabindex="-1"></a>ckd_sql <span class="ot">&lt;-</span> <span class="fu">str_glue</span>(<span class="st">"</span></span>
+<span id="annotated-cell-4-2"><a href="#annotated-cell-4-2" aria-hidden="true" tabindex="-1"></a><span class="st">SELECT co.person_id,</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-4-3" class="code-annotation-target"><a href="#annotated-cell-4-3" aria-hidden="true" tabindex="-1"></a><span class="st">       MIN(co.condition_start_date)            AS first_ckd_date,</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-4-4" class="code-annotation-target"><a href="#annotated-cell-4-4" aria-hidden="true" tabindex="-1"></a><span class="st">       COUNT(DISTINCT co.condition_start_date) AS ckd_code_days</span></span>
+<span id="annotated-cell-4-5"><a href="#annotated-cell-4-5" aria-hidden="true" tabindex="-1"></a><span class="st">FROM `{CURRENT_DATASET}.condition_occurrence` AS co</span></span>
+<span id="annotated-cell-4-6"><a href="#annotated-cell-4-6" aria-hidden="true" tabindex="-1"></a><span class="st">JOIN `{CURRENT_DATASET}.concept_ancestor` AS ca</span></span>
+<span id="annotated-cell-4-7"><a href="#annotated-cell-4-7" aria-hidden="true" tabindex="-1"></a><span class="st">  ON co.condition_concept_id = ca.descendant_concept_id</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-4-8" class="code-annotation-target"><a href="#annotated-cell-4-8" aria-hidden="true" tabindex="-1"></a><span class="st">WHERE ca.ancestor_concept_id = {CKD_CONCEPT}</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-4-9" class="code-annotation-target"><a href="#annotated-cell-4-9" aria-hidden="true" tabindex="-1"></a><span class="st">  AND co.person_id IN ({ids_sql})</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="5" onclick="event.preventDefault();">5</a><span id="annotated-cell-4-10" class="code-annotation-target"><a href="#annotated-cell-4-10" aria-hidden="true" tabindex="-1"></a><span class="st">GROUP BY co.person_id</span></span>
+<span id="annotated-cell-4-11"><a href="#annotated-cell-4-11" aria-hidden="true" tabindex="-1"></a><span class="st">"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-4" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-4" data-code-lines="3" data-code-annotation="1">Each person’s <strong>earliest</strong> CKD diagnosis.</span>
+</dd>
+<dt data-target-cell="annotated-cell-4" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-4" data-code-lines="4" data-code-annotation="2">How many <strong>different days</strong> had a CKD code (useful for a stricter definition).</span>
+</dd>
+<dt data-target-cell="annotated-cell-4" data-target-annotation="3">3</dt>
+<dd>
+<span data-code-cell="annotated-cell-4" data-code-lines="8" data-code-annotation="3">CKD (concept 46271022) <strong>and everything under it</strong>: stages, CKD due to diabetes, and so on.</span>
+</dd>
+<dt data-target-cell="annotated-cell-4" data-target-annotation="4">4</dt>
+<dd>
+<span data-code-cell="annotated-cell-4" data-code-lines="9" data-code-annotation="4">Only our 10,000 people.</span>
+</dd>
+<dt data-target-cell="annotated-cell-4" data-target-annotation="5">5</dt>
+<dd>
+<span data-code-cell="annotated-cell-4" data-code-lines="10" data-code-annotation="5">One row per person, like <code>group_by()</code> + <code>summarise()</code> in R.</span>
+</dd>
+</dl>
+<p><strong>What we found:</strong> CKD at any time in <strong>28%</strong> of cases vs <strong>7%</strong> of controls (test run, October 2026, CDR v9; 5,000 cases and 5,000 controls).</p>
+</section>
+<section id="part-5" class="level2">
+<h2 class="anchored" data-anchor-id="part-5">Part 5. Time zero, event, censoring</h2>
+<p><em>0:40 · 15 minutes · ✋ Try It Out</em></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-5"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-5-1"><a href="#annotated-cell-5-1" aria-hidden="true" tabindex="-1"></a>cases <span class="ot">&lt;-</span> cohort_sample <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-5-2"><a href="#annotated-cell-5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(cohort <span class="sc">==</span> <span class="st">"case"</span>) <span class="sc">%&gt;%</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-5" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-5-3" class="code-annotation-target"><a href="#annotated-cell-5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(ckd_dates, <span class="at">by =</span> <span class="st">"person_id"</span>) <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-5-4"><a href="#annotated-cell-5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-5" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-5-5" class="code-annotation-target"><a href="#annotated-cell-5-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">end_of_records =</span> <span class="fu">pmin</span>(last_ehr_date, death_date, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="annotated-cell-5-6"><a href="#annotated-cell-5-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">timing =</span> <span class="fu">case_when</span>(</span>
+<span id="annotated-cell-5-7"><a href="#annotated-cell-5-7" aria-hidden="true" tabindex="-1"></a>      <span class="sc">!</span><span class="fu">is.na</span>(first_ckd_date) <span class="sc">&amp;</span> first_ckd_date <span class="sc">&lt;=</span> first_t2d_date <span class="sc">~</span> <span class="st">"CKD before or on diabetes date"</span>,</span>
+<span id="annotated-cell-5-8"><a href="#annotated-cell-5-8" aria-hidden="true" tabindex="-1"></a>      <span class="sc">!</span><span class="fu">is.na</span>(first_ckd_date)                                     <span class="sc">~</span> <span class="st">"CKD after diabetes"</span>,</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-5" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-5-9" class="code-annotation-target"><a href="#annotated-cell-5-9" aria-hidden="true" tabindex="-1"></a>      <span class="cn">TRUE</span>                                                       <span class="sc">~</span> <span class="st">"no CKD"</span>),</span>
+<span id="annotated-cell-5-10"><a href="#annotated-cell-5-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">followup_end   =</span> <span class="fu">if_else</span>(timing <span class="sc">==</span> <span class="st">"CKD after diabetes"</span>, first_ckd_date, end_of_records),</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-5" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-5-11" class="code-annotation-target"><a href="#annotated-cell-5-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">followup_years =</span> <span class="fu">as.numeric</span>(followup_end <span class="sc">-</span> first_t2d_date) <span class="sc">/</span> <span class="fl">365.25</span></span>
+<span id="annotated-cell-5-12"><a href="#annotated-cell-5-12" aria-hidden="true" tabindex="-1"></a>  )</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-5" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-5" data-code-lines="3" data-code-annotation="1">Add each case’s first CKD date (<code>NA</code> if they never had one).</span>
+</dd>
+<dt data-target-cell="annotated-cell-5" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-5" data-code-lines="5" data-code-annotation="2">The end of what we can see: the <strong>earlier</strong> of the last EHR visit and death. <code>na.rm = TRUE</code> ignores a missing death date.</span>
+</dd>
+<dt data-target-cell="annotated-cell-5" data-target-annotation="3">3</dt>
+<dd>
+<span data-code-cell="annotated-cell-5" data-code-lines="9" data-code-annotation="3">Sort each case into one of three groups. <code>case_when()</code> uses the first rule that matches.</span>
+</dd>
+<dt data-target-cell="annotated-cell-5" data-target-annotation="4">4</dt>
+<dd>
+<span data-code-cell="annotated-cell-5" data-code-lines="11" data-code-annotation="4">Follow-up in years, from the first diabetes date to CKD (events) or the end of records (censored).</span>
+</dd>
+</dl>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
 <span class="screen-reader-only">Tip</span>✋ Try It Out · 5 minutes · Part 5, “Your turn”
@@ -902,84 +1014,26 @@ CKD ──X  diabetes                excluded: CKD came first</code></pre>
 </div>
 <div class="callout-body-container callout-body">
 <p>How many cases had CKD and diabetes recorded <strong>on the same day</strong>?</p>
-<p><strong>✅ Check:</strong> a large share of the “before or on” group. Many records simply <strong>start</strong> with both diagnoses already present.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>A large share of the “before or on” group. Many records simply <strong>start</strong> with both diagnoses already present.</p>
 </div>
 </div>
-</section>
-<section id="code-walk-through" class="level2">
-<h2 class="anchored" data-anchor-id="code-walk-through">Code walk-through</h2>
-<section id="first-ckd-dates" class="level3">
-<h3 class="anchored" data-anchor-id="first-ckd-dates">First CKD dates</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-2"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-2-1"><a href="#annotated-cell-2-1" aria-hidden="true" tabindex="-1"></a>ckd_sql <span class="ot">&lt;-</span> <span class="fu">str_glue</span>(<span class="st">"</span></span>
-<span id="annotated-cell-2-2"><a href="#annotated-cell-2-2" aria-hidden="true" tabindex="-1"></a><span class="st">SELECT co.person_id,</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-2-3" class="code-annotation-target"><a href="#annotated-cell-2-3" aria-hidden="true" tabindex="-1"></a><span class="st">       MIN(co.condition_start_date)            AS first_ckd_date,</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-2-4" class="code-annotation-target"><a href="#annotated-cell-2-4" aria-hidden="true" tabindex="-1"></a><span class="st">       COUNT(DISTINCT co.condition_start_date) AS ckd_code_days</span></span>
-<span id="annotated-cell-2-5"><a href="#annotated-cell-2-5" aria-hidden="true" tabindex="-1"></a><span class="st">FROM `{CURRENT_DATASET}.condition_occurrence` AS co</span></span>
-<span id="annotated-cell-2-6"><a href="#annotated-cell-2-6" aria-hidden="true" tabindex="-1"></a><span class="st">JOIN `{CURRENT_DATASET}.concept_ancestor` AS ca</span></span>
-<span id="annotated-cell-2-7"><a href="#annotated-cell-2-7" aria-hidden="true" tabindex="-1"></a><span class="st">  ON co.condition_concept_id = ca.descendant_concept_id</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-2-8" class="code-annotation-target"><a href="#annotated-cell-2-8" aria-hidden="true" tabindex="-1"></a><span class="st">WHERE ca.ancestor_concept_id = {CKD_CONCEPT}</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-2-9" class="code-annotation-target"><a href="#annotated-cell-2-9" aria-hidden="true" tabindex="-1"></a><span class="st">  AND co.person_id IN ({ids_sql})</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="5" onclick="event.preventDefault();">5</a><span id="annotated-cell-2-10" class="code-annotation-target"><a href="#annotated-cell-2-10" aria-hidden="true" tabindex="-1"></a><span class="st">GROUP BY co.person_id</span></span>
-<span id="annotated-cell-2-11"><a href="#annotated-cell-2-11" aria-hidden="true" tabindex="-1"></a><span class="st">"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<dl class="code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-2" data-target-annotation="1">1</dt>
-<dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="3" data-code-annotation="1">Each person’s <strong>earliest</strong> CKD diagnosis.</span>
-</dd>
-<dt data-target-cell="annotated-cell-2" data-target-annotation="2">2</dt>
-<dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="4" data-code-annotation="2">How many <strong>different days</strong> had a CKD code (useful for a stricter definition).</span>
-</dd>
-<dt data-target-cell="annotated-cell-2" data-target-annotation="3">3</dt>
-<dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="8" data-code-annotation="3">CKD (concept 46271022) <strong>and everything under it</strong>: stages, CKD due to diabetes, and so on.</span>
-</dd>
-<dt data-target-cell="annotated-cell-2" data-target-annotation="4">4</dt>
-<dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="9" data-code-annotation="4">Only our 10,000 people.</span>
-</dd>
-<dt data-target-cell="annotated-cell-2" data-target-annotation="5">5</dt>
-<dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="10" data-code-annotation="5">One row per person, like <code>group_by()</code> + <code>summarise()</code> in R.</span>
-</dd>
-</dl>
-</section>
-<section id="time-zero-event-censoring" class="level3">
-<h3 class="anchored" data-anchor-id="time-zero-event-censoring">Time zero, event, censoring</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-3"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-3-1"><a href="#annotated-cell-3-1" aria-hidden="true" tabindex="-1"></a>cases <span class="ot">&lt;-</span> cohort_sample <span class="sc">%&gt;%</span></span>
-<span id="annotated-cell-3-2"><a href="#annotated-cell-3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(cohort <span class="sc">==</span> <span class="st">"case"</span>) <span class="sc">%&gt;%</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-3-3" class="code-annotation-target"><a href="#annotated-cell-3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(ckd_dates, <span class="at">by =</span> <span class="st">"person_id"</span>) <span class="sc">%&gt;%</span></span>
-<span id="annotated-cell-3-4"><a href="#annotated-cell-3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-3-5" class="code-annotation-target"><a href="#annotated-cell-3-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">end_of_records =</span> <span class="fu">pmin</span>(last_ehr_date, death_date, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="annotated-cell-3-6"><a href="#annotated-cell-3-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">timing =</span> <span class="fu">case_when</span>(</span>
-<span id="annotated-cell-3-7"><a href="#annotated-cell-3-7" aria-hidden="true" tabindex="-1"></a>      <span class="sc">!</span><span class="fu">is.na</span>(first_ckd_date) <span class="sc">&amp;</span> first_ckd_date <span class="sc">&lt;=</span> first_t2d_date <span class="sc">~</span> <span class="st">"CKD before or on diabetes date"</span>,</span>
-<span id="annotated-cell-3-8"><a href="#annotated-cell-3-8" aria-hidden="true" tabindex="-1"></a>      <span class="sc">!</span><span class="fu">is.na</span>(first_ckd_date)                                     <span class="sc">~</span> <span class="st">"CKD after diabetes"</span>,</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-3-9" class="code-annotation-target"><a href="#annotated-cell-3-9" aria-hidden="true" tabindex="-1"></a>      <span class="cn">TRUE</span>                                                       <span class="sc">~</span> <span class="st">"no CKD"</span>),</span>
-<span id="annotated-cell-3-10"><a href="#annotated-cell-3-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">followup_end   =</span> <span class="fu">if_else</span>(timing <span class="sc">==</span> <span class="st">"CKD after diabetes"</span>, first_ckd_date, end_of_records),</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-3-11" class="code-annotation-target"><a href="#annotated-cell-3-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">followup_years =</span> <span class="fu">as.numeric</span>(followup_end <span class="sc">-</span> first_t2d_date) <span class="sc">/</span> <span class="fl">365.25</span></span>
-<span id="annotated-cell-3-12"><a href="#annotated-cell-3-12" aria-hidden="true" tabindex="-1"></a>  )</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<dl class="code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-3" data-target-annotation="1">1</dt>
-<dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="3" data-code-annotation="1">Add each case’s first CKD date (<code>NA</code> if they never had one).</span>
-</dd>
-<dt data-target-cell="annotated-cell-3" data-target-annotation="2">2</dt>
-<dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="5" data-code-annotation="2">The end of what we can see: the <strong>earlier</strong> of the last EHR visit and death. <code>na.rm = TRUE</code> ignores a missing death date.</span>
-</dd>
-<dt data-target-cell="annotated-cell-3" data-target-annotation="3">3</dt>
-<dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="9" data-code-annotation="3">Sort each case into one of three groups. <code>case_when()</code> uses the first rule that matches.</span>
-</dd>
-<dt data-target-cell="annotated-cell-3" data-target-annotation="4">4</dt>
-<dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="11" data-code-annotation="4">Follow-up in years, from the first diabetes date to CKD (events) or the end of records (censored).</span>
-</dd>
-</dl>
-</section>
-</section>
-<section id="what-we-found" class="level2">
-<h2 class="anchored" data-anchor-id="what-we-found">What we found</h2>
+</div>
+</div>
+</div>
+<section id="what-we-found" class="level3">
+<h3 class="anchored" data-anchor-id="what-we-found">What we found</h3>
 <p>Results from our test run in October 2026 (CDR v9), 5,000 cases and 5,000 controls.</p>
 <table class="caption-top table">
 <colgroup>
@@ -987,14 +1041,6 @@ CKD ──X  diabetes                excluded: CKD came first</code></pre>
 <col style="width: 50%">
 </colgroup>
 <tbody>
-<tr class="odd">
-<td>Concept 46271022</td>
-<td><em>Chronic kidney disease</em> (SNOMED, standard): confirmed before use</td>
-</tr>
-<tr class="even">
-<td>CKD at any time</td>
-<td><strong>28%</strong> of cases vs <strong>7%</strong> of controls</td>
-</tr>
 <tr class="odd">
 <td>Cases: CKD <strong>after</strong> diabetes (the events)</td>
 <td><strong>925</strong>, a median of <strong>4.4</strong> years after diagnosis</td>
@@ -1014,32 +1060,32 @@ CKD ──X  diabetes                excluded: CKD came first</code></pre>
 </tbody>
 </table>
 <p><strong>💬 Discuss:</strong> why might someone’s <strong>first</strong> diabetes date in the records be years after their real diagnosis? (Records often start when someone joins a health system. This is <strong>left truncation</strong>, and it makes time zero uncertain.)</p>
-</section>
-<section id="instructor-notes" class="level2">
-<h2 class="anchored" data-anchor-id="instructor-notes">Instructor notes</h2>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Instructor tip: timing and pitfalls
+<span class="screen-reader-only">Tip</span>Instructor tip
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
 <li>Draw the three timelines on the board before Part 5.</li>
-<li>Expect “why not use today’s date as the end?”: because we’d count years when the person may have been getting care elsewhere, unseen.</li>
 <li>The 452 “before or on” cases are a good discussion: are they data errors, or real? (Mostly real: both conditions were already present when the records began.)</li>
 </ul>
 </div>
 </div>
 </div>
 </section>
-<section id="key-takeaways" class="level2">
-<h2 class="anchored" data-anchor-id="key-takeaways">Key takeaways</h2>
+</section>
+<section id="after-class" class="level2">
+<h2 class="anchored" data-anchor-id="after-class">After class</h2>
+<p><strong>💬 Wrap-up:</strong> why does follow-up end at the <strong>last health record</strong>, and not today?</p>
+<section id="key-takeaways" class="level3">
+<h3 class="anchored" data-anchor-id="key-takeaways">Key takeaways</h3>
 <ul>
 <li>A survival analysis needs <strong>time zero</strong>, an <strong>event</strong>, and <strong>censoring</strong></li>
 <li>End follow-up at the <strong>last health record</strong> (or death)</li>
@@ -1048,11 +1094,12 @@ CKD ──X  diabetes                excluded: CKD came first</code></pre>
 <li>Late-starting records make time zero uncertain</li>
 </ul>
 </section>
-<section id="next" class="level2">
-<h2 class="anchored" data-anchor-id="next">Next</h2>
+<section id="next" class="level3">
+<h3 class="anchored" data-anchor-id="next">Next</h3>
 <p><strong><a href="../../../pages/courses/core/2-1-clean.html">2.1 Clean</a></strong>: tidy the survey answers and measurements from 1.1.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

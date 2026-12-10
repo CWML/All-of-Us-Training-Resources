@@ -3226,7 +3226,7 @@
     "href": "pages/courses/core/1-2-survival-data.html",
     "title": "1.2 Data for the Survival Analysis",
     "section": "",
-    "text": "Core series, class 2 of 9 · R + SQL · 60 minutes\nOpen the notebook on GitHub Core series overview",
+    "text": "Core series, class 2 of 9 · R + SQL · 60 minutes\nOpen the notebook on GitHub Core series overview\nIn 3.4 we’ll ask: after a type 2 diabetes diagnosis, how long until people develop chronic kidney disease (CKD)? A “how long until” question needs more than who has the disease: it needs dates, and a careful idea of how long we could see each person in their health records. This class gathers those dates.",
     "crumbs": [
       "Core",
       "1.2 Data for the Survival Analysis"
@@ -3413,7 +3413,7 @@
     "href": "pages/courses/core/2-2-reshape.html#part-6",
     "title": "2.2 Reshape",
     "section": "Part 6. Wide to long, for a plot",
-    "text": "Part 6. Wide to long, for a plot\n0:55 · 10 minutes · run the cells\nggplot2 likes long data: to draw one histogram per measure, it needs the values in one column and the measure name in another. pivot_longer() turns the wide table back.\n\n\n\n\n\n\nNoteNo screenshots to share\n\n\n\nThe histograms in Part 6 count people, and their tails can include counts of 1 to 20. Keep them in the notebook.",
+    "text": "Part 6. Wide to long, for a plot\n0:55 · 10 minutes · run the cells\nggplot2 likes long data: to draw one histogram per measure, it needs the values in one column and the measure name in another. pivot_longer() turns the wide table back.\nplot_data &lt;- measurements_wide %&gt;%\n1  pivot_longer(cols = c(BMI, SBP, HbA1c, LDL), names_to = \"measure\",\n2               values_to = \"value\", values_drop_na = TRUE) %&gt;%\n3  left_join(cohort_clean %&gt;% select(person_id, t2d), by = \"person_id\")\n\n1\n\nThe four measure columns become rows; their names go into a new measure column.\n\n2\n\nTheir values go into one value column; people without a measure are dropped.\n\n3\n\nAdd each person’s group (case or control) for the plot; joins are the topic of 2.3.\n\n\n\n\n\n\n\n\nNoteNo screenshots to share\n\n\n\nThe histograms in Part 6 count people, and their tails can include counts of 1 to 20. Keep them in the notebook.",
     "crumbs": [
       "Core",
       "2.2 Reshape"
@@ -3424,7 +3424,7 @@
     "href": "pages/courses/core/2-2-reshape.html#after-class",
     "title": "2.2 Reshape",
     "section": "After class",
-    "text": "After class\n\nKey takeaways\n\nLong for storing, summarising, and plotting; wide for tables and models\nChoosing one value per person is a research decision: say which and why\nAfter pivot_wider(), check one row per person\n\n\n\nNext\n2.3 Join and bind: combine everything into one analysis table.",
+    "text": "After class\n💬 Wrap-up: for a study of diabetes risk, which value would you keep for each person: the latest, or the closest before diagnosis? Why?\n\nKey takeaways\n\nLong for storing, summarising, and plotting; wide for tables and models\nChoosing one value per person is a research decision: say which and why\nAfter pivot_wider(), check one row per person\n\n\n\nNext\n2.3 Join and bind: combine everything into one analysis table.",
     "crumbs": [
       "Core",
       "2.2 Reshape"
@@ -6029,6 +6029,83 @@
     "crumbs": [
       "Your Workspace",
       "Workflows"
+    ]
+  },
+  {
+    "objectID": "pages/courses/core/1-2-survival-data.html#before-you-start",
+    "href": "pages/courses/core/1-2-survival-data.html#before-you-start",
+    "title": "1.2 Data for the Survival Analysis",
+    "section": "Before you start",
+    "text": "Before you start\nFirst time? Get the course notebooks into your app first (about 5 minutes, once).\n\nStart your app and pull the newest notebooks, as in 1.1.\nOpen notebooks/core/1.2 survival_data.ipynb, with the R kernel.",
+    "crumbs": [
+      "Core",
+      "1.2 Data for the Survival Analysis"
+    ]
+  },
+  {
+    "objectID": "pages/courses/core/1-2-survival-data.html#part-1",
+    "href": "pages/courses/core/1-2-survival-data.html#part-1",
+    "title": "1.2 Data for the Survival Analysis",
+    "section": "Part 1. Key concepts",
+    "text": "Part 1. Key concepts\n0:00 · 20 minutes · listen, ask\n\n\n\n\n\n\n\n\nTerm\nMeans\nIn our study\n\n\n\n\nTime zero\nwhen each person’s clock starts\nthe first type 2 diabetes date\n\n\nEvent\nwhat we’re waiting for\nthe first CKD date, after time zero\n\n\nCensoring\nthe clock stops without the event\nthe earlier of the last EHR visit and death\n\n\nFollow-up\ntime zero to the event, or to censoring\nin years\n\n\n\ndiabetes      last EHR visit\n   │─────────────────│           censored: no CKD while we could see them\n   │──────────X                  event: CKD here\nCKD ──X  diabetes                excluded: CKD came first\nWhy the last EHR visit? A diagnosis can only appear while someone gets care at a site that shares data with All of Us. After their last visit, CKD elsewhere would be invisible. We don’t use All of Us’s observation_period table, because it also counts survey dates, which can stretch follow-up past the last health record.\n\n\n\n\n\n\nTipInstructor tip\n\n\n\n\n\nExpect “why not use today’s date as the end?”: because we’d count years when the person may have been getting care elsewhere, unseen.",
+    "crumbs": [
+      "Core",
+      "1.2 Data for the Survival Analysis"
+    ]
+  },
+  {
+    "objectID": "pages/courses/core/1-2-survival-data.html#part-2",
+    "href": "pages/courses/core/1-2-survival-data.html#part-2",
+    "title": "1.2 Data for the Survival Analysis",
+    "section": "Part 2. Setup",
+    "text": "Part 2. Setup\n0:20 · 5 minutes · run the cells\nLoad the settings, then the sample saved in 1.1.\nsource(\"../aou_setup.R\")\n\n1cohort_sample &lt;- load_data(\"cohort_sample.csv\", col_types = cols(person_id = \"c\")) %&gt;%\n2  mutate(across(c(first_t2d_date, death_date, first_ehr_date, last_ehr_date), as.Date))\ncohort_sample %&gt;% count(cohort)\n\n3ids_sql &lt;- str_c(cohort_sample$person_id, collapse = \", \")\n\n1\n\ncol_types = cols(person_id = \"c\") keeps the IDs as text.\n\n2\n\nMake sure the date columns are dates, even if a column is all empty.\n\n3\n\nThe IDs as one list, for the SQL in Part 4. Don’t print it: it contains IDs.\n\n\nWhat to look for: the number of cases and controls in your sample.",
+    "crumbs": [
+      "Core",
+      "1.2 Data for the Survival Analysis"
+    ]
+  },
+  {
+    "objectID": "pages/courses/core/1-2-survival-data.html#part-3",
+    "href": "pages/courses/core/1-2-survival-data.html#part-3",
+    "title": "1.2 Data for the Survival Analysis",
+    "section": "Part 3. Check the concept",
+    "text": "Part 3. Check the concept\n0:25 · 5 minutes · run the cells\nBefore using a concept ID, look it up: a typo in one digit gives a completely different disease, and the query would still run.\nCKD_CONCEPT &lt;- 46271022   # Chronic kidney disease\n\nrun_query(str_glue(\"\nSELECT concept_id, concept_name, vocabulary_id, standard_concept\nFROM `{CURRENT_DATASET}.concept`\nWHERE concept_id IN ({CKD_CONCEPT}, 201826)\n\"))\nWhat to look for: 46271022 should be Chronic kidney disease (SNOMED, standard S), and 201826 Type 2 diabetes mellitus. If the name isn’t what you expect, stop and check the ID at athena.ohdsi.org.\nWhat we found: concept 46271022 is Chronic kidney disease (SNOMED, standard): confirmed before use.",
+    "crumbs": [
+      "Core",
+      "1.2 Data for the Survival Analysis"
+    ]
+  },
+  {
+    "objectID": "pages/courses/core/1-2-survival-data.html#part-4",
+    "href": "pages/courses/core/1-2-survival-data.html#part-4",
+    "title": "1.2 Data for the Survival Analysis",
+    "section": "Part 4. First CKD dates",
+    "text": "Part 4. First CKD dates\n0:30 · 10 minutes · run the cells\nckd_sql &lt;- str_glue(\"\nSELECT co.person_id,\n1       MIN(co.condition_start_date)            AS first_ckd_date,\n2       COUNT(DISTINCT co.condition_start_date) AS ckd_code_days\nFROM `{CURRENT_DATASET}.condition_occurrence` AS co\nJOIN `{CURRENT_DATASET}.concept_ancestor` AS ca\n  ON co.condition_concept_id = ca.descendant_concept_id\n3WHERE ca.ancestor_concept_id = {CKD_CONCEPT}\n4  AND co.person_id IN ({ids_sql})\n5GROUP BY co.person_id\n\")\n\n1\n\nEach person’s earliest CKD diagnosis.\n\n2\n\nHow many different days had a CKD code (useful for a stricter definition).\n\n3\n\nCKD (concept 46271022) and everything under it: stages, CKD due to diabetes, and so on.\n\n4\n\nOnly our 10,000 people.\n\n5\n\nOne row per person, like group_by() + summarise() in R.\n\n\nWhat we found: CKD at any time in 28% of cases vs 7% of controls (test run, October 2026, CDR v9; 5,000 cases and 5,000 controls).",
+    "crumbs": [
+      "Core",
+      "1.2 Data for the Survival Analysis"
+    ]
+  },
+  {
+    "objectID": "pages/courses/core/1-2-survival-data.html#part-5",
+    "href": "pages/courses/core/1-2-survival-data.html#part-5",
+    "title": "1.2 Data for the Survival Analysis",
+    "section": "Part 5. Time zero, event, censoring",
+    "text": "Part 5. Time zero, event, censoring\n0:40 · 15 minutes · ✋ Try It Out\ncases &lt;- cohort_sample %&gt;%\n  filter(cohort == \"case\") %&gt;%\n1  left_join(ckd_dates, by = \"person_id\") %&gt;%\n  mutate(\n2    end_of_records = pmin(last_ehr_date, death_date, na.rm = TRUE),\n    timing = case_when(\n      !is.na(first_ckd_date) & first_ckd_date &lt;= first_t2d_date ~ \"CKD before or on diabetes date\",\n      !is.na(first_ckd_date)                                     ~ \"CKD after diabetes\",\n3      TRUE                                                       ~ \"no CKD\"),\n    followup_end   = if_else(timing == \"CKD after diabetes\", first_ckd_date, end_of_records),\n4    followup_years = as.numeric(followup_end - first_t2d_date) / 365.25\n  )\n\n1\n\nAdd each case’s first CKD date (NA if they never had one).\n\n2\n\nThe end of what we can see: the earlier of the last EHR visit and death. na.rm = TRUE ignores a missing death date.\n\n3\n\nSort each case into one of three groups. case_when() uses the first rule that matches.\n\n4\n\nFollow-up in years, from the first diabetes date to CKD (events) or the end of records (censored).\n\n\n\n\n\n\n\n\nTip✋ Try It Out · 5 minutes · Part 5, “Your turn”\n\n\n\nHow many cases had CKD and diabetes recorded on the same day?\n\n\n\n\n\n\nNoteCheck your answer\n\n\n\n\n\nA large share of the “before or on” group. Many records simply start with both diagnoses already present.\n\n\n\n\n\n\nWhat we found\nResults from our test run in October 2026 (CDR v9), 5,000 cases and 5,000 controls.\n\n\n\n\n\n\n\nCases: CKD after diabetes (the events)\n925, a median of 4.4 years after diagnosis\n\n\nCases: CKD before or on the diabetes date (can’t be used)\n452\n\n\nCases: no CKD (censored)\n3,623, followed for a median of 5.2 years\n\n\nFollowed for less than a year\nabout 1 in 6 to 1 in 5\n\n\n\n💬 Discuss: why might someone’s first diabetes date in the records be years after their real diagnosis? (Records often start when someone joins a health system. This is left truncation, and it makes time zero uncertain.)\n\n\n\n\n\n\nTipInstructor tip\n\n\n\n\n\n\nDraw the three timelines on the board before Part 5.\nThe 452 “before or on” cases are a good discussion: are they data errors, or real? (Mostly real: both conditions were already present when the records began.)",
+    "crumbs": [
+      "Core",
+      "1.2 Data for the Survival Analysis"
+    ]
+  },
+  {
+    "objectID": "pages/courses/core/1-2-survival-data.html#after-class",
+    "href": "pages/courses/core/1-2-survival-data.html#after-class",
+    "title": "1.2 Data for the Survival Analysis",
+    "section": "After class",
+    "text": "After class\n💬 Wrap-up: why does follow-up end at the last health record, and not today?\n\nKey takeaways\n\nA survival analysis needs time zero, an event, and censoring\nEnd follow-up at the last health record (or death)\nCheck every concept ID by name before using it\nEvents before time zero can’t be used\nLate-starting records make time zero uncertain\n\n\n\nNext\n2.1 Clean: tidy the survey answers and measurements from 1.1.",
+    "crumbs": [
+      "Core",
+      "1.2 Data for the Survival Analysis"
     ]
   }
 ]

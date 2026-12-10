@@ -162,6 +162,16 @@ The Try It Out error (list-columns) is one of the most common R questions online
 
 ggplot2 likes **long** data: to draw one histogram per measure, it needs the values in **one** column and the measure name in another. `pivot_longer()` turns the wide table back.
 
+```r
+plot_data <- measurements_wide %>%
+  pivot_longer(cols = c(BMI, SBP, HbA1c, LDL), names_to = "measure",       # <1>
+               values_to = "value", values_drop_na = TRUE) %>%            # <2>
+  left_join(cohort_clean %>% select(person_id, t2d), by = "person_id")     # <3>
+```
+1. The four measure columns become rows; their names go into a new `measure` column.
+2. Their values go into one `value` column; people without a measure are dropped.
+3. Add each person's group (case or control) for the plot; joins are the topic of 2.3.
+
 ::: {.callout-note}
 ## No screenshots to share
 
@@ -169,6 +179,8 @@ The histograms in Part 6 count **people**, and their tails can include counts of
 :::
 
 ## After class {#after-class}
+
+**💬 Wrap-up:** for a study of diabetes **risk**, which value would you keep for each person: the latest, or the closest before diagnosis? Why?
 
 ### Key takeaways
 
