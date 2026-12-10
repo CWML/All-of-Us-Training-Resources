@@ -1,4 +1,7 @@
-"""Convert sections of the reveal.js deck into Quarto website pages.
+"""RETIRED (December 2026): the website pages are now edited by hand. Don't run this:
+it would overwrite them. Kept for reference only.
+
+Convert sections of the reveal.js deck into Quarto website pages.
 
 Usage: python3 -I deck2site.py <deck.qmd> <site-root>
 Pages Billing and Apps are maintained by hand and not generated here.
