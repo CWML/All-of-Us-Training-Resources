@@ -88,6 +88,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/bootstrap/bootstrap-e5e84f5a70260acdabf710505354887c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../../site_libs/bootstrap/bootstrap-dark-778a9b0a3b80434844dba39ea3c8527e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../site_libs/bootstrap/bootstrap-e5e84f5a70260acdabf710505354887c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -722,7 +725,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#step-2-copy-the-notebooks-one-time-only" id="toc-step-2-copy-the-notebooks-one-time-only" class="nav-link" data-scroll-target="#step-2-copy-the-notebooks-one-time-only">Step 2: Copy the notebooks (one time only)</a></li>
   <li><a href="#step-3-check-it-worked" id="toc-step-3-check-it-worked" class="nav-link" data-scroll-target="#step-3-check-it-worked">Step 3: Check it worked</a></li>
   <li><a href="#step-4-run-0.0-setup-one-time-only" id="toc-step-4-run-0.0-setup-one-time-only" class="nav-link" data-scroll-target="#step-4-run-0.0-setup-one-time-only">Step 4: Run 0.0 setup (one time only)</a></li>
-  <li><a href="#before-each-class-get-the-newest-version" id="toc-before-each-class-get-the-newest-version" class="nav-link" data-scroll-target="#before-each-class-get-the-newest-version">Before each class: get the newest version</a></li>
+  <li><a href="#before-each-class" id="toc-before-each-class" class="nav-link" data-scroll-target="#before-each-class">Before each class: get the newest version</a></li>
+  <li><a href="#open-a-class-notebook" id="toc-open-a-class-notebook" class="nav-link" data-scroll-target="#open-a-class-notebook">Open a class notebook</a></li>
   <li><a href="#if-something-goes-wrong" id="toc-if-something-goes-wrong" class="nav-link" data-scroll-target="#if-something-goes-wrong">If something goes wrong</a></li>
   <li><a href="#without-the-terminal" id="toc-without-the-terminal" class="nav-link" data-scroll-target="#without-the-terminal">Without the terminal</a></li>
   <li><a href="#next" id="toc-next" class="nav-link" data-scroll-target="#next">Next</a></li>
@@ -839,8 +843,8 @@ Resolving deltas: 100% ...</code></pre>
 <h2 class="anchored" data-anchor-id="step-4-run-0.0-setup-one-time-only">Step 4: Run 0.0 setup (one time only)</h2>
 <p>Open <strong><code>notebooks/0.0 setup.ipynb</code></strong> and follow it. It connects the notebooks to <strong>your</strong> bucket, and saves the bucket’s name in a file of your own (<code>my_settings.R</code>), which updates never overwrite.</p>
 </section>
-<section id="before-each-class-get-the-newest-version" class="level2">
-<h2 class="anchored" data-anchor-id="before-each-class-get-the-newest-version">Before each class: get the newest version</h2>
+<section id="before-each-class" class="level2">
+<h2 class="anchored" data-anchor-id="before-each-class">Before each class: get the newest version</h2>
 <p>We improve the notebooks between classes. Before each class, run these in a terminal:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/repos/All-of-Us-Training-Resources</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout <span class="at">--</span> notebooks/</span>
@@ -883,6 +887,33 @@ Resolving deltas: 100% ...</code></pre>
 </div>
 <div class="callout-body-container callout-body">
 <p><code>git checkout -- notebooks/</code> throws away edits you made to the course notebooks. To keep a notebook you’ve changed, first save a copy under a <strong>new name in the same folder</strong> (in Jupyter: <strong>File → Save Notebook As…</strong>), like <code>1.1 build_cohorts - my copy.ipynb</code>. Updates never touch files with new names, and keeping it in the same folder means it still finds <code>aou_setup.R</code>.</p>
+</div>
+</div>
+</section>
+<section id="open-a-class-notebook" class="level2">
+<h2 class="anchored" data-anchor-id="open-a-class-notebook">Open a class notebook</h2>
+<p>Each class page says which notebook to open, and which <strong>kernel</strong> (R or Python). Here is what each step looks like.</p>
+<p><strong>1. The Apps tab:</strong> your app is <em>Running</em>. Click the icon next to its name to open JupyterLab. The row also shows the app’s cost while running.</p>
+<div class="annotated">
+<p><a href="images/wb-apps-open.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="images/wb-apps-open.png" class="img-fluid" alt="Workspace Apps tab listing one running AoU Jupyter app, with its open-in-new-tab icon outlined next to the app name. The row also shows the Stop button and the current cost, 0.27 dollars per hour."></a></p>
+<div class="red-box" style="left: 28.6%; top: 21.5%; width: 3.4%; height: 6.5%;">
+
+</div>
+</div>
+<p><strong>2. Open a terminal:</strong> <strong>File → New → Terminal</strong>, or the <strong>Terminal</strong> tile on the Launcher (the page JupyterLab opens with).</p>
+<div class="annotated">
+<p><a href="images/wb-new-terminal.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="images/wb-new-terminal.png" class="img-fluid" alt="JupyterLab Launcher with tiles for Notebook, Console, and Other. The Terminal tile, in the Other row, is outlined."></a></p>
+<div class="red-box" style="left: 29.4%; top: 55.8%; width: 7.4%; height: 12.2%;">
+
+</div>
+</div>
+<p><strong>3. Find the notebook</strong> in the file browser on the left: <code>repos</code> → <code>All-of-Us-Training-Resources</code> → <code>notebooks</code> → the series folder (<code>core</code>, <code>omics</code>, …).</p>
+<p><a href="images/wb-file-browser.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="images/wb-file-browser.png" class="img-fluid" alt="JupyterLab file browser opened to notebooks/omics, listing the seven omics notebooks from 4.1 dna_intro to 4.7 rnaseq_proteomics, and a README."></a></p>
+<p><strong>4. Wrong kernel?</strong> The kernel’s name is at the top right of the notebook. If it isn’t the one you need, use <strong>Kernel → Change Kernel…</strong>.</p>
+<div class="annotated">
+<p><a href="images/wb-kernel.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="images/wb-kernel.png" class="img-fluid" alt="JupyterLab Kernel menu open over a notebook, listing Interrupt, Restart, and Shut Down options. The last item, Change Kernel, is outlined."></a></p>
+<div class="red-box" style="left: 18.9%; top: 78.0%; width: 11.6%; height: 9.0%;">
+
 </div>
 </div>
 </section>
@@ -1393,6 +1424,38 @@ Resolving deltas: 100% ...</code></pre>
 </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 
