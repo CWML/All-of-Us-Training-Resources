@@ -12,7 +12,19 @@ This class shows a workflow that gets the benefits without the risk: **the AI wo
 
 **Hands-on:** five exercises and copy-ready prompts are on [Coding with AI: Exercises and Prompt Cards](ai-coding-exercises.qmd).
 
-## Before class
+| Time | Part | You do |
+|---|---|---|
+| 0:00 | [**1. The one rule**, and the AI tools inside the Workbench](#part-1) | listen, ask |
+| 0:10 | [**2. The workflow** and the project setup (checked before class)](#part-2) | fix any setup problems |
+| 0:20 | [**3. Exercise 1**: Safe to share?](#part-3) | ✋ 5 min |
+| 0:25 | [**4. The worked example**: the AI's first answer has a bug, and the test finds it](#part-4) | watch |
+| 0:35 | [**5. Exercise 2**: Explain this code](#part-5) | ✋ 5 min |
+| 0:40 | [**5. Exercise 3**: Fix this error](#part-5) | ✋ 10 min |
+| 0:50 | [**6. Check everything the AI writes**, then **Exercise 4**: Spot the mistakes](#part-6) | ✋ 10 min |
+| 1:00 | [**7. Exercise 5**: The full round trip](#part-7) | ✋ 25 min |
+| 1:25 | [**Wrap-up**: using AI responsibly](#after-class) | discuss |
+
+## Before you start {#before-class}
 
 The setup takes about **30 to 45 minutes**, mostly installing. Do it **before** class, so class time goes on the exercises. Each item has a quick way to check it worked.
 
@@ -31,21 +43,9 @@ The setup takes about **30 to 45 minutes**, mostly installing. Do it **before** 
 
 **No Claude subscription?** Every exercise works with a chat tool such as Clarity: you paste the code in, and copy the answer out.
 
-## Class plan
+## Part 1. The one rule: the AI sees code, never data {#part-1}
 
-| Time | Part | You do |
-|---|---|---|
-| 0:00 | **The one rule**, and the AI tools inside the Workbench | listen, ask |
-| 0:10 | **The workflow** and the project setup (checked before class) | fix any setup problems |
-| 0:20 | [**Exercise 1**: Safe to share?](ai-coding-exercises.qmd#exercise-1-safe-to-share) | ✋ 5 min |
-| 0:25 | **The worked example**: the AI's first answer has a bug, and the test finds it | watch |
-| 0:35 | [**Exercise 2**: Explain this code](ai-coding-exercises.qmd#exercise-2-explain-this-code) | ✋ 5 min |
-| 0:40 | [**Exercise 3**: Fix this error](ai-coding-exercises.qmd#exercise-3-fix-this-error) | ✋ 10 min |
-| 0:50 | **Check everything the AI writes**, then [**Exercise 4**: Spot the mistakes](ai-coding-exercises.qmd#exercise-4-spot-the-mistakes) | ✋ 10 min |
-| 1:00 | [**Exercise 5**: The full round trip](ai-coding-exercises.qmd#exercise-5-the-full-round-trip) | ✋ 25 min |
-| 1:25 | **Wrap-up**: using AI responsibly | discuss |
-
-## The one rule: the AI sees code, never data
+*0:00 · 10 minutes · listen, ask*
 
 *All of Us* allows AI tools, as long as you follow its policies. Its User Support Hub FAQ is clear about where they can run:
 
@@ -77,7 +77,11 @@ Since April 2026, Workbench apps come with **Claude Code** and **Gemini CLI** pr
 
 👉 **Don't use them in a workspace with *All of Us* data.** They're fine in a separate practice workspace with only synthetic data (see [Practice with synthetic data](extras.qmd#try-it-practice-with-synthetic-data), on the Practice and tips page).
 
-## The workflow: your computer ⇄ GitHub ⇄ the Workbench
+## Part 2. The workflow and the project setup {#part-2}
+
+*0:10 · 10 minutes · fix any setup problems*
+
+### The workflow: your computer ⇄ GitHub ⇄ the Workbench
 
 ```
  YOUR COMPUTER                      GITHUB                     WORKBENCH APP
@@ -97,11 +101,11 @@ Why GitHub, and not copy and paste?
 - **No files to move by hand**: `git pull` in the Workbench brings in the new code in seconds.
 - Colleagues and students get the same code the same way.
 
-## Set up your project: folders, `.gitignore`, and a reference folder
+### Set up your project: folders, `.gitignore`, and a reference folder
 
 An AI assistant works much better on a **tidy, predictable** project: it finds the right file, follows your conventions, and guesses less. A clear structure also makes it obvious what belongs in Git and what never does.
 
-### A folder structure
+#### A folder structure
 
 ```
 my-aou-project/
@@ -120,7 +124,7 @@ my-aou-project/
 
 This is the same layout as this course's repository: settings and helpers in one setup file, notebooks by topic, shared SQL in its own folder. Its files are working examples to copy: [`.gitignore`](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/.gitignore), [`AGENTS.md`](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/AGENTS.md), and [`reference/README.md`](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/reference/README.md).
 
-### The `.gitignore`: your first safety net
+#### The `.gitignore`: your first safety net
 
 A `.gitignore` lists what Git must **never** add. Create it **before** your first commit, so nothing slips in on day one:
 
@@ -158,7 +162,7 @@ Three things worth knowing:
 - **Anchor folder names with `/`** (`/Notes/`, not `Notes/`). Without it, the rule matches a folder with that name **anywhere**. On a Mac, where names ignore upper and lower case, `Notes/` also matched a `notes/` folder deep inside this course's slide files.
 - **A `.gitignore` doesn't remove files Git already tracks.** If a file was committed before the rule existed, remove it from Git (keeping it on disk) with `git rm --cached <file>`, and commit. If it contained data, see [If something slips through](github-guide.qmd#if-something-slips-through).
 
-### A reference folder: public context for the AI
+#### A reference folder: public context for the AI
 
 The AI's most common mistakes in *All of Us* code are **made-up names**: a concept ID from memory, a column that doesn't exist, the wrong table. The fix is to give it the **real documentation**. Keep public documents in `reference/` on your computer, and tell the AI (in `AGENTS.md`) to check them:
 
@@ -186,7 +190,7 @@ Instead:
 2. **Otherwise, use the GitHub route:** in the Workbench, copy the notebook into your repo folder, **clear its outputs there**, then commit and push it. The pre-commit check confirms no outputs leave the Workbench, and the notebook reaches your computer with `git pull`, like your own code.
 :::
 
-## One-time setup
+### One-time setup
 
 **In the Workbench** (once per app), follow the [GitHub Guide](github-guide.qmd), Steps 1 and 2: connect the app to GitHub, then clone your repo.
 
@@ -239,79 +243,27 @@ This repo holds code for the All of Us Researcher Workbench 2.0 (Verily).
 
 **Setting up your computer?** Two tested setups, step by step, are on their own page: [AI coding setups on your computer](ai-setups.qmd).
 
-## The round trip, step by step
+## Part 3. Exercise 1: Safe to share? {#part-3}
 
-### 1. On your computer: ask, review, test
+*0:20 · 5 minutes · ✋ Try It Out*
 
-```sh
-cd REPO
-git pull                          # start from the newest code
-git checkout -b fix-smoking-code  # a branch for this change
-```
+:::: {.callout-tip icon=false}
+## ✋ Try It Out 1 · 5 minutes · Safe to share?
 
-- Ask the AI for the change. Give it the **code** and the **goal**: *"In 5.2, add alcohol frequency to the model, coded as in Part 5. Explain each step."*
-- **Read every change** it makes: `git diff` shows them line by line. Don't accept code you don't understand: ask the AI to explain it.
-- **Test on made-up data.** Ask the AI for a small fake data frame with the same columns, and run the code on it. This catches most bugs before you spend any Workbench time (see the [worked example](#a-worked-example) below).
+Sort ten items into "may paste" and "never paste". The exercise is on its own page: [**Exercise 1: Safe to share?**](ai-coding-exercises.qmd#exercise-1-safe-to-share).
 
-::: {.callout-warning}
-## Before every commit: restart, run, clear, save
+::: {.callout-note collapse="true"}
+## Check your answer
 
-Wherever you ran the notebook (on your computer or in the Workbench):
-
-1. **Kernel → Restart Kernel and Run All Cells.** Does it run from top to bottom, with nothing left over from earlier runs? If not, fix it first: a notebook that only works in the order you happened to run it isn't reproducible.
-2. **Kernel → Restart Kernel and Clear Outputs of All Cells**, or from the terminal: `jupyter nbconvert --clear-output --inplace notebooks/*.ipynb`
-3. **Save** the notebook (**File → Save**, or Ctrl/Cmd+S). Clearing doesn't change the **file** until you save.
-4. **Commit.** The pre-commit check confirms no outputs slipped through.
-
-In the Workbench, step 1 runs queries again and costs money: skip it for slow or costly notebooks, and run them in full only when needed.
+See [Exercise 1](ai-coding-exercises.qmd#exercise-1-safe-to-share) on the exercises page.
 :::
+::::
 
-```sh
-jupyter nbconvert --clear-output --inplace notebooks/*.ipynb   # clear outputs (if not done in the menu)
-git add notebooks
-git commit -m "5.2: add alcohol frequency to the model"         # the pre-commit check runs here
-git push -u origin fix-smoking-code
-```
+## Part 4. The worked example {#part-4}
 
-### 2. In the Workbench: pull, run, read
+*0:25 · 10 minutes · watch*
 
-In your app's terminal:
-
-```sh
-cd ~/REPO
-git fetch
-git checkout fix-smoking-code     # your bucket name is in my_settings.R, which Git ignores
-git pull
-```
-
-Open the notebook and run it. **The results stay here.** Read them in the Workbench. New to this? The GitHub Guide walks through it slowly, with real output: [Try someone else's branch in the Workbench](test-a-branch.qmd#try-someone-elses-branch-in-the-workbench-step-by-step).
-
-### 3. If something fails: bring back only what's safe
-
-- **An error message:** read it first. If it quotes a value, an ID, a date, or a row, remove those before pasting it to the AI.
-- **A wrong-looking result:** describe it in words, or share an allowed summary: *"the model returns NA for every coefficient"*, *"the odds ratio is 0.26, I expected above 1"*. Never paste the output table.
-- Back on your computer, fix, commit, push, and pull again in the Workbench.
-
-### 4. When it works: merge
-
-Open a **pull request** on GitHub. Read the **Files changed** tab one last time, wait for the green ✓ from the safety check, and merge. Everyone (including your other apps) gets it with `git pull`.
-
-Near the bottom of the pull request's **Conversation** tab, GitHub shows the checks. The safety check runs twice (once for the push, once for the pull request): **wait until every check is green** before you click **Merge pull request**. A red ✗ means it found outputs, data files, or a credential: click **Details** to see which file.
-
-::: {.annotated}
-![](images/github-pr-checks.png){fig-alt="The checks box on a GitHub pull request. It says Some checks haven't completed yet: 1 in progress, 1 successful. The in-progress check, Check for outputs and data / check (pull_request), has a yellow circle; the successful one, Check for outputs and data / check (push), has a green tick. Below: No conflicts with base branch, and the Merge pull request button. The checks are outlined."}
-
-::: {.red-box style="left: 2.5%; top: 27%; width: 95%; height: 34%;"}
-:::
-:::
-
-### Editing in the Workbench too?
-
-You can also edit notebooks in the Workbench. Before pushing from there: **clear outputs** (`jupyter nbconvert --clear-output --inplace …`), commit, and push. Then `git pull` on your computer before asking the AI for more changes, so it works on the newest version.
-
-⚠️ Two people (or you and an AI, in two places) editing the **same notebook** at once leads to merge conflicts that are hard to fix in notebooks. Pull before you start, and push when you stop.
-
-## A worked example
+[]{#a-worked-example}
 
 The full round trip, for a small task. **The prompt** (on your computer, with the instructions file in place):
 
@@ -384,7 +336,50 @@ count_by_group(survey_basics, "smoking_status")                                 
 2. The **real** data, read from your bucket: it never leaves the Workbench.
 3. Run it, and read the result **in the Workbench**. If you want to share it, it's an aggregate table that passes the small-count rule, but remember that sharing results publicly needs the **reporting form**.
 
-## Check everything the AI writes
+## Part 5. Exercises 2 and 3 {#part-5}
+
+*0:35 · 15 minutes · ✋ Try It Out*
+
+### Writing prompts for *All of Us* code
+
+Ready-to-copy prompts, each with what to check in the answer, are on the [prompt cards](ai-coding-exercises.qmd#prompt-cards).
+
+| Do | Example |
+|---|---|
+| Give the setting | *"BigQuery Standard SQL, OMOP CDM, All of Us CDR v9"* (or put it in the instructions file) |
+| Ask for explanations | *"Explain each line, as for someone new to R."* |
+| Ask for tests | *"Make a fake data frame with these columns to test it."* |
+| Ask about cost | *"Which columns does this query read? Can it read less?"* |
+| Ask for checks | *"Add a check that the number of rows doesn't change after the join."* |
+| Ask it to say when unsure | *"If you're not sure of a concept ID or column name, say so."* |
+
+:::: {.callout-tip icon=false}
+## ✋ Try It Out 2 · 5 minutes · Explain this code
+
+An AI explains the cohort query's first step; you check it against the comments. The exercise is on its own page: [**Exercise 2: Explain this code**](ai-coding-exercises.qmd#exercise-2-explain-this-code).
+
+::: {.callout-note collapse="true"}
+## Check your answer
+
+See [Exercise 2](ai-coding-exercises.qmd#exercise-2-explain-this-code) on the exercises page.
+:::
+::::
+
+:::: {.callout-tip icon=false}
+## ✋ Try It Out 3 · 10 minutes · Fix this error
+
+A real join error from the course, on made-up data. The exercise is on its own page: [**Exercise 3: Fix this error**](ai-coding-exercises.qmd#exercise-3-fix-this-error).
+
+::: {.callout-note collapse="true"}
+## Check your answer
+
+See [Exercise 3](ai-coding-exercises.qmd#exercise-3-fix-this-error) on the exercises page.
+:::
+::::
+
+## Part 6. Check everything the AI writes {#part-6}
+
+*0:50 · 10 minutes · ✋ Try It Out*
 
 AI assistants are fluent and confident, and sometimes **wrong**. While building this course, an AI made each of these mistakes; each was caught by a check, not by trusting the answer:
 
@@ -398,20 +393,111 @@ AI assistants are fluent and confident, and sometimes **wrong**. While building 
 
 The pattern: **the AI suggests, the data decides.** Use the checks from the course: print what IDs mean, count before and after every recode, check the number of rows after every join (**2.3**), price queries before running them (**6.1**), and compare results with what's known.
 
-## Writing prompts for *All of Us* code
+:::: {.callout-tip icon=false}
+## ✋ Try It Out 4 · 10 minutes · Spot the mistakes
 
-Ready-to-copy prompts, each with what to check in the answer, are on the [prompt cards](ai-coding-exercises.qmd#prompt-cards).
+An AI's answer that looks right and breaks at least seven rules. The exercise is on its own page: [**Exercise 4: Spot the mistakes**](ai-coding-exercises.qmd#exercise-4-spot-the-mistakes).
 
-| Do | Example |
-|---|---|
-| Give the setting | *"BigQuery Standard SQL, OMOP CDM, All of Us CDR v9"* (or put it in the instructions file) |
-| Ask for explanations | *"Explain each line, as for someone new to R."* |
-| Ask for tests | *"Make a fake data frame with these columns to test it."* |
-| Ask about cost | *"Which columns does this query read? Can it read less?"* |
-| Ask for checks | *"Add a check that the number of rows doesn't change after the join."* |
-| Ask it to say when unsure | *"If you're not sure of a concept ID or column name, say so."* |
+::: {.callout-note collapse="true"}
+## Check your answer
 
-## Use AI responsibly
+See [Exercise 4](ai-coding-exercises.qmd#exercise-4-spot-the-mistakes) on the exercises page.
+:::
+::::
+
+## Part 7. Exercise 5: the full round trip {#part-7}
+
+*1:00 · 25 minutes · ✋ Try It Out*
+
+### The round trip, step by step
+
+#### 1. On your computer: ask, review, test
+
+```sh
+cd REPO
+git pull                          # start from the newest code
+git checkout -b fix-smoking-code  # a branch for this change
+```
+
+- Ask the AI for the change. Give it the **code** and the **goal**: *"In 5.2, add alcohol frequency to the model, coded as in Part 5. Explain each step."*
+- **Read every change** it makes: `git diff` shows them line by line. Don't accept code you don't understand: ask the AI to explain it.
+- **Test on made-up data.** Ask the AI for a small fake data frame with the same columns, and run the code on it. This catches most bugs before you spend any Workbench time (see the [worked example](#a-worked-example) below).
+
+::: {.callout-warning}
+## Before every commit: restart, run, clear, save
+
+Wherever you ran the notebook (on your computer or in the Workbench):
+
+1. **Kernel → Restart Kernel and Run All Cells.** Does it run from top to bottom, with nothing left over from earlier runs? If not, fix it first: a notebook that only works in the order you happened to run it isn't reproducible.
+2. **Kernel → Restart Kernel and Clear Outputs of All Cells**, or from the terminal: `jupyter nbconvert --clear-output --inplace notebooks/*.ipynb`
+3. **Save** the notebook (**File → Save**, or Ctrl/Cmd+S). Clearing doesn't change the **file** until you save.
+4. **Commit.** The pre-commit check confirms no outputs slipped through.
+
+In the Workbench, step 1 runs queries again and costs money: skip it for slow or costly notebooks, and run them in full only when needed.
+:::
+
+```sh
+jupyter nbconvert --clear-output --inplace notebooks/*.ipynb   # clear outputs (if not done in the menu)
+git add notebooks
+git commit -m "5.2: add alcohol frequency to the model"         # the pre-commit check runs here
+git push -u origin fix-smoking-code
+```
+
+#### 2. In the Workbench: pull, run, read
+
+In your app's terminal:
+
+```sh
+cd ~/REPO
+git fetch
+git checkout fix-smoking-code     # your bucket name is in my_settings.R, which Git ignores
+git pull
+```
+
+Open the notebook and run it. **The results stay here.** Read them in the Workbench. New to this? The GitHub Guide walks through it slowly, with real output: [Try someone else's branch in the Workbench](test-a-branch.qmd#try-someone-elses-branch-in-the-workbench-step-by-step).
+
+#### 3. If something fails: bring back only what's safe
+
+- **An error message:** read it first. If it quotes a value, an ID, a date, or a row, remove those before pasting it to the AI.
+- **A wrong-looking result:** describe it in words, or share an allowed summary: *"the model returns NA for every coefficient"*, *"the odds ratio is 0.26, I expected above 1"*. Never paste the output table.
+- Back on your computer, fix, commit, push, and pull again in the Workbench.
+
+#### 4. When it works: merge
+
+Open a **pull request** on GitHub. Read the **Files changed** tab one last time, wait for the green ✓ from the safety check, and merge. Everyone (including your other apps) gets it with `git pull`.
+
+Near the bottom of the pull request's **Conversation** tab, GitHub shows the checks. The safety check runs twice (once for the push, once for the pull request): **wait until every check is green** before you click **Merge pull request**. A red ✗ means it found outputs, data files, or a credential: click **Details** to see which file.
+
+::: {.annotated}
+![](images/github-pr-checks.png){fig-alt="The checks box on a GitHub pull request. It says Some checks haven't completed yet: 1 in progress, 1 successful. The in-progress check, Check for outputs and data / check (pull_request), has a yellow circle; the successful one, Check for outputs and data / check (push), has a green tick. Below: No conflicts with base branch, and the Merge pull request button. The checks are outlined."}
+
+::: {.red-box style="left: 2.5%; top: 27%; width: 95%; height: 34%;"}
+:::
+:::
+
+#### Editing in the Workbench too?
+
+You can also edit notebooks in the Workbench. Before pushing from there: **clear outputs** (`jupyter nbconvert --clear-output --inplace …`), commit, and push. Then `git pull` on your computer before asking the AI for more changes, so it works on the newest version.
+
+⚠️ Two people (or you and an AI, in two places) editing the **same notebook** at once leads to merge conflicts that are hard to fix in notebooks. Pull before you start, and push when you stop.
+
+:::: {.callout-tip icon=false}
+## ✋ Try It Out 5 · 25 minutes · The full round trip
+
+Improve `count_by_group()` on your computer, push it, and run it on real data in the Workbench. The exercise is on its own page: [**Exercise 5: The full round trip**](ai-coding-exercises.qmd#exercise-5-the-full-round-trip).
+
+::: {.callout-note collapse="true"}
+## Check your answer
+
+The function works on both the fake and the real data; the real result never left the Workbench.
+:::
+::::
+
+## After class {#after-class}
+
+**💬 Wrap-up:** an AI wrote code that runs without errors. What do you still check before you trust its results, and what must the AI never see?
+
+### Use AI responsibly
 
 - **You're responsible** for the code and the results, whoever wrote them.
 - **Say so** when AI helped: many journals ask authors to describe how AI was used.
@@ -419,25 +505,9 @@ Ready-to-copy prompts, each with what to check in the answer, are on the [prompt
 - **Your institution's rules** may add to these: check its AI guidance for research.
 - **Learning:** if you're learning to code, ask the AI to explain, then write the next piece yourself.
 
-## Try It Out
-
-::: {.callout-tip}
-## ✋ Try It Out · 55 minutes · five exercises
-
-The exercises are on their own page: [**Coding with AI: Exercises and Prompt Cards**](ai-coding-exercises.qmd).
-
-1. **Safe to share?** (5 min): sort ten items into "may paste" and "never paste".
-2. **Explain this code** (5 min): an AI explains the cohort query's first step; you check it against the comments.
-3. **Fix this error** (10 min): a real join error from the course, on made-up data.
-4. **Spot the mistakes** (10 min): an AI's answer that looks right and breaks at least seven rules.
-5. **The full round trip** (25 min): improve `count_by_group()` on your computer, push it, and run it on real data in the Workbench.
-
-**✅ Check:** the function works on both the fake and the real data; the real result never left the Workbench.
-:::
-
 **Teaching this class?** Tips are on the [For instructors](../instructors.qmd#coding-with-ai-and-github) page.
 
-## Key takeaways
+### Key takeaways
 
 - The AI sees **code, never data**: work with it on **your own computer**, which has no *All of Us* data
 - Give every project a **predictable folder structure** and a **`.gitignore`** from day one
