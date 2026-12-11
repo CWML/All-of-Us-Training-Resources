@@ -1874,7 +1874,7 @@
     "href": "pages/courses/get-notebooks.html",
     "title": "Get the course notebooks",
     "section": "",
-    "text": "Every class uses notebooks from our GitHub repository. This page shows how to copy them into your Workbench app once, and how to update them before each class. It takes about 5 minutes.",
+    "text": "Every class uses notebooks from our GitHub repository. This page shows how to copy them into your Workbench app once, and how to update them before each class. It takes about 5 minutes, plus a few more if you need to create an app first.",
     "crumbs": [
       "Before the classes",
       "Get the course notebooks"
@@ -1885,7 +1885,7 @@
     "href": "pages/courses/get-notebooks.html#before-you-start",
     "title": "Get the course notebooks",
     "section": "Before you start",
-    "text": "Before you start\nYou need:\n\nAn All of Us Controlled Tier workspace, with a bucket (see Your Workspace)\nA Jupyter app in that workspace, running (see Apps)",
+    "text": "Before you start\nYou need:\n\nAn All of Us Controlled Tier workspace, with a bucket (see Your Workspace)\nA Jupyter app in that workspace, running (see Apps)\n\nYour app is stopped? On the workspace’s Apps tab, click Start. It takes about a minute.\n\n\n\n\n\n\nTipNo app yet? Add the repository first, then create the app\n\n\n\n1. Add the course repository (optional, saves Step 2). In your workspace, go to Apps → Git repositories → + Add repository, and enter:\nhttps://github.com/CWML/All-of-Us-Training-Resources.git\nApps you create after this get a copy of the notebooks automatically, in ~/repos. Apps created earlier don’t.\n2. Create the app. On the Apps tab, click + New app instance, choose AoU Jupyter, keep the default configuration, and click through to Create app. The status goes Creating → Provisioning → Starting → Running, which takes a few minutes. You need Writer or Owner access to the workspace. Step by step, with pictures and costs: Apps.\nThen go on to Step 1. If you added the repository, you can skip Step 2.",
     "crumbs": [
       "Before the classes",
       "Get the course notebooks"
@@ -1907,7 +1907,7 @@
     "href": "pages/courses/get-notebooks.html#step-2-copy-the-notebooks-one-time-only",
     "title": "Get the course notebooks",
     "section": "Step 2: Copy the notebooks (one time only)",
-    "text": "Step 2: Copy the notebooks (one time only)\nCopy these three lines, paste them into the terminal, and press Enter:\nmkdir -p ~/repos\ncd ~/repos\ngit clone https://github.com/CWML/All-of-Us-Training-Resources.git\nWhat each line does:\n\n\n\n\n\n\n\nCommand\nWhat it does\n\n\n\n\nmkdir -p ~/repos\nMakes a folder called repos in your home folder. -p means “no error if it’s already there”\n\n\ncd ~/repos\nMoves into that folder (cd = change directory)\n\n\ngit clone …\nDownloads a copy of all the course files into a new folder, All-of-Us-Training-Resources\n\n\n\nRead the output: you should see something like:\nCloning into 'All-of-Us-Training-Resources'...\nremote: Enumerating objects: ...\nReceiving objects: 100% ...\nResolving deltas: 100% ...\nWhen the prompt comes back, it’s done.",
+    "text": "Step 2: Copy the notebooks (one time only)\nAdded the repository before creating your app? Your app already has the notebooks: skip to Step 3.\nCopy these three lines, paste them into the terminal, and press Enter:\nmkdir -p ~/repos\ncd ~/repos\ngit clone https://github.com/CWML/All-of-Us-Training-Resources.git\nWhat each line does:\n\n\n\n\n\n\n\nCommand\nWhat it does\n\n\n\n\nmkdir -p ~/repos\nMakes a folder called repos in your home folder. -p means “no error if it’s already there”\n\n\ncd ~/repos\nMoves into that folder (cd = change directory)\n\n\ngit clone …\nDownloads a copy of all the course files into a new folder, All-of-Us-Training-Resources\n\n\n\nRead the output: you should see something like:\nCloning into 'All-of-Us-Training-Resources'...\nremote: Enumerating objects: ...\nReceiving objects: 100% ...\nResolving deltas: 100% ...\nWhen the prompt comes back, it’s done.",
     "crumbs": [
       "Before the classes",
       "Get the course notebooks"
@@ -1918,7 +1918,7 @@
     "href": "pages/courses/get-notebooks.html#step-3-check-it-worked",
     "title": "Get the course notebooks",
     "section": "Step 3: Check it worked",
-    "text": "Step 3: Check it worked\nls ~/repos/All-of-Us-Training-Resources/notebooks\nls lists a folder’s contents. You should see 0.0 setup.ipynb, aou_setup.R, and the series folders (core, omics, surveys, wearables, …).\nIn Jupyter’s file browser on the left, you’ll also find the files under repos → All-of-Us-Training-Resources → notebooks.",
+    "text": "Step 3: Check it worked\nls ~/repos/All-of-Us-Training-Resources/notebooks\nls lists a folder’s contents. You should see 0.0 setup.ipynb, aou_setup.R, and the series folders (core, omics, surveys, wearables, …).\nIn Jupyter’s file browser on the left, you’ll also find the files under repos → All-of-Us-Training-Resources → notebooks, then the series folder (core, omics, …):",
     "crumbs": [
       "Before the classes",
       "Get the course notebooks"
@@ -1929,7 +1929,7 @@
     "href": "pages/courses/get-notebooks.html#step-4-run-0.0-setup-one-time-only",
     "title": "Get the course notebooks",
     "section": "Step 4: Run 0.0 setup (one time only)",
-    "text": "Step 4: Run 0.0 setup (one time only)\nOpen notebooks/0.0 setup.ipynb and follow it. It connects the notebooks to your bucket, and saves the bucket’s name in a file of your own (my_settings.R), which updates never overwrite.",
+    "text": "Step 4: Run 0.0 setup (one time only)\nOpen notebooks/0.0 setup.ipynb with the R kernel, and follow it. It has two parts:\n\nJupyter and R in 5 minutes: running code, objects, functions, packages, data frames, and the pipe %&gt;%. Skim it if you know R already.\nConnect to the All of Us data: it connects the notebooks to your bucket, and saves the bucket’s name in a file of your own (my_settings.R), which updates never overwrite.\n\nWrong kernel? The kernel’s name is at the top right of the notebook. If it isn’t the one you need, use Kernel → Change Kernel….",
     "crumbs": [
       "Before the classes",
       "Get the course notebooks"
@@ -1940,7 +1940,7 @@
     "href": "pages/courses/get-notebooks.html#before-each-class",
     "title": "Get the course notebooks",
     "section": "Before each class: get the newest version",
-    "text": "Before each class: get the newest version\nWe improve the notebooks between classes. Before each class, run these in a terminal:\ncd ~/repos/All-of-Us-Training-Resources\ngit checkout -- notebooks/\ngit pull\n\n\n\n\n\n\n\nCommand\nWhat it does\n\n\n\n\ncd …\nMoves into the course folder\n\n\ngit checkout -- notebooks/\nThrows away changes you made to the notebooks (including saved outputs), so the update can’t clash with them. Your my_settings.R and your files in the bucket are not affected\n\n\ngit pull\nDownloads the newest version\n\n\n\nRead the output: Already up to date. means you had the newest version. Otherwise you’ll see a list of the files that changed.\n\n\n\n\n\n\nWarningWant to keep your own changes?\n\n\n\ngit checkout -- notebooks/ throws away edits you made to the course notebooks. To keep a notebook you’ve changed, first save a copy under a new name in the same folder (in Jupyter: File → Save Notebook As…), like 1.1 build_cohorts - my copy.ipynb. Updates never touch files with new names, and keeping it in the same folder means it still finds aou_setup.R.",
+    "text": "Before each class: get the newest version\nWe improve the notebooks between classes. Before each class, open your app and a terminal (Step 1), then run:\ncd ~/repos/All-of-Us-Training-Resources\ngit checkout -- notebooks/\ngit pull\n\n\n\n\n\n\n\nCommand\nWhat it does\n\n\n\n\ncd …\nMoves into the course folder\n\n\ngit checkout -- notebooks/\nThrows away changes you made to the notebooks (including saved outputs), so the update can’t clash with them. Your my_settings.R and your files in the bucket are not affected\n\n\ngit pull\nDownloads the newest version\n\n\n\nRead the output: Already up to date. means you had the newest version. Otherwise you’ll see a list of the files that changed.\n\n\n\n\n\n\nWarningWant to keep your own changes?\n\n\n\ngit checkout -- notebooks/ throws away edits you made to the course notebooks. To keep a notebook you’ve changed, first save a copy under a new name in the same folder (in Jupyter: File → Save Notebook As…), like 1.1 build_cohorts - my copy.ipynb. Updates never touch files with new names, and keeping it in the same folder means it still finds aou_setup.R.",
     "crumbs": [
       "Before the classes",
       "Get the course notebooks"
@@ -1951,7 +1951,7 @@
     "href": "pages/courses/get-notebooks.html#open-a-class-notebook",
     "title": "Get the course notebooks",
     "section": "Open a class notebook",
-    "text": "Open a class notebook\nEach class page says which notebook to open, and which kernel (R or Python). Here is what each step looks like.\n1. The Apps tab: your app is Running. Click the icon next to its name to open JupyterLab. The row also shows the app’s cost while running.\n\n\n\n\n\n\n2. Open a terminal: File → New → Terminal, or the Terminal tile on the Launcher (the page JupyterLab opens with).\n\n\n\n\n\n\n3. Find the notebook in the file browser on the left: repos → All-of-Us-Training-Resources → notebooks → the series folder (core, omics, …).\n\n4. Wrong kernel? The kernel’s name is at the top right of the notebook. If it isn’t the one you need, use Kernel → Change Kernel….",
+    "text": "Open a class notebook\nEach class page says which notebook to open, and which kernel (R or Python).\n\nFind the notebook in the file browser on the left: repos → All-of-Us-Training-Resources → notebooks → the series folder (core, omics, …). Picture: Step 3.\nCheck the kernel at the top right of the notebook. If it’s wrong, use Kernel → Change Kernel…. Picture: Step 4.",
     "crumbs": [
       "Before the classes",
       "Get the course notebooks"
@@ -1973,7 +1973,7 @@
     "href": "pages/courses/get-notebooks.html#without-the-terminal",
     "title": "Get the course notebooks",
     "section": "Without the terminal",
-    "text": "Without the terminal\nIf you’d rather not use the terminal:\n\nPoint and click: in your workspace, go to Apps → Git repositories → + Add repository, and enter https://github.com/CWML/All-of-Us-Training-Resources.git. Apps you create afterward get a copy automatically, in the same ~/repos folder. (For more, see the GitHub guide.)\nOne notebook at a time: open the notebook on GitHub (each class page has an Open the notebook on GitHub button), click the Download raw file button (the downward arrow, top right of the file), and upload it in Jupyter’s file browser. Most notebooks also need aou_setup.R and the sql/ folder one level above them, so cloning is easier.",
+    "text": "Without the terminal\nIf you’d rather not use the terminal:\n\nPoint and click: in your workspace, go to Apps → Git repositories → + Add repository, and enter https://github.com/CWML/All-of-Us-Training-Resources.git. Apps you create afterward get a copy automatically, in the same ~/repos folder (see No app yet? above). For an app you already have, use Step 2. (For more, see the tip in Step 1 of the GitHub guide.)\nOne notebook at a time: open the notebook on GitHub (each class page has an Open the notebook on GitHub button), click the Download raw file button (the downward arrow, top right of the file), and upload it in Jupyter’s file browser. Most notebooks also need aou_setup.R and the sql/ folder one level above them, so cloning is easier.",
     "crumbs": [
       "Before the classes",
       "Get the course notebooks"
@@ -5399,6 +5399,28 @@
     "crumbs": [
       "Skills classes",
       "Workflows tab"
+    ]
+  },
+  {
+    "objectID": "pages/courses/get-notebooks.html#step-1-open-your-app-and-a-terminal",
+    "href": "pages/courses/get-notebooks.html#step-1-open-your-app-and-a-terminal",
+    "title": "Get the course notebooks",
+    "section": "Step 1: Open your app and a terminal",
+    "text": "Step 1: Open your app and a terminal\n\nIn your workspace, go to Apps, start your AoU Jupyter app if it’s stopped, and click Open.\nIn Jupyter, choose File → New → Terminal.\n\nThe Apps tab: your app is Running. Click the icon next to its name to open JupyterLab. The row also shows the app’s cost while running.\n\n\n\n\n\n\nOpen a terminal: File → New → Terminal, or the Terminal tile on the Launcher (the page JupyterLab opens with).\n\n\n\n\n\n\nA terminal is a window where you type commands. You’ll see a prompt like this:\njupyter@a1b2c3d4e5f6:~$\nThe ~ means you’re in your home folder.",
+    "crumbs": [
+      "Before the classes",
+      "Get the course notebooks"
+    ]
+  },
+  {
+    "objectID": "pages/courses/get-notebooks.html#when-youre-done-stop-your-app",
+    "href": "pages/courses/get-notebooks.html#when-youre-done-stop-your-app",
+    "title": "Get the course notebooks",
+    "section": "When you’re done: stop your app",
+    "text": "When you’re done: stop your app\nOn the Apps tab, click Stop. The app costs about $0.27 an hour while it runs. Stopped, you pay only for its disk (about $0.70 a day), and your files are kept. Apps also stop on their own after 4 hours with nothing running. Details: Apps.",
+    "crumbs": [
+      "Before the classes",
+      "Get the course notebooks"
     ]
   }
 ]

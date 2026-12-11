@@ -721,12 +721,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#before-you-start" id="toc-before-you-start" class="nav-link active" data-scroll-target="#before-you-start">Before you start</a></li>
-  <li><a href="#step-1-open-a-terminal" id="toc-step-1-open-a-terminal" class="nav-link" data-scroll-target="#step-1-open-a-terminal">Step 1: Open a terminal</a></li>
+  <li><a href="#step-1-open-your-app-and-a-terminal" id="toc-step-1-open-your-app-and-a-terminal" class="nav-link" data-scroll-target="#step-1-open-your-app-and-a-terminal">Step 1: Open your app and a terminal</a></li>
   <li><a href="#step-2-copy-the-notebooks-one-time-only" id="toc-step-2-copy-the-notebooks-one-time-only" class="nav-link" data-scroll-target="#step-2-copy-the-notebooks-one-time-only">Step 2: Copy the notebooks (one time only)</a></li>
   <li><a href="#step-3-check-it-worked" id="toc-step-3-check-it-worked" class="nav-link" data-scroll-target="#step-3-check-it-worked">Step 3: Check it worked</a></li>
   <li><a href="#step-4-run-0.0-setup-one-time-only" id="toc-step-4-run-0.0-setup-one-time-only" class="nav-link" data-scroll-target="#step-4-run-0.0-setup-one-time-only">Step 4: Run 0.0 setup (one time only)</a></li>
   <li><a href="#before-each-class" id="toc-before-each-class" class="nav-link" data-scroll-target="#before-each-class">Before each class: get the newest version</a></li>
   <li><a href="#open-a-class-notebook" id="toc-open-a-class-notebook" class="nav-link" data-scroll-target="#open-a-class-notebook">Open a class notebook</a></li>
+  <li><a href="#when-youre-done-stop-your-app" id="toc-when-youre-done-stop-your-app" class="nav-link" data-scroll-target="#when-youre-done-stop-your-app">When you’re done: stop your app</a></li>
   <li><a href="#if-something-goes-wrong" id="toc-if-something-goes-wrong" class="nav-link" data-scroll-target="#if-something-goes-wrong">If something goes wrong</a></li>
   <li><a href="#without-the-terminal" id="toc-without-the-terminal" class="nav-link" data-scroll-target="#without-the-terminal">Without the terminal</a></li>
   <li><a href="#next" id="toc-next" class="nav-link" data-scroll-target="#next">Next</a></li>
@@ -761,7 +762,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Every class uses notebooks from our GitHub repository. This page shows how to copy them into your Workbench app <strong>once</strong>, and how to update them <strong>before each class</strong>. It takes about 5 minutes.</p>
+<p>Every class uses notebooks from our GitHub repository. This page shows how to copy them into your Workbench app <strong>once</strong>, and how to update them <strong>before each class</strong>. It takes about 5 minutes, plus a few more if you need to create an app first.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -782,23 +783,56 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>An <em>All of Us</em> <strong>Controlled Tier</strong> workspace, with a <strong>bucket</strong> (see <a href="../../pages/workspace/workspaces.html">Your Workspace</a>)</li>
 <li>A <strong>Jupyter app</strong> in that workspace, running (see <a href="../../pages/workspace/apps.html">Apps</a>)</li>
 </ul>
+<p><strong>Your app is stopped?</strong> On the workspace’s <strong>Apps</strong> tab, click <strong>Start</strong>. It takes about a minute.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>No app yet? Add the repository first, then create the app
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>1. Add the course repository (optional, saves Step 2).</strong> In your workspace, go to <strong>Apps → Git repositories → + Add repository</strong>, and enter:</p>
+<pre><code>https://github.com/CWML/All-of-Us-Training-Resources.git</code></pre>
+<p>Apps you create <strong>after</strong> this get a copy of the notebooks automatically, in <code>~/repos</code>. Apps created earlier don’t.</p>
+<p><strong>2. Create the app.</strong> On the <strong>Apps</strong> tab, click <strong>+ New app instance</strong>, choose <strong>AoU Jupyter</strong>, keep the <strong>default configuration</strong>, and click through to <strong>Create app</strong>. The status goes <em>Creating</em> → <em>Provisioning</em> → <em>Starting</em> → <strong>Running</strong>, which takes a few minutes. You need <strong>Writer</strong> or <strong>Owner</strong> access to the workspace. Step by step, with pictures and costs: <a href="../../pages/workspace/apps.html">Apps</a>.</p>
+<p>Then go on to Step 1. If you added the repository, you can skip Step 2.</p>
+</div>
+</div>
 </section>
-<section id="step-1-open-a-terminal" class="level2">
-<h2 class="anchored" data-anchor-id="step-1-open-a-terminal">Step 1: Open a terminal</h2>
+<section id="step-1-open-your-app-and-a-terminal" class="level2">
+<h2 class="anchored" data-anchor-id="step-1-open-your-app-and-a-terminal">Step 1: Open your app and a terminal</h2>
 <ol type="1">
 <li>In your workspace, go to <strong>Apps</strong>, start your <strong>AoU Jupyter</strong> app if it’s stopped, and click <strong>Open</strong>.</li>
 <li>In Jupyter, choose <strong>File → New → Terminal</strong>.</li>
 </ol>
+<p><strong>The Apps tab:</strong> your app is <em>Running</em>. Click the icon next to its name to open JupyterLab. The row also shows the app’s cost while running.</p>
+<div class="annotated">
+<p><a href="images/wb-apps-open.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="images/wb-apps-open.png" class="img-fluid" alt="Workspace Apps tab listing one running AoU Jupyter app, with its open-in-new-tab icon outlined next to the app name. The row also shows the Stop button and the current cost, 0.27 dollars per hour."></a></p>
+<div class="red-box" style="left: 28.6%; top: 21.5%; width: 3.4%; height: 6.5%;">
+
+</div>
+</div>
+<p><strong>Open a terminal:</strong> <strong>File → New → Terminal</strong>, or the <strong>Terminal</strong> tile on the Launcher (the page JupyterLab opens with).</p>
+<div class="annotated">
+<p><a href="images/wb-new-terminal.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="images/wb-new-terminal.png" class="img-fluid" alt="JupyterLab Launcher with tiles for Notebook, Console, and Other. The Terminal tile, in the Other row, is outlined."></a></p>
+<div class="red-box" style="left: 29.4%; top: 55.8%; width: 7.4%; height: 12.2%;">
+
+</div>
+</div>
 <p>A terminal is a window where you type commands. You’ll see a prompt like this:</p>
 <pre><code>jupyter@a1b2c3d4e5f6:~$</code></pre>
 <p>The <code>~</code> means you’re in your <strong>home folder</strong>.</p>
 </section>
 <section id="step-2-copy-the-notebooks-one-time-only" class="level2">
 <h2 class="anchored" data-anchor-id="step-2-copy-the-notebooks-one-time-only">Step 2: Copy the notebooks (one time only)</h2>
+<p><strong>Added the repository before creating your app?</strong> Your app already has the notebooks: skip to Step 3.</p>
 <p>Copy these three lines, paste them into the terminal, and press <strong>Enter</strong>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/repos</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/repos</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/CWML/All-of-Us-Training-Resources.git</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/repos</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/repos</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/CWML/All-of-Us-Training-Resources.git</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>What each line does:</p>
 <table class="caption-top table">
 <colgroup>
@@ -835,20 +869,32 @@ Resolving deltas: 100% ...</code></pre>
 </section>
 <section id="step-3-check-it-worked" class="level2">
 <h2 class="anchored" data-anchor-id="step-3-check-it-worked">Step 3: Check it worked</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> ~/repos/All-of-Us-Training-Resources/notebooks</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> ~/repos/All-of-Us-Training-Resources/notebooks</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>ls</code> <em>lists</em> a folder’s contents. You should see <code>0.0 setup.ipynb</code>, <code>aou_setup.R</code>, and the series folders (<code>core</code>, <code>omics</code>, <code>surveys</code>, <code>wearables</code>, …).</p>
-<p>In Jupyter’s <strong>file browser</strong> on the left, you’ll also find the files under <strong>repos → All-of-Us-Training-Resources → notebooks</strong>.</p>
+<p>In Jupyter’s <strong>file browser</strong> on the left, you’ll also find the files under <strong>repos → All-of-Us-Training-Resources → notebooks</strong>, then the series folder (<code>core</code>, <code>omics</code>, …):</p>
+<p><a href="images/wb-file-browser.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="images/wb-file-browser.png" class="img-fluid" alt="JupyterLab file browser opened to notebooks/omics, listing the seven omics notebooks from 4.1 dna_intro to 4.7 rnaseq_proteomics, and a README."></a></p>
 </section>
 <section id="step-4-run-0.0-setup-one-time-only" class="level2">
 <h2 class="anchored" data-anchor-id="step-4-run-0.0-setup-one-time-only">Step 4: Run 0.0 setup (one time only)</h2>
-<p>Open <strong><code>notebooks/0.0 setup.ipynb</code></strong> and follow it. It connects the notebooks to <strong>your</strong> bucket, and saves the bucket’s name in a file of your own (<code>my_settings.R</code>), which updates never overwrite.</p>
+<p>Open <strong><code>notebooks/0.0 setup.ipynb</code></strong> with the <strong>R</strong> kernel, and follow it. It has two parts:</p>
+<ul>
+<li><strong>Jupyter and R in 5 minutes:</strong> running code, objects, functions, packages, data frames, and the pipe <code>%&gt;%</code>. Skim it if you know R already.</li>
+<li><strong>Connect to the <em>All of Us</em> data:</strong> it connects the notebooks to <strong>your</strong> bucket, and saves the bucket’s name in a file of your own (<code>my_settings.R</code>), which updates never overwrite.</li>
+</ul>
+<p><strong>Wrong kernel?</strong> The kernel’s name is at the top right of the notebook. If it isn’t the one you need, use <strong>Kernel → Change Kernel…</strong>.</p>
+<div class="annotated">
+<p><a href="images/wb-kernel.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="images/wb-kernel.png" class="img-fluid" alt="JupyterLab Kernel menu open over a notebook, listing Interrupt, Restart, and Shut Down options. The last item, Change Kernel, is outlined."></a></p>
+<div class="red-box" style="left: 18.9%; top: 78.0%; width: 11.6%; height: 9.0%;">
+
+</div>
+</div>
 </section>
 <section id="before-each-class" class="level2">
 <h2 class="anchored" data-anchor-id="before-each-class">Before each class: get the newest version</h2>
-<p>We improve the notebooks between classes. Before each class, run these in a terminal:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/repos/All-of-Us-Training-Resources</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout <span class="at">--</span> notebooks/</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>We improve the notebooks between classes. Before each class, open your app and a terminal (<a href="#step-1-open-your-app-and-a-terminal">Step 1</a>), then run:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/repos/All-of-Us-Training-Resources</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout <span class="at">--</span> notebooks/</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -892,30 +938,15 @@ Resolving deltas: 100% ...</code></pre>
 </section>
 <section id="open-a-class-notebook" class="level2">
 <h2 class="anchored" data-anchor-id="open-a-class-notebook">Open a class notebook</h2>
-<p>Each class page says which notebook to open, and which <strong>kernel</strong> (R or Python). Here is what each step looks like.</p>
-<p><strong>1. The Apps tab:</strong> your app is <em>Running</em>. Click the icon next to its name to open JupyterLab. The row also shows the app’s cost while running.</p>
-<div class="annotated">
-<p><a href="images/wb-apps-open.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="images/wb-apps-open.png" class="img-fluid" alt="Workspace Apps tab listing one running AoU Jupyter app, with its open-in-new-tab icon outlined next to the app name. The row also shows the Stop button and the current cost, 0.27 dollars per hour."></a></p>
-<div class="red-box" style="left: 28.6%; top: 21.5%; width: 3.4%; height: 6.5%;">
-
-</div>
-</div>
-<p><strong>2. Open a terminal:</strong> <strong>File → New → Terminal</strong>, or the <strong>Terminal</strong> tile on the Launcher (the page JupyterLab opens with).</p>
-<div class="annotated">
-<p><a href="images/wb-new-terminal.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="images/wb-new-terminal.png" class="img-fluid" alt="JupyterLab Launcher with tiles for Notebook, Console, and Other. The Terminal tile, in the Other row, is outlined."></a></p>
-<div class="red-box" style="left: 29.4%; top: 55.8%; width: 7.4%; height: 12.2%;">
-
-</div>
-</div>
-<p><strong>3. Find the notebook</strong> in the file browser on the left: <code>repos</code> → <code>All-of-Us-Training-Resources</code> → <code>notebooks</code> → the series folder (<code>core</code>, <code>omics</code>, …).</p>
-<p><a href="images/wb-file-browser.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="images/wb-file-browser.png" class="img-fluid" alt="JupyterLab file browser opened to notebooks/omics, listing the seven omics notebooks from 4.1 dna_intro to 4.7 rnaseq_proteomics, and a README."></a></p>
-<p><strong>4. Wrong kernel?</strong> The kernel’s name is at the top right of the notebook. If it isn’t the one you need, use <strong>Kernel → Change Kernel…</strong>.</p>
-<div class="annotated">
-<p><a href="images/wb-kernel.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="images/wb-kernel.png" class="img-fluid" alt="JupyterLab Kernel menu open over a notebook, listing Interrupt, Restart, and Shut Down options. The last item, Change Kernel, is outlined."></a></p>
-<div class="red-box" style="left: 18.9%; top: 78.0%; width: 11.6%; height: 9.0%;">
-
-</div>
-</div>
+<p>Each class page says which notebook to open, and which <strong>kernel</strong> (R or Python).</p>
+<ol type="1">
+<li><strong>Find the notebook</strong> in the file browser on the left: <code>repos</code> → <code>All-of-Us-Training-Resources</code> → <code>notebooks</code> → the series folder (<code>core</code>, <code>omics</code>, …). Picture: <a href="#step-3-check-it-worked">Step 3</a>.</li>
+<li><strong>Check the kernel</strong> at the top right of the notebook. If it’s wrong, use <strong>Kernel → Change Kernel…</strong>. Picture: <a href="#step-4-run-0.0-setup-one-time-only">Step 4</a>.</li>
+</ol>
+</section>
+<section id="when-youre-done-stop-your-app" class="level2">
+<h2 class="anchored" data-anchor-id="when-youre-done-stop-your-app">When you’re done: stop your app</h2>
+<p>On the <strong>Apps</strong> tab, click <strong>Stop</strong>. The app costs about <strong>$0.27 an hour</strong> while it runs. Stopped, you pay only for its disk (about $0.70 a day), and your files are kept. Apps also stop on their own after <strong>4 hours</strong> with nothing running. Details: <a href="../../pages/workspace/apps.html#managing-your-app">Apps</a>.</p>
 </section>
 <section id="if-something-goes-wrong" class="level2">
 <h2 class="anchored" data-anchor-id="if-something-goes-wrong">If something goes wrong</h2>
@@ -973,7 +1004,7 @@ Resolving deltas: 100% ...</code></pre>
 <h2 class="anchored" data-anchor-id="without-the-terminal">Without the terminal</h2>
 <p>If you’d rather not use the terminal:</p>
 <ul>
-<li><strong>Point and click:</strong> in your workspace, go to <strong>Apps → Git repositories → + Add repository</strong>, and enter <code>https://github.com/CWML/All-of-Us-Training-Resources.git</code>. Apps you create <strong>afterward</strong> get a copy automatically, in the same <code>~/repos</code> folder. (For more, see the <a href="../../pages/extras/github-guide.html#step-1-start-an-app-and-open-a-terminal">GitHub guide</a>.)</li>
+<li><strong>Point and click:</strong> in your workspace, go to <strong>Apps → Git repositories → + Add repository</strong>, and enter <code>https://github.com/CWML/All-of-Us-Training-Resources.git</code>. Apps you create <strong>afterward</strong> get a copy automatically, in the same <code>~/repos</code> folder (see <a href="#before-you-start">No app yet?</a> above). For an app you already have, use Step 2. (For more, see the tip in <a href="../../pages/extras/github-guide.html#step-1-start-an-app-and-open-a-terminal">Step 1 of the GitHub guide</a>.)</li>
 <li><strong>One notebook at a time:</strong> open the notebook on GitHub (each class page has an <strong>Open the notebook on GitHub</strong> button), click the <strong>Download raw file</strong> button (the downward arrow, top right of the file), and upload it in Jupyter’s file browser. Most notebooks also need <code>aou_setup.R</code> and the <code>sql/</code> folder one level above them, so cloning is easier.</li>
 </ul>
 </section>

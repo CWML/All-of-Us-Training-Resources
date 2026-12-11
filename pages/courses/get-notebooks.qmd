@@ -3,7 +3,7 @@ title: "Get the course notebooks"
 description: "Copy the course notebooks into your Workbench app in three commands, and update them before each class"
 ---
 
-Every class uses notebooks from our GitHub repository. This page shows how to copy them into your Workbench app **once**, and how to update them **before each class**. It takes about 5 minutes.
+Every class uses notebooks from our GitHub repository. This page shows how to copy them into your Workbench app **once**, and how to update them **before each class**. It takes about 5 minutes, plus a few more if you need to create an app first.
 
 ::: {.callout-note}
 ## No data in the repository
@@ -17,10 +17,46 @@ You need:
 - An *All of Us* **Controlled Tier** workspace, with a **bucket** (see [Your Workspace](../workspace/workspaces.qmd))
 - A **Jupyter app** in that workspace, running (see [Apps](../workspace/apps.qmd))
 
-## Step 1: Open a terminal
+**Your app is stopped?** On the workspace's **Apps** tab, click **Start**. It takes about a minute.
+
+::: {.callout-tip}
+## No app yet? Add the repository first, then create the app
+
+**1. Add the course repository (optional, saves Step 2).** In your workspace, go to **Apps → Git repositories → + Add repository**, and enter:
+
+```
+https://github.com/CWML/All-of-Us-Training-Resources.git
+```
+
+Apps you create **after** this get a copy of the notebooks automatically, in `~/repos`. Apps created earlier don't.
+
+**2. Create the app.** On the **Apps** tab, click **+ New app instance**, choose **AoU Jupyter**, keep the **default configuration**, and click through to **Create app**. The status goes *Creating* → *Provisioning* → *Starting* → **Running**, which takes a few minutes. You need **Writer** or **Owner** access to the workspace. Step by step, with pictures and costs: [Apps](../workspace/apps.qmd).
+
+Then go on to Step 1. If you added the repository, you can skip Step 2.
+:::
+
+## Step 1: Open your app and a terminal
 
 1. In your workspace, go to **Apps**, start your **AoU Jupyter** app if it's stopped, and click **Open**.
 2. In Jupyter, choose **File → New → Terminal**.
+
+**The Apps tab:** your app is *Running*. Click the icon next to its name to open JupyterLab. The row also shows the app's cost while running.
+
+::: {.annotated}
+![](images/wb-apps-open.png){fig-alt="Workspace Apps tab listing one running AoU Jupyter app, with its open-in-new-tab icon outlined next to the app name. The row also shows the Stop button and the current cost, 0.27 dollars per hour."}
+
+::: {.red-box style="left: 28.6%; top: 21.5%; width: 3.4%; height: 6.5%;"}
+:::
+:::
+
+**Open a terminal:** **File → New → Terminal**, or the **Terminal** tile on the Launcher (the page JupyterLab opens with).
+
+::: {.annotated}
+![](images/wb-new-terminal.png){fig-alt="JupyterLab Launcher with tiles for Notebook, Console, and Other. The Terminal tile, in the Other row, is outlined."}
+
+::: {.red-box style="left: 29.4%; top: 55.8%; width: 7.4%; height: 12.2%;"}
+:::
+:::
 
 A terminal is a window where you type commands. You'll see a prompt like this:
 
@@ -31,6 +67,8 @@ jupyter@a1b2c3d4e5f6:~$
 The `~` means you're in your **home folder**.
 
 ## Step 2: Copy the notebooks (one time only)
+
+**Added the repository before creating your app?** Your app already has the notebooks: skip to Step 3.
 
 Copy these three lines, paste them into the terminal, and press **Enter**:
 
@@ -67,15 +105,29 @@ ls ~/repos/All-of-Us-Training-Resources/notebooks
 
 `ls` *lists* a folder's contents. You should see `0.0 setup.ipynb`, `aou_setup.R`, and the series folders (`core`, `omics`, `surveys`, `wearables`, …).
 
-In Jupyter's **file browser** on the left, you'll also find the files under **repos → All-of-Us-Training-Resources → notebooks**.
+In Jupyter's **file browser** on the left, you'll also find the files under **repos → All-of-Us-Training-Resources → notebooks**, then the series folder (`core`, `omics`, …):
+
+![](images/wb-file-browser.png){fig-alt="JupyterLab file browser opened to notebooks/omics, listing the seven omics notebooks from 4.1 dna_intro to 4.7 rnaseq_proteomics, and a README."}
 
 ## Step 4: Run 0.0 setup (one time only)
 
-Open **`notebooks/0.0 setup.ipynb`** and follow it. It connects the notebooks to **your** bucket, and saves the bucket's name in a file of your own (`my_settings.R`), which updates never overwrite.
+Open **`notebooks/0.0 setup.ipynb`** with the **R** kernel, and follow it. It has two parts:
+
+- **Jupyter and R in 5 minutes:** running code, objects, functions, packages, data frames, and the pipe `%>%`. Skim it if you know R already.
+- **Connect to the *All of Us* data:** it connects the notebooks to **your** bucket, and saves the bucket's name in a file of your own (`my_settings.R`), which updates never overwrite.
+
+**Wrong kernel?** The kernel's name is at the top right of the notebook. If it isn't the one you need, use **Kernel → Change Kernel…**.
+
+::: {.annotated}
+![](images/wb-kernel.png){fig-alt="JupyterLab Kernel menu open over a notebook, listing Interrupt, Restart, and Shut Down options. The last item, Change Kernel, is outlined."}
+
+::: {.red-box style="left: 18.9%; top: 78.0%; width: 11.6%; height: 9.0%;"}
+:::
+:::
 
 ## Before each class: get the newest version {#before-each-class}
 
-We improve the notebooks between classes. Before each class, run these in a terminal:
+We improve the notebooks between classes. Before each class, open your app and a terminal ([Step 1](#step-1-open-your-app-and-a-terminal)), then run:
 
 ```bash
 cd ~/repos/All-of-Us-Training-Resources
@@ -98,38 +150,14 @@ git pull
 
 ## Open a class notebook {#open-a-class-notebook}
 
-Each class page says which notebook to open, and which **kernel** (R or Python). Here is what each step looks like.
+Each class page says which notebook to open, and which **kernel** (R or Python).
 
-**1. The Apps tab:** your app is *Running*. Click the icon next to its name to open JupyterLab. The row also shows the app's cost while running.
+1. **Find the notebook** in the file browser on the left: `repos` → `All-of-Us-Training-Resources` → `notebooks` → the series folder (`core`, `omics`, …). Picture: [Step 3](#step-3-check-it-worked).
+2. **Check the kernel** at the top right of the notebook. If it's wrong, use **Kernel → Change Kernel…**. Picture: [Step 4](#step-4-run-0.0-setup-one-time-only).
 
-::: {.annotated}
-![](images/wb-apps-open.png){fig-alt="Workspace Apps tab listing one running AoU Jupyter app, with its open-in-new-tab icon outlined next to the app name. The row also shows the Stop button and the current cost, 0.27 dollars per hour."}
+## When you're done: stop your app
 
-::: {.red-box style="left: 28.6%; top: 21.5%; width: 3.4%; height: 6.5%;"}
-:::
-:::
-
-**2. Open a terminal:** **File → New → Terminal**, or the **Terminal** tile on the Launcher (the page JupyterLab opens with).
-
-::: {.annotated}
-![](images/wb-new-terminal.png){fig-alt="JupyterLab Launcher with tiles for Notebook, Console, and Other. The Terminal tile, in the Other row, is outlined."}
-
-::: {.red-box style="left: 29.4%; top: 55.8%; width: 7.4%; height: 12.2%;"}
-:::
-:::
-
-**3. Find the notebook** in the file browser on the left: `repos` → `All-of-Us-Training-Resources` → `notebooks` → the series folder (`core`, `omics`, …).
-
-![](images/wb-file-browser.png){fig-alt="JupyterLab file browser opened to notebooks/omics, listing the seven omics notebooks from 4.1 dna_intro to 4.7 rnaseq_proteomics, and a README."}
-
-**4. Wrong kernel?** The kernel's name is at the top right of the notebook. If it isn't the one you need, use **Kernel → Change Kernel…**.
-
-::: {.annotated}
-![](images/wb-kernel.png){fig-alt="JupyterLab Kernel menu open over a notebook, listing Interrupt, Restart, and Shut Down options. The last item, Change Kernel, is outlined."}
-
-::: {.red-box style="left: 18.9%; top: 78.0%; width: 11.6%; height: 9.0%;"}
-:::
-:::
+On the **Apps** tab, click **Stop**. The app costs about **\$0.27 an hour** while it runs. Stopped, you pay only for its disk (about \$0.70 a day), and your files are kept. Apps also stop on their own after **4 hours** with nothing running. Details: [Apps](../workspace/apps.qmd#managing-your-app).
 
 ## If something goes wrong
 
@@ -149,7 +177,7 @@ Copy the repository into your home folder, as above. The `workspace` folder is l
 
 If you'd rather not use the terminal:
 
-- **Point and click:** in your workspace, go to **Apps → Git repositories → + Add repository**, and enter `https://github.com/CWML/All-of-Us-Training-Resources.git`. Apps you create **afterward** get a copy automatically, in the same `~/repos` folder. (For more, see the [GitHub guide](../extras/github-guide.qmd#step-1-start-an-app-and-open-a-terminal).)
+- **Point and click:** in your workspace, go to **Apps → Git repositories → + Add repository**, and enter `https://github.com/CWML/All-of-Us-Training-Resources.git`. Apps you create **afterward** get a copy automatically, in the same `~/repos` folder (see [No app yet?](#before-you-start) above). For an app you already have, use Step 2. (For more, see the tip in [Step 1 of the GitHub guide](../extras/github-guide.qmd#step-1-start-an-app-and-open-a-terminal).)
 - **One notebook at a time:** open the notebook on GitHub (each class page has an **Open the notebook on GitHub** button), click the **Download raw file** button (the downward arrow, top right of the file), and upload it in Jupyter's file browser. Most notebooks also need `aou_setup.R` and the `sql/` folder one level above them, so cloning is easier.
 
 ## Next
