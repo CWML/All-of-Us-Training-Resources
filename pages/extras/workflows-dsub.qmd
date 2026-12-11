@@ -12,17 +12,28 @@ code-annotations: below
 [Workflows for Beginners](workflows-for-beginners.qmd){.btn .btn-outline-secondary .btn-sm}
 [The Workflows tab](../workspace/workflows.qmd){.btn .btn-outline-secondary .btn-sm}
 
-## Overview
-
 In **4.2** we ran a GWAS on **one region** of one chromosome, inside our app. A whole-genome analysis is **22 or more** such jobs, each with large files. Run one after another in the app, that takes hours, and the app must stay open the whole time.
 
 **Workflow tools** send each job to **its own cloud machine**, run them **at the same time**, save the results in your bucket, and shut the machines down. In this class we use **dsub**, the simplest of the three workflow tools in the Workbench, to run the 4.2 GWAS on **all 22 chromosomes in parallel**.
 
-### Why this class matters
+| Time | Part | You do |
+|---|---|---|
+| 0:00 | [**1. Key concepts**: what a workflow tool does; the *All of Us* settings](#part-1) | listen, ask |
+| 0:20 | [**2. Setup**: settings, the GWAS files, the bucket's address](#part-2) | run the cells |
+| 0:30 | [**3. Test locally**: chromosome 21 in the app](#part-3) | run the cells |
+| 0:40 | [**4. One dsub job**: chromosome 21 in the cloud; compare; read the log](#part-4) | launch, then read on while it runs (a few minutes) |
+| 0:55 | [**5. All 22 chromosomes at once**: the tasks file, `dstat`](#part-5) | launch; ✋ **Try It Out 1** while it runs |
+| 1:15 | [**6. Combine the results**: one table, a Manhattan plot](#part-6) | run the cells |
+| 1:25 | [**7. Monitor, troubleshoot, scale up, clean up**](#part-7) | ✋ **Try It Out 2** |
+| 1:35 | [**8. Cromwell and Nextflow**](#part-8) | discuss; watch a demo of the Workflows tab |
+| 1:45 | [**Wrap-up**](#after-class) | |
 
-Most genomic analyses, and many others (imaging, long text, wearable data at minute level), are the **same step on many files**. Workflow tools make that fast, cheaper (each step gets the machine it needs, only while it runs), and **reproducible**. In *All of Us*, they also need a few settings that aren't in the general instructions: this class collects them in one place, tested.
+::: {.callout-note collapse="true"}
+## About this class: why it matters, goals, time and cost
 
-### By the end you'll be able to
+**Why this class matters.** Most genomic analyses, and many others (imaging, long text, wearable data at minute level), are the **same step on many files**. Workflow tools make that fast, cheaper (each step gets the machine it needs, only while it runs), and **reproducible**. In *All of Us*, they also need a few settings that aren't in the general instructions: this class collects them in one place, tested.
+
+**By the end you'll be able to:**
 
 1. Say **when** to use a workflow tool instead of running code in your app
 2. Describe the parts of a dsub job: **image**, **inputs**, **outputs**, **script**, and **logging**
@@ -30,42 +41,42 @@ Most genomic analyses, and many others (imaging, long text, wearable data at min
 4. **Monitor** jobs with `dstat`, cancel them with `ddel`, and read their **logs** to fix errors
 5. Compare **dsub**, **Cromwell** (WDL), and **Nextflow**, and know where to start with each
 
-### Analysis at a glance
+**Analysis at a glance**
 
 | | |
 |---|---|
-| ❓ **Question** | How do you run one analysis on every chromosome? (The example: which variants in the *All of Us* **ClinVar** files are linked to type 2 diabetes?) |
-| 🧪 **The analysis** | The 4.2 GWAS (QC filters, then `plink2 --glm`, adjusted for age, sex, and 10 PCs), on each chromosome **in its own dsub task** |
-| 🎯 **Why** | 22 tasks run in about the time of one; the app doesn't have to do the work, or even stay on |
-| ✅ **What we conclude** | That the workflow gives the **same results** as the app, for all 22 chromosomes |
-| ⚠️ **What it can't tell us** | Much about diabetes: the ClinVar files hold variants already studied for disease, and few are common. For a real GWAS, use the **ACAF** files |
-| 🔗 **Connections** | The sample, phenotype, and covariates from **4.1** and **4.2**; the callsets from [Where the omics data lives](../courses/omics/omics-data-map.qmd); the [Workflows tab](../workspace/workflows.qmd) |
+| **Question** | How do you run one analysis on every chromosome? (The example: which variants in the *All of Us* **ClinVar** files are linked to type 2 diabetes?) |
+| **The analysis** | The 4.2 GWAS (QC filters, then `plink2 --glm`, adjusted for age, sex, and 10 PCs), on each chromosome **in its own dsub task** |
+| **Why** | 22 tasks run in about the time of one; the app doesn't have to do the work, or even stay on |
+| **What we conclude** | That the workflow gives the **same results** as the app, for all 22 chromosomes |
+| **What it can't tell us** | Much about diabetes: the ClinVar files hold variants already studied for disease, and few are common. For a real GWAS, use the **ACAF** files |
+| **Connections** | The sample, phenotype, and covariates from **4.1** and **4.2**; the callsets from [Where the omics data lives](../courses/omics/omics-data-map.qmd); the [Workflows tab](../workspace/workflows.qmd) |
 
-### Time and cost
+**Time and cost**
 
 | | |
 |---|---|
-| ⏱️ **Class time** | 110 minutes |
-| ⏱️ **Run time** | about **30 minutes**, mostly waiting for jobs (most tasks take 3 to 8 minutes; one can wait longer for its machine) |
-| 💰 **Cost** | about **$1** per student: under $1 for 23 small job machines (`n2-standard-2`, about $0.10 an hour each, for a few minutes each), plus the app (about $0.27 an hour) |
-| 📋 **Before class** | read [Workflows for Beginners](workflows-for-beginners.qmd); run **4.1** (and ideally **4.2**): the notebook reuses their files, or rebuilds them with the cohort query |
-| 🖥️ **App** | an *All of Us* **Jupyter** app (it has dsub, `gcloud`, and PLINK) |
+| **Class time** | 110 minutes |
+| **Run time** | about **30 minutes**, mostly waiting for jobs (most tasks take 3 to 8 minutes; one can wait longer for its machine) |
+| **Cost** | about **$1** per student: under $1 for 23 small job machines (`n2-standard-2`, about $0.10 an hour each, for a few minutes each), plus the app (about $0.27 an hour) |
+| **Before class** | read [Workflows for Beginners](workflows-for-beginners.qmd); run **4.1** (and ideally **4.2**): the notebook reuses their files, or rebuilds them with the cohort query |
+| **App** | an *All of Us* **Jupyter** app (it has dsub, `gcloud`, and PLINK) |
+:::
 
-## Class plan
+## Before you start
 
-| Time | Part | You do |
-|---|---|---|
-| 0:00 | **1. Key concepts**: what a workflow tool does; the *All of Us* settings | listen, ask |
-| 0:20 | **2. Setup**: settings, the GWAS files, the bucket's address | run the cells |
-| 0:30 | **3. Test locally**: chromosome 21 in the app | run the cells |
-| 0:40 | **4. One dsub job**: chromosome 21 in the cloud; compare; read the log | launch, then read on while it runs (a few minutes) |
-| 0:55 | **5. All 22 chromosomes at once**: the tasks file, `dstat` | launch; ✋ **Try It Out 1** while it runs |
-| 1:15 | **6. Combine the results**: one table, a Manhattan plot | run the cells |
-| 1:25 | **7. Monitor, troubleshoot, scale up, clean up** | ✋ **Try It Out 2** |
-| 1:35 | **8. Cromwell and Nextflow** | discuss; watch a demo of the Workflows tab |
-| 1:45 | **Wrap-up** | |
+**First time?** [Get the course notebooks](../courses/get-notebooks.qmd) into your app first (about 5 minutes, once).
 
-## Key concepts
+1. Open an *All of Us* **Jupyter** app, with this repository cloned (see the [GitHub guide](github-guide.qmd)).
+2. Open `notebooks/workflows/workflows_dsub.ipynb`, with the **R** kernel. `gwas_one_chr.sh` must be in the same folder.
+3. Run the cells in order. Parts 4 and 5 start cloud jobs: read on while they run.
+4. Before you commit the notebook, **clear its outputs**: dsub's messages include your project ID and bucket address.
+
+**Teaching this class?** Tips are on the [For instructors](../instructors.qmd#running-workflows-dsub) page.
+
+## Part 1. Key concepts {#part-1}
+
+*0:00 · 20 minutes · listen, ask*
 
 ### Two ways to run the same analysis
 
@@ -155,18 +166,31 @@ gcloud storage cat "${BUCKET}/dsub_test/hello.txt"           # prints: hello fro
 
 The notebook wraps these settings in an R function, `aou_dsub()`, so each job only lists what's **different**.
 
-## Follow along in the Workbench
+**💬 Discuss:** which steps of an analysis you know would you move to a workflow, and which would you keep in the app?
 
-**First time?** [Get the course notebooks](../courses/get-notebooks.qmd) into your app first (about 5 minutes, once).
+## Part 2. Setup {#part-2}
 
-1. Open an *All of Us* **Jupyter** app, with this repository cloned (see the [GitHub guide](github-guide.qmd)).
-2. Open `notebooks/workflows/workflows_dsub.ipynb`, with the **R** kernel. `gwas_one_chr.sh` must be in the same folder.
-3. Run the cells in order. Parts 4 and 5 start cloud jobs: read on while they run.
-4. Before you commit the notebook, **clear its outputs**: dsub's messages include your project ID and bucket address.
+*0:20 · 10 minutes · run the cells*
 
-## Code walk-through
+The notebook sets the pinned helper image and the mirror, defines `aou_dsub()`, finds your bucket's `gs://` address, and makes the three small GWAS files from 4.1 and 4.2 if they're missing. Then it lists the ClinVar files and sets the disk size:
 
-### One script, two places
+```r
+CLINVAR_GS  <- "gs://vwb-aou-datasets-controlled/v9/wgs/short_read/snpindel/clinvar/plink_bed"   # <1>
+CLINVAR_DIR <- file.path(aou_data_dir("v9"), "wgs", "short_read", "snpindel", "clinvar", "plink_bed")   # <2>
+
+DISK_GB <- ceiling(max(clinvar_files$size_gb) * 1.5 + 10)   # room for the inputs, outputs, and spare   # <3>
+```
+1. The cloud address: what the **job machines** read.
+2. The same files as a folder in the app: what **Part 3** reads.
+3. Each task's disk, set from the biggest file.
+
+**What to look for:** an address like `gs://…` for your bucket, the three `gs://…` GWAS file names, and one `.bed` file per chromosome, 1 to 22, with their sizes. If you see an error, the bucket address is wrong: set it by hand (it's on the **Resources** tab).
+
+## Part 3. Test locally {#part-3}
+
+*0:30 · 10 minutes · run the cells*
+
+One script, two places.
 
 The GWAS lives in a **shell script**, `gwas_one_chr.sh`. It reads every file name from an **environment variable**, so the **same script** runs in the app (Part 3) and in each job (Parts 4 and 5): only the variables change.
 
@@ -193,7 +217,9 @@ plink2 \
 
 **Test it in the app first** (Part 3), on chromosome 21, reading the mounted files. A mistake shows up in a minute, for free.
 
-### One job
+## Part 4. One dsub job {#part-4}
+
+*0:40 · 15 minutes · launch, then read on while it runs*
 
 ```{.r code-line-numbers="false"}
 job_chr21 <- aou_dsub(
@@ -220,7 +246,13 @@ job_chr21 <- aou_dsub(
 
 The notebook then copies the job's results back and compares them with the app's: they should match.
 
-### Many jobs: the tasks file
+Our lessons from testing are in the table in [Part 5](#what-we-learned).
+
+## Part 5. All 22 chromosomes at once {#part-5}
+
+*0:55 · 20 minutes · launch; ✋ Try It Out 1 while it runs*
+
+Many jobs: the tasks file.
 
 To run **many** tasks, give dsub a **tasks file**: a tab-separated table with **one row per task** and **one column per setting**. The heading says what each column is.
 
@@ -240,11 +272,19 @@ dstat(job_all, "--wait", show = FALSE) # wait until every task has finished
 
 dsub jobs **don't** appear on the Workbench's [Workflows tab](../workspace/workflows.qmd): that tab shows Cromwell and Nextflow workflows. Check dsub jobs with `dstat`.
 
-### Combine
+:::: {.callout-tip icon=false}
+## ✋ Try It Out 1 · 5 minutes · while the 22 tasks run
 
-Each task wrote its results to its own folder. The notebook copies them to the app with `gcloud storage cp`, stacks them with `map(...) %>% bind_rows()`, and draws a **Manhattan plot**. These are **summary statistics** (one row per variant), so they're safe to look at. To **publish** them, follow the *All of Us* dissemination rules, as for any result.
+Run only chromosomes **19 to 22**, in a new job. (Hint: the tasks file has a header row, so chromosome 1 is task 1.)
 
-## What we learned
+::: {.callout-note collapse="true"}
+## Check your answer
+
+Add the task numbers after the tasks file: `"--tasks", tasks_file, "19-22"`. Rows 19 to 22 are chromosomes 19 to 22, because the table is sorted by chromosome. This is also how you **rerun** only the tasks that failed.
+:::
+::::
+
+### What we learned {#what-we-learned}
 
 We ran every step of this class in an *All of Us* workspace before teaching it (November 2026). Five lessons:
 
@@ -258,27 +298,27 @@ We ran every step of this class in an *All of Us* workspace before teaching it (
 
 👉 **Find where the time goes:** each log line has a time stamp. The gap between `Localizing BED` and the next line is the copy; the gap after `PLINK v2` is the analysis.
 
-## Try It Out
+## Part 6. Combine the results {#part-6}
 
-## ✋ Try It Out 1 · 5 minutes · while the 22 tasks run
+*1:15 · 10 minutes · run the cells*
 
-Run only chromosomes **19 to 22**, in a new job. (Hint: the tasks file has a header row, so chromosome 1 is task 1.)
+Each task wrote its results to its own folder. The notebook copies them to the app with `gcloud storage cp`, stacks them with `map(...) %>% bind_rows()`, and draws a **Manhattan plot**. These are **summary statistics** (one row per variant), so they're safe to look at. To **publish** them, follow the *All of Us* dissemination rules, as for any result.
 
-::: {.callout-note collapse="true" title="Answer"}
-Add the task numbers after the tasks file: `"--tasks", tasks_file, "19-22"`. Rows 19 to 22 are chromosomes 19 to 22, because the table is sorted by chromosome. This is also how you **rerun** only the tasks that failed.
-:::
+```r
+gwas_all <- map(result_files, read_glm) %>% bind_rows() %>% arrange(chr, POS)   # <1>
+gwas_all %>% count(chr, name = "variants_tested")
+```
+1. `read_glm()` reads one chromosome's results; `map()` runs it on all 22 files, and `bind_rows()` stacks them.
 
-## ✋ Try It Out 2 · 5 minutes · Part 7
+**What to look for:** 22 files, and the number of variants tested on each chromosome (counts of **variants**, not people, so small numbers are fine). In the Manhattan plot, expect **few or no** points above the dashed line: only the common ClinVar variants are left, and with 5,000 people only strong effects reach it.
 
-A classmate's job fails. The log says `plink2: Error: Failed to open …/clinvar.chr7.bim`. What's wrong? And how would you make the job cheaper?
+**💬 Discuss:** is a ClinVar variant with a small p-value here a variant that **causes** diabetes? (Think about what ClinVar lists, and about the region around *TCF7L2* in 4.2.)
 
-::: {.callout-note collapse="true" title="Answer"}
-The `.bim` file wasn't an **input**: the machine only has the files you give it with `--input`. PLINK needs the `.bed`, `.bim`, and `.fam` files together.
+## Part 7. Monitor, troubleshoot, scale up, clean up {#part-7}
 
-Cheaper: **spot** machines, `"--preemptible", "--retries", "2"`. They cost much less, but Google can stop them at any time; `--retries` starts a stopped task again. They suit short tasks like these.
-:::
+*1:25 · 10 minutes · ✋ Try It Out 2*
 
-## When a job fails
+### When a job fails
 
 **Read the log first.** dsub saves three per task in the `--logging` folder: `….log` (everything), `…-stdout.log` (what the script printed), and `…-stderr.log` (its errors).
 
@@ -298,7 +338,21 @@ Cheaper: **spot** machines, `"--preemptible", "--retries", "2"`. They cost much 
 
 **Cancel** a job (all its tasks): `ddel --provider google-batch --project "${GOOGLE_CLOUD_PROJECT}" --location us-central1 --jobs JOB_ID`
 
-## Scaling up: from ClinVar to ACAF
+:::: {.callout-tip icon=false}
+## ✋ Try It Out 2 · 5 minutes · Part 7
+
+A classmate's job fails. The log says `plink2: Error: Failed to open …/clinvar.chr7.bim`. What's wrong? And how would you make the job cheaper?
+
+::: {.callout-note collapse="true"}
+## Check your answer
+
+The `.bim` file wasn't an **input**: the machine only has the files you give it with `--input`. PLINK needs the `.bed`, `.bim`, and `.fam` files together.
+
+Cheaper: **spot** machines, `"--preemptible", "--retries", "2"`. They cost much less, but Google can stop them at any time; `--retries` starts a stopped task again. They suit short tasks like these.
+:::
+::::
+
+### Scaling up: from ClinVar to ACAF
 
 For a real GWAS, use the **ACAF** files (every variant common in at least one ancestry group). The steps are the same; the files are much **bigger**. In the *All of Us* tutorial, one ACAF chromosome (21) took about **60 minutes** to copy onto the machine and about **28 minutes** for PLINK, on a machine with 32 CPUs (`n2-highmem-32`) and a 400 GB disk. With files this big, an **SSD** disk matters even more (we haven't timed ACAF ourselves).
 
@@ -315,9 +369,19 @@ Ways to save: **spot** machines (`--preemptible`, with `--retries`); **smaller t
 
 **Clean up** when you're done: job results stay in your bucket, and bucket storage is billed every month (`gcloud storage rm --recursive gs://…/data/workflows/test_chr21`).
 
+## Part 8. Cromwell and Nextflow {#part-8}
+
+*1:35 · 10 minutes · discuss; watch a demo of the Workflows tab*
+
+dsub is the **simplest** workflow tool: one command, one script, a table of tasks. When an analysis has **many steps**, each using the outputs of the one before, a **workflow language** is easier: **WDL** with Cromwell, or **Nextflow**.
+
 **Cromwell and Nextflow:** what we tested, in an app and on the Workflows tab, is on its own page: [Cromwell and Nextflow in *All of Us*](cromwell-nextflow.qmd).
 
-## Key takeaways
+## After class {#after-class}
+
+**💬 Wrap-up:** chromosome 1 took 101 minutes on a standard disk and 8 on an SSD. Where did the time go, and how would you find out from the log?
+
+### Key takeaways
 
 - Use a **workflow tool** when the **same step** has to run on **many** or **big** files: each task gets its own machine, and they run **in parallel**
 - A dsub job is an **image**, a **script**, **inputs** (copied onto the machine), **outputs** (copied back), and a **log**
@@ -329,7 +393,7 @@ Ways to save: **spot** machines (`--preemptible`, with `--retries`); **smaller t
 - For **multi-step** pipelines, use a workflow language: **WDL** with Cromwell, or **Nextflow**. The **Workflows tab** runs WDL with no configuration file and no app
 - **Pin helper images** in every tool (dsub, Cromwell, Nextflow): one new version broke both dsub and Cromwell in November 2026
 
-## Further reading
+### Further reading
 
 - [dsub on GitHub](https://github.com/DataBiosphere/dsub): documentation, including [input and output files](https://github.com/DataBiosphere/dsub/blob/main/docs/input_output.md) and [job control](https://github.com/DataBiosphere/dsub/blob/main/docs/job_control.md)
 - [Verily Workbench: workflows](https://support.workbench.verily.com/docs/): Cromwell, Nextflow, and dsub in the Workbench

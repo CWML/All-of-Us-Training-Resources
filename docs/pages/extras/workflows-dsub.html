@@ -717,15 +717,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a>
-  <ul class="collapse">
-  <li><a href="#why-this-class-matters" id="toc-why-this-class-matters" class="nav-link" data-scroll-target="#why-this-class-matters">Why this class matters</a></li>
-  <li><a href="#by-the-end-youll-be-able-to" id="toc-by-the-end-youll-be-able-to" class="nav-link" data-scroll-target="#by-the-end-youll-be-able-to">By the end you’ll be able to</a></li>
-  <li><a href="#analysis-at-a-glance" id="toc-analysis-at-a-glance" class="nav-link" data-scroll-target="#analysis-at-a-glance">Analysis at a glance</a></li>
-  <li><a href="#time-and-cost" id="toc-time-and-cost" class="nav-link" data-scroll-target="#time-and-cost">Time and cost</a></li>
-  </ul></li>
-  <li><a href="#class-plan" id="toc-class-plan" class="nav-link" data-scroll-target="#class-plan">Class plan</a></li>
-  <li><a href="#key-concepts" id="toc-key-concepts" class="nav-link" data-scroll-target="#key-concepts">Key concepts</a>
+  <li><a href="#before-you-start" id="toc-before-you-start" class="nav-link active" data-scroll-target="#before-you-start">Before you start</a></li>
+  <li><a href="#part-1" id="toc-part-1" class="nav-link" data-scroll-target="#part-1">Part 1. Key concepts</a>
   <ul class="collapse">
   <li><a href="#two-ways-to-run-the-same-analysis" id="toc-two-ways-to-run-the-same-analysis" class="nav-link" data-scroll-target="#two-ways-to-run-the-same-analysis">Two ways to run the same analysis</a></li>
   <li><a href="#is-a-workflow-cheaper" id="toc-is-a-workflow-cheaper" class="nav-link" data-scroll-target="#is-a-workflow-cheaper">Is a workflow cheaper?</a></li>
@@ -733,22 +726,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#how-a-dsub-job-runs" id="toc-how-a-dsub-job-runs" class="nav-link" data-scroll-target="#how-a-dsub-job-runs">How a dsub job runs</a></li>
   <li><a href="#what-all-of-us-needs-the-settings" id="toc-what-all-of-us-needs-the-settings" class="nav-link" data-scroll-target="#what-all-of-us-needs-the-settings">What <em>All of Us</em> needs: the settings</a></li>
   </ul></li>
-  <li><a href="#follow-along-in-the-workbench" id="toc-follow-along-in-the-workbench" class="nav-link" data-scroll-target="#follow-along-in-the-workbench">Follow along in the Workbench</a></li>
-  <li><a href="#code-walk-through" id="toc-code-walk-through" class="nav-link" data-scroll-target="#code-walk-through">Code walk-through</a>
+  <li><a href="#part-2" id="toc-part-2" class="nav-link" data-scroll-target="#part-2">Part 2. Setup</a></li>
+  <li><a href="#part-3" id="toc-part-3" class="nav-link" data-scroll-target="#part-3">Part 3. Test locally</a></li>
+  <li><a href="#part-4" id="toc-part-4" class="nav-link" data-scroll-target="#part-4">Part 4. One dsub job</a></li>
+  <li><a href="#part-5" id="toc-part-5" class="nav-link" data-scroll-target="#part-5">Part 5. All 22 chromosomes at once</a>
   <ul class="collapse">
-  <li><a href="#one-script-two-places" id="toc-one-script-two-places" class="nav-link" data-scroll-target="#one-script-two-places">One script, two places</a></li>
-  <li><a href="#one-job" id="toc-one-job" class="nav-link" data-scroll-target="#one-job">One job</a></li>
-  <li><a href="#many-jobs-the-tasks-file" id="toc-many-jobs-the-tasks-file" class="nav-link" data-scroll-target="#many-jobs-the-tasks-file">Many jobs: the tasks file</a></li>
-  <li><a href="#combine" id="toc-combine" class="nav-link" data-scroll-target="#combine">Combine</a></li>
-  </ul></li>
   <li><a href="#what-we-learned" id="toc-what-we-learned" class="nav-link" data-scroll-target="#what-we-learned">What we learned</a></li>
-  <li><a href="#try-it-out" id="toc-try-it-out" class="nav-link" data-scroll-target="#try-it-out">Try It Out</a></li>
-  <li><a href="#try-it-out-1-5-minutes-while-the-22-tasks-run" id="toc-try-it-out-1-5-minutes-while-the-22-tasks-run" class="nav-link" data-scroll-target="#try-it-out-1-5-minutes-while-the-22-tasks-run">✋ Try It Out 1 · 5 minutes · while the 22 tasks run</a></li>
-  <li><a href="#try-it-out-2-5-minutes-part-7" id="toc-try-it-out-2-5-minutes-part-7" class="nav-link" data-scroll-target="#try-it-out-2-5-minutes-part-7">✋ Try It Out 2 · 5 minutes · Part 7</a></li>
+  </ul></li>
+  <li><a href="#part-6" id="toc-part-6" class="nav-link" data-scroll-target="#part-6">Part 6. Combine the results</a></li>
+  <li><a href="#part-7" id="toc-part-7" class="nav-link" data-scroll-target="#part-7">Part 7. Monitor, troubleshoot, scale up, clean up</a>
+  <ul class="collapse">
   <li><a href="#when-a-job-fails" id="toc-when-a-job-fails" class="nav-link" data-scroll-target="#when-a-job-fails">When a job fails</a></li>
   <li><a href="#scaling-up-from-clinvar-to-acaf" id="toc-scaling-up-from-clinvar-to-acaf" class="nav-link" data-scroll-target="#scaling-up-from-clinvar-to-acaf">Scaling up: from ClinVar to ACAF</a></li>
+  </ul></li>
+  <li><a href="#part-8" id="toc-part-8" class="nav-link" data-scroll-target="#part-8">Part 8. Cromwell and Nextflow</a></li>
+  <li><a href="#after-class" id="toc-after-class" class="nav-link" data-scroll-target="#after-class">After class</a>
+  <ul class="collapse">
   <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways">Key takeaways</a></li>
   <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">Further reading</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -782,91 +778,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <p><strong>A skills class</strong> · R + dsub + PLINK · 110 minutes · builds on <a href="../../pages/courses/omics/4-2-gwas-plink.html">4.2 A GWAS with PLINK</a></p>
 <p><a href="https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/workflows/workflows_dsub.ipynb" class="btn btn-outline-primary btn-sm">Open the notebook on GitHub</a> <a href="https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/workflows/gwas_one_chr.sh" class="btn btn-outline-secondary btn-sm">The script it runs</a> <a href="https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/workflows/workflows_cromwell_nextflow.ipynb" class="btn btn-outline-secondary btn-sm">Cromwell and Nextflow notebook</a> <a href="../../pages/extras/workflows-for-beginners.html" class="btn btn-outline-secondary btn-sm">Workflows for Beginners</a> <a href="../../pages/workspace/workflows.html" class="btn btn-outline-secondary btn-sm">The Workflows tab</a></p>
-<section id="overview" class="level2">
-<h2 class="anchored" data-anchor-id="overview">Overview</h2>
 <p>In <strong>4.2</strong> we ran a GWAS on <strong>one region</strong> of one chromosome, inside our app. A whole-genome analysis is <strong>22 or more</strong> such jobs, each with large files. Run one after another in the app, that takes hours, and the app must stay open the whole time.</p>
 <p><strong>Workflow tools</strong> send each job to <strong>its own cloud machine</strong>, run them <strong>at the same time</strong>, save the results in your bucket, and shut the machines down. In this class we use <strong>dsub</strong>, the simplest of the three workflow tools in the Workbench, to run the 4.2 GWAS on <strong>all 22 chromosomes in parallel</strong>.</p>
-<section id="why-this-class-matters" class="level3">
-<h3 class="anchored" data-anchor-id="why-this-class-matters">Why this class matters</h3>
-<p>Most genomic analyses, and many others (imaging, long text, wearable data at minute level), are the <strong>same step on many files</strong>. Workflow tools make that fast, cheaper (each step gets the machine it needs, only while it runs), and <strong>reproducible</strong>. In <em>All of Us</em>, they also need a few settings that aren’t in the general instructions: this class collects them in one place, tested.</p>
-</section>
-<section id="by-the-end-youll-be-able-to" class="level3">
-<h3 class="anchored" data-anchor-id="by-the-end-youll-be-able-to">By the end you’ll be able to</h3>
-<ol type="1">
-<li>Say <strong>when</strong> to use a workflow tool instead of running code in your app</li>
-<li>Describe the parts of a dsub job: <strong>image</strong>, <strong>inputs</strong>, <strong>outputs</strong>, <strong>script</strong>, and <strong>logging</strong></li>
-<li>Test a script <strong>locally</strong> first, then run it as <strong>one</strong> job, then as <strong>many</strong> (<code>--tasks</code>)</li>
-<li><strong>Monitor</strong> jobs with <code>dstat</code>, cancel them with <code>ddel</code>, and read their <strong>logs</strong> to fix errors</li>
-<li>Compare <strong>dsub</strong>, <strong>Cromwell</strong> (WDL), and <strong>Nextflow</strong>, and know where to start with each</li>
-</ol>
-</section>
-<section id="analysis-at-a-glance" class="level3">
-<h3 class="anchored" data-anchor-id="analysis-at-a-glance">Analysis at a glance</h3>
 <table class="caption-top table">
-<tbody>
-<tr class="odd">
-<td>❓ <strong>Question</strong></td>
-<td>How do you run one analysis on every chromosome? (The example: which variants in the <em>All of Us</em> <strong>ClinVar</strong> files are linked to type 2 diabetes?)</td>
-</tr>
-<tr class="even">
-<td>🧪 <strong>The analysis</strong></td>
-<td>The 4.2 GWAS (QC filters, then <code>plink2 --glm</code>, adjusted for age, sex, and 10 PCs), on each chromosome <strong>in its own dsub task</strong></td>
-</tr>
-<tr class="odd">
-<td>🎯 <strong>Why</strong></td>
-<td>22 tasks run in about the time of one; the app doesn’t have to do the work, or even stay on</td>
-</tr>
-<tr class="even">
-<td>✅ <strong>What we conclude</strong></td>
-<td>That the workflow gives the <strong>same results</strong> as the app, for all 22 chromosomes</td>
-</tr>
-<tr class="odd">
-<td>⚠️ <strong>What it can’t tell us</strong></td>
-<td>Much about diabetes: the ClinVar files hold variants already studied for disease, and few are common. For a real GWAS, use the <strong>ACAF</strong> files</td>
-</tr>
-<tr class="even">
-<td>🔗 <strong>Connections</strong></td>
-<td>The sample, phenotype, and covariates from <strong>4.1</strong> and <strong>4.2</strong>; the callsets from <a href="../../pages/courses/omics/omics-data-map.html">Where the omics data lives</a>; the <a href="../../pages/workspace/workflows.html">Workflows tab</a></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="time-and-cost" class="level3">
-<h3 class="anchored" data-anchor-id="time-and-cost">Time and cost</h3>
-<table class="caption-top table">
-<tbody>
-<tr class="odd">
-<td>⏱️ <strong>Class time</strong></td>
-<td>110 minutes</td>
-</tr>
-<tr class="even">
-<td>⏱️ <strong>Run time</strong></td>
-<td>about <strong>30 minutes</strong>, mostly waiting for jobs (most tasks take 3 to 8 minutes; one can wait longer for its machine)</td>
-</tr>
-<tr class="odd">
-<td>💰 <strong>Cost</strong></td>
-<td>about <strong>$1</strong> per student: under $1 for 23 small job machines (<code>n2-standard-2</code>, about $0.10 an hour each, for a few minutes each), plus the app (about $0.27 an hour)</td>
-</tr>
-<tr class="even">
-<td>📋 <strong>Before class</strong></td>
-<td>read <a href="../../pages/extras/workflows-for-beginners.html">Workflows for Beginners</a>; run <strong>4.1</strong> (and ideally <strong>4.2</strong>): the notebook reuses their files, or rebuilds them with the cohort query</td>
-</tr>
-<tr class="odd">
-<td>🖥️ <strong>App</strong></td>
-<td>an <em>All of Us</em> <strong>Jupyter</strong> app (it has dsub, <code>gcloud</code>, and PLINK)</td>
-</tr>
-</tbody>
-</table>
-</section>
-</section>
-<section id="class-plan" class="level2">
-<h2 class="anchored" data-anchor-id="class-plan">Class plan</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Time</th>
@@ -877,54 +791,143 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td>0:00</td>
-<td><strong>1. Key concepts</strong>: what a workflow tool does; the <em>All of Us</em> settings</td>
+<td><a href="#part-1"><strong>1. Key concepts</strong>: what a workflow tool does; the <em>All of Us</em> settings</a></td>
 <td>listen, ask</td>
 </tr>
 <tr class="even">
 <td>0:20</td>
-<td><strong>2. Setup</strong>: settings, the GWAS files, the bucket’s address</td>
+<td><a href="#part-2"><strong>2. Setup</strong>: settings, the GWAS files, the bucket’s address</a></td>
 <td>run the cells</td>
 </tr>
 <tr class="odd">
 <td>0:30</td>
-<td><strong>3. Test locally</strong>: chromosome 21 in the app</td>
+<td><a href="#part-3"><strong>3. Test locally</strong>: chromosome 21 in the app</a></td>
 <td>run the cells</td>
 </tr>
 <tr class="even">
 <td>0:40</td>
-<td><strong>4. One dsub job</strong>: chromosome 21 in the cloud; compare; read the log</td>
+<td><a href="#part-4"><strong>4. One dsub job</strong>: chromosome 21 in the cloud; compare; read the log</a></td>
 <td>launch, then read on while it runs (a few minutes)</td>
 </tr>
 <tr class="odd">
 <td>0:55</td>
-<td><strong>5. All 22 chromosomes at once</strong>: the tasks file, <code>dstat</code></td>
+<td><a href="#part-5"><strong>5. All 22 chromosomes at once</strong>: the tasks file, <code>dstat</code></a></td>
 <td>launch; ✋ <strong>Try It Out 1</strong> while it runs</td>
 </tr>
 <tr class="even">
 <td>1:15</td>
-<td><strong>6. Combine the results</strong>: one table, a Manhattan plot</td>
+<td><a href="#part-6"><strong>6. Combine the results</strong>: one table, a Manhattan plot</a></td>
 <td>run the cells</td>
 </tr>
 <tr class="odd">
 <td>1:25</td>
-<td><strong>7. Monitor, troubleshoot, scale up, clean up</strong></td>
+<td><a href="#part-7"><strong>7. Monitor, troubleshoot, scale up, clean up</strong></a></td>
 <td>✋ <strong>Try It Out 2</strong></td>
 </tr>
 <tr class="even">
 <td>1:35</td>
-<td><strong>8. Cromwell and Nextflow</strong></td>
+<td><a href="#part-8"><strong>8. Cromwell and Nextflow</strong></a></td>
 <td>discuss; watch a demo of the Workflows tab</td>
 </tr>
 <tr class="odd">
 <td>1:45</td>
-<td><strong>Wrap-up</strong></td>
+<td><a href="#after-class"><strong>Wrap-up</strong></a></td>
 <td></td>
 </tr>
 </tbody>
 </table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>About this class: why it matters, goals, time and cost
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Why this class matters.</strong> Most genomic analyses, and many others (imaging, long text, wearable data at minute level), are the <strong>same step on many files</strong>. Workflow tools make that fast, cheaper (each step gets the machine it needs, only while it runs), and <strong>reproducible</strong>. In <em>All of Us</em>, they also need a few settings that aren’t in the general instructions: this class collects them in one place, tested.</p>
+<p><strong>By the end you’ll be able to:</strong></p>
+<ol type="1">
+<li>Say <strong>when</strong> to use a workflow tool instead of running code in your app</li>
+<li>Describe the parts of a dsub job: <strong>image</strong>, <strong>inputs</strong>, <strong>outputs</strong>, <strong>script</strong>, and <strong>logging</strong></li>
+<li>Test a script <strong>locally</strong> first, then run it as <strong>one</strong> job, then as <strong>many</strong> (<code>--tasks</code>)</li>
+<li><strong>Monitor</strong> jobs with <code>dstat</code>, cancel them with <code>ddel</code>, and read their <strong>logs</strong> to fix errors</li>
+<li>Compare <strong>dsub</strong>, <strong>Cromwell</strong> (WDL), and <strong>Nextflow</strong>, and know where to start with each</li>
+</ol>
+<p><strong>Analysis at a glance</strong></p>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td><strong>Question</strong></td>
+<td>How do you run one analysis on every chromosome? (The example: which variants in the <em>All of Us</em> <strong>ClinVar</strong> files are linked to type 2 diabetes?)</td>
+</tr>
+<tr class="even">
+<td><strong>The analysis</strong></td>
+<td>The 4.2 GWAS (QC filters, then <code>plink2 --glm</code>, adjusted for age, sex, and 10 PCs), on each chromosome <strong>in its own dsub task</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Why</strong></td>
+<td>22 tasks run in about the time of one; the app doesn’t have to do the work, or even stay on</td>
+</tr>
+<tr class="even">
+<td><strong>What we conclude</strong></td>
+<td>That the workflow gives the <strong>same results</strong> as the app, for all 22 chromosomes</td>
+</tr>
+<tr class="odd">
+<td><strong>What it can’t tell us</strong></td>
+<td>Much about diabetes: the ClinVar files hold variants already studied for disease, and few are common. For a real GWAS, use the <strong>ACAF</strong> files</td>
+</tr>
+<tr class="even">
+<td><strong>Connections</strong></td>
+<td>The sample, phenotype, and covariates from <strong>4.1</strong> and <strong>4.2</strong>; the callsets from <a href="../../pages/courses/omics/omics-data-map.html">Where the omics data lives</a>; the <a href="../../pages/workspace/workflows.html">Workflows tab</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Time and cost</strong></p>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td><strong>Class time</strong></td>
+<td>110 minutes</td>
+</tr>
+<tr class="even">
+<td><strong>Run time</strong></td>
+<td>about <strong>30 minutes</strong>, mostly waiting for jobs (most tasks take 3 to 8 minutes; one can wait longer for its machine)</td>
+</tr>
+<tr class="odd">
+<td><strong>Cost</strong></td>
+<td>about <strong>$1</strong> per student: under $1 for 23 small job machines (<code>n2-standard-2</code>, about $0.10 an hour each, for a few minutes each), plus the app (about $0.27 an hour)</td>
+</tr>
+<tr class="even">
+<td><strong>Before class</strong></td>
+<td>read <a href="../../pages/extras/workflows-for-beginners.html">Workflows for Beginners</a>; run <strong>4.1</strong> (and ideally <strong>4.2</strong>): the notebook reuses their files, or rebuilds them with the cohort query</td>
+</tr>
+<tr class="odd">
+<td><strong>App</strong></td>
+<td>an <em>All of Us</em> <strong>Jupyter</strong> app (it has dsub, <code>gcloud</code>, and PLINK)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<section id="before-you-start" class="level2">
+<h2 class="anchored" data-anchor-id="before-you-start">Before you start</h2>
+<p><strong>First time?</strong> <a href="../../pages/courses/get-notebooks.html">Get the course notebooks</a> into your app first (about 5 minutes, once).</p>
+<ol type="1">
+<li>Open an <em>All of Us</em> <strong>Jupyter</strong> app, with this repository cloned (see the <a href="../../pages/extras/github-guide.html">GitHub guide</a>).</li>
+<li>Open <code>notebooks/workflows/workflows_dsub.ipynb</code>, with the <strong>R</strong> kernel. <code>gwas_one_chr.sh</code> must be in the same folder.</li>
+<li>Run the cells in order. Parts 4 and 5 start cloud jobs: read on while they run.</li>
+<li>Before you commit the notebook, <strong>clear its outputs</strong>: dsub’s messages include your project ID and bucket address.</li>
+</ol>
+<p><strong>Teaching this class?</strong> Tips are on the <a href="../../pages/instructors.html#running-workflows-dsub">For instructors</a> page.</p>
 </section>
-<section id="key-concepts" class="level2">
-<h2 class="anchored" data-anchor-id="key-concepts">Key concepts</h2>
+<section id="part-1" class="level2">
+<h2 class="anchored" data-anchor-id="part-1">Part 1. Key concepts</h2>
+<p><em>0:00 · 20 minutes · listen, ask</em></p>
 <section id="two-ways-to-run-the-same-analysis" class="level3">
 <h3 class="anchored" data-anchor-id="two-ways-to-run-the-same-analysis">Two ways to run the same analysis</h3>
 <table class="caption-top table">
@@ -1104,22 +1107,37 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="ex">gcloud</span> storage cat <span class="st">"</span><span class="va">${BUCKET}</span><span class="st">/dsub_test/hello.txt"</span>           <span class="co"># prints: hello from dsub</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The notebook wraps these settings in an R function, <code>aou_dsub()</code>, so each job only lists what’s <strong>different</strong>.</p>
+<p><strong>💬 Discuss:</strong> which steps of an analysis you know would you move to a workflow, and which would you keep in the app?</p>
 </section>
 </section>
-<section id="follow-along-in-the-workbench" class="level2">
-<h2 class="anchored" data-anchor-id="follow-along-in-the-workbench">Follow along in the Workbench</h2>
-<p><strong>First time?</strong> <a href="../../pages/courses/get-notebooks.html">Get the course notebooks</a> into your app first (about 5 minutes, once).</p>
-<ol type="1">
-<li>Open an <em>All of Us</em> <strong>Jupyter</strong> app, with this repository cloned (see the <a href="../../pages/extras/github-guide.html">GitHub guide</a>).</li>
-<li>Open <code>notebooks/workflows/workflows_dsub.ipynb</code>, with the <strong>R</strong> kernel. <code>gwas_one_chr.sh</code> must be in the same folder.</li>
-<li>Run the cells in order. Parts 4 and 5 start cloud jobs: read on while they run.</li>
-<li>Before you commit the notebook, <strong>clear its outputs</strong>: dsub’s messages include your project ID and bucket address.</li>
-</ol>
+<section id="part-2" class="level2">
+<h2 class="anchored" data-anchor-id="part-2">Part 2. Setup</h2>
+<p><em>0:20 · 10 minutes · run the cells</em></p>
+<p>The notebook sets the pinned helper image and the mirror, defines <code>aou_dsub()</code>, finds your bucket’s <code>gs://</code> address, and makes the three small GWAS files from 4.1 and 4.2 if they’re missing. Then it lists the ClinVar files and sets the disk size:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-3"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-3-1" class="code-annotation-target"><a href="#annotated-cell-3-1" aria-hidden="true" tabindex="-1"></a>CLINVAR_GS  <span class="ot">&lt;-</span> <span class="st">"gs://vwb-aou-datasets-controlled/v9/wgs/short_read/snpindel/clinvar/plink_bed"</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-3-2" class="code-annotation-target"><a href="#annotated-cell-3-2" aria-hidden="true" tabindex="-1"></a>CLINVAR_DIR <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="fu">aou_data_dir</span>(<span class="st">"v9"</span>), <span class="st">"wgs"</span>, <span class="st">"short_read"</span>, <span class="st">"snpindel"</span>, <span class="st">"clinvar"</span>, <span class="st">"plink_bed"</span>)</span>
+<span id="annotated-cell-3-3"><a href="#annotated-cell-3-3" aria-hidden="true" tabindex="-1"></a></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-3-4" class="code-annotation-target"><a href="#annotated-cell-3-4" aria-hidden="true" tabindex="-1"></a>DISK_GB <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="fu">max</span>(clinvar_files<span class="sc">$</span>size_gb) <span class="sc">*</span> <span class="fl">1.5</span> <span class="sc">+</span> <span class="dv">10</span>)   <span class="co"># room for the inputs, outputs, and spare</span></span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-3" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-3" data-code-lines="1" data-code-annotation="1">The cloud address: what the <strong>job machines</strong> read.</span>
+</dd>
+<dt data-target-cell="annotated-cell-3" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-3" data-code-lines="2" data-code-annotation="2">The same files as a folder in the app: what <strong>Part 3</strong> reads.</span>
+</dd>
+<dt data-target-cell="annotated-cell-3" data-target-annotation="3">3</dt>
+<dd>
+<span data-code-cell="annotated-cell-3" data-code-lines="4" data-code-annotation="3">Each task’s disk, set from the biggest file.</span>
+</dd>
+</dl>
+<p><strong>What to look for:</strong> an address like <code>gs://…</code> for your bucket, the three <code>gs://…</code> GWAS file names, and one <code>.bed</code> file per chromosome, 1 to 22, with their sizes. If you see an error, the bucket address is wrong: set it by hand (it’s on the <strong>Resources</strong> tab).</p>
 </section>
-<section id="code-walk-through" class="level2">
-<h2 class="anchored" data-anchor-id="code-walk-through">Code walk-through</h2>
-<section id="one-script-two-places" class="level3">
-<h3 class="anchored" data-anchor-id="one-script-two-places">One script, two places</h3>
+<section id="part-3" class="level2">
+<h2 class="anchored" data-anchor-id="part-3">Part 3. Test locally</h2>
+<p><em>0:30 · 10 minutes · run the cells</em></p>
+<p>One script, two places.</p>
 <p>The GWAS lives in a <strong>shell script</strong>, <code>gwas_one_chr.sh</code>. It reads every file name from an <strong>environment variable</strong>, so the <strong>same script</strong> runs in the app (Part 3) and in each job (Parts 4 and 5): only the variables change.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> <span class="at">-euo</span> pipefail</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">"</span><span class="va">${OUT_DIR}</span><span class="st">"</span></span>
@@ -1164,46 +1182,50 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <p><strong>Test it in the app first</strong> (Part 3), on chromosome 21, reading the mounted files. A mistake shows up in a minute, for free.</p>
 </section>
-<section id="one-job" class="level3">
-<h3 class="anchored" data-anchor-id="one-job">One job</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-4"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-4-1"><a href="#annotated-cell-4-1" aria-hidden="true" tabindex="-1"></a>job_chr21 <span class="ot">&lt;-</span> <span class="fu">aou_dsub</span>(</span>
-<span id="annotated-cell-4-2"><a href="#annotated-cell-4-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--name"</span>, <span class="st">"gwas-chr21"</span>,</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-4-3" class="code-annotation-target"><a href="#annotated-cell-4-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--image"</span>, PLINK_IMAGE,</span>
-<span id="annotated-cell-4-4"><a href="#annotated-cell-4-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--machine-type"</span>, <span class="st">"n2-standard-2"</span>,</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-4-5" class="code-annotation-target"><a href="#annotated-cell-4-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--disk-size"</span>, DISK_GB, <span class="st">"--disk-type"</span>, <span class="st">"pd-ssd"</span>,</span>
-<span id="annotated-cell-4-6"><a href="#annotated-cell-4-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--script"</span>, <span class="st">"gwas_one_chr.sh"</span>,</span>
-<span id="annotated-cell-4-7"><a href="#annotated-cell-4-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--env"</span>, <span class="st">"CHR=21"</span>,</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-4-8" class="code-annotation-target"><a href="#annotated-cell-4-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--input"</span>, <span class="fu">paste0</span>(<span class="st">"BED="</span>, CLINVAR_GS, <span class="st">"/clinvar.chr21.bed"</span>),</span>
-<span id="annotated-cell-4-9"><a href="#annotated-cell-4-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--input"</span>, <span class="fu">paste0</span>(<span class="st">"BIM="</span>, CLINVAR_GS, <span class="st">"/clinvar.chr21.bim"</span>),</span>
-<span id="annotated-cell-4-10"><a href="#annotated-cell-4-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--input"</span>, <span class="fu">paste0</span>(<span class="st">"FAM="</span>, CLINVAR_GS, <span class="st">"/clinvar.chr21.fam"</span>),</span>
-<span id="annotated-cell-4-11"><a href="#annotated-cell-4-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--input"</span>, <span class="fu">paste0</span>(<span class="st">"KEEP="</span>, KEEP_GS),</span>
-<span id="annotated-cell-4-12"><a href="#annotated-cell-4-12" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--input"</span>, <span class="fu">paste0</span>(<span class="st">"PHENO="</span>, PHENO_GS),</span>
-<span id="annotated-cell-4-13"><a href="#annotated-cell-4-13" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--input"</span>, <span class="fu">paste0</span>(<span class="st">"COVAR="</span>, COVAR_GS),</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-4-14" class="code-annotation-target"><a href="#annotated-cell-4-14" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--output-recursive"</span>, <span class="fu">paste0</span>(<span class="st">"OUT_DIR="</span>, WORK_GS, <span class="st">"/test_chr21"</span>),</span>
-<span id="annotated-cell-4-15"><a href="#annotated-cell-4-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">wait =</span> <span class="cn">TRUE</span></span>
-<span id="annotated-cell-4-16"><a href="#annotated-cell-4-16" aria-hidden="true" tabindex="-1"></a>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="part-4" class="level2">
+<h2 class="anchored" data-anchor-id="part-4">Part 4. One dsub job</h2>
+<p><em>0:40 · 15 minutes · launch, then read on while it runs</em></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-5"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-5-1"><a href="#annotated-cell-5-1" aria-hidden="true" tabindex="-1"></a>job_chr21 <span class="ot">&lt;-</span> <span class="fu">aou_dsub</span>(</span>
+<span id="annotated-cell-5-2"><a href="#annotated-cell-5-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--name"</span>, <span class="st">"gwas-chr21"</span>,</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-5" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-5-3" class="code-annotation-target"><a href="#annotated-cell-5-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--image"</span>, PLINK_IMAGE,</span>
+<span id="annotated-cell-5-4"><a href="#annotated-cell-5-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--machine-type"</span>, <span class="st">"n2-standard-2"</span>,</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-5" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-5-5" class="code-annotation-target"><a href="#annotated-cell-5-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--disk-size"</span>, DISK_GB, <span class="st">"--disk-type"</span>, <span class="st">"pd-ssd"</span>,</span>
+<span id="annotated-cell-5-6"><a href="#annotated-cell-5-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--script"</span>, <span class="st">"gwas_one_chr.sh"</span>,</span>
+<span id="annotated-cell-5-7"><a href="#annotated-cell-5-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--env"</span>, <span class="st">"CHR=21"</span>,</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-5" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-5-8" class="code-annotation-target"><a href="#annotated-cell-5-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--input"</span>, <span class="fu">paste0</span>(<span class="st">"BED="</span>, CLINVAR_GS, <span class="st">"/clinvar.chr21.bed"</span>),</span>
+<span id="annotated-cell-5-9"><a href="#annotated-cell-5-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--input"</span>, <span class="fu">paste0</span>(<span class="st">"BIM="</span>, CLINVAR_GS, <span class="st">"/clinvar.chr21.bim"</span>),</span>
+<span id="annotated-cell-5-10"><a href="#annotated-cell-5-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--input"</span>, <span class="fu">paste0</span>(<span class="st">"FAM="</span>, CLINVAR_GS, <span class="st">"/clinvar.chr21.fam"</span>),</span>
+<span id="annotated-cell-5-11"><a href="#annotated-cell-5-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--input"</span>, <span class="fu">paste0</span>(<span class="st">"KEEP="</span>, KEEP_GS),</span>
+<span id="annotated-cell-5-12"><a href="#annotated-cell-5-12" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--input"</span>, <span class="fu">paste0</span>(<span class="st">"PHENO="</span>, PHENO_GS),</span>
+<span id="annotated-cell-5-13"><a href="#annotated-cell-5-13" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--input"</span>, <span class="fu">paste0</span>(<span class="st">"COVAR="</span>, COVAR_GS),</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-5" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-5-14" class="code-annotation-target"><a href="#annotated-cell-5-14" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--output-recursive"</span>, <span class="fu">paste0</span>(<span class="st">"OUT_DIR="</span>, WORK_GS, <span class="st">"/test_chr21"</span>),</span>
+<span id="annotated-cell-5-15"><a href="#annotated-cell-5-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">wait =</span> <span class="cn">TRUE</span></span>
+<span id="annotated-cell-5-16"><a href="#annotated-cell-5-16" aria-hidden="true" tabindex="-1"></a>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <dl class="code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-4" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-5" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-4" data-code-lines="3" data-code-annotation="1">PLINK 2 from the <em>All of Us</em> mirror, a pinned version.</span>
+<span data-code-cell="annotated-cell-5" data-code-lines="3" data-code-annotation="1">PLINK 2 from the <em>All of Us</em> mirror, a pinned version.</span>
 </dd>
-<dt data-target-cell="annotated-cell-4" data-target-annotation="2">2</dt>
+<dt data-target-cell="annotated-cell-5" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-4" data-code-lines="5" data-code-annotation="2">Big enough for the inputs and outputs (set from the biggest ClinVar file), and <strong>fast</strong>: an SSD.</span>
+<span data-code-cell="annotated-cell-5" data-code-lines="5" data-code-annotation="2">Big enough for the inputs and outputs (set from the biggest ClinVar file), and <strong>fast</strong>: an SSD.</span>
 </dd>
-<dt data-target-cell="annotated-cell-4" data-target-annotation="3">3</dt>
+<dt data-target-cell="annotated-cell-5" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-4" data-code-lines="8" data-code-annotation="3">Every file the task needs must be an <strong>input</strong>, including the <code>.bim</code> and <code>.fam</code> files the script never names: the machine has nothing else.</span>
+<span data-code-cell="annotated-cell-5" data-code-lines="8" data-code-annotation="3">Every file the task needs must be an <strong>input</strong>, including the <code>.bim</code> and <code>.fam</code> files the script never names: the machine has nothing else.</span>
 </dd>
-<dt data-target-cell="annotated-cell-4" data-target-annotation="4">4</dt>
+<dt data-target-cell="annotated-cell-5" data-target-annotation="4">4</dt>
 <dd>
-<span data-code-cell="annotated-cell-4" data-code-lines="14" data-code-annotation="4">A <strong>folder</strong> to copy back: everything the script writes in <code>OUT_DIR</code>.</span>
+<span data-code-cell="annotated-cell-5" data-code-lines="14" data-code-annotation="4">A <strong>folder</strong> to copy back: everything the script writes in <code>OUT_DIR</code>.</span>
 </dd>
 </dl>
 <p>The notebook then copies the job’s results back and compares them with the app’s: they should match.</p>
+<p>Our lessons from testing are in the table in <a href="#what-we-learned">Part 5</a>.</p>
 </section>
-<section id="many-jobs-the-tasks-file" class="level3">
-<h3 class="anchored" data-anchor-id="many-jobs-the-tasks-file">Many jobs: the tasks file</h3>
+<section id="part-5" class="level2">
+<h2 class="anchored" data-anchor-id="part-5">Part 5. All 22 chromosomes at once</h2>
+<p><em>0:55 · 20 minutes · launch; ✋ Try It Out 1 while it runs</em></p>
+<p>Many jobs: the tasks file.</p>
 <p>To run <strong>many</strong> tasks, give dsub a <strong>tasks file</strong>: a tab-separated table with <strong>one row per task</strong> and <strong>one column per setting</strong>. The heading says what each column is.</p>
 <table class="caption-top table">
 <colgroup>
@@ -1257,14 +1279,37 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dstat</span>(job_all, <span class="st">"--summary"</span>)           <span class="co"># how many tasks are RUNNING, SUCCESS, FAILURE</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dstat</span>(job_all, <span class="st">"--wait"</span>, <span class="at">show =</span> <span class="cn">FALSE</span>) <span class="co"># wait until every task has finished</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>dsub jobs <strong>don’t</strong> appear on the Workbench’s <a href="../../pages/workspace/workflows.html">Workflows tab</a>: that tab shows Cromwell and Nextflow workflows. Check dsub jobs with <code>dstat</code>.</p>
-</section>
-<section id="combine" class="level3">
-<h3 class="anchored" data-anchor-id="combine">Combine</h3>
-<p>Each task wrote its results to its own folder. The notebook copies them to the app with <code>gcloud storage cp</code>, stacks them with <code>map(...) %&gt;% bind_rows()</code>, and draws a <strong>Manhattan plot</strong>. These are <strong>summary statistics</strong> (one row per variant), so they’re safe to look at. To <strong>publish</strong> them, follow the <em>All of Us</em> dissemination rules, as for any result.</p>
-</section>
-</section>
-<section id="what-we-learned" class="level2">
-<h2 class="anchored" data-anchor-id="what-we-learned">What we learned</h2>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>✋ Try It Out 1 · 5 minutes · while the 22 tasks run
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Run only chromosomes <strong>19 to 22</strong>, in a new job. (Hint: the tasks file has a header row, so chromosome 1 is task 1.)</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Add the task numbers after the tasks file: <code>"--tasks", tasks_file, "19-22"</code>. Rows 19 to 22 are chromosomes 19 to 22, because the table is sorted by chromosome. This is also how you <strong>rerun</strong> only the tasks that failed.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<section id="what-we-learned" class="level3">
+<h3 class="anchored" data-anchor-id="what-we-learned">What we learned</h3>
 <p>We ran every step of this class in an <em>All of Us</em> workspace before teaching it (November 2026). Five lessons:</p>
 <table class="caption-top table">
 <colgroup>
@@ -1302,52 +1347,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <p>👉 <strong>Find where the time goes:</strong> each log line has a time stamp. The gap between <code>Localizing BED</code> and the next line is the copy; the gap after <code>PLINK v2</code> is the analysis.</p>
 </section>
-<section id="try-it-out" class="level2">
-<h2 class="anchored" data-anchor-id="try-it-out">Try It Out</h2>
 </section>
-<section id="try-it-out-1-5-minutes-while-the-22-tasks-run" class="level2">
-<h2 class="anchored" data-anchor-id="try-it-out-1-5-minutes-while-the-22-tasks-run">✋ Try It Out 1 · 5 minutes · while the 22 tasks run</h2>
-<p>Run only chromosomes <strong>19 to 22</strong>, in a new job. (Hint: the tasks file has a header row, so chromosome 1 is task 1.)</p>
-<div class="callout callout-style-default callout-note callout-titled" title="Answer">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Answer
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Add the task numbers after the tasks file: <code>"--tasks", tasks_file, "19-22"</code>. Rows 19 to 22 are chromosomes 19 to 22, because the table is sorted by chromosome. This is also how you <strong>rerun</strong> only the tasks that failed.</p>
-</div>
-</div>
-</div>
+<section id="part-6" class="level2">
+<h2 class="anchored" data-anchor-id="part-6">Part 6. Combine the results</h2>
+<p><em>1:15 · 10 minutes · run the cells</em></p>
+<p>Each task wrote its results to its own folder. The notebook copies them to the app with <code>gcloud storage cp</code>, stacks them with <code>map(...) %&gt;% bind_rows()</code>, and draws a <strong>Manhattan plot</strong>. These are <strong>summary statistics</strong> (one row per variant), so they’re safe to look at. To <strong>publish</strong> them, follow the <em>All of Us</em> dissemination rules, as for any result.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-7"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><a class="code-annotation-anchor" data-target-cell="annotated-cell-7" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-7-1" class="code-annotation-target"><a href="#annotated-cell-7-1" aria-hidden="true" tabindex="-1"></a>gwas_all <span class="ot">&lt;-</span> <span class="fu">map</span>(result_files, read_glm) <span class="sc">%&gt;%</span> <span class="fu">bind_rows</span>() <span class="sc">%&gt;%</span> <span class="fu">arrange</span>(chr, POS)</span>
+<span id="annotated-cell-7-2"><a href="#annotated-cell-7-2" aria-hidden="true" tabindex="-1"></a>gwas_all <span class="sc">%&gt;%</span> <span class="fu">count</span>(chr, <span class="at">name =</span> <span class="st">"variants_tested"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-7" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-7" data-code-lines="1" data-code-annotation="1"><code>read_glm()</code> reads one chromosome’s results; <code>map()</code> runs it on all 22 files, and <code>bind_rows()</code> stacks them.</span>
+</dd>
+</dl>
+<p><strong>What to look for:</strong> 22 files, and the number of variants tested on each chromosome (counts of <strong>variants</strong>, not people, so small numbers are fine). In the Manhattan plot, expect <strong>few or no</strong> points above the dashed line: only the common ClinVar variants are left, and with 5,000 people only strong effects reach it.</p>
+<p><strong>💬 Discuss:</strong> is a ClinVar variant with a small p-value here a variant that <strong>causes</strong> diabetes? (Think about what ClinVar lists, and about the region around <em>TCF7L2</em> in 4.2.)</p>
 </section>
-<section id="try-it-out-2-5-minutes-part-7" class="level2">
-<h2 class="anchored" data-anchor-id="try-it-out-2-5-minutes-part-7">✋ Try It Out 2 · 5 minutes · Part 7</h2>
-<p>A classmate’s job fails. The log says <code>plink2: Error: Failed to open …/clinvar.chr7.bim</code>. What’s wrong? And how would you make the job cheaper?</p>
-<div class="callout callout-style-default callout-note callout-titled" title="Answer">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Answer
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>The <code>.bim</code> file wasn’t an <strong>input</strong>: the machine only has the files you give it with <code>--input</code>. PLINK needs the <code>.bed</code>, <code>.bim</code>, and <code>.fam</code> files together.</p>
-<p>Cheaper: <strong>spot</strong> machines, <code>"--preemptible", "--retries", "2"</code>. They cost much less, but Google can stop them at any time; <code>--retries</code> starts a stopped task again. They suit short tasks like these.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="when-a-job-fails" class="level2">
-<h2 class="anchored" data-anchor-id="when-a-job-fails">When a job fails</h2>
+<section id="part-7" class="level2">
+<h2 class="anchored" data-anchor-id="part-7">Part 7. Monitor, troubleshoot, scale up, clean up</h2>
+<p><em>1:25 · 10 minutes · ✋ Try It Out 2</em></p>
+<section id="when-a-job-fails" class="level3">
+<h3 class="anchored" data-anchor-id="when-a-job-fails">When a job fails</h3>
 <p><strong>Read the log first.</strong> dsub saves three per task in the <code>--logging</code> folder: <code>….log</code> (everything), <code>…-stdout.log</code> (what the script printed), and <code>…-stderr.log</code> (its errors).</p>
 <table class="caption-top table">
 <colgroup>
@@ -1421,9 +1441,39 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <p><strong>Cancel</strong> a job (all its tasks): <code>ddel --provider google-batch --project "${GOOGLE_CLOUD_PROJECT}" --location us-central1 --jobs JOB_ID</code></p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>✋ Try It Out 2 · 5 minutes · Part 7
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A classmate’s job fails. The log says <code>plink2: Error: Failed to open …/clinvar.chr7.bim</code>. What’s wrong? And how would you make the job cheaper?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The <code>.bim</code> file wasn’t an <strong>input</strong>: the machine only has the files you give it with <code>--input</code>. PLINK needs the <code>.bed</code>, <code>.bim</code>, and <code>.fam</code> files together.</p>
+<p>Cheaper: <strong>spot</strong> machines, <code>"--preemptible", "--retries", "2"</code>. They cost much less, but Google can stop them at any time; <code>--retries</code> starts a stopped task again. They suit short tasks like these.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
 </section>
-<section id="scaling-up-from-clinvar-to-acaf" class="level2">
-<h2 class="anchored" data-anchor-id="scaling-up-from-clinvar-to-acaf">Scaling up: from ClinVar to ACAF</h2>
+<section id="scaling-up-from-clinvar-to-acaf" class="level3">
+<h3 class="anchored" data-anchor-id="scaling-up-from-clinvar-to-acaf">Scaling up: from ClinVar to ACAF</h3>
 <p>For a real GWAS, use the <strong>ACAF</strong> files (every variant common in at least one ancestry group). The steps are the same; the files are much <strong>bigger</strong>. In the <em>All of Us</em> tutorial, one ACAF chromosome (21) took about <strong>60 minutes</strong> to copy onto the machine and about <strong>28 minutes</strong> for PLINK, on a machine with 32 CPUs (<code>n2-highmem-32</code>) and a 400 GB disk. With files this big, an <strong>SSD</strong> disk matters even more (we haven’t timed ACAF ourselves).</p>
 <table class="caption-top table">
 <colgroup>
@@ -1473,10 +1523,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <p>Ways to save: <strong>spot</strong> machines (<code>--preemptible</code>, with <code>--retries</code>); <strong>smaller tasks</strong> (split each chromosome into regions with PLINK’s <code>--from-bp</code> and <code>--to-bp</code>); and reading <strong>only what you need</strong>.</p>
 <p><strong>Clean up</strong> when you’re done: job results stay in your bucket, and bucket storage is billed every month (<code>gcloud storage rm --recursive gs://…/data/workflows/test_chr21</code>).</p>
+</section>
+</section>
+<section id="part-8" class="level2">
+<h2 class="anchored" data-anchor-id="part-8">Part 8. Cromwell and Nextflow</h2>
+<p><em>1:35 · 10 minutes · discuss; watch a demo of the Workflows tab</em></p>
+<p>dsub is the <strong>simplest</strong> workflow tool: one command, one script, a table of tasks. When an analysis has <strong>many steps</strong>, each using the outputs of the one before, a <strong>workflow language</strong> is easier: <strong>WDL</strong> with Cromwell, or <strong>Nextflow</strong>.</p>
 <p><strong>Cromwell and Nextflow:</strong> what we tested, in an app and on the Workflows tab, is on its own page: <a href="../../pages/extras/cromwell-nextflow.html">Cromwell and Nextflow in <em>All of Us</em></a>.</p>
 </section>
-<section id="key-takeaways" class="level2">
-<h2 class="anchored" data-anchor-id="key-takeaways">Key takeaways</h2>
+<section id="after-class" class="level2">
+<h2 class="anchored" data-anchor-id="after-class">After class</h2>
+<p><strong>💬 Wrap-up:</strong> chromosome 1 took 101 minutes on a standard disk and 8 on an SSD. Where did the time go, and how would you find out from the log?</p>
+<section id="key-takeaways" class="level3">
+<h3 class="anchored" data-anchor-id="key-takeaways">Key takeaways</h3>
 <ul>
 <li>Use a <strong>workflow tool</strong> when the <strong>same step</strong> has to run on <strong>many</strong> or <strong>big</strong> files: each task gets its own machine, and they run <strong>in parallel</strong></li>
 <li>A dsub job is an <strong>image</strong>, a <strong>script</strong>, <strong>inputs</strong> (copied onto the machine), <strong>outputs</strong> (copied back), and a <strong>log</strong></li>
@@ -1489,8 +1548,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Pin helper images</strong> in every tool (dsub, Cromwell, Nextflow): one new version broke both dsub and Cromwell in November 2026</li>
 </ul>
 </section>
-<section id="further-reading" class="level2">
-<h2 class="anchored" data-anchor-id="further-reading">Further reading</h2>
+<section id="further-reading" class="level3">
+<h3 class="anchored" data-anchor-id="further-reading">Further reading</h3>
 <ul>
 <li><a href="https://github.com/DataBiosphere/dsub">dsub on GitHub</a>: documentation, including <a href="https://github.com/DataBiosphere/dsub/blob/main/docs/input_output.md">input and output files</a> and <a href="https://github.com/DataBiosphere/dsub/blob/main/docs/job_control.md">job control</a></li>
 <li><a href="https://support.workbench.verily.com/docs/">Verily Workbench: workflows</a>: Cromwell, Nextflow, and dsub in the Workbench</li>
@@ -1500,6 +1559,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

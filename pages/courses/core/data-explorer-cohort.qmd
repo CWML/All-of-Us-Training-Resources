@@ -8,8 +8,6 @@ description: "The point-and-click way to build the type 2 diabetes cohort in Wor
 [Core series overview](index.qmd){.btn .btn-outline-secondary .btn-sm}
 [1.1 Build the cohort with code](1-1-build-cohorts.qmd){.btn .btn-outline-secondary .btn-sm}
 
-## Overview
-
 There are two ways to build the cohort. In **1.1** we build it with **code** (SQL). Workbench 2.0 also has a point-and-click tool, the **Data Explorer**, that builds a cohort from a menu of criteria: no code needed. This page shows how to build our **type 2 diabetes cases** with it, how to save a **data snapshot**, and how to read a Data Explorer cohort into a notebook.
 
 ::: {.callout-important}
@@ -22,7 +20,20 @@ As of October 2026, the Data Explorer offers only version **v8r9**, the *All of 
 - **Don't copy** the dataset name from a Data Explorer query into `aou_setup.R`.
 :::
 
-### Why it's worth knowing
+| Part | You do |
+|---|---|
+| [**1. Why it's worth knowing**; same rules, different numbers](#part-1) | listen, discuss |
+| [**2. Build the cases**](#part-2) | click along |
+| [**3. The controls** (optional)](#part-3) | click along |
+| [**4. Save a data snapshot**](#part-4) | click along |
+| [**5. Use a Data Explorer cohort in a notebook**](#part-5) | copy the query, run it in R |
+| [**Wrap-up**](#after-class) | |
+
+## Before you start
+
+Open your Controlled Tier workspace and go to its **Resources** tab. You'll need a bucket there for Part 4.
+
+## Part 1. Why it's worth knowing {#part-1}
 
 - It's the fastest way to **see** how many people meet a set of rules, and to try changes, without writing a query.
 - Its **Summary** and **Queries** tabs show the **SQL** it writes: a good way to learn how a cohort turns into a query.
@@ -42,9 +53,9 @@ Built in the Data Explorer, our cases came to **65,710** people and our controls
 
 **💬 Discuss:** the same rules on different data, or with slightly different definitions, give different counts. What should you always report with a count? (The data version, and the exact definitions.)
 
-## Build the cases
+## Part 2. Build the cases {#part-2}
 
-### 1. Create the cohort
+### Create the cohort
 
 On the **Resources** tab: **+ New resource** → **New Cohort**.
 
@@ -68,7 +79,7 @@ Click **Add to your workspace**. The cohort opens with an empty **Cohort filter*
 
 ![](images/de-04-empty-filter.png){fig-alt="Empty Cohort filter for t2d_cases, data source All of Us Controlled Tier Dataset v8, version v8r9, showing 633,547 participants and group 1 set to Included and Meet any criteria."}
 
-### 2. Add the criteria
+### Add the criteria
 
 Each **group** is a set of criteria; groups combine with **AND**. Within a group, choose **Meet any criteria**. Click **Add some criteria** to open the list:
 
@@ -99,7 +110,7 @@ The top of the finished filter, with the groups joined by **AND** (scroll down f
 
 Click **Apply**. The participant count at the top updates: **65,710** in our test.
 
-### 3. The controls (optional)
+## Part 3. The controls (optional) {#part-3}
 
 The same steps, with a cohort called `t2d_controls` and these groups:
 
@@ -117,7 +128,7 @@ The order of the groups doesn't matter: they're all joined by **AND**.
 
 Click **Apply**: **311,871** in our test.
 
-## Save a data snapshot
+## Part 4. Save a data snapshot {#part-4}
 
 A **data snapshot** saves the cohort's data (as CSV files) and/or the **queries** that produce it (as a notebook) to a bucket. Click **Save data snapshot** at the top right of the cohort.
 
@@ -160,7 +171,7 @@ The cohort appears on the **Resources** tab, in the folder you chose:
 
 ![](images/de-14-resources.png){fig-alt="Resources tab listing the cohorts folder and, inside it, the t2d_cases Data Explorer cohort, a controlled resource."}
 
-## Use a Data Explorer cohort in a notebook
+## Part 5. Use a Data Explorer cohort in a notebook {#part-5}
 
 Two ways. The first is simpler, and works with the course's `aou_setup.R`.
 
@@ -195,7 +206,11 @@ If you chose **Queries for the cohort (IPYNB) with R Notebook**, the snapshot sa
 - It needs your bucket's **Cloud Storage address** in a setting called `EXPORT_BUCKET`, which Workbench 2.0 doesn't set for you. Find the address on the **Resources** tab (your bucket's details, starting `gs://`), then uncomment and edit the line near the top: `Sys.setenv(EXPORT_BUCKET = "gs://…")`.
 - The code includes your workspace's **project ID** for billing. That's fine in your workspace, but don't publish it.
 
-## Key takeaways
+## After class {#after-class}
+
+**💬 Wrap-up:** you built a cohort in the Data Explorer and got a different count from 1.1. What two things would you report alongside your count, and why can't you join this cohort to the course's files?
+
+### Key takeaways
 
 - The **Data Explorer** builds a cohort from criteria, with no code: groups combine with **AND**; a group can be **Excluded**
 - Choosing a condition includes everything **under** it in the hierarchy
@@ -203,6 +218,6 @@ If you chose **Queries for the cohort (IPYNB) with R Notebook**, the snapshot sa
 - The Data Explorer currently uses **CDR v8**: don't combine its cohorts with the course's **v9** files
 - The same rules on different data give **different counts**: always report the version and definitions
 
-## Next
+### Next
 
 Back to **[1.1 Build the cohort](1-1-build-cohorts.qmd)**, which builds the same cohort with SQL on CDR v9.

@@ -720,25 +720,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a>
+  <li><a href="#before-you-start" id="toc-before-you-start" class="nav-link active" data-scroll-target="#before-you-start">Before you start</a></li>
+  <li><a href="#part-1" id="toc-part-1" class="nav-link" data-scroll-target="#part-1">Part 1. Why it’s worth knowing</a>
   <ul class="collapse">
-  <li><a href="#why-its-worth-knowing" id="toc-why-its-worth-knowing" class="nav-link" data-scroll-target="#why-its-worth-knowing">Why it’s worth knowing</a></li>
   <li><a href="#same-rules-different-numbers" id="toc-same-rules-different-numbers" class="nav-link" data-scroll-target="#same-rules-different-numbers">Same rules, different numbers</a></li>
   </ul></li>
-  <li><a href="#build-the-cases" id="toc-build-the-cases" class="nav-link" data-scroll-target="#build-the-cases">Build the cases</a>
+  <li><a href="#part-2" id="toc-part-2" class="nav-link" data-scroll-target="#part-2">Part 2. Build the cases</a>
   <ul class="collapse">
-  <li><a href="#create-the-cohort" id="toc-create-the-cohort" class="nav-link" data-scroll-target="#create-the-cohort">1. Create the cohort</a></li>
-  <li><a href="#add-the-criteria" id="toc-add-the-criteria" class="nav-link" data-scroll-target="#add-the-criteria">2. Add the criteria</a></li>
-  <li><a href="#the-controls-optional" id="toc-the-controls-optional" class="nav-link" data-scroll-target="#the-controls-optional">3. The controls (optional)</a></li>
+  <li><a href="#create-the-cohort" id="toc-create-the-cohort" class="nav-link" data-scroll-target="#create-the-cohort">Create the cohort</a></li>
+  <li><a href="#add-the-criteria" id="toc-add-the-criteria" class="nav-link" data-scroll-target="#add-the-criteria">Add the criteria</a></li>
   </ul></li>
-  <li><a href="#save-a-data-snapshot" id="toc-save-a-data-snapshot" class="nav-link" data-scroll-target="#save-a-data-snapshot">Save a data snapshot</a></li>
-  <li><a href="#use-a-data-explorer-cohort-in-a-notebook" id="toc-use-a-data-explorer-cohort-in-a-notebook" class="nav-link" data-scroll-target="#use-a-data-explorer-cohort-in-a-notebook">Use a Data Explorer cohort in a notebook</a>
+  <li><a href="#part-3" id="toc-part-3" class="nav-link" data-scroll-target="#part-3">Part 3. The controls (optional)</a></li>
+  <li><a href="#part-4" id="toc-part-4" class="nav-link" data-scroll-target="#part-4">Part 4. Save a data snapshot</a></li>
+  <li><a href="#part-5" id="toc-part-5" class="nav-link" data-scroll-target="#part-5">Part 5. Use a Data Explorer cohort in a notebook</a>
   <ul class="collapse">
   <li><a href="#a.-run-its-query-from-r-simplest" id="toc-a.-run-its-query-from-r-simplest" class="nav-link" data-scroll-target="#a.-run-its-query-from-r-simplest">A. Run its query from R (simplest)</a></li>
   <li><a href="#b.-use-the-snapshots-own-notebook" id="toc-b.-use-the-snapshots-own-notebook" class="nav-link" data-scroll-target="#b.-use-the-snapshots-own-notebook">B. Use the snapshot’s own notebook</a></li>
   </ul></li>
+  <li><a href="#after-class" id="toc-after-class" class="nav-link" data-scroll-target="#after-class">After class</a>
+  <ul class="collapse">
   <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways">Key takeaways</a></li>
   <li><a href="#next" id="toc-next" class="nav-link" data-scroll-target="#next">Next</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -772,8 +775,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <p><strong>Core series, class 1 of 9: the point-and-click way</strong> · no code to build; R to use it · about 30 minutes</p>
 <p><a href="../../../pages/courses/core/index.html" class="btn btn-outline-secondary btn-sm">Core series overview</a> <a href="../../../pages/courses/core/1-1-build-cohorts.html" class="btn btn-outline-secondary btn-sm">1.1 Build the cohort with code</a></p>
-<section id="overview" class="level2">
-<h2 class="anchored" data-anchor-id="overview">Overview</h2>
 <p>There are two ways to build the cohort. In <strong>1.1</strong> we build it with <strong>code</strong> (SQL). Workbench 2.0 also has a point-and-click tool, the <strong>Data Explorer</strong>, that builds a cohort from a menu of criteria: no code needed. This page shows how to build our <strong>type 2 diabetes cases</strong> with it, how to save a <strong>data snapshot</strong>, and how to read a Data Explorer cohort into a notebook.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -793,14 +794,51 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 </div>
 </div>
-<section id="why-its-worth-knowing" class="level3">
-<h3 class="anchored" data-anchor-id="why-its-worth-knowing">Why it’s worth knowing</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>You do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#part-1"><strong>1. Why it’s worth knowing</strong>; same rules, different numbers</a></td>
+<td>listen, discuss</td>
+</tr>
+<tr class="even">
+<td><a href="#part-2"><strong>2. Build the cases</strong></a></td>
+<td>click along</td>
+</tr>
+<tr class="odd">
+<td><a href="#part-3"><strong>3. The controls</strong> (optional)</a></td>
+<td>click along</td>
+</tr>
+<tr class="even">
+<td><a href="#part-4"><strong>4. Save a data snapshot</strong></a></td>
+<td>click along</td>
+</tr>
+<tr class="odd">
+<td><a href="#part-5"><strong>5. Use a Data Explorer cohort in a notebook</strong></a></td>
+<td>copy the query, run it in R</td>
+</tr>
+<tr class="even">
+<td><a href="#after-class"><strong>Wrap-up</strong></a></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="before-you-start" class="level2">
+<h2 class="anchored" data-anchor-id="before-you-start">Before you start</h2>
+<p>Open your Controlled Tier workspace and go to its <strong>Resources</strong> tab. You’ll need a bucket there for Part 4.</p>
+</section>
+<section id="part-1" class="level2">
+<h2 class="anchored" data-anchor-id="part-1">Part 1. Why it’s worth knowing</h2>
 <ul>
 <li>It’s the fastest way to <strong>see</strong> how many people meet a set of rules, and to try changes, without writing a query.</li>
 <li>Its <strong>Summary</strong> and <strong>Queries</strong> tabs show the <strong>SQL</strong> it writes: a good way to learn how a cohort turns into a query.</li>
 <li>Collaborators who don’t code can build and share cohorts in the same workspace.</li>
 </ul>
-</section>
 <section id="same-rules-different-numbers" class="level3">
 <h3 class="anchored" data-anchor-id="same-rules-different-numbers">Same rules, different numbers</h3>
 <p>Built in the Data Explorer, our cases came to <strong>65,710</strong> people and our controls to <strong>311,871</strong>. The SQL in 1.1 found <strong>80,919</strong> and <strong>331,912</strong>. Same rules, different counts:</p>
@@ -848,10 +886,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>💬 Discuss:</strong> the same rules on different data, or with slightly different definitions, give different counts. What should you always report with a count? (The data version, and the exact definitions.)</p>
 </section>
 </section>
-<section id="build-the-cases" class="level2">
-<h2 class="anchored" data-anchor-id="build-the-cases">Build the cases</h2>
+<section id="part-2" class="level2">
+<h2 class="anchored" data-anchor-id="part-2">Part 2. Build the cases</h2>
 <section id="create-the-cohort" class="level3">
-<h3 class="anchored" data-anchor-id="create-the-cohort">1. Create the cohort</h3>
+<h3 class="anchored" data-anchor-id="create-the-cohort">Create the cohort</h3>
 <p>On the <strong>Resources</strong> tab: <strong>+ New resource</strong> → <strong>New Cohort</strong>.</p>
 <p><a href="images/de-01-new-resource.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="images/de-01-new-resource.png" class="img-fluid" alt="The New resource menu on the Resources tab, listing New folder, New Cloud Storage bucket, New BigQuery dataset, New Cohort, and four Reference options."></a></p>
 <p><strong>Select collection:</strong> <strong>All of Us Controlled Tier</strong>. Its version shows as <strong>v8r9</strong>, the only one offered. <strong>Next</strong>, then <strong>Next</strong> again (no new policies are needed: the workspace already has this data collection).</p>
@@ -888,7 +926,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><a href="images/de-04-empty-filter.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="images/de-04-empty-filter.png" class="img-fluid" alt="Empty Cohort filter for t2d_cases, data source All of Us Controlled Tier Dataset v8, version v8r9, showing 633,547 participants and group 1 set to Included and Meet any criteria."></a></p>
 </section>
 <section id="add-the-criteria" class="level3">
-<h3 class="anchored" data-anchor-id="add-the-criteria">2. Add the criteria</h3>
+<h3 class="anchored" data-anchor-id="add-the-criteria">Add the criteria</h3>
 <p>Each <strong>group</strong> is a set of criteria; groups combine with <strong>AND</strong>. Within a group, choose <strong>Meet any criteria</strong>. Click <strong>Add some criteria</strong> to open the list:</p>
 <p><a href="images/de-05-criteria.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="images/de-05-criteria.png" class="img-fluid" alt="Adding criteria for group 1: a search box, then buttons for Domains (Condition, Procedure, Observation, Drug, Labs and Measurements, Visit, Devices, and Has EHR Data), Source Codes, Demographics (including Current Age), Wearables, Genomics, and Physical Measurements."></a></p>
 <table class="caption-top table">
@@ -937,8 +975,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><a href="images/de-07-filter.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9"><img src="images/de-07-filter.png" class="img-fluid" alt="Cohort filter for t2d_cases with group 1, Included, Current Age 18 to 125, AND group 2, Included, Condition Type 2 diabetes mellitus, and an Apply button at the bottom."></a></p>
 <p>Click <strong>Apply</strong>. The participant count at the top updates: <strong>65,710</strong> in our test.</p>
 </section>
-<section id="the-controls-optional" class="level3">
-<h3 class="anchored" data-anchor-id="the-controls-optional">3. The controls (optional)</h3>
+</section>
+<section id="part-3" class="level2">
+<h2 class="anchored" data-anchor-id="part-3">Part 3. The controls (optional)</h2>
 <p>The same steps, with a cohort called <code>t2d_controls</code> and these groups:</p>
 <table class="caption-top table">
 <colgroup>
@@ -976,9 +1015,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><a href="images/de-17-controls-exclude.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11"><img src="images/de-17-controls-exclude.png" class="img-fluid" alt="Further down the t2d_controls filter: group 3, Excluded, Condition Diabetes mellitus, and a link to add another group."></a></p>
 <p>Click <strong>Apply</strong>: <strong>311,871</strong> in our test.</p>
 </section>
-</section>
-<section id="save-a-data-snapshot" class="level2">
-<h2 class="anchored" data-anchor-id="save-a-data-snapshot">Save a data snapshot</h2>
+<section id="part-4" class="level2">
+<h2 class="anchored" data-anchor-id="part-4">Part 4. Save a data snapshot</h2>
 <p>A <strong>data snapshot</strong> saves the cohort’s data (as CSV files) and/or the <strong>queries</strong> that produce it (as a notebook) to a bucket. Click <strong>Save data snapshot</strong> at the top right of the cohort.</p>
 <p><a href="images/de-09-snapshot-button.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12"><img src="images/de-09-snapshot-button.png" class="img-fluid" alt="The top bar of the t2d_cases cohort, showing its data source and version, and a Save data snapshot button on the right."></a></p>
 <p><strong>Select data: choose the tables, then the columns.</strong></p>
@@ -1013,8 +1051,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The cohort appears on the <strong>Resources</strong> tab, in the folder you chose:</p>
 <p><a href="images/de-14-resources.png" class="lightbox" data-gallery="quarto-lightbox-gallery-19"><img src="images/de-14-resources.png" class="img-fluid" alt="Resources tab listing the cohorts folder and, inside it, the t2d_cases Data Explorer cohort, a controlled resource."></a></p>
 </section>
-<section id="use-a-data-explorer-cohort-in-a-notebook" class="level2">
-<h2 class="anchored" data-anchor-id="use-a-data-explorer-cohort-in-a-notebook">Use a Data Explorer cohort in a notebook</h2>
+<section id="part-5" class="level2">
+<h2 class="anchored" data-anchor-id="part-5">Part 5. Use a Data Explorer cohort in a notebook</h2>
 <p>Two ways. The first is simpler, and works with the course’s <code>aou_setup.R</code>.</p>
 <section id="a.-run-its-query-from-r-simplest" class="level3">
 <h3 class="anchored" data-anchor-id="a.-run-its-query-from-r-simplest">A. Run its query from R (simplest)</h3>
@@ -1049,8 +1087,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 </section>
 </section>
-<section id="key-takeaways" class="level2">
-<h2 class="anchored" data-anchor-id="key-takeaways">Key takeaways</h2>
+<section id="after-class" class="level2">
+<h2 class="anchored" data-anchor-id="after-class">After class</h2>
+<p><strong>💬 Wrap-up:</strong> you built a cohort in the Data Explorer and got a different count from 1.1. What two things would you report alongside your count, and why can’t you join this cohort to the course’s files?</p>
+<section id="key-takeaways" class="level3">
+<h3 class="anchored" data-anchor-id="key-takeaways">Key takeaways</h3>
 <ul>
 <li>The <strong>Data Explorer</strong> builds a cohort from criteria, with no code: groups combine with <strong>AND</strong>; a group can be <strong>Excluded</strong></li>
 <li>Choosing a condition includes everything <strong>under</strong> it in the hierarchy</li>
@@ -1059,11 +1100,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>The same rules on different data give <strong>different counts</strong>: always report the version and definitions</li>
 </ul>
 </section>
-<section id="next" class="level2">
-<h2 class="anchored" data-anchor-id="next">Next</h2>
+<section id="next" class="level3">
+<h3 class="anchored" data-anchor-id="next">Next</h3>
 <p>Back to <strong><a href="../../../pages/courses/core/1-1-build-cohorts.html">1.1 Build the cohort</a></strong>, which builds the same cohort with SQL on CDR v9.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
