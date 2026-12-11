@@ -1000,7 +1000,7 @@
     "href": "pages/courses/wearables/6-2-steps-and-t2d.html",
     "title": "6.2 Steps and Type 2 Diabetes",
     "section": "",
-    "text": "Wearables series, class 2 of 3 · R + SQL · 95 minutes\nOpen the notebook on GitHub Wearables series overview",
+    "text": "Wearables series, class 2 of 3 · R + SQL · 95 minutes\nOpen the notebook on GitHub Wearables series overview\nDo people who take more steps a day develop type 2 diabetes less often? In this class we follow every All of Us participant with Fitbit data forward in time: their daily steps are measured first, and then we watch who is diagnosed with type 2 diabetes later, and when. It’s the design of a published All of Us study, and it fixes the biggest problem we met in the survey series: answers given after a diagnosis.",
     "crumbs": [
       "Wearables",
       "6.2 Steps and diabetes"
@@ -4189,7 +4189,7 @@
     "href": "pages/courses/wearables/6-1-wearables-basics.html",
     "title": "6.1 Wearables Basics",
     "section": "",
-    "text": "Wearables series, class 1 of 3 · R + SQL · 95 minutes\nOpen the notebook on GitHub Wearables series overview",
+    "text": "Wearables series, class 1 of 3 · R + SQL · 95 minutes\nOpen the notebook on GitHub Wearables series overview\nTens of thousands of All of Us participants share data from a Fitbit or from Apple Health (iPhone and Apple Watch). In this class we learn where the wearable data is, what it costs to use, and how to turn months of daily records into one clean value per person, ready for the analyses in 6.2 and 6.3.",
     "crumbs": [
       "Wearables",
       "6.1 Wearables basics"
@@ -4310,7 +4310,7 @@
     "href": "pages/courses/wearables/6-3-sleep-and-heart-rate.html",
     "title": "6.3 Sleep and Heart Rate",
     "section": "",
-    "text": "Wearables series, class 3 of 3 · R + SQL · 95 minutes\nOpen the notebook on GitHub Wearables series overview",
+    "text": "Wearables series, class 3 of 3 · R + SQL · 95 minutes\nOpen the notebook on GitHub Wearables series overview\nIn 6.2, more daily steps went with a much lower rate of new type 2 diabetes. Is the same true for sleep, and for resting heart rate? This class reuses the 6.2 design, measure first, then follow, written as a function so every measure gets exactly the same rules. Sleep comes from Fitbit; resting heart rate from Apple HealthKit. We finish with a first look at HealthKit blood glucose.",
     "crumbs": [
       "Wearables",
       "6.3 Sleep and heart rate"
@@ -5817,6 +5817,259 @@
     "crumbs": [
       "Skills classes",
       "Workflows tab"
+    ]
+  },
+  {
+    "objectID": "pages/courses/wearables/6-1-wearables-basics.html#before-you-start",
+    "href": "pages/courses/wearables/6-1-wearables-basics.html#before-you-start",
+    "title": "6.1 Wearables Basics",
+    "section": "Before you start",
+    "text": "Before you start\nFirst time? Get the course notebooks into your app first (about 5 minutes, once).\n\nStart your app and pull the newest notebooks: see Before each class.\nOpen notebooks/wearables/6.1 wearables_basics.ipynb, with the R kernel.",
+    "crumbs": [
+      "Wearables",
+      "6.1 Wearables basics"
+    ]
+  },
+  {
+    "objectID": "pages/courses/wearables/6-1-wearables-basics.html#part-1",
+    "href": "pages/courses/wearables/6-1-wearables-basics.html#part-1",
+    "title": "6.1 Wearables Basics",
+    "section": "Part 1. Key concepts",
+    "text": "Part 1. Key concepts\n0:00 · 20 minutes · listen, ask\n\nTwo sources of wearable data\n\n\n\n\n\n\n\n\n\nFitbit\nApple HealthKit\n\n\n\n\nWhere\nthe main CDR v9 dataset\na separate CDR v9 dataset (C_V9_R6_offcycle_healthkit, September 2026), joined by person_id; not in the Data Explorer\n\n\nPeople with steps\nabout 68,500\nabout 18,000\n\n\nLayout\nwide: a column per measure (steps, sedentary_minutes, …)\nlong: a row per measurement, with data_type, value (stored as text), and units\n\n\nDetail\ndaily summary tables, and minute-level tables\nindividual measurements, seconds to hours apart; no daily summary\n\n\nAlso has\nheart-rate zones, sleep stages, scales\nresting heart rate, heart rate variability, blood pressure, blood glucose (about 1,000 people), walking speed\n\n\n\n\n\nValid wear days\nA day with 300 steps could be an inactive day, or a device left on the charger. Studies keep only valid days:\n\n\n\n\n\n\n\nRule\nWhy\n\n\n\n\nat least 10 hours of wear, judged from heart-rate minutes\nFitbit only records heart rate on a wrist\n\n\n100 to 45,000 steps\nfewer is barely worn; more is likely an error\n\n\na person needs 10 or more valid days\nfor their average to mean something\n\n\n\nThen each person gets one value: their median daily steps over valid days.\n\n\nCost: big tables, clustering, and dry runs\nThe minute-level Fitbit tables are over 6 TB each (a full read is about $40). They’re clustered by person_id: each person’s rows are stored together, so a query filtered by person reads only those people. A dry run (free) prices a query before it runs, clustering included:\n\n\n\nThe same minute-level query, for…\nReads\nCosts\n\n\n\n\n50 people\nabout 5.7 GB\nabout $0.04\n\n\nour 10,000 people\nabout 3,000 GB\nabout $19\n\n\n\nCost grows with the number of people: keep minute-level queries to small groups.",
+    "crumbs": [
+      "Wearables",
+      "6.1 Wearables basics"
+    ]
+  },
+  {
+    "objectID": "pages/courses/wearables/6-1-wearables-basics.html#part-2-3",
+    "href": "pages/courses/wearables/6-1-wearables-basics.html#part-2-3",
+    "title": "6.1 Wearables Basics",
+    "section": "Parts 2–3. Setup; the tables and their cost",
+    "text": "Parts 2–3. Setup; the tables and their cost\n0:20 · 10 minutes · run the cells\nPart 2 loads the settings and the sample. Part 3 lists the wearable tables with their sizes, then prices queries with two helpers from aou_setup.R:\n1run_if_cheap(sql, max_dollars = 1)\n2last_query_cost()\n\n1\n\nA free dry run first; the query runs only if it costs less than max_dollars. With max_dollars = 0 it only prints the estimate.\n\n2\n\nWhat the most recent query actually billed.\n\n\nWhat to look for: with max_dollars = 0 the notebook only estimates. Three columns of the daily activity_summary table cost about a cent; the minute-level steps_intraday table, for our 10,000 people, about 3,000 GB, $19. That’s why Part 5 uses 100 people.\n\n\n\n\n\n\nTipInstructor tip\n\n\n\n\n\nStart with the cost table: “what would one careless query cost?” gets everyone’s attention.",
+    "crumbs": [
+      "Wearables",
+      "6.1 Wearables basics"
+    ]
+  },
+  {
+    "objectID": "pages/courses/wearables/6-1-wearables-basics.html#part-4",
+    "href": "pages/courses/wearables/6-1-wearables-basics.html#part-4",
+    "title": "6.1 Wearables Basics",
+    "section": "Part 4. Fitbit daily data and valid days",
+    "text": "Part 4. Fitbit daily data and valid days\n0:30 · 20 minutes · ✋ Try It Out 1\nDaily steps plus wear time, in one query:\n1WITH wear AS (\n  SELECT person_id, date, SUM(minute_in_zone) AS wear_minutes\n  FROM heart_rate_summary\n  WHERE person_id IN (…)\n  GROUP BY person_id, date\n)\nSELECT a.person_id, a.date, a.steps, …, w.wear_minutes\nFROM activity_summary AS a\n2LEFT JOIN wear AS w ON a.person_id = w.person_id AND a.date = w.date\nWHERE a.person_id IN (…)\n\n1\n\nFitbit counts minutes in each heart-rate zone; their sum is a cheap measure of wear time.\n\n2\n\nLEFT JOIN keeps every activity day, even days without heart-rate data.\n\n\n\n\n\n\n\n\nTip✋ Try It Out 1 · 5 minutes · Part 4, “Your turn”\n\n\n\nUse 8 hours of wear (480 minutes) instead of 10. How many more valid days does that give, and does median daily steps change much?\n\n\n\n\n\n\nNoteCheck your answer\n\n\n\n\n\nA few more valid days, and a slightly lower median: partly-worn days have fewer steps.\n\n\n\n\n\n\nWhat we found\nResults from our test run in November 2026 (CDR v9), 5,000 cases and 5,000 controls.\n\n926 people had Fitbit data (about 850,000 person-days, 2009 to 2024); 840 had 10 or more valid days, with a median of 390 valid days each.\n64% of days were valid. Most of the rest had no heart-rate data, so we couldn’t tell whether the device was worn.\nMedian daily steps rose from 5,142 (all days) to 5,897 (valid days): the bias un-worn days create.",
+    "crumbs": [
+      "Wearables",
+      "6.1 Wearables basics"
+    ]
+  },
+  {
+    "objectID": "pages/courses/wearables/6-1-wearables-basics.html#part-6",
+    "href": "pages/courses/wearables/6-1-wearables-basics.html#part-6",
+    "title": "6.1 Wearables Basics",
+    "section": "Part 6. Apple HealthKit",
+    "text": "Part 6. Apple HealthKit\n1:05 · 15 minutes · run the cells\nHealthKit: long data, text values, one device at a time.\nSELECT a.person_id,\n       DATE(SAFE_CAST(a.start_datetime AS TIMESTAMP)) AS date,\n1       CASE WHEN d.product_type LIKE 'Watch%'  THEN 'Apple Watch'\n            WHEN d.product_type LIKE 'iPhone%' THEN 'iPhone'\n            ELSE 'other' END AS device,\n2       SUM(SAFE_CAST(a.value AS FLOAT64)) AS steps\nFROM activity_measurements AS a\nLEFT JOIN device_and_source AS d ON a.device_source_id = d.device_source_id\n3WHERE a.data_type = 'STEP_COUNT' AND a.person_id IN (…)\n4GROUP BY 1, 2, 3\n\n1\n\nWhich device recorded each measurement.\n\n2\n\nvalue is stored as text; SAFE_CAST turns it into a number (anything that isn’t becomes NULL).\n\n3\n\nIn the long layout, data_type picks the measure.\n\n4\n\nOne total per person, day, and device: adding the phone and watch together would count the same steps twice.\n\n\n\nWhat we found\n\n\nThe iPhone records far fewer steps: it misses every step taken without it.\nWithin the same people (151 with both an iPhone and an Apple Watch), the iPhone recorded about 59% of their Watch steps.\nSo Fitbit is the main data for 6.2; Apple steps are a separate measure, never pooled with Fitbit.\n\n\n\n\n\n\n\nTipInstructor tip\n\n\n\n\n\niPhone vs Watch: ask students where their phone is right now. Most aren’t carrying it.\nPlots: a default box plot draws single people (whisker ends, outliers). The notebook draws it from percentiles, and the page shows only boxes and medians.",
+    "crumbs": [
+      "Wearables",
+      "6.1 Wearables basics"
+    ]
+  },
+  {
+    "objectID": "pages/courses/wearables/6-1-wearables-basics.html#part-7",
+    "href": "pages/courses/wearables/6-1-wearables-basics.html#part-7",
+    "title": "6.1 Wearables Basics",
+    "section": "Part 7. Who has wearables?",
+    "text": "Part 7. Who has wearables?\n1:20 · 10 minutes · ✋ Try It Out 2\nThe notebook makes one row per person (wearables_person.csv, still 10,000 rows), then compares people with and without a Fitbit:\nwearables_person %&gt;%\n  group_by(has_fitbit) %&gt;%\n  summarise(people     = n(),\n            mean_age   = round(mean(age), 1),\n            pct_female = round(100 * mean(sex_at_birth == \"Female\", na.rm = TRUE), 1),\n1            pct_case   = round(100 * mean(cohort == \"case\"), 1))\n\n1\n\nSummaries only, for whole groups: never single people.\n\n\n\n\n\n\n\n\nTip✋ Try It Out 2 · 5 minutes · Part 7, “Your turn”\n\n\n\nCompare people with and without HealthKit data: age, sex, and case status. Are they like Fitbit users?\n\n\n\n\n\n\nNoteCheck your answer\n\n\n\n\n\nApple users are selected in their own way: an iPhone isn’t a Fitbit.\n\n\n\n\n\n\nWhat we found\n\n\n\n\nCases\nControls\n\n\n\n\nFitbit, 10+ valid days\n7.3%\n9.5%\n\n\nApple HealthKit steps\n1.8%\n3.3%\n\n\n\nPeople with Fitbit data were a little younger (mean age 58 vs 59), more often female (63% vs 59%), and less often cases (43% vs 51%). Selection: results describe wearable users.",
+    "crumbs": [
+      "Wearables",
+      "6.1 Wearables basics"
+    ]
+  },
+  {
+    "objectID": "pages/courses/wearables/6-1-wearables-basics.html#after-class",
+    "href": "pages/courses/wearables/6-1-wearables-basics.html#after-class",
+    "title": "6.1 Wearables Basics",
+    "section": "After class",
+    "text": "After class\n💬 Wrap-up: a participant’s Fitbit shows 300 steps on a Tuesday. What could that mean, and what would you check before using that day?\n\nKey takeaways\n\nAll of Us has Fitbit data (main dataset) and Apple HealthKit data (a separate dataset)\nPrice queries before running them, and check what they cost: minute-level costs grow with the number of people\nKeep only valid days, then summarise to one value per person; check your wear measure\niPhone, Apple Watch, and Fitbit steps measure different things: don’t pool them\nWearable users are a selected group\n\n\n\nNext\n6.2 Steps and type 2 diabetes: daily steps measured before a diagnosis.",
+    "crumbs": [
+      "Wearables",
+      "6.1 Wearables basics"
+    ]
+  },
+  {
+    "objectID": "pages/courses/wearables/6-1-wearables-basics.html#part-5",
+    "href": "pages/courses/wearables/6-1-wearables-basics.html#part-5",
+    "title": "6.1 Wearables Basics",
+    "section": "Part 5. Minute-level data, safely",
+    "text": "Part 5. Minute-level data, safely\n0:50 · 15 minutes · run the cells, discuss\nThe minute-level table is over 6 TB, so the notebook queries it for 100 people (50 cases, 50 controls), adding up steps by hour of the day inside BigQuery:\nhourly_sql &lt;- function(ids) str_glue(\"\n  SELECT EXTRACT(HOUR FROM SAFE_CAST(datetime AS DATETIME)) AS hour,\n         SUM(steps) AS steps,\n         COUNT(DISTINCT CONCAT(CAST(person_id AS STRING), CAST(DATE(SAFE_CAST(datetime AS DATETIME)) AS STRING))) AS person_days\n  FROM `{CURRENT_DATASET}.steps_intraday`\n1  WHERE person_id IN ({str_c(ids, collapse = ', ')})\n2  GROUP BY hour\")\n\nhourly &lt;- map(c(\"case\", \"control\"), function(g) {\n  ids &lt;- hourly_people$person_id[hourly_people$cohort == g]\n3  run_if_cheap(hourly_sql(ids), max_dollars = 1) %&gt;% mutate(cohort = g)\n}) %&gt;% list_rbind()\n\n1\n\nOnly these people: the table is clustered by person_id, so BigQuery reads only their rows.\n\n2\n\nOne row per hour: only 24 numbers per group come back, never anyone’s minute-by-minute data.\n\n3\n\nRuns only if the dry run says under $1. In our test run: about 5.7 GB, $0.04 per group.\n\n\n\nWhat we found\nFor 100 people, we compared the cheap measure with the one published All of Us studies use:\n\n\n\n\n\n\n\n\nWear measure\nMedian minutes\nDays with 10+ hours\n\n\n\n\nheart-rate zone total (daily table)\n1,440 (exactly 24 hours on 61% of days)\n98.6%\n\n\nminutes with a heart-rate reading (minute-level table)\n1,392 (about 23 hours)\n95.5%\n\n\n\nThese Fitbit users wear their devices almost around the clock. The zone total overstates wear, but at the 10-hour cutoff the two disagree on only about 3% of days: good enough for class; for a paper, use the minute-level count.\n\nControls took more steps through the working day; the groups were similar at night.\n\n\n\n\n\n\nTipInstructor tip\n\n\n\n\n\nThe wear-measure check is a good habit to model: a cheap measure looked suspicious (a median of exactly 24 hours), so we tested it against a better one, on a small group, for $0.04.\nPrivacy: never plot one person’s minute-level data outside the Workbench.",
+    "crumbs": [
+      "Wearables",
+      "6.1 Wearables basics"
+    ]
+  },
+  {
+    "objectID": "pages/courses/wearables/6-2-steps-and-t2d.html#before-you-start",
+    "href": "pages/courses/wearables/6-2-steps-and-t2d.html#before-you-start",
+    "title": "6.2 Steps and Type 2 Diabetes",
+    "section": "Before you start",
+    "text": "Before you start\nFirst time? Get the course notebooks into your app first (about 5 minutes, once).\n\nStart your app and pull the newest notebooks: see Before each class.\nOpen notebooks/wearables/6.2 steps_and_t2d.ipynb, with the R kernel.",
+    "crumbs": [
+      "Wearables",
+      "6.2 Steps and diabetes"
+    ]
+  },
+  {
+    "objectID": "pages/courses/wearables/6-2-steps-and-t2d.html#part-1",
+    "href": "pages/courses/wearables/6-2-steps-and-t2d.html#part-1",
+    "title": "6.2 Steps and Type 2 Diabetes",
+    "section": "Part 1. Key concepts",
+    "text": "Part 1. Key concepts\n0:00 · 20 minutes · listen, discuss\n\nMeasure first, then follow\nfirst valid           end of baseline                          end of follow-up\nFitbit day            (6 months later)                         (last EHR visit, death, or 2025)\n    |──── baseline ────|──────────────── follow-up ─────────────────────|\n      median daily          does type 2 diabetes appear? when?\n      steps\nexcluded: anyone with type 2 diabetes (or another kind of diabetes) before the end of baseline\nThis design avoids reverse causation by construction: steps are measured before any diagnosis, so the diagnosis can’t have changed them. It follows the published All of Us study of step counts and chronic disease (Master et al., Nature Medicine, 2022).\nWhy not use our sample of 5,000 cases and 5,000 controls? The cases were chosen because they already had diabetes, and for most of them Fitbit data starts after the diagnosis. Only a few hundred have Fitbit data at all (6.1). Following all Fitbit users forward is both larger and more honest.\n\n\nWords for this design\n\n\n\n\n\n\n\nTerm\nMeans\n\n\n\n\nBaseline\nwhen the exposure is measured: each person’s first 6 months of valid Fitbit days\n\n\nExposure\nwhat might affect the outcome: median daily steps at baseline\n\n\nIncident case\na new diagnosis during follow-up. A prevalent case already had diabetes at baseline: excluded\n\n\nCensoring\nfollow-up ends without the outcome: the last EHR visit, death, or the end of the data\n\n\nPerson-years\ntotal time followed: 100 people for 2 years = 200 person-years\n\n\nIncidence rate\nnew cases ÷ person-years, often per 1,000 person-years\n\n\nHazard ratio\nthe rate in one group ÷ another, at any moment: HR 0.5 = half the rate\n\n\n\n\n\nWhat to adjust for\n\n\n\n\n\n\n\n\nVariable\nRole\nAdjust?\n\n\n\n\nAge, sex\naffect both steps and diabetes risk: confounders\nyes\n\n\nBMI\na confounder (heavier people may walk less) and a possible mediator (walking → lower weight → less diabetes)\nshow both models\n\n\n\nThe model without BMI is the main result. The model with BMI shows the part of the link not explained by weight.\n\n\n\n\n\n\nTipInstructor tip\n\n\n\n\n\n\nDraw the timeline before anything else. Most of the class follows from it.\n“Avoids reverse causation by construction” is the key phrase: compare with 5.2, where most survey answers came after diagnosis.",
+    "crumbs": [
+      "Wearables",
+      "6.2 Steps and diabetes"
+    ]
+  },
+  {
+    "objectID": "pages/courses/wearables/6-2-steps-and-t2d.html#part-2-3",
+    "href": "pages/courses/wearables/6-2-steps-and-t2d.html#part-2-3",
+    "title": "6.2 Steps and Type 2 Diabetes",
+    "section": "Parts 2–3. The cohort; baseline steps in BigQuery",
+    "text": "Parts 2–3. The cohort; baseline steps in BigQuery\n0:20 · 20 minutes · run the cells\nPart 2 runs the cohort query from 1.1. Part 3 builds baseline steps for every Fitbit user, in one query:\n1WITH wear AS (…),\nvalid AS (…),\nfirst_day AS (\n2  SELECT person_id, MIN(date) AS first_valid FROM valid GROUP BY person_id\n),\nbaseline AS (\n  SELECT v.person_id,\n         MAX(v.date) AS baseline_end,\n         COUNT(*)    AS baseline_days,\n3         APPROX_QUANTILES(v.steps, 100)[OFFSET(50)] AS baseline_steps\n  FROM valid AS v JOIN first_day AS f ON v.person_id = f.person_id\n4  WHERE v.date &lt; DATE_ADD(f.first_valid, INTERVAL 6 MONTH)\n  GROUP BY v.person_id\n),\n5bmi AS (…)\n6SELECT … FROM baseline … WHERE baseline_days &gt;= 10\n\n1\n\nWear minutes and valid days, as in 6.1.\n\n2\n\nEach person’s first valid Fitbit day.\n\n3\n\nBigQuery’s fast median: the 50th of 100 percentiles.\n\n4\n\nOnly the first 6 months: the baseline.\n\n5\n\nThe latest BMI in the 2 years before the end of baseline.\n\n6\n\nOne row per person with at least 10 valid baseline days. BigQuery does the work; only tens of thousands of rows come back, instead of tens of millions.\n\n\nWhat to look for: the cost, then how many Fitbit users have a usable baseline (10+ valid days in their first 6 months), their typical number of valid days and median daily steps, and how many have a recent BMI. In our test run the whole query read about 29 GB: $0.18, for every Fitbit user in All of Us.",
+    "crumbs": [
+      "Wearables",
+      "6.2 Steps and diabetes"
+    ]
+  },
+  {
+    "objectID": "pages/courses/wearables/6-2-steps-and-t2d.html#part-4",
+    "href": "pages/courses/wearables/6-2-steps-and-t2d.html#part-4",
+    "title": "6.2 Steps and Type 2 Diabetes",
+    "section": "Part 4. Who’s in the analysis",
+    "text": "Part 4. Who’s in the analysis\n0:40 · 15 minutes · run the cells\nFollow-up, from dates:\nfollowup &lt;- joined %&gt;%\n  filter(cohort != \"excluded\",\n1         !(cohort == \"case\" & t2d_date &lt;= baseline_end),\n         age_at_baseline &gt;= 18,\n2         followup_end &gt; baseline_end) %&gt;%\n3  mutate(event     = as.integer(cohort == \"case\" & t2d_date &lt;= followup_end),\n         exit_date = if_else(event == 1, t2d_date, followup_end),\n4         years     = as.numeric(exit_date - baseline_end) / 365.25)\n\n1\n\nLeave out prevalent cases: diagnosed before baseline ended.\n\n2\n\nKeep people with some EHR follow-up after baseline.\n\n3\n\nThe event: a type 2 diabetes diagnosis during follow-up.\n\n4\n\nYears from the end of baseline to diagnosis, or to censoring.\n\n\n\nWhat we found\nResults from our test run in November 2026 (CDR v9).\n\n\n\nRule\nPeople\n\n\n\n\nFitbit baseline, and in the cohort query (adults with EHR)\n39,553\n\n\nnot “excluded” (type 1 or unclear diabetes)\n38,516\n\n\nno type 2 diabetes by the end of baseline\n33,874\n\n\n18 or older\n33,819\n\n\nsome EHR follow-up after baseline\n25,724\n\n\n\n1,185 new cases of type 2 diabetes over 85,879 person-years (a median of 2.6 years each): 13.8 per 1,000 person-years.\n\n\n\n\n\n\nTipInstructor tip\n\n\n\n\n\n\nThe flow table is worth slowing down for: each rule is a decision a reader needs to know about.",
+    "crumbs": [
+      "Wearables",
+      "6.2 Steps and diabetes"
+    ]
+  },
+  {
+    "objectID": "pages/courses/wearables/6-2-steps-and-t2d.html#part-5",
+    "href": "pages/courses/wearables/6-2-steps-and-t2d.html#part-5",
+    "title": "6.2 Steps and Type 2 Diabetes",
+    "section": "Part 5. Incidence rates and Kaplan–Meier curves",
+    "text": "Part 5. Incidence rates and Kaplan–Meier curves\n0:55 · 15 minutes · run the cells, discuss\nrates &lt;- followup %&gt;%\n  group_by(steps_group) %&gt;%\n  summarise(people = n(), n = sum(event), person_years = sum(years)) %&gt;%\n1  mutate(rate_per_1000_py = round(1000 * n / person_years, 1)) %&gt;%\n2  hide_small_counts() %&gt;%\n  mutate(rate_per_1000_py = if_else(is.na(n), NA_real_, rate_per_1000_py),   # and their rates\n         person_years = round(person_years)) %&gt;%\n  rename(new_cases = n)\n\n3km_fit &lt;- survfit(Surv(years, event) ~ steps_group, data = followup)\n\n1\n\nThe incidence rate: new cases per 1,000 person-years, in each step group.\n\n2\n\nHide any count of new cases from 1 to 20, and the rate that would reveal it.\n\n3\n\nKaplan–Meier curves by step group, as in 3.4. The notebook draws them only up to where every group still has 50 or more people at risk.\n\n\n\nWhat we found\n\n\n\n\n\n\n\n\n\nDaily steps at baseline\nPeople\nNew cases\nRate per 1,000 person-years\n\n\n\n\nunder 5,000\n7,096\n424\n25.5\n\n\n5,000 to 7,499\n7,526\n371\n14.5\n\n\n7,500 to 9,999\n5,619\n205\n9.6\n\n\n10,000 or more\n5,483\n185\n8.3\n\n\n\n\nThe curves separate from the first year (log-rank chi-square 250, p &lt; 0.001). The biggest gap is between under 5,000 and the rest; the two highest groups nearly overlap. The curves stop where any group has fewer than 50 people still followed.\n\n\n\n\n\n\nTipInstructor tip\n\n\n\n\n\n\nKaplan–Meier curves end early on purpose: where few people remain, curves describe very few people and jump around.",
+    "crumbs": [
+      "Wearables",
+      "6.2 Steps and diabetes"
+    ]
+  },
+  {
+    "objectID": "pages/courses/wearables/6-2-steps-and-t2d.html#part-6",
+    "href": "pages/courses/wearables/6-2-steps-and-t2d.html#part-6",
+    "title": "6.2 Steps and Type 2 Diabetes",
+    "section": "Part 6. Cox models: with and without BMI",
+    "text": "Part 6. Cox models: with and without BMI\n1:10 · 10 minutes · ✋ Try It Out\nCox models, on the same people:\n1m_age_sex &lt;- coxph(Surv(years, event) ~ steps_group + age10 + sex_at_birth, data = cox_data)\n2m_bmi     &lt;- coxph(Surv(years, event) ~ steps_group + age10 + sex_at_birth + bmi5, data = cox_data)\n3m_per1000 &lt;- coxph(Surv(years, event) ~ steps_1000 + age10 + sex_at_birth, data = cox_data)\n\n1\n\nThe main model: adjusted for the confounders, age and sex.\n\n2\n\nPlus BMI: what’s left after accounting for weight.\n\n3\n\nSteps as a number: the hazard ratio for each extra 1,000 steps a day.\n\n\nWhat to look for: hazard ratios compared with people taking under 5,000 steps a day, or per extra 1,000 steps. With BMI they move toward 1. The notebook also checks proportional hazards (cox.zph(), as in 3.4). Our results are in the table in Part 7.\n\n\n\n\n\n\nTip✋ Try It Out · 5 minutes · Part 6, “Your turn”\n\n\n\nCompare people in the analysis with all adults in the cohort query: age, percent female, percent cases. Who uses a Fitbit, and who might the result not apply to?\n\n\n\n\n\n\nNoteCheck your answer\n\n\n\n\n\nFitbit users are a selected group, with far fewer cases (people with diabetes at baseline were excluded, and fewer of them use Fitbits).\n\n\n\n\n\n\n\n\n\n\n\nTipInstructor tip\n\n\n\n\n\n\nBMI: confounder or mediator? Ask students to argue both sides before showing model 2.\nProportional hazards: the check gave p = 0.004 for steps. Discuss what it means for activity measured once, over 6 months, but followed for years.",
+    "crumbs": [
+      "Wearables",
+      "6.2 Steps and diabetes"
+    ]
+  },
+  {
+    "objectID": "pages/courses/wearables/6-2-steps-and-t2d.html#part-7",
+    "href": "pages/courses/wearables/6-2-steps-and-t2d.html#part-7",
+    "title": "6.2 Steps and Type 2 Diabetes",
+    "section": "Part 7. A 1-year lag",
+    "text": "Part 7. A 1-year lag\n1:20 · 10 minutes · discuss\nA diabetes diagnosis soon after baseline might mean the illness was already there, and lowering people’s steps. The lag drops each person’s first year of follow-up:\nlagged &lt;- cox_data %&gt;%\n1  filter(years &gt; 1) %&gt;%\n  mutate(years = years - 1)\n\nm_lag &lt;- coxph(Surv(years, event) ~ steps_group + age10 + sex_at_birth, data = lagged)\n\n1\n\nKeep only people still followed after one year, and start their clock there.\n\n\n\nWhat we found\n\n\n\n\n\n\n\n\n\nCompared with under 5,000 steps a day\nAge and sex\n+ BMI\nWith a 1-year lag\n\n\n\n\n5,000 to 7,499\n0.50 (0.41 to 0.61)\n0.62 (0.51 to 0.76)\n0.58 (0.45 to 0.74)\n\n\n7,500 to 9,999\n0.32 (0.25 to 0.41)\n0.46 (0.36 to 0.60)\n0.36 (0.26 to 0.48)\n\n\n10,000 or more\n0.27 (0.21 to 0.34)\n0.42 (0.32 to 0.55)\n0.32 (0.23 to 0.43)\n\n\nPer extra 1,000 steps (age and sex)\n0.86 (0.83 to 0.88)\n\n\n\n\n\n\nMain result: people taking 10,000 or more steps a day had about a quarter of the rate of new type 2 diabetes of those taking under 5,000, adjusted for age and sex. Each extra 1,000 steps a day went with a 14% lower rate.\nBMI explained part of the link (hazard ratios moved toward 1), but most remained.\nThe 1-year lag barely changed the results: early, undiagnosed illness doesn’t explain them.\nThe benefit levels off above about 7,500 steps. “10,000 steps a day” isn’t a threshold.\n\n💬 Discuss: this is still an association, in a selected group. What else differs between people who walk more and less? Could people who walk more see doctors less, and be diagnosed later? What evidence would convince you that walking itself lowers the risk?\n\n\n\n\n\n\nTipInstructor tip\n\n\n\n\n\n\nLikely question: “Is 10,000 steps magic?” No: the number came from a 1960s Japanese pedometer advertisement. Look at the gradient, which levels off above about 7,500 here.",
+    "crumbs": [
+      "Wearables",
+      "6.2 Steps and diabetes"
+    ]
+  },
+  {
+    "objectID": "pages/courses/wearables/6-2-steps-and-t2d.html#after-class",
+    "href": "pages/courses/wearables/6-2-steps-and-t2d.html#after-class",
+    "title": "6.2 Steps and Type 2 Diabetes",
+    "section": "After class",
+    "text": "After class\n💬 Wrap-up: why does measuring steps before anyone is diagnosed avoid reverse causation, and what problems does it not solve?\n\nKey takeaways\n\nA prospective design measures the exposure before the outcome: it avoids reverse causation by construction\nBuild baseline, eligibility, and follow-up from dates, and report a flow table\nIncidence rates, Kaplan–Meier curves, and Cox models answer “how often” and “how soon”\nAdjust for confounders; show models with and without a possible mediator\nA lag tests whether undiagnosed illness explains the result\nIt’s still an association, in a selected group\n\n\n\nNext\n6.3 Sleep and heart rate: the same design for sleep and resting heart rate.",
+    "crumbs": [
+      "Wearables",
+      "6.2 Steps and diabetes"
+    ]
+  },
+  {
+    "objectID": "pages/courses/wearables/6-3-sleep-and-heart-rate.html#before-you-start",
+    "href": "pages/courses/wearables/6-3-sleep-and-heart-rate.html#before-you-start",
+    "title": "6.3 Sleep and Heart Rate",
+    "section": "Before you start",
+    "text": "Before you start\nFirst time? Get the course notebooks into your app first (about 5 minutes, once).\n\nStart your app and pull the newest notebooks: see Before each class.\nOpen notebooks/wearables/6.3 sleep_and_heart_rate.ipynb, with the R kernel.",
+    "crumbs": [
+      "Wearables",
+      "6.3 Sleep and heart rate"
+    ]
+  },
+  {
+    "objectID": "pages/courses/wearables/6-3-sleep-and-heart-rate.html#part-1",
+    "href": "pages/courses/wearables/6-3-sleep-and-heart-rate.html#part-1",
+    "title": "6.3 Sleep and Heart Rate",
+    "section": "Part 1. Key concepts",
+    "text": "Part 1. Key concepts\n0:00 · 15 minutes · listen, predict\n\nThe same design, a new exposure\nfirst valid           end of baseline                          end of follow-up\nmeasurement           (6 months later)                         (last EHR visit, death, or 2025)\n    |──── baseline ────|──────────────── follow-up ─────────────────────|\n      median sleep, or      does type 2 diabetes appear? when?\n      resting heart rate\nexcluded: anyone with type 2 diabetes before the end of baseline\nAs in 6.2, the exposure is measured before any diagnosis, so the design avoids reverse causation by construction.\n\n\nNot every link is a straight line\nSteps (6.2) had a gradient. Sleep is often different: in many studies both short and long sleep go with worse health, a U shape. So:\n\nOne “per hour of sleep” number could average away a U.\nThe reference group is the middle (7 to 8 hours), so the others are compared with the expected lowest-risk group.\n\n\n\nWhat the devices measure\n\n\n\n\n\n\n\n\nMeasure\nDevice\nWatch out for\n\n\n\n\nSleep duration\nFitbit: movement and heart rate through the night; one main sleep per night\nFitbits usually record less sleep than people report; only nights the device was worn\n\n\nSleep stages\nFitbit (newer models)\nrough estimates; older devices have no stages\n\n\nResting heart rate\nApple Watch: its own daily estimate\nlower with fitness; higher with stress, illness, some medicines\n\n\nBlood glucose\ndevices and apps that share through Apple Health (e.g. continuous glucose monitors, CGMs)\nwho uses one is not random",
+    "crumbs": [
+      "Wearables",
+      "6.3 Sleep and heart rate"
+    ]
+  },
+  {
+    "objectID": "pages/courses/wearables/6-3-sleep-and-heart-rate.html#part-2",
+    "href": "pages/courses/wearables/6-3-sleep-and-heart-rate.html#part-2",
+    "title": "6.3 Sleep and Heart Rate",
+    "section": "Part 2. The design as a function",
+    "text": "Part 2. The design as a function\n0:15 · 10 minutes · run the cells\nThe 6.2 design, as a function:\n1build_followup &lt;- function(baseline, cohort, end_of_data = as.Date(\"2025-01-01\")) {\n  baseline %&gt;%\n    inner_join(cohort, by = \"person_id\") %&gt;%\n    mutate(…) %&gt;%\n    filter(cohort != \"excluded\",\n2           !(cohort == \"case\" & t2d_date &lt;= baseline_end),\n           age_at_baseline &gt;= 18,\n           followup_end &gt; baseline_end) %&gt;%\n    mutate(event = …, years = …)\n}\n\n3sleep_followup &lt;- build_followup(sleep_baseline, cohort)\nrhr_followup   &lt;- build_followup(rhr_baseline, cohort)\n\n1\n\nAny baseline table with person_id and baseline_end goes in; the people eligible for follow-up come out.\n\n2\n\nThe same rules as 6.2’s flow table, written once.\n\n3\n\nSleep and resting heart rate get exactly the same rules.\n\n\nRates that refuse to reveal a hidden count:\nrates_by &lt;- function(data, group) {\n  out &lt;- data %&gt;%\n1    group_by({{ group }}) %&gt;%\n    summarise(people = n(), n = sum(event), person_years = sum(years)) %&gt;%\n    … %&gt;%\n2    hide_small_counts()\n3  if (sum(is.na(out$new_cases)) == 1) stop(\"Only one group is hidden …\")\n  out\n}\n\n1\n\n{ group } passes a column name into the function.\n\n2\n\nHide new cases of 1 to 20, and their rates.\n\n3\n\nIf exactly one group is hidden, its count could be worked out from the printed total and the other groups (the derived counts rule from 3.1), so the function stops before printing anything. In our test run this happened with four resting-heart-rate groups, so the notebook uses three.\n\n\nWhat to look for: nothing yet: the functions are defined, ready to use.\n\n\n\n\n\n\nTipInstructor tip\n\n\n\n\n\n\nThe function is the bridge from 6.2: show that it’s the 6.2 flow table, written once.",
+    "crumbs": [
+      "Wearables",
+      "6.3 Sleep and heart rate"
+    ]
+  },
+  {
+    "objectID": "pages/courses/wearables/6-3-sleep-and-heart-rate.html#part-3",
+    "href": "pages/courses/wearables/6-3-sleep-and-heart-rate.html#part-3",
+    "title": "6.3 Sleep and Heart Rate",
+    "section": "Part 3. Sleep (Fitbit)",
+    "text": "Part 3. Sleep (Fitbit)\n0:25 · 25 minutes · ✋ Try It Out\nSleep: the main sleep, valid nights.\n1WHERE LOWER(CAST(is_main_sleep AS STRING)) IN ('true', '1', 't')\n2  AND minute_asleep BETWEEN 180 AND 960\n\n1\n\nOne main sleep per night (naps are separate). Comparing the text form works however the column is stored.\n\n2\n\nValid nights: 3 to 16 hours asleep.\n\n\n\n\n\n\n\n\nTip✋ Try It Out · 5 minutes · Part 3, “Your turn”\n\n\n\nFit sleep as a number (per hour) instead of groups: coxph(Surv(years, event) ~ sleep_hours + age10 + sex_at_birth, data = sleep_cox_data). Does one hazard ratio describe the groups’ results well?\n\n\n\n\n\n\nNoteCheck your answer\n\n\n\n\n\nA single “per hour” number assumes a straight line. Compare it with the group results: here, the excess is concentrated in the shortest sleepers.\n\n\n\n\n\n\nWhat we found\nResults from our test run in November 2026 (CDR v9).\n\n54,158 Fitbit users had a sleep baseline: a median of 6.7 hours asleep a night. 79% had sleep stages, with a median of 20% REM and 15% deep sleep, in the usual healthy range.\n24,507 were followed: 1,251 new cases of type 2 diabetes over 91,514 person-years (median 2.9 years).\n\n\n\n\n\n\n\n\n\n\n\nCompared with 7 to 8 hours\nAge and sex\n+ BMI\n+ BMI + steps\n\n\n\n\nunder 6 hours\n1.97 (1.59 to 2.44)\n1.48 (1.19 to 1.84)\n1.46 (1.18 to 1.81)\n\n\n6 to 7 hours\n1.18 (0.96 to 1.44)\n1.09 (0.89 to 1.33)\n1.13 (0.92 to 1.38)\n\n\n8 hours or more\n0.93 (0.65 to 1.34)\n0.98 (0.68 to 1.40)\n0.90 (0.63 to 1.29)\n\n\n\nCox models on the 15,712 people with BMI and steps (591 new cases).\n\nShort sleep (under 6 hours) went with about twice the rate of new type 2 diabetes. BMI explained part of it; daily steps almost none.\nLong sleep wasn’t linked: no U shape here. Many studies of self-reported sleep find one; Fitbit measures sleep differently, and few people slept 8+ hours by its measure. We expected a U; the data decided.\n\n\n\n\n\n\n\nTipInstructor tip\n\n\n\n\n\n\nAsk for predictions before showing the sleep results: straight line or U? Many students will predict a U. The result (short sleep only) is a good “the data decides” moment.",
+    "crumbs": [
+      "Wearables",
+      "6.3 Sleep and heart rate"
+    ]
+  },
+  {
+    "objectID": "pages/courses/wearables/6-3-sleep-and-heart-rate.html#part-4",
+    "href": "pages/courses/wearables/6-3-sleep-and-heart-rate.html#part-4",
+    "title": "6.3 Sleep and Heart Rate",
+    "section": "Part 4. Resting heart rate (HealthKit)",
+    "text": "Part 4. Resting heart rate (HealthKit)\n0:50 · 20 minutes · run the cells, discuss\n1r1 &lt;- coxph(Surv(years, event) ~ rhr10 + age10 + sex_at_birth, data = rhr_cox_data)\nr2 &lt;- coxph(Surv(years, event) ~ rhr10 + age10 + sex_at_birth + bmi5,\n2            data = rhr_cox_data %&gt;% filter(!is.na(bmi)))\n\n1\n\nThe hazard ratio for every 10 beats per minute higher resting heart rate, adjusted for age and sex.\n\n2\n\nPlus BMI, on the people who have a BMI. The notebook prints how many people and new cases each model used.\n\n\n\nWhat we found\n\n11,258 HealthKit users had a resting-heart-rate baseline; 5,306 could be followed, with 133 new cases: far fewer than for sleep.\nEvery 10 beats per minute higher: HR 1.44 (1.19 to 1.75), adjusted for age and sex; 1.25 (1.00 to 1.55) with BMI.\nA higher resting heart rate went with more new diabetes, but the interval is much wider than for sleep, and with BMI it barely excludes 1. Fewer people and fewer new cases: less certainty.\n\n💬 Discuss: resting heart rate is lower in people who are fit. Is its link with diabetes about the heart, about fitness, or about something else (stress, illness, medicines like beta-blockers)?\n\n\n\n\n\n\nTipInstructor tip\n\n\n\n\n\n\nResting heart rate is the place to discuss power: the same kind of question, with far fewer people, gives a much less certain answer.\nDerived counts: the four-group resting heart rate table would have revealed a small count through subtraction. Show students why rates_by() stops, rather than warns.",
+    "crumbs": [
+      "Wearables",
+      "6.3 Sleep and heart rate"
+    ]
+  },
+  {
+    "objectID": "pages/courses/wearables/6-3-sleep-and-heart-rate.html#part-5",
+    "href": "pages/courses/wearables/6-3-sleep-and-heart-rate.html#part-5",
+    "title": "6.3 Sleep and Heart Rate",
+    "section": "Part 5. Blood glucose: a first look",
+    "text": "Part 5. Blood glucose: a first look\n1:10 · 15 minutes · discuss\nglucose &lt;- run_if_cheap(str_glue(\"\n  SELECT person_id,\n         COUNT(*) AS readings,\n         COUNT(DISTINCT DATE(SAFE_CAST(datetime AS TIMESTAMP))) AS days,\n         APPROX_QUANTILES(SAFE_CAST(value AS FLOAT64), 100)[OFFSET(50)] AS median_glucose,\n         AVG(IF(SAFE_CAST(value AS FLOAT64) BETWEEN 70 AND 180, 1, 0)) AS share_in_range,\n         AVG(IF(SAFE_CAST(value AS FLOAT64) &gt; 180, 1, 0)) AS share_above_180\n  FROM `{HEALTHKIT_DATASET}.vital_measurements`\n  WHERE activity_type = 'BLOOD_GLUCOSE' AND units = 'mg/dL'\n1  GROUP BY person_id\"), max_dollars = 2) %&gt;%\n  mutate(person_id = as.character(person_id),\n         readings_per_day = readings / days,\n         likely_cgm = readings_per_day &gt;= 24)    # a CGM gives up to 288 readings a day\n\n1\n\nOne row per person, summarised inside BigQuery. The notebook then shows only group summaries, with hide_small_counts().\n\n\n\nWhat we found\n\n\n\n\n\n\n\n\n\n\n\n\nPeople\nLikely CGM\nMedian days of data\nMedian glucose (mg/dL)\nReadings in range (70–180)\n\n\n\n\nCases (type 2 diabetes)\n340\n30%\n45\n129\n92%\n\n\nControls (no diabetes)\n303\n26%\n6\n103\n100%\n\n\nExcluded (type 1 or unclear diabetes)\n114\n83%\n104\n144\n74%\n\n\nNot in the cohort query (no EHR)\n263\n33%\n23\n120\n97%\n\n\n\n\nPeople with type 1 (or unclear) diabetes mostly use CGMs, record for months, and spend the least time in range.\nControls share only a few days, perhaps short trials of over-the-counter CGMs.\nWho has glucose data, and how much, depends on diabetes status: selection by the outcome. This data suits questions about diabetes management, not about who develops diabetes.\n\n\n\n\n\n\n\nTipInstructor tip\n\n\n\n\n\n\nGlucose is the course’s clearest example of selection by the outcome.\nPrivacy: glucose traces are very personal. Only show group summaries outside the Workbench.",
+    "crumbs": [
+      "Wearables",
+      "6.3 Sleep and heart rate"
+    ]
+  },
+  {
+    "objectID": "pages/courses/wearables/6-3-sleep-and-heart-rate.html#after-class",
+    "href": "pages/courses/wearables/6-3-sleep-and-heart-rate.html#after-class",
+    "title": "6.3 Sleep and Heart Rate",
+    "section": "After class",
+    "text": "After class\n💬 Wrap-up: we expected a U shape for sleep and didn’t find one. Why look at groups before fitting one “per hour” number, and what does “can’t tell” from a small data source mean?\n\nKey takeaways\n\nA design written as a function applies the same rules to every exposure\nLook at groups before using one number, and let the data decide the shape: here, short sleep, not a U\nSmaller data sources give wider confidence intervals: “can’t tell” isn’t “no link”\nCheck for derived counts in every table with a printed total\nDescribe a new data type before modelling it: glucose users are selected by the outcome\n\n\n\nNext\nThat’s the end of the wearables series. The machine learning series (coming soon) uses steps, sleep, surveys, and more to predict who develops type 2 diabetes.",
+    "crumbs": [
+      "Wearables",
+      "6.3 Sleep and heart rate"
     ]
   }
 ]
