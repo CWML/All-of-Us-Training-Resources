@@ -1,4 +1,7 @@
-"""Post-process generated website pages: drop presenter-only notes, add links.
+"""RETIRED (December 2026): the website pages are now edited by hand. Don't run this:
+it would overwrite them. Kept for reference only.
+
+Post-process generated website pages: drop presenter-only notes, add links.
 
 Usage: python3 -I site_fixups.py <site-root>
 """

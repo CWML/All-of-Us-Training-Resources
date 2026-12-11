@@ -9,15 +9,24 @@ code-annotations: below
 [Open the notebook on GitHub](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/surveys/5.1%20survey_basics.ipynb){.btn .btn-outline-primary .btn-sm}
 [Survey series overview](index.qmd){.btn .btn-outline-secondary .btn-sm}
 
-## Overview
-
 Most *All of Us* participants answer **surveys** about their background, health, habits, family, and life circumstances. Survey answers tell us things health records rarely do (smoking, income, family history), but they have their own structure and their own traps. In this class we learn how the survey data is organised, how to find the questions we need, and how to turn raw answers into a clean table with **one row per person**.
 
-### Why this class matters
+| Time | Part | You do |
+|---|---|---|
+| 0:00 | [**1. Key concepts**: surveys, questions, answers, non-answers, skip logic](#part-1) | listen, ask |
+| 0:15 | [**2. Setup**: load the sample; the columns of `ds_survey`](#part-2) | run the cells |
+| 0:20 | [**3. The ten surveys**, and who answered them](#part-3) | run the cells, discuss |
+| 0:35 | [**4. Finding questions**: a question dictionary](#part-4) | ✋ **Try It Out 1** (5 min) |
+| 0:50 | [**5. Answers**: non-answers, several answers, skip logic](#part-5) | run the cells, discuss |
+| 1:10 | [**6. One row per person**; cases vs controls; an ordinal model](#part-6) | ✋ **Try It Out 2** (5 min) |
+| 1:20 | [**Wrap-up**](#after-class) | discuss |
 
-Survey answers are easy to **misread**. A missing answer, a skipped answer, and "prefer not to answer" mean different things, and a missing answer often means the question was **never asked**. Treating them all as "no" or as "missing" quietly changes who is in an analysis. And the people who answer later, optional surveys aren't a random sample.
+::: {.callout-note collapse="true"}
+## About this class: why it matters, goals, time and cost
 
-### By the end you'll be able to
+**Why this class matters.** Survey answers are easy to **misread**. A missing answer, a skipped answer, and "prefer not to answer" mean different things, and a missing answer often means the question was **never asked**. Treating them all as "no" or as "missing" quietly changes who is in an analysis. And the people who answer later, optional surveys aren't a random sample.
+
+**By the end you'll be able to:**
 
 1. Name the *All of Us* surveys, and explain why each was answered by a different number of people
 2. Find questions by **text** and by **concept ID**, in the Workbench and in the public **Survey Explorer**
@@ -26,39 +35,37 @@ Survey answers are easy to **misread**. A missing answer, a skipped answer, and 
 5. Handle **select all that apply** questions (several answers per person)
 6. Build a tidy table with one row per person, and compare cases and controls
 
-### Analysis at a glance
+**Analysis at a glance**
 
 | | |
 |---|---|
-| ❓ **Question** | Which surveys did the people in our cohort answer, and how do we turn their answers into usable variables? |
-| 🧪 **The analysis** | Four BigQuery queries (the surveys, a question dictionary, who answered what, five example questions); counts and percents by group |
-| 🎯 **Why** | Coding non-answers and skip logic correctly decides **who** is in every later analysis |
-| ✅ **What we conclude** | Which surveys and questions we can use, how complete they are in cases and controls, and how to code them |
-| ⚠️ **What it can't tell us** | Anything about cause. And people who answer later surveys aren't a random sample |
-| 🔗 **Connections** | Uses the sample from **1.1**; builds on **2.1** (cleaning), **2.2** (reshaping), **3.1** (Table 1); **5.2** and **5.3** use these skills |
+| **Question** | Which surveys did the people in our cohort answer, and how do we turn their answers into usable variables? |
+| **The analysis** | Four BigQuery queries (the surveys, a question dictionary, who answered what, five example questions); counts and percents by group |
+| **Why** | Coding non-answers and skip logic correctly decides **who** is in every later analysis |
+| **What we conclude** | Which surveys and questions we can use, how complete they are in cases and controls, and how to code them |
+| **What it can't tell us** | Anything about cause. And people who answer later surveys aren't a random sample |
+| **Connections** | Uses the sample from **1.1**; builds on **2.1** (cleaning), **2.2** (reshaping), **3.1** (Table 1); **5.2** and **5.3** use these skills |
 
-### Time and cost
+**Time and cost**
 
 | | |
 |---|---|
-| ⏱️ **Class time** | 90 minutes |
-| ⏱️ **Run time** | about 5 minutes. Slowest: the question dictionary |
-| 💰 **Cost** | about **$2** per student: four queries on `ds_survey`, a large table, plus the app |
-| 📋 **Before class** | **0.0 setup** run once. `cohort_sample.csv` from **1.1** is used if it's in your bucket; otherwise the notebook makes it |
+| **Class time** | 90 minutes |
+| **Run time** | about 5 minutes. Slowest: the question dictionary |
+| **Cost** | about **$2** per student: four queries on `ds_survey`, a large table, plus the app |
+| **Before class** | **0.0 setup** run once. `cohort_sample.csv` from **1.1** is used if it's in your bucket; otherwise the notebook makes it |
+:::
 
-## Class plan
+## Before you start
 
-| Time | Part | You do |
-|---|---|---|
-| 0:00 | **1. Key concepts**: surveys, questions, answers, non-answers, skip logic | listen, ask |
-| 0:15 | **2. Setup**: load the sample; the columns of `ds_survey` | run the cells |
-| 0:20 | **3. The ten surveys**, and who answered them | run the cells, discuss |
-| 0:35 | **4. Finding questions**: a question dictionary | ✋ **Try It Out 1** (5 min) |
-| 0:50 | **5. Answers**: non-answers, several answers, skip logic | run the cells, discuss |
-| 1:10 | **6. One row per person**; cases vs controls; an ordinal model | ✋ **Try It Out 2** (5 min) |
-| 1:20 | **Wrap-up** | discuss |
+**First time?** [Get the course notebooks](../get-notebooks.qmd) into your app first (about 5 minutes, once).
 
-## Key concepts
+1. Start your app and pull the newest notebooks: see [Before each class](../get-notebooks.qmd#before-each-class).
+2. Open `notebooks/surveys/5.1 survey_basics.ipynb`, with the **R** kernel.
+
+## Part 1. Key concepts {#part-1}
+
+*0:00 · 15 minutes · listen, ask*
 
 ### How the surveys work
 
@@ -120,34 +127,77 @@ National surveys like **NHANES** and **BRFSS** choose people **at random** and g
 
 For population numbers: report sample estimates and say who the sample is; build approximate weights from **Census** totals (e.g. **raking** with `survey::rake()`); or compare with NHANES or BRFSS.
 
-## Follow along in the Workbench
+::: {.callout-tip collapse="true"}
+## Instructor tip
 
-**First time?** [Get the course notebooks](../get-notebooks.qmd) into your app first (about 5 minutes, once).
-
-1. Start your app and pull the newest notebooks, as in [1.1](../core/1-1-build-cohorts.qmd#follow-along-in-the-workbench).
-2. Open `notebooks/surveys/5.1 survey_basics.ipynb`, with the **R** kernel.
-
-## Try It Out
-
-::: {.callout-tip}
-## ✋ Try It Out 1 · 5 minutes · Part 4, "Your turn"
-
-Find the questions about **food** (e.g. worrying that food would run out). Which survey are they in, and how many people answered them?
-
-**✅ Check:** questions from **Social Determinants of Health**, answered by far fewer people than The Basics.
+- *PMI* comes up every time: it's the program's former name, the Precision Medicine Initiative.
 :::
 
-::: {.callout-tip}
-## ✋ Try It Out 2 · 5 minutes · Part 6, "Your turn"
+## Part 2. Setup {#part-2}
 
-Make an **income** variable, keeping *Prefer Not To Answer* as its own category. Who prefers not to give their income, cases or controls?
+*0:15 · 5 minutes · run the cells*
 
-**✅ Check:** one row per income category and group; *Prefer not to answer* is one of the largest categories.
+Part 2 loads the sample from **1.1**, then lists the columns of `ds_survey`:
+
+```r
+run_query(str_glue("
+  SELECT column_name, data_type
+  FROM `{CURRENT_DATASET}`.INFORMATION_SCHEMA.COLUMNS
+  WHERE table_name = 'ds_survey'
+  ORDER BY ordinal_position"))
+```
+
+**What to look for:** 5,000 cases and 5,000 controls; then the columns: `person_id`, `survey_datetime`, `survey`, the question and the answer (each as an ID and as text), and the survey **version** (some surveys were reworded over the years). `ids_sql` is the list of IDs for the queries: **don't print it**.
+
+## Part 3. The ten surveys, and who answered them {#part-3}
+
+*0:20 · 15 minutes · run the cells, discuss*
+
+```r
+survey_coverage <- sample_surveys %>%
+  count(survey, cohort) %>%
+  hide_small_counts() %>%                        # hide first, so no percent reveals a small count   # <1>
+  mutate(percent = round(100 * n / 5000, 1)) %>%
+  pivot_wider(names_from = cohort, values_from = c(n, percent)) %>%
+  arrange(desc(percent_case))
+```
+1. `sample_surveys` has one row per person per survey answered. Small counts are hidden **before** the percents are calculated.
+
+### What we found
+
+Results from our test run in October 2026 (CDR v9).
+
+| Survey | People who answered (all of *All of Us*) | Questions | Our sample: cases | Our sample: controls |
+|---|---|---|---|---|
+| The Basics | 746,993 | 34 | 100% | 100% |
+| Overall Health | 680,103 | 24 | 99.0% | 98.6% |
+| Lifestyle | 674,065 | 31 | 98.8% | 98.4% |
+| Healthcare Access & Utilization | 368,572 | 57 | 53.0% | 58.6% |
+| Personal and Family Health History | 354,743 | 606 | 48.9% | 56.6% |
+| Social Determinants of Health | 314,521 | 81 | 41.5% | 49.9% |
+| COVID-19 Vaccine Survey | 167,718 | 72 | 25.4% | 26.7% |
+| Behavioral Health and Personality | 139,637 | 60 | 18.7% | 24.7% |
+| Emotional Health History and Well-Being | 137,946 | 103 | 18.4% | 23.9% |
+| COVID-19 Participant Experience (COPE) | 103,323 | 192 | 15.5% | 18.1% |
+
+- **Cases answered every later survey less often than controls.** Any comparison that uses a later survey includes only part of each group, and a different part.
+- People who answered **Social Determinants of Health** were a little older (mean age 60 vs 58), more often female (62% vs 57%), and less often cases (45% vs 54%) than those who didn't.
+- **When:** the enrollment surveys span 2017 to 2024; Social Determinants of Health started in 2021, the two newest surveys in 2023.
+
+**💬 Discuss:** why might someone **not** answer a later survey? (They joined after it was offered, they stopped using the app, they lack internet access, they were too ill, …) Which of these could be linked to diabetes?
+
+::: {.callout-tip collapse="true"}
+## Instructor tip
+
+- **Who answers later surveys** is the best moment of the class: ask students to guess which group answers more before showing the table.
+- If time is short, skip the "Who answers a later survey?" cell and the income exercise.
 :::
 
-## Code walk-through
+## Part 4. Finding questions {#part-4}
 
-### A question dictionary
+*0:35 · 15 minutes · ✋ Try It Out 1*
+
+A question dictionary:
 
 ```r
 questions <- run_query(str_glue("
@@ -176,7 +226,29 @@ find_questions("smok")
 3. Saved to your bucket, so you query once and search for free.
 4. Search the dictionary by a word or pattern, ignoring upper and lower case.
 
-### Skip logic: one smoking variable from two questions
+:::: {.callout-tip icon=false}
+## ✋ Try It Out 1 · 5 minutes · Part 4, "Your turn"
+
+Find the questions about **food** (e.g. worrying that food would run out). Which survey are they in, and how many people answered them?
+
+::: {.callout-note collapse="true"}
+## Check your answer
+
+Questions from **Social Determinants of Health**, answered by far fewer people than The Basics.
+:::
+::::
+
+### What we found
+
+- **1,260** survey questions in CDR v9. Personal and Family Health History alone has 606: each condition is its own question.
+- **Skip logic shows in the counts:** about 674,000 people answered *Smoking: 100 Cigs Lifetime*, but only about 261,000 the follow-up questions, the people who said *Yes*.
+- *Including yourself, who in your family has had type 2 diabetes?* (select all that apply) was answered by about 199,000 people. **5.2** uses it.
+
+## Part 5. Answers: non-answers, several answers, skip logic {#part-5}
+
+*0:50 · 20 minutes · run the cells, discuss*
+
+Skip logic: one smoking variable from two questions.
 
 ```r
 smoking <- smoking %>%
@@ -191,42 +263,49 @@ smoking <- smoking %>%
 2. *No* to 100 cigarettes: never asked the follow-up, so a **never smoker**, not "missing".
 3. *Former* needs *Yes* first: someone who skipped the first question and answered *Not At All* could be a former smoker **or** someone who never smoked.
 
-## What we found
-
-Results from our test run in October 2026 (CDR v9).
-
-### The ten surveys
-
-| Survey | People who answered (all of *All of Us*) | Questions | Our sample: cases | Our sample: controls |
-|---|---|---|---|---|
-| The Basics | 746,993 | 34 | 100% | 100% |
-| Overall Health | 680,103 | 24 | 99.0% | 98.6% |
-| Lifestyle | 674,065 | 31 | 98.8% | 98.4% |
-| Healthcare Access & Utilization | 368,572 | 57 | 53.0% | 58.6% |
-| Personal and Family Health History | 354,743 | 606 | 48.9% | 56.6% |
-| Social Determinants of Health | 314,521 | 81 | 41.5% | 49.9% |
-| COVID-19 Vaccine Survey | 167,718 | 72 | 25.4% | 26.7% |
-| Behavioral Health and Personality | 139,637 | 60 | 18.7% | 24.7% |
-| Emotional Health History and Well-Being | 137,946 | 103 | 18.4% | 23.9% |
-| COVID-19 Participant Experience (COPE) | 103,323 | 192 | 15.5% | 18.1% |
-
-- **Cases answered every later survey less often than controls.** Any comparison that uses a later survey includes only part of each group, and a different part.
-- People who answered **Social Determinants of Health** were a little older (mean age 60 vs 58), more often female (62% vs 57%), and less often cases (45% vs 54%) than those who didn't.
-- **When:** the enrollment surveys span 2017 to 2024; Social Determinants of Health started in 2021, the two newest surveys in 2023.
-
-### Finding questions
-
-- **1,260** survey questions in CDR v9. Personal and Family Health History alone has 606: each condition is its own question.
-- **Skip logic shows in the counts:** about 674,000 people answered *Smoking: 100 Cigs Lifetime*, but only about 261,000 the follow-up questions, the people who said *Yes*.
-- *Including yourself, who in your family has had type 2 diabetes?* (select all that apply) was answered by about 199,000 people. **5.2** uses it.
-
-### Answers and non-answers
+### What we found
 
 - Non-answers were 1–2% for most questions. **Income** was the exception: about 14% *Prefer Not To Answer* and 7% *Skip*, and more often in cases (24%) than in controls (18%).
 - **Race** is one combined race and ethnicity question, with several answers allowed: about 7% of our sample chose more than one.
 - **Smoking:** everyone who said *No* to 100 cigarettes had no follow-up answer (never asked), but many who **skipped** the first question did get the follow-up. Combined: about 56% never, 26% former, and 14% current smokers.
 
-### Self-rated general health
+**💬 Discuss:** is someone who prefers not to give their income **like** the people who answered? (Often not: refusing can be more common at the top and the bottom of the income scale, so dropping them can bias results. One option is to keep *Prefer not to answer* as its own category.)
+
+::: {.callout-tip collapse="true"}
+## Instructor tip
+
+- Students often ask why the survey race differs from the `race` column in the cohort file: the program maps the same question to the `person` table with its own rules for several answers and non-answers.
+- *PMI: Dont Know* has **no apostrophe**: a filter on `"Don't Know"` silently matches nothing.
+:::
+
+## Part 6. One row per person {#part-6}
+
+*1:10 · 10 minutes · ✋ Try It Out 2*
+
+The notebook builds one row per person (`survey_basics.csv`), compares cases and controls, then models self-rated general health, an **ordered** answer, two ways:
+
+```r
+m_binary  <- glm(fair_or_poor ~ t2d + age10 + sex_at_birth, family = binomial, data = health_model_data)       # <1>
+m_ordinal <- MASS::polr(general_health ~ t2d + age10 + sex_at_birth, data = health_model_data, Hess = TRUE)   # <2>
+```
+1. Logistic regression: *Fair* or *Poor* vs the rest.
+2. **Ordinal** logistic regression: keeps all five levels, from *Excellent* to *Poor*.
+
+:::: {.callout-tip icon=false}
+## ✋ Try It Out 2 · 5 minutes · Part 6, "Your turn"
+
+Make an **income** variable, keeping *Prefer Not To Answer* as its own category. Who prefers not to give their income, cases or controls?
+
+::: {.callout-note collapse="true"}
+## Check your answer
+
+One row per income category and group; *Prefer not to answer* is one of the largest categories.
+:::
+::::
+
+### What we found
+
+#### Self-rated general health
 
 | General health | Cases | Controls |
 |---|---|---|
@@ -238,7 +317,7 @@ Results from our test run in October 2026 (CDR v9).
 
 ![](images/5-1-general-health.png){fig-alt="Stacked bar chart of self-rated general health, as a percent of people who answered, for cases and controls. Cases have much more Fair and Poor, about 41 percent together, than controls, about 20 percent, and far less Excellent, about 3 percent versus 13 percent."}
 
-### Modelling an ordered answer
+#### Modelling an ordered answer
 
 | Adjusted for age and sex | Logistic: fair or poor | Ordinal: a worse category |
 |---|---|---|
@@ -251,19 +330,11 @@ Results from our test run in October 2026 (CDR v9).
 
 **💬 Discuss:** cases are also **older** (3.1), and age affects self-rated health too. How would you compare like with like? (A model adjusted for age: the notebook fits a logistic model for *fair or poor* and an **ordinal** model that keeps all five levels.) And who do these percents describe? Our sample, not all Americans: there are no survey weights.
 
-## Instructor notes
+## After class {#after-class}
 
-::: {.callout-tip collapse="true"}
-## Instructor tip
+**💬 Wrap-up:** someone in our sample has no answer to "How often do you smoke now?". What are the possible reasons, and how do you tell them apart?
 
-- **Who answers later surveys** is the best moment of the class: ask students to guess which group answers more before showing the table.
-- *PMI* comes up every time: it's the program's former name, the Precision Medicine Initiative.
-- Students often ask why the survey race differs from the `race` column in the cohort file: the program maps the same question to the `person` table with its own rules for several answers and non-answers.
-- *PMI: Dont Know* has **no apostrophe**: a filter on `"Don't Know"` silently matches nothing.
-- If time is short, skip the "Who answers a later survey?" cell and the income exercise.
-:::
-
-## Key takeaways
+### Key takeaways
 
 - *All of Us* has **ten surveys**; later ones were answered by fewer, and **different**, people
 - Find questions in a **dictionary** (or the Survey Explorer), then query by **concept ID**
@@ -272,6 +343,6 @@ Results from our test run in October 2026 (CDR v9).
 - **Select-all** questions give several rows per person: reshape before joining
 - Answers have **dates**: check whether they came before or after a diagnosis
 
-## Next
+### Next
 
 **[5.2 Family history and lifestyle](5-2-family-history-lifestyle.qmd)**: family history of diabetes, smoking, and alcohol, in cases and controls.

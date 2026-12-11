@@ -38,7 +38,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
 <link href="../../pages/workspace/storage-costs.html" rel="next">
-<link href="../../pages/workspace/resources.html" rel="prev">
+<link href="../../pages/workspace/references.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
@@ -51,8 +51,11 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-e5e84f5a70260acdabf710505354887c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-4143a9d5f9d8f9deb4202a6d60211dcc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-dark-778a9b0a3b80434844dba39ea3c8527e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../site_libs/bootstrap/bootstrap-e5e84f5a70260acdabf710505354887c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -264,7 +267,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
-    <span class="navbar-title">All of Us Workbench 2.0 Training</span>
+    <span class="navbar-title">All of Us Workbench 2.0</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -278,16 +281,12 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../pages/get-started/about.html"> 
-<span class="menu-text">Get Started</span></a>
+    <a class="nav-link active" href="../../pages/get-started/about.html" aria-current="page"> 
+<span class="menu-text">Workbench Basics</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link active" href="../../pages/workspace/workspaces.html" aria-current="page"> 
-<span class="menu-text">Your Workspace</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../pages/data/data-collections.html"> 
-<span class="menu-text">Data</span></a>
+    <a class="nav-link" href="../../pages/courses/precision-medicine.html"> 
+<span class="menu-text">Precision Medicine</span></a>
   </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-courses" role="link" data-bs-toggle="dropdown" aria-expanded="false">
@@ -318,26 +317,22 @@ ul.task-list li input[type="checkbox"] {
     <a class="dropdown-item" href="../../pages/courses/wearables/index.html">
  <span class="dropdown-text">Wearables series</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../../pages/extras/ai-coding.html">
+ <span class="dropdown-text">Skills classes</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="../../pages/examples/tutorial-workspaces.html"> 
-<span class="menu-text">Learn by Example</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../pages/extras/extras.html"> 
-<span class="menu-text">Optional Extras</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="../../pages/resources.html"> 
-<span class="menu-text">Resources</span></a>
+<span class="menu-text">Help &amp; Links</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="mailto:maximilian.wegener@yale.edu?subject=All%20of%20Us%20training%20site%20feedback"> <i class="bi bi-envelope" role="img">
+  <li class="nav-item compact">
+    <a class="nav-link" href="mailto:maximilian.wegener@yale.edu?subject=All%20of%20Us%20training%20site%20feedback"> <i class="bi bi-envelope" role="img" aria-label="Send feedback by email">
 </i> 
-<span class="menu-text">Feedback</span></a>
+<span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/CWML/All-of-Us-Training-Resources"> <i class="bi bi-github" role="img" aria-label="Source code on GitHub">
@@ -356,7 +351,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../pages/workspace/apps.html">Apps</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../pages/workspace/workspaces.html">Your workspace</a></li><li class="breadcrumb-item"><a href="../../pages/workspace/apps.html">Apps</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -368,48 +363,134 @@ ul.task-list li input[type="checkbox"] {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Get started</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/get-started/about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About All of Us</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/get-started/whats-new.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">What’s new in 2.0</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/get-started/access.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting access</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/get-started/billing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Billing</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Your workspace</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../pages/workspace/workspaces.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Workspaces</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../pages/workspace/setup.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Setting Up a Workspace</span></a>
+ <span class="menu-text">Set up a workspace</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../pages/workspace/research-use-statement.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Research Use Statement</span></a>
+ <span class="menu-text">Research use statement</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../pages/workspace/resources.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Overview and Resources Tabs</span></a>
+ <span class="menu-text">Overview &amp; Resources tabs</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/workspace/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References and reusing data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../pages/workspace/apps.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">Apps</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../pages/workspace/storage-costs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Storage &amp; Costs</span></a>
+ <span class="menu-text">Storage and costs</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Data</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../pages/workspace/workflows.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Workflows</span></a>
+  <a href="../../pages/data/data-collections.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data collections</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/data/data-explorer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Explorer</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Examples</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/examples/tutorial-workspaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tutorial workspaces</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -438,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
 <main class="content" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../pages/workspace/workspaces.html">Your workspace</a></li><li class="breadcrumb-item"><a href="../../pages/workspace/apps.html">Apps</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">Apps</h1>
 </div>
@@ -466,7 +547,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="the-apps-tab" class="level2">
 <h2 class="anchored" data-anchor-id="the-apps-tab">The Apps tab</h2>
 <div class="annotated">
-<p><img src="../../Intro to workbench 2.0/images/app_0_tab.png" class="img-fluid" alt="Workspace page with the Apps tab circled and the New app instance button highlighted."></p>
+<p><a href="../../Intro to workbench 2.0/images/app_0_tab.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="../../Intro to workbench 2.0/images/app_0_tab.png" class="img-fluid" alt="Workspace page with the Apps tab circled and the New app instance button highlighted."></a></p>
 <div class="red-circle" style="left: 18.2%; top: 60.0%; width: 6.6%; height: 16.0%;">
 
 </div>
@@ -479,7 +560,7 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>What’s here:</strong></p>
 <ul>
 <li><strong>Your apps:</strong> the analysis environments in this workspace, with their status (<em>Running</em>, <em>Stopped</em>…)</li>
-<li><strong>Git repositories:</strong> code linked to the workspace (see <a href="../../pages/extras/extras.html">Optional Extras</a>)</li>
+<li><strong>Git repositories:</strong> code linked to the workspace (see the <a href="../../pages/extras/github-guide.html">GitHub guide</a>)</li>
 </ul>
 </div>
 <div class="g-col-12 g-col-md-6">
@@ -559,7 +640,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="grid">
 <div class="g-col-12 g-col-md-6">
 <div class="annotated">
-<p><img src="../../Intro to workbench 2.0/images/app_1_select.png" class="img-fluid" alt="Creating app dialog, Select app step, with the list of available apps outlined, AoU Jupyter selected, and the Next button circled."></p>
+<p><a href="../../Intro to workbench 2.0/images/app_1_select.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="../../Intro to workbench 2.0/images/app_1_select.png" class="img-fluid" alt="Creating app dialog, Select app step, with the list of available apps outlined, AoU Jupyter selected, and the Next button circled."></a></p>
 <div class="green-box" style="left: 1.0%; top: 17.2%; width: 98.6%; height: 61.6%;">
 
 </div>
@@ -635,7 +716,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="grid">
 <div class="g-col-12 g-col-md-6">
 <div class="annotated">
-<p><img src="../../Intro to workbench 2.0/images/app_2_config.png" class="img-fluid" alt="Creating app dialog, Choose config step, with Default configuration selected, the Cost estimate panel outlined, and Next circled."></p>
+<p><a href="../../Intro to workbench 2.0/images/app_2_config.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="../../Intro to workbench 2.0/images/app_2_config.png" class="img-fluid" alt="Creating app dialog, Choose config step, with Default configuration selected, the Cost estimate panel outlined, and Next circled."></a></p>
 <div class="red-box" style="left: 1.4%; top: 20.0%; width: 70.0%; height: 10.6%;">
 
 </div>
@@ -738,7 +819,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="grid">
 <div class="g-col-12 g-col-md-6">
 <div class="annotated">
-<p><img src="../../Intro to workbench 2.0/images/app_3_compute.png" class="img-fluid" alt="Creating app dialog, Compute options step, with Location, General or GPUs, and Machine type options outlined and Next circled."></p>
+<p><a href="../../Intro to workbench 2.0/images/app_3_compute.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="../../Intro to workbench 2.0/images/app_3_compute.png" class="img-fluid" alt="Creating app dialog, Compute options step, with Location, General or GPUs, and Machine type options outlined and Next circled."></a></p>
 <div class="green-box" style="left: 1.2%; top: 36.6%; width: 23.4%; height: 4.2%;">
 
 </div>
@@ -785,7 +866,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="grid">
 <div class="g-col-12 g-col-md-6">
 <div class="annotated">
-<p><img src="../../Intro to workbench 2.0/images/app_4_review.png" class="img-fluid" alt="Creating app dialog, Review details step, with the app ID and name fields outlined and the Create app button circled."></p>
+<p><a href="../../Intro to workbench 2.0/images/app_4_review.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="../../Intro to workbench 2.0/images/app_4_review.png" class="img-fluid" alt="Creating app dialog, Review details step, with the app ID and name fields outlined and the Create app button circled."></a></p>
 <div class="green-box" style="left: 1.2%; top: 39.4%; width: 97.6%; height: 25.4%;">
 
 </div>
@@ -1286,13 +1367,13 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../../pages/workspace/resources.html" class="pagination-link" aria-label="Overview and Resources Tabs">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Overview and Resources Tabs</span>
+      <a href="../../pages/workspace/references.html" class="pagination-link" aria-label="References and reusing data">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">References and reusing data</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../../pages/workspace/storage-costs.html" class="pagination-link" aria-label="Storage &amp; Costs">
-        <span class="nav-page-text">Storage &amp; Costs</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../../pages/workspace/storage-costs.html" class="pagination-link" aria-label="Storage and costs">
+        <span class="nav-page-text">Storage and costs</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1310,6 +1391,38 @@ ul.task-list li input[type="checkbox"] {
 </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

@@ -9,53 +9,60 @@ code-annotations: below
 [Open the notebook on GitHub](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/core/2.3%20join_and_bind.ipynb){.btn .btn-outline-primary .btn-sm}
 [Core series overview](index.qmd){.btn .btn-outline-secondary .btn-sm}
 
-## Overview
-
 Our data is in four tables: the cohort, the measurements, the survey answers, and the CKD dates. An analysis needs them **together**, one row per person. **Binding** stacks tables on top of each other; **joining** lines them up side by side by a shared **key** (`person_id`). We learn the join types on a tiny example first, then **check** every real join.
 
-### Why this class matters
+| Time | Part | You do |
+|---|---|---|
+| 0:00 | [**1. Key concepts**: bind vs join, the join types](#part-1) | listen, ask |
+| 0:15 | [**2–3. Load; binding rows**](#part-2-3) | run the cells |
+| 0:30 | [**4. The join types, on a tiny example**](#part-4) | ✋ **Try It Out** (5 min) |
+| 0:45 | [**5. Checks before joining**](#part-5) | run the cells |
+| 0:55 | [**6. Build the analysis table**](#part-6) | run the cells, discuss |
+| 1:10 | [**Wrap-up**](#after-class) | |
 
-Joins are where analyses most often go **silently** wrong. An inner join where a left join was meant quietly drops people; a key that isn't unique quietly duplicates them. The numbers still look reasonable, which is what makes these mistakes dangerous. A few routine checks catch nearly all of them.
+::: {.callout-note collapse="true"}
+## About this class: why it matters, goals, time and cost
 
-### By the end you'll be able to
+**Why this class matters.** Joins are where analyses most often go **silently** wrong. An inner join where a left join was meant quietly drops people; a key that isn't unique quietly duplicates them. The numbers still look reasonable, which is what makes these mistakes dangerous. A few routine checks catch nearly all of them.
+
+**By the end you'll be able to:**
 
 1. Stack tables with `bind_rows()`
 2. Explain **left**, **inner**, **full**, and **anti** joins, and choose the right one
 3. Check a join: **key types**, **unique keys**, **unmatched IDs**, and **row counts**
 4. Build the analysis table that 3.1–3.4 use
 
-### Analysis at a glance
+**Analysis at a glance**
 
 | | |
 |---|---|
-| ❓ **Question** | How do we combine four tables without losing or duplicating people? |
-| 🧪 **The analysis** | `bind_rows()` to stack; `left_join()` by `person_id`; `anti_join()` and counts to check |
-| 🎯 **Why** | A wrong join can silently drop or duplicate people, changing every result after it |
-| ✅ **What we conclude** | One analysis table: 10,000 rows, one per person |
-| ⚠️ **What it can't tell us** | Anything about diabetes yet |
-| 🔗 **Connections** | Uses files from **1.2**, **2.1**, **2.2**; saves `final_analysis.csv` for **3.1–3.4** |
+| **Question** | How do we combine four tables without losing or duplicating people? |
+| **The analysis** | `bind_rows()` to stack; `left_join()` by `person_id`; `anti_join()` and counts to check |
+| **Why** | A wrong join can silently drop or duplicate people, changing every result after it |
+| **What we conclude** | One analysis table: 10,000 rows, one per person |
+| **What it can't tell us** | Anything about diabetes yet |
+| **Connections** | Uses files from **1.2**, **2.1**, **2.2**; saves `final_analysis.csv` for **3.1–3.4** |
 
-### Time and cost
+**Time and cost**
 
 | | |
 |---|---|
-| ⏱️ **Class time** | 75 minutes |
-| ⏱️ **Run time** | under 1 minute |
-| 💰 **Cost** | about **$0.35**: no queries, only app time |
-| 📋 **Before class** | run **1.2**, **2.1**, and **2.2** |
+| **Class time** | 75 minutes |
+| **Run time** | under 1 minute |
+| **Cost** | about **$0.35**: no queries, only app time |
+| **Before class** | run **1.2**, **2.1**, and **2.2** |
+:::
 
-## Class plan
+## Before you start
 
-| Time | Part | You do |
-|---|---|---|
-| 0:00 | **1. Key concepts**: bind vs join, the join types | listen, ask |
-| 0:15 | **2–3. Load; binding rows** | run the cells |
-| 0:30 | **4. The join types, on a tiny example** | ✋ **Try It Out** (5 min) |
-| 0:45 | **5. Checks before joining** | run the cells |
-| 0:55 | **6. Build the analysis table** | run the cells, discuss |
-| 1:10 | **Wrap-up** | |
+**First time?** [Get the course notebooks](../get-notebooks.qmd) into your app first (about 5 minutes, once).
 
-## Key concepts
+1. Start your app and pull the newest notebooks: see [Before each class](../get-notebooks.qmd#before-each-class).
+2. Open `notebooks/core/2.3 join_and_bind.ipynb`, with the **R** kernel.
+
+## Part 1. Key concepts {#part-1}
+
+*0:00 · 15 minutes · listen, ask*
 
 ```
      x            y
@@ -75,24 +82,93 @@ Joins are where analyses most often go **silently** wrong. An inner join where a
 
 If the key appears **more than once** in y, each x row is repeated once per match (**one-to-many**): usually a sign you forgot to reshape first.
 
-## Follow along in the Workbench
+## Parts 2–3. Load; binding rows {#part-2-3}
 
-**First time?** [Get the course notebooks](../get-notebooks.qmd) into your app first (about 5 minutes, once).
+*0:15 · 15 minutes · run the cells*
 
-1. Start your app and pull the newest notebooks, as in [1.1](1-1-build-cohorts.qmd#follow-along-in-the-workbench).
-2. Open `notebooks/core/2.3 join_and_bind.ipynb`, with the **R** kernel.
+Part 2 loads the four tables. Part 3 stacks two tables with the same columns:
 
-## Try It Out
+```r
+cases    <- cohort_clean %>% filter(t2d == "Yes")
+controls <- cohort_clean %>% filter(t2d == "No")
 
-::: {.callout-tip}
+everyone <- bind_rows(case = cases, control = controls, .id = "source")    # <1>
+
+c(cases = nrow(cases), controls = nrow(controls), together = nrow(everyone))   # <2>
+everyone %>% count(source, t2d)                                              # <3>
+```
+1. Stack the rows. `.id = "source"` adds a column saying which table each row came from.
+2. Check that the rows add up.
+3. Check that each row's `source` matches its group.
+
+**What to look for:** 10,000 people in the cohort, and fewer in each of the other tables, because not everyone has measurements, survey answers, or CKD. After binding, the rows add up (5,000 + 5,000 = 10,000), and `source` matches `t2d`.
+
+## Part 4. The join types, on a tiny example {#part-4}
+
+*0:30 · 15 minutes · ✋ Try It Out*
+
+```r
+people <- tibble(person_id = c("A", "B", "C"), age = c(45, 60, 52))
+labs   <- tibble(person_id = c("A", "B", "D"), BMI = c(31, 24, 28))
+
+left_join(people, labs, by = "person_id")    # every person; BMI where known
+inner_join(people, labs, by = "person_id")   # only people in both
+full_join(people, labs, by = "person_id")    # everyone in either
+anti_join(people, labs, by = "person_id")    # people with no BMI
+```
+
+**What to look for:** `left_join` keeps A, B, and C (C has `BMI = NA`); `inner_join` keeps only A and B (**C disappeared**, silently); `full_join` keeps A, B, C, and D; `anti_join` returns just C, the person an inner join would lose. `by = "person_id"` names the key: always write it.
+
+:::: {.callout-tip icon=false}
 ## ✋ Try It Out · 5 minutes · Part 4, "Your turn"
 
 Add a **second** BMI row for person A to the tiny `labs` table, then `left_join()` again. How many rows do you get, and why?
 
-**✅ Check:** 4 rows: A appears twice. The key wasn't unique, so the join became one-to-many.
+::: {.callout-note collapse="true"}
+## Check your answer
+
+4 rows: A appears twice. The key wasn't unique, so the join became one-to-many.
+:::
+::::
+
+::: {.callout-tip collapse="true"}
+## Instructor tip
+
+Teach the joins on the 3-person example **before** touching real data: it's the only way to see every row.
 :::
 
-## Code walk-through
+## Part 5. Checks before joining {#part-5}
+
+*0:45 · 10 minutes · run the cells*
+
+```r
+# 1. Key types
+sapply(list(cohort = cohort_clean, measurements = measurements_wide, survey = survey_wide, ckd = ckd_dates),
+       function(df) class(df$person_id))                                                   # <1>
+
+# 2. Unique keys: the number of duplicated IDs in each table (should all be 0)
+sapply(list(cohort = cohort_clean, measurements = measurements_wide, survey = survey_wide, ckd = ckd_dates),
+       function(df) sum(duplicated(df$person_id)))                                         # <2>
+
+# 3. Unmatched IDs
+c(cohort_without_measurements = nrow(anti_join(cohort_clean, measurements_wide, by = "person_id")),
+  measurements_not_in_cohort  = nrow(anti_join(measurements_wide, cohort_clean, by = "person_id")))   # <3>
+```
+1. **Key types:** every `person_id` should be the same type (`character`).
+2. **Unique keys:** `sapply()` runs the same check on each of the four tables.
+3. **Unmatched IDs:** who is in one table but not the other. The second number should be 0.
+
+**What to look for:** every key is `character`; all zeros for duplicates, so no join will duplicate anyone; and some people in the cohort have **no** measurements: a left join gives them `NA`s, an inner join would drop them. The notebook also shows what a **type mismatch** looks like: *Can't join … due to incompatible types*.
+
+::: {.callout-tip collapse="true"}
+## Instructor tip
+
+The type-mismatch demo (Part 5) produces a clear error message. Point out that an error is the **good** outcome: a silent mismatch would be worse.
+:::
+
+## Part 6. Build the analysis table {#part-6}
+
+*0:55 · 15 minutes · run the cells, discuss*
 
 ```r
 final_analysis <- cohort_clean %>%                                    # <1>
@@ -109,7 +185,7 @@ c(rows = nrow(final_analysis), people = n_distinct(final_analysis$person_id))   
 3. Age groups for tables. `right = FALSE` means each group includes its lower bound (18 is in "18-39").
 4. The check that matters most: still **one row per person**?
 
-## What we found
+### What we found
 
 Results from our test run in October 2026 (CDR v9).
 
@@ -122,22 +198,17 @@ Results from our test run in October 2026 (CDR v9).
 
 **💬 Discuss:** the old version of this course ended this step with `drop_na()`, keeping only people with **every** variable. With these numbers, how many would that have left, and who would they be? (Only people who answered the PTSD questions, and had LDL and HbA1c tested: a few hundred, and a very unusual group.)
 
-## Instructor notes
+## After class {#after-class}
 
-::: {.callout-tip collapse="true"}
-## Instructor tip
+**💬 Wrap-up:** you want to add lab results to your cohort without losing anyone. Which join do you use, and which checks do you run before and after?
 
-- Teach the joins on the 3-person example **before** touching real data: it's the only way to see every row.
-- The type-mismatch demo (Part 5) produces a clear error message. Point out that an error is the **good** outcome: a silent mismatch would be worse.
-:::
-
-## Key takeaways
+### Key takeaways
 
 - **Bind** stacks tables with the same columns; **join** combines tables by a key
 - `left_join()` from your main table keeps **everyone**; `inner_join()` silently drops people
 - **Check** every join: key types, unique keys, `anti_join()`, and row counts
 - Keep `NA`s; decide per analysis
 
-## Next
+### Next
 
 **[3.1 Table One](3-1-table-one.qmd)**: describe cases and controls.

@@ -15,7 +15,7 @@ notebooks/
 ├── omics/                 4.1 – 4.7: genomes, GWAS, PheWAS, RNA-seq, proteomics
 ├── surveys/               5.1 – 5.3 (coming soon)
 ├── wearables/             6.1 – 6.3 (coming soon)
-├── workflows/             an Optional Extras class: run one analysis on many files with dsub
+├── workflows/             a skills class: run one analysis on many files with dsub
 └── archive/               earlier versions
 ```
 
@@ -30,7 +30,7 @@ Nine R notebooks that take one study from start to finish: people **with type 2 
 | [`aou_setup.R`](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/aou_setup.R) | Shared settings (the dataset) and helper functions. Your bucket name goes in `my_settings.R`, made by `0.0 setup` and ignored by Git | |
 | [`0.0 setup`](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/0.0%20setup.ipynb) | Checks your settings and the connection to the data | |
 | [`1.1 build_cohorts`](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/core/1.1%20build_cohorts.ipynb) | The OMOP tables, concept IDs, and SQL; the cohort query; a sample; survey answers and measurements | 90 min |
-| [`omop_cdm`](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/core/omop_cdm.ipynb) | *Companion class.* OMOP tables, concepts and vocabularies, standard vs source codes ("Maps to"), the hierarchy for conditions and drugs, Athena, the tables *All of Us* adds | 120 min |
+| [`omop_cdm`](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/core/omop_cdm.ipynb) | *Before the classes.* OMOP tables, concepts and vocabularies, standard vs source codes ("Maps to"), the hierarchy for conditions and drugs, Athena, the tables *All of Us* adds | 120 min |
 | [`1.2 survival_data`](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/core/1.2%20survival_data.ipynb) | Time zero, event, and censoring; first CKD dates; follow-up | 60 min |
 | [`2.1 clean`](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/core/2.1%20clean.ipynb) | Types, non-answers, messy text, duplicates, units, plausible ranges, missing data, a cleaning log | 105 min |
 | [`2.2 reshape`](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/core/2.2%20reshape.ipynb) | Long vs wide; one value per person; `pivot_wider()` and `pivot_longer()` | 70 min |
@@ -73,7 +73,7 @@ Each class starts with a short cohort section, so it works on its own (4.2 and 4
 | [`4.6 proteomics`](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/omics/4.6%20proteomics.ipynb) | R (limma) | Olink proteins: QC, batch checks, differential abundance, pQTLs |
 | [`4.7 rnaseq_proteomics`](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/omics/4.7%20rnaseq_proteomics.ipynb) | R | RNA and protein in the same people, and a summary of the series |
 
-**Next step:** the Optional Extras class [`workflows/workflows_dsub`](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/workflows/workflows_dsub.ipynb) (R + dsub + PLINK) runs the 4.2 GWAS on **all 22 chromosomes at once**, each in its own cloud job, with the settings dsub needs in *All of Us*. Companion page: [Running Workflows](https://cwml.github.io/All-of-Us-Training-Resources/pages/extras/workflows-dsub.html).
+**Next step:** the skills class [`workflows/workflows_dsub`](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/workflows/workflows_dsub.ipynb) (R + dsub + PLINK) runs the 4.2 GWAS on **all 22 chromosomes at once**, each in its own cloud job, with the settings dsub needs in *All of Us*. Companion page: [Running Workflows](https://cwml.github.io/All-of-Us-Training-Resources/pages/extras/workflows-dsub.html).
 
 **Before the omics classes:** run **0.0 setup** once. Don't `pip install` packages into the shared app without checking what they replace: installing PheTK, for example, downgraded a package Hail needs.
 

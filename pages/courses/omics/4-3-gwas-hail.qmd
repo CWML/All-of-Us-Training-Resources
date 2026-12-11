@@ -10,15 +10,26 @@ code-annotations: below
 [Omics series overview](index.qmd){.btn .btn-outline-secondary .btn-sm}
 [Omics for Beginners](omics-for-beginners.qmd){.btn .btn-outline-secondary .btn-sm}
 
-## Overview
-
 **Hail** is the Python library *All of Us* uses for its own large genomic analyses, including the All by All results. In this class we run the **same** GWAS as 4.2 in Hail, on the same people, and check that the two tools agree. You don't need to know Python already: the notebook has a guide for R users.
 
-### Why this class matters
+| Time | Part | You do |
+|---|---|---|
+| 0:00 | [**1. Key concepts**: Hail and Spark, MatrixTables, lazy evaluation, `splitMT`, Python for R users](#part-1) | listen, ask |
+| 0:25 | [**2. Setup and samples**](#part-2) | run the cells |
+| 0:35 | [**3. Read the genomes with Hail**: start the checkpoint (2–3 min), talk while it runs](#part-3) | ✋ **Try It Out 1** (5 min) |
+| 0:55 | [**4. Quality control**](#part-4) | run the cells |
+| 1:10 | **Break** (5 min) | |
+| 1:15 | [**5. Run the GWAS**](#part-5) | run the cells |
+| 1:25 | [**6. Results and plots**](#part-6) | ✋ **Try It Out 2** (5 min) |
+| 1:40 | [**7. Compare with PLINK; scaling up**](#part-7) | ✋ **Try It Out 3** (5 min) |
+| 1:55 | [**Wrap-up**](#after-class) | discuss |
 
-Two reasons. **Reproducibility:** a result that changes with the software is a warning sign, and checking a key finding with a second tool is good practice. **Scale:** PLINK is fast on one computer, but genome-wide analyses of hundreds of thousands of genomes need a tool that can spread the work over a cluster, and Hail is built for that.
+::: {.callout-note collapse="true"}
+## About this class: why it matters, goals, time and cost
 
-### By the end you'll be able to
+**Why this class matters.** Two reasons. **Reproducibility:** a result that changes with the software is a warning sign, and checking a key finding with a second tool is good practice. **Scale:** PLINK is fast on one computer, but genome-wide analyses of hundreds of thousands of genomes need a tool that can spread the work over a cluster, and Hail is built for that.
+
+**By the end you'll be able to:**
 
 1. Explain what Hail is, and how a **MatrixTable** holds genomic data
 2. Read part of the *All of Us* genomes with Hail, and save a small working copy (a **checkpoint**)
@@ -26,41 +37,44 @@ Two reasons. **Reproducibility:** a result that changes with the software is a w
 4. Turn Hail results into a pandas table, and plot them
 5. Compare Hail's results with PLINK's, and explain the small differences
 
-### Analysis at a glance
+**Analysis at a glance**
 
 | | |
 |---|---|
-| ❓ **Question** | Does a second tool, Hail, give the same GWAS results as PLINK? |
-| 🧪 **The analysis** | The same QC and **logistic regression** per variant as 4.2, in Hail; then a variant-by-variant comparison with PLINK |
-| 🎯 **Why** | **Reproducibility**, and learning the tool *All of Us* uses at scale |
-| ✅ **What we conclude** | Whether the tools agree, and why small differences arise |
-| ⚠️ **What it can't tell us** | Nothing new about diabetes: this class is about tools and data structures |
-| 🔗 **Connections** | Compares with **4.2**; the approach behind the All by All results in **4.4** |
+| **Question** | Does a second tool, Hail, give the same GWAS results as PLINK? |
+| **The analysis** | The same QC and **logistic regression** per variant as 4.2, in Hail; then a variant-by-variant comparison with PLINK |
+| **Why** | **Reproducibility**, and learning the tool *All of Us* uses at scale |
+| **What we conclude** | Whether the tools agree, and why small differences arise |
+| **What it can't tell us** | Nothing new about diabetes: this class is about tools and data structures |
+| **Connections** | Compares with **4.2**; the approach behind the All by All results in **4.4** |
 
-### Time and cost
+**Time and cost**
 
 | | |
 |---|---|
-| ⏱️ **Class time** | 120 minutes |
-| ⏱️ **Run time** | about 5 minutes. Slowest: reading the genomes into the checkpoint (2–3 minutes) |
-| 💰 **Cost** | about **$1** per student: no BigQuery query; the app (about $0.27 an hour) |
-| 📋 **Before class** | run **4.1** and **4.2** (this class uses their sample and PLINK results) |
+| **Class time** | 120 minutes |
+| **Run time** | about 5 minutes. Slowest: reading the genomes into the checkpoint (2–3 minutes) |
+| **Cost** | about **$1** per student: no BigQuery query; the app (about $0.27 an hour) |
+| **Before class** | run **4.1** and **4.2** (this class uses their sample and PLINK results) |
+:::
 
-## Class plan
+## Before you start
 
-| Time | Part | You do |
-|---|---|---|
-| 0:00 | **1. Key concepts**: Hail and Spark, MatrixTables, lazy evaluation, `splitMT`, Python for R users | listen, ask |
-| 0:25 | **2. Setup and samples** | run the cells |
-| 0:35 | **3. Read the genomes with Hail**: start the checkpoint (2–3 min), talk while it runs | ✋ **Try It Out 1** (5 min) |
-| 0:55 | **4. Quality control** | run the cells |
-| 1:10 | ☕ **Break** (5 min) | |
-| 1:15 | **5. Run the GWAS** | run the cells |
-| 1:25 | **6. Results and plots** | ✋ **Try It Out 2** (5 min) |
-| 1:40 | **7. Compare with PLINK; scaling up** | ✋ **Try It Out 3** (5 min) |
-| 1:55 | **Wrap-up** | discuss |
+**First time?** [Get the course notebooks](../get-notebooks.qmd) into your app first (about 5 minutes, once).
 
-## Key concepts
+1. Start your app and pull the newest notebooks: see [Before each class](../get-notebooks.qmd#before-each-class).
+2. Open `notebooks/omics/4.3 gwas_hail.ipynb`. Check the kernel says **Python 3**.
+3. Run the setup cell. Hail prints a lot, including two expected warnings (about **Java 17** and the **Spark** version): both are harmless.
+
+::: {.callout-warning}
+## Don't `pip install` into this app
+
+Installing other Python packages can replace ones Hail needs. In our tests, installing PheTK downgraded `numpy` and stopped Hail from loading. If it happens, ask your instructor for the repair commands.
+:::
+
+## Part 1. Key concepts {#part-1}
+
+*0:00 · 25 minutes · listen, ask*
 
 ### The MatrixTable
 
@@ -89,49 +103,24 @@ Hail **plans** first and works later: filtering and annotating only add to the p
 | Text with values | `str_glue("{x} people")` | `f"{x} people"` |
 | Counting from | 1 | **0** |
 
-## Follow along in the Workbench
+## Part 2. Setup and samples {#part-2}
 
-**First time?** [Get the course notebooks](../get-notebooks.qmd) into your app first (about 5 minutes, once).
+*0:25 · 10 minutes · run the cells*
 
-1. Start your app and pull the newest notebooks, as in [4.1](4-1-dna-intro.qmd#follow-along-in-the-workbench).
-2. Open `notebooks/omics/4.3 gwas_hail.ipynb`. Check the kernel says **Python 3**.
-3. Run the setup cell. Hail prints a lot, including two expected warnings (about **Java 17** and the **Spark** version): both are harmless.
+```python
+samples_ht = hl.Table.from_pandas(samples, key="person_id")   # <1>
+samples_ht.describe()                                         # <2>
+```
+1. The sample from 4.1 and 4.2, as a Hail **Table**, keyed by `person_id`.
+2. Lists the table's fields and their types.
 
-::: {.callout-warning}
-## Don't `pip install` into this app
+**What to look for:** about 2,500 cases and 2,500 controls, the same people as in 4.2. `describe()` lists the fields and their **types** (`str`, `bool`, `int`, `float`); `Key: ['person_id']` is the field Hail joins on.
 
-Installing other Python packages can replace ones Hail needs. In our tests, installing PheTK downgraded `numpy` and stopped Hail from loading. If it happens, ask your instructor for the repair commands.
-:::
+## Part 3. Read the genomes with Hail {#part-3}
 
-## Try It Out
+*0:35 · 20 minutes · ✋ Try It Out 1*
 
-::: {.callout-tip}
-## ✋ Try It Out 1 · 5 minutes · Part 3, "Your turn"
-
-The repeat (STR) that topped 4.2 is at position **113,036,665**. How many rows does it have in Hail's MatrixTable?
-
-**✅ Check:** about 15 rows: one per ALT allele. In PLINK's files it was one row.
-:::
-
-::: {.callout-tip}
-## ✋ Try It Out 2 · 5 minutes · Part 6, "Your turn"
-
-How many rows pass the region threshold, and how many the genome-wide threshold?
-
-**✅ Check:** the region threshold is a little stricter than in 4.2, because splitting gives more rows to test.
-:::
-
-::: {.callout-tip}
-## ✋ Try It Out 3 · 5 minutes · Part 7, "Your turn"
-
-Rerun the GWAS with `test="firth"` instead of `"wald"`. Does rs7903146's p-value change?
-
-**✅ Check:** almost no change: Firth regression matters for rare alleles, and rs7903146's T allele is common.
-:::
-
-## Code walk-through
-
-### Keep our window and our people
+Keep our window and our people:
 
 ```python
 mt = hl.filter_intervals(mt, [hl.parse_locus_interval(WINDOW)])   # <1>
@@ -142,7 +131,7 @@ mt = mt.annotate_cols(pheno = samples_ht[mt.s])                    # <3>
 2. Keep only the people in our sample table (like a semi-join in R, or PLINK's `--keep`).
 3. Add each person's phenotype and covariates: `samples_ht[mt.s]` means "the row of the sample table matching this person's ID". All three lines are **instant**: they only add to the plan.
 
-### The checkpoint
+The checkpoint:
 
 ```python
 if REBUILD or not os.path.exists(CHECKPOINT_PATH):
@@ -153,7 +142,46 @@ else:
 1. Run the plan and save the result to the app's disk: the slow step (150 seconds in our test).
 2. If the copy already exists (e.g. when rerunning), just open it.
 
-### The GWAS
+**What to look for:** about 2 to 3 minutes the first time, then 5,000 people and about **12,000 rows**: more than PLINK would have for this window, because `splitMT` gives one row per ALT allele.
+
+:::: {.callout-tip icon=false}
+## ✋ Try It Out 1 · 5 minutes · Part 3, "Your turn"
+
+The repeat (STR) that topped 4.2 is at position **113,036,665**. How many rows does it have in Hail's MatrixTable?
+
+::: {.callout-note collapse="true"}
+## Check your answer
+
+About 15 rows: one per ALT allele. In PLINK's files it was one row.
+:::
+::::
+
+::: {.callout-tip collapse="true"}
+## Instructor tip
+
+- Start the **checkpoint cell** before explaining lazy evaluation, so the 2–3 minutes pass while you talk.
+- If the checkpoint is interrupted, a half-written copy is left behind: set `REBUILD = True` and rerun.
+:::
+
+## Part 4. Quality control {#part-4}
+
+*0:55 · 15 minutes · run the cells*
+
+```python
+mt = hl.variant_qc(mt)                                         # <1>
+
+passes_maf  = hl.min(mt.variant_qc.AF) > 0.01                  # <2>
+passes_call = mt.variant_qc.call_rate > 0.9
+passes_hwe  = mt.variant_qc.p_value_hwe > 1e-10
+```
+1. Hail calculates each row's allele frequencies, call rate, and Hardy-Weinberg p-value.
+2. The same three filters as 4.2. The notebook counts the rows failing each, then keeps the rows that pass all three.
+
+**What to look for:** most rows fail the **frequency** filter, as in 4.2. Many also fail the **call-rate** filter: mostly rare alleles of repeats, which are hard to genotype. Each ALT allele must pass **on its own**, so many rare alleles of repeats drop out. Our numbers are in the table in [Part 7](#part-7).
+
+## Part 5. Run the GWAS {#part-5}
+
+*1:15 · 10 minutes · run the cells*
 
 ```python
 covariates = [1.0, mt.pheno.age, mt.pheno.sex_male] + [mt.pheno[pc] for pc in PCS]   # <1>
@@ -170,7 +198,70 @@ gwas = hl.logistic_regression_rows(
 3. The outcome: case or control.
 4. The genotype as 0, 1, or 2 copies of the ALT allele.
 
-## What we found
+**What to look for:** a Hail **Table**, one row per variant, keyed by `locus` and `alleles`, with `beta` (the log odds ratio: **OR = e^beta**), `standard_error`, `z_stat`, `p_value`, and `fit`. Two small differences from PLINK: Hail fills in missing genotypes with the variant's average, and we use the Wald test throughout (no Firth).
+
+## Part 6. Results and plots {#part-6}
+
+*1:25 · 15 minutes · ✋ Try It Out 2*
+
+```python
+flat = gwas.key_by()   # the same table, without keys                    # <1>
+results = flat.select(
+    POS = flat.locus.position,
+    REF = flat.alleles[0],     # [0] is the first item: Python counts from 0
+    ALT = flat.alleles[1],
+    beta = flat.beta,
+    p_value = flat.p_value,
+).to_pandas()                                                            # <2>
+```
+1. Flatten the results into simple columns: `select()` picks the fields, like `transmute()` in R.
+2. The results are small (one row per variant, no individual data), so they come into **pandas**.
+
+:::: {.callout-tip icon=false}
+## ✋ Try It Out 2 · 5 minutes · Part 6, "Your turn"
+
+How many rows pass the region threshold, and how many the genome-wide threshold?
+
+::: {.callout-note collapse="true"}
+## Check your answer
+
+The region threshold is a little stricter than in 4.2, because splitting gives more rows to test.
+:::
+::::
+
+### What we found
+
+![](images/4-3-regional.png){fig-alt="Hail regional plot of a 200,000-letter window of chromosome 10. Points show minus log10 p-values by position; rs7903146 is a red diamond near 5.5, and a second cluster of small p-values sits a little to the right, around 113.02 to 113.05 million, with one point above the genome-wide line."}
+
+**💬 Discuss:** The regional plot showed **two** clusters: one at rs7903146 and one a little to the right, with the top hit. One signal or two? A **conditional analysis** (adding rs7903146 as a covariate) would tell.
+
+## Part 7. Compare with PLINK {#part-7}
+
+*1:40 · 15 minutes · ✋ Try It Out 3*
+
+```python
+both = pd.merge(results.rename(columns={"OR": "OR_hail", "p_value": "p_hail"}),
+                plink, on=["POS", "REF", "ALT"], how="inner")            # <1>
+
+print(f"{len(results):,} Hail tests, {len(both):,} matched to PLINK")
+print("Correlation of log(OR):", round(np.corrcoef(np.log(both["OR_hail"]), np.log(both["OR_plink"]))[0, 1], 4))   # <2>
+```
+1. Match each Hail row to PLINK's 4.2 result for the same position and alleles.
+2. How closely the two tools' odds ratios agree (1 = perfectly).
+
+:::: {.callout-tip icon=false}
+## ✋ Try It Out 3 · 5 minutes · Part 7, "Your turn"
+
+Rerun the GWAS with `test="firth"` instead of `"wald"`. Does rs7903146's p-value change?
+
+::: {.callout-note collapse="true"}
+## Check your answer
+
+Almost no change: Firth regression matters for rare alleles, and rs7903146's T allele is common.
+:::
+::::
+
+### What we found
 
 Results from our test run in October 2026 (CDR v9).
 
@@ -182,28 +273,23 @@ Results from our test run in October 2026 (CDR v9).
 | Agreement with PLINK | correlation **0.9998** for log odds ratios, **0.9999** for −log₁₀(p) |
 | rs7903146 (T allele) | OR **1.2512** in Hail vs **1.2511** in PLINK; p = 3 × 10⁻⁶ in both |
 
-**💬 Discuss:**
-
-- Why do only 488 of 765 tests match PLINK? (Split multi-allelic rows, especially repeats, are trimmed differently; and the frequency filter works per allele in Hail, per variant in PLINK.)
-- The regional plot showed **two** clusters: one at rs7903146 and one a little to the right, with the top hit. One signal or two? A **conditional analysis** (adding rs7903146 as a covariate) would tell.
-
-### The plots
-
-![](images/4-3-regional.png){fig-alt="Hail regional plot of a 200,000-letter window of chromosome 10. Points show minus log10 p-values by position; rs7903146 is a red diamond near 5.5, and a second cluster of small p-values sits a little to the right, around 113.02 to 113.05 million, with one point above the genome-wide line."}
-
 ![](images/4-3-scatter.png){fig-alt="Two scatter plots comparing PLINK and Hail for the same variants: odds ratios on the left and minus log10 p-values on the right. Almost every point lies on the diagonal line, showing the two tools agree."}
 
-## Instructor notes
+**💬 Discuss:** Why do only 488 of 765 tests match PLINK? (Split multi-allelic rows, especially repeats, are trimmed differently; and the frequency filter works per allele in Hail, per variant in PLINK.)
+
+**Scaling up:** a genome-wide analysis reads about **15,000 times** more than today, so it needs a **cluster**. The same Hail code runs on a cluster unchanged (see the notebook's *Scaling up* section).
 
 ::: {.callout-tip collapse="true"}
-## Instructor tip: timing and pitfalls
+## Instructor tip
 
-- Start the **checkpoint cell** before explaining lazy evaluation, so the 2–3 minutes pass while you talk.
-- If the checkpoint is interrupted, a half-written copy is left behind: set `REBUILD = True` and rerun.
 - Expect the question "why learn Hail if PLINK is faster here?" Answer: scale, and *All of Us*'s own tools and tutorials use it.
 :::
 
-## Key takeaways
+## After class {#after-class}
+
+**💬 Wrap-up:** PLINK and Hail gave almost identical results. Why is that worth checking, and why do a few tests still differ?
+
+### Key takeaways
 
 - **Hail** works with genomes as a **MatrixTable**: variants × people
 - Hail is **lazy**: it plans until you ask for a result; **checkpoint** after the expensive step
@@ -211,11 +297,11 @@ Results from our test run in October 2026 (CDR v9).
 - The same model in **PLINK** and **Hail** gives the same answers: a reproducibility check
 - Hail scales to the whole genome on a **cluster**
 
-## Further reading
+### Further reading
 
 - [Hail documentation](https://hail.is/docs/0.2/)
 - [Hail's `logistic_regression_rows`](https://hail.is/docs/0.2/methods/stats.html#hail.methods.logistic_regression_rows)
 
-## Next
+### Next
 
 **[4.4 PheWAS](4-4-phewas.qmd)**: flip the question. Which diseases are linked to rs7903146?

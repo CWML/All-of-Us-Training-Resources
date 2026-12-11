@@ -9,15 +9,25 @@ code-annotations: below
 [Open the notebook on GitHub](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/core/1.1%20build_cohorts.ipynb){.btn .btn-outline-primary .btn-sm}
 [Core series overview](index.qmd){.btn .btn-outline-secondary .btn-sm}
 
-## Overview
-
 A **cohort** is a group of people chosen by written rules. In this class we pull ours out of the *All of Us* database with **SQL**: adults with health records who either **have type 2 diabetes** (cases) or **have no diabetes** (controls). Then we take a sample, and download what the rest of the series needs: **survey answers** and **measurements** (BMI, blood pressure, cholesterol, HbA1c).
 
-### Why this class matters
+| Time | Part | You do |
+|---|---|---|
+| 0:00 | [**1. Key concepts**: the CDR, OMOP tables, concept IDs and the hierarchy, our cohort, SQL in one table](#part-1) | listen, ask |
+| 0:20 | [**2. Setup**: check the tables exist](#part-2) | run the cells |
+| 0:25 | [**3. The cohort query**: read it, run it, describe the groups](#part-3) | ✋ **Try It Out 1** (5 min) |
+| 0:50 | [**4. Choose a sample**](#part-4) | run the cells |
+| 1:00 | **Break** (5 min) | |
+| 1:05 | [**5. Survey answers**](#part-5) | run the cells |
+| 1:15 | [**6. Measurements**: concepts, units](#part-6) | ✋ **Try It Out 2** (5 min) |
+| 1:25 | [**Wrap-up**](#after-class) | discuss |
 
-Every later result depends on **who is in the study**. Writing the rules down once, in a query anyone can read and rerun, is what makes a study reproducible. And this class is where you first meet the real data: its tables, its codes, and its quirks.
+::: {.callout-note collapse="true"}
+## About this class: why it matters, goals, time and cost
 
-### By the end you'll be able to
+**Why this class matters.** Every later result depends on **who is in the study**. Writing the rules down once, in a query anyone can read and rerun, is what makes a study reproducible. And this class is where you first meet the real data: its tables, its codes, and its quirks.
+
+**By the end you'll be able to:**
 
 1. Explain the **CDR**, the **OMOP** tables, and **concept IDs**
 2. Use the **concept hierarchy** to find a disease and everything more specific under it
@@ -25,40 +35,46 @@ Every later result depends on **who is in the study**. Writing the rules down on
 4. Run the shared cohort query from R, and describe the result
 5. Download survey answers and measurements for a sample, and save them to your bucket
 
-### Analysis at a glance
+**Analysis at a glance**
 
 | | |
 |---|---|
-| ❓ **Question** | Who is in our type 2 diabetes cohort, and what data do we have for them? |
-| 🧪 **The analysis** | Three SQL queries (the cohort, survey answers, measurements); counts and summaries |
-| 🎯 **Why** | Defining cases and controls **once**, with written rules, keeps every analysis comparable |
-| ✅ **What we conclude** | How many cases and controls there are, and how complete their data is |
-| ⚠️ **What it can't tell us** | Anything about cause or risk: this class collects and describes |
-| 🔗 **Connections** | **1.2** adds diagnosis dates; **2.1–2.3** clean and combine; the **omics** series uses the same query |
+| **Question** | Who is in our type 2 diabetes cohort, and what data do we have for them? |
+| **The analysis** | Three SQL queries (the cohort, survey answers, measurements); counts and summaries |
+| **Why** | Defining cases and controls **once**, with written rules, keeps every analysis comparable |
+| **What we conclude** | How many cases and controls there are, and how complete their data is |
+| **What it can't tell us** | Anything about cause or risk: this class collects and describes |
+| **Connections** | **1.2** adds diagnosis dates; **2.1–2.3** clean and combine; the **omics** series uses the same query |
 
-### Time and cost
+**Time and cost**
 
 | | |
 |---|---|
-| ⏱️ **Class time** | 90 minutes |
-| ⏱️ **Run time** | about 10 minutes. Slowest: the cohort query, and the measurement query and download |
-| 💰 **Cost** | about **$2** per student: three BigQuery queries, plus the app |
-| 📋 **Before class** | a Controlled Tier workspace with a bucket; **0.0 setup** run once |
+| **Class time** | 90 minutes |
+| **Run time** | about 10 minutes. Slowest: the cohort query, and the measurement query and download |
+| **Cost** | about **$2** per student: three BigQuery queries, plus the app |
+| **Before class** | a Controlled Tier workspace with a bucket; **0.0 setup** run once |
+:::
 
-## Class plan
+## Before you start
 
-| Time | Part | You do |
-|---|---|---|
-| 0:00 | **1. Key concepts**: the CDR, OMOP tables, concept IDs and the hierarchy, our cohort, SQL in one table | listen, ask |
-| 0:20 | **2. Setup**: check the tables exist | run the cells |
-| 0:25 | **3. The cohort query**: read it, run it, describe the groups | ✋ **Try It Out 1** (5 min) |
-| 0:50 | **4. Choose a sample** | run the cells |
-| 1:00 | ☕ **Break** (5 min) | |
-| 1:05 | **5. Survey answers** | run the cells |
-| 1:15 | **6. Measurements**: concepts, units | ✋ **Try It Out 2** (5 min) |
-| 1:25 | **Wrap-up** | discuss |
+**First time?** [Get the course notebooks](../get-notebooks.qmd) into your app first (about 5 minutes, once).
 
-## Key concepts
+1. Open your workspace → **Apps** → start your **AoU Jupyter** app → **Open**.
+2. In a **Terminal** (File → New → Terminal), get the newest notebooks:
+   ```bash
+   cd ~/repos/All-of-Us-Training-Resources
+   git checkout -- notebooks/
+   git pull
+   ```
+3. Open `notebooks/core/1.1 build_cohorts.ipynb`, with the **R** kernel.
+4. Run the first cell: it ends with *Setup done*, then a table where every row is `TRUE`.
+
+Screenshots of each step: [Open a class notebook](../get-notebooks.qmd#open-a-class-notebook).
+
+## Part 1. Key concepts {#part-1}
+
+*0:00 · 20 minutes · listen, ask*
 
 ### OMOP tables and concept IDs
 
@@ -86,73 +102,29 @@ WHERE ca.ancestor_concept_id = 201826     -- type 2 diabetes, and everything und
 | `GROUP BY` + `MIN()`, `COUNT()` | one row per group, with a summary | `group_by()` + `summarise()` |
 | `WITH name AS (...)` | a named step, used later in the query | saving a result with `<-` |
 
-## Follow along in the Workbench
+## Part 2. Setup {#part-2}
 
-**First time?** [Get the course notebooks](../get-notebooks.qmd) into your app first (about 5 minutes, once).
+*0:20 · 5 minutes · run the cells*
 
-1. Open your workspace → **Apps** → start your **AoU Jupyter** app → **Open**.
-2. In a **Terminal** (File → New → Terminal), get the newest notebooks:
-   ```bash
-   cd ~/repos/All-of-Us-Training-Resources
-   git checkout -- notebooks/
-   git pull
-   ```
-3. Open `notebooks/core/1.1 build_cohorts.ipynb`, with the **R** kernel.
-4. Run the first cell: it ends with *Setup done*, then a table where every row is `TRUE`.
+```r
+source("../aou_setup.R")  # settings, packages, and helper functions              # <1>
 
-### What you'll see
+needed <- c("person", "concept", "concept_ancestor", "condition_occurrence", "visit_occurrence",
+            "visit_occurrence_ext", "death", "measurement", "ds_survey")
 
-**1. The Apps tab:** your app is *Running*. Click the icon next to its name to open JupyterLab. The row also shows the app's cost while running.
+found <- run_query(str_glue(
+  "SELECT table_name FROM `{CURRENT_DATASET}`.INFORMATION_SCHEMA.TABLES"))$table_name   # <2>
 
-::: {.annotated}
-![](../images/wb-apps-open.png){fig-alt="Workspace Apps tab listing one running AoU Jupyter app, with its open-in-new-tab icon outlined next to the app name. The row also shows the Stop button and the current cost, 0.27 dollars per hour."}
+tibble(table = needed, found = needed %in% found)
+```
+1. Loads the shared settings and helper functions from the folder above (`..`), including `run_query()`.
+2. `INFORMATION_SCHEMA.TABLES` is BigQuery's built-in list of the tables in a dataset. This tiny query costs nothing.
 
-::: {.red-box style="left: 28.6%; top: 21.5%; width: 3.4%; height: 6.5%;"}
-:::
-:::
+**What to look for:** every row should say `TRUE`. If any say `FALSE`, `CURRENT_DATASET` in `aou_setup.R` probably points to the wrong dataset: it should be `wb-silky-artichoke-2408.C2025Q4R6` (CDR v9).
 
-**2. Open a terminal:** **File → New → Terminal**, or the **Terminal** tile on the Launcher (the page JupyterLab opens with).
+## Part 3. The cohort query {#part-3}
 
-::: {.annotated}
-![](../images/wb-new-terminal.png){fig-alt="JupyterLab Launcher with tiles for Notebook, Console, and Other. The Terminal tile, in the Other row, is outlined."}
-
-::: {.red-box style="left: 29.4%; top: 55.8%; width: 7.4%; height: 12.2%;"}
-:::
-:::
-
-**3. Find the notebook** in the file browser on the left: `repos` → `All-of-Us-Training-Resources` → `notebooks` → `core`.
-
-
-**4. Wrong kernel?** The kernel's name is at the top right of the notebook. If it isn't the one you need, use **Kernel → Change Kernel…**.
-
-::: {.annotated}
-![](../images/wb-kernel.png){fig-alt="JupyterLab Kernel menu open over a notebook, listing Interrupt, Restart, and Shut Down options. The last item, Change Kernel, is outlined."}
-
-::: {.red-box style="left: 18.9%; top: 78.0%; width: 11.6%; height: 9.0%;"}
-:::
-:::
-
-## Try It Out
-
-::: {.callout-tip}
-## ✋ Try It Out 1 · 5 minutes · Part 3, "Your turn"
-
-How many cases have a type 2 diabetes code on only **one** day, and how many on two or more?
-
-**✅ Check:** a two-row table. About 1 in 6 cases had a single code day in our full cohort.
-:::
-
-::: {.callout-tip}
-## ✋ Try It Out 2 · 5 minutes · Part 6, "Your turn"
-
-What range of values does **BMI** have? Do any look impossible?
-
-**✅ Check:** most values between about 18 and 45, but a minimum and maximum that can't be real.
-:::
-
-## Code walk-through
-
-### Running the shared query
+*0:25 · 25 minutes · ✋ Try It Out 1*
 
 ```r
 cohort_sql <- read_file("../sql/t2d_cohort.sql")                          # <1>
@@ -167,7 +139,43 @@ cohort %>% count(cohort)                                                  # <4>
 3. Store IDs as **text**: they're labels, not numbers, and as text they match IDs in every other file.
 4. One row per group: *case*, *control*, *excluded*.
 
-### A repeatable sample
+:::: {.callout-tip icon=false}
+## ✋ Try It Out 1 · 5 minutes · Part 3, "Your turn"
+
+How many cases have a type 2 diabetes code on only **one** day, and how many on two or more?
+
+::: {.callout-note collapse="true"}
+## Check your answer
+
+A two-row table. About 1 in 6 cases had a single code day in our full cohort.
+:::
+::::
+
+### What we found
+
+Results from our test run in October 2026 (CDR v9).
+
+| | Cases | Controls |
+|---|---|---|
+| In the cohort (excluded: 13,765) | **80,919** | **331,912** |
+| Mean age | 63.4 | 54.8 |
+| Female | 56.0% | 62.7% |
+| Deceased | 3.8% | 1.3% |
+| Median years of EHR history | 10.8 | 8.3 |
+
+- **426,596** adults with EHR data in total.
+
+**💬 Discuss:** cases have longer health records. Why could that matter when comparing them with controls? (More visits, more chances for **any** diagnosis to be recorded.)
+
+::: {.callout-tip collapse="true"}
+## Instructor tip
+
+Start the cohort query, then explain the printed SQL while it runs (1–2 minutes).
+:::
+
+## Part 4. Choose a sample {#part-4}
+
+*0:50 · 10 minutes · run the cells*
 
 ```r
 set.seed(2026)                                                             # <1>
@@ -186,37 +194,83 @@ save_data(cohort_sample, "cohort_sample.csv")                              # <5>
 4. 5,000 at random **within each group**.
 5. Save to your bucket: later classes load this file instead of querying again.
 
-## What we found
+**What to look for:** 5,000 of each, saved to your bucket. Every later class loads `cohort_sample.csv` instead of running the query again.
 
-Results from our test run in October 2026 (CDR v9).
+::: {.callout-tip collapse="true"}
+## Instructor tip
 
-| | Cases | Controls |
-|---|---|---|
-| In the cohort (excluded: 13,765) | **80,919** | **331,912** |
-| Mean age | 63.4 | 54.8 |
-| Female | 56.0% | 62.7% |
-| Deceased | 3.8% | 1.3% |
-| Median years of EHR history | 10.8 | 8.3 |
+Our sample is **half cases** by design. Remind students that percentages describe the **sample**, not the *All of Us* population.
+:::
 
-- **426,596** adults with EHR data in total.
+## Part 5. Survey answers {#part-5}
+
+*1:05 · 10 minutes · run the cells*
+
+```r
+survey_sql <- str_glue("
+SELECT person_id, question_concept_id, question, answer, survey_datetime
+FROM `{CURRENT_DATASET}.ds_survey`
+WHERE question_concept_id IN (43528846, 43530361)
+  AND person_id IN ({ids_sql})
+")                                                                          # <1>
+
+survey_raw <- run_query(survey_sql) %>% mutate(person_id = as.character(person_id))
+```
+1. Two follow-up questions about PTSD, for our 10,000 people only. `ids_sql` is the list of their IDs: **don't print it**.
+
+### What we found
+
 - **Survey:** about 500 of our 10,000 people answered each PTSD question: they're follow-up questions, asked only of people who reported PTSD. Each answer **repeats the question** (*"… (PTSD)? - Yes"*), and the only non-answer was *PMI: Skip*.
+
+::: {.callout-tip collapse="true"}
+## Instructor tip
+
+The PTSD question IDs are easy to mix up: **43528846** is *currently receiving treatment*, **43530361** is *still seeing a doctor*.
+:::
+
+## Part 6. Measurements {#part-6}
+
+*1:15 · 10 minutes · ✋ Try It Out 2*
+
+The notebook downloads four measures (BMI, systolic blood pressure, HbA1c, LDL), then checks their units:
+
+```r
+measurement_raw %>%
+  count(measurement, unit, sort = TRUE) %>%                                 # <1>
+  hide_small_counts()
+
+save_data(measurement_raw, "measurement_raw.csv")
+```
+1. How many rows each measure has **in each unit**. `hide_small_counts()` hides any count from 1 to 20.
+
+:::: {.callout-tip icon=false}
+## ✋ Try It Out 2 · 5 minutes · Part 6, "Your turn"
+
+What range of values does **BMI** have? Do any look impossible?
+
+::: {.callout-note collapse="true"}
+## Check your answer
+
+Most values between about 18 and 45, but a minimum and maximum that can't be real.
+:::
+::::
+
+### What we found
+
 - **Measurements:** about **1.8 million** rows. Systolic blood pressure alone had over a million, for about 9,800 people.
 - **Units were messy:** almost half of blood pressure rows had *"No matching concept"*; some BMI rows had the unit *"link for Gunter's chain (US)"* (a surveying length!); some HbA1c rows were in grams or milligrams per deciliter. 2.1 deals with these.
 
-**💬 Discuss:** cases have longer health records. Why could that matter when comparing them with controls? (More visits, more chances for **any** diagnosis to be recorded.)
-
-## Instructor notes
-
 ::: {.callout-tip collapse="true"}
-## Instructor tip: timing and pitfalls
+## Instructor tip
 
-- Start the cohort query, then explain the printed SQL while it runs (1–2 minutes).
-- The PTSD question IDs are easy to mix up: **43528846** is *currently receiving treatment*, **43530361** is *still seeing a doctor*.
-- The units table is the best moment of the class: ask students what "Gunter's chain" might be before telling them.
-- Our sample is **half cases** by design. Remind students that percentages describe the **sample**, not the *All of Us* population.
+The units table is the best moment of the class: ask students what "Gunter's chain" might be before telling them.
 :::
 
-## Key takeaways
+## After class {#after-class}
+
+**💬 Wrap-up:** why does the course define the cohort once, in a shared SQL file, instead of in each notebook? What would go wrong if every class wrote its own rules?
+
+### Key takeaways
 
 - *All of Us* data is in **OMOP** tables, linked by `person_id`; codes are **concept IDs**
 - `concept_ancestor` finds a concept **and everything under it**
@@ -224,10 +278,10 @@ Results from our test run in October 2026 (CDR v9).
 - Query **once**, save to your bucket, then load the files
 - **Check units** before using any measurement
 
-## Prefer point and click?
+### Prefer point and click?
 
-The Data Explorer can build the same cohort without code, as a demonstration: see **[Optional: build the cohort in the Data Explorer](data-explorer-cohort.qmd)**. It currently uses CDR v8, so its cohorts can't be combined with this series' v9 files.
+The Data Explorer can build the same cohort without code: see **[1.1 Build the cohort in the Data Explorer](data-explorer-cohort.qmd)**. It currently uses CDR v8, so its cohorts can't be combined with this series' v9 files.
 
-## Next
+### Next
 
 **[1.2 Survival data](1-2-survival-data.qmd)**: the dates needed to study time to chronic kidney disease.

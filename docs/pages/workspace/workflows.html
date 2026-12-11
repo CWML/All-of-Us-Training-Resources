@@ -72,7 +72,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<link href="../../pages/workspace/storage-costs.html" rel="prev">
+<link href="../../pages/extras/cromwell-nextflow.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
@@ -85,8 +85,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-e5e84f5a70260acdabf710505354887c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-4143a9d5f9d8f9deb4202a6d60211dcc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-dark-778a9b0a3b80434844dba39ea3c8527e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../site_libs/bootstrap/bootstrap-e5e84f5a70260acdabf710505354887c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -298,7 +301,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
-    <span class="navbar-title">All of Us Workbench 2.0 Training</span>
+    <span class="navbar-title">All of Us Workbench 2.0</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -313,15 +316,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../pages/get-started/about.html"> 
-<span class="menu-text">Get Started</span></a>
+<span class="menu-text">Workbench Basics</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link active" href="../../pages/workspace/workspaces.html" aria-current="page"> 
-<span class="menu-text">Your Workspace</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../pages/data/data-collections.html"> 
-<span class="menu-text">Data</span></a>
+    <a class="nav-link" href="../../pages/courses/precision-medicine.html"> 
+<span class="menu-text">Precision Medicine</span></a>
   </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-courses" role="link" data-bs-toggle="dropdown" aria-expanded="false">
@@ -352,26 +351,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="dropdown-item" href="../../pages/courses/wearables/index.html">
  <span class="dropdown-text">Wearables series</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../../pages/extras/ai-coding.html">
+ <span class="dropdown-text">Skills classes</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="../../pages/examples/tutorial-workspaces.html"> 
-<span class="menu-text">Learn by Example</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../pages/extras/extras.html"> 
-<span class="menu-text">Optional Extras</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="../../pages/resources.html"> 
-<span class="menu-text">Resources</span></a>
+<span class="menu-text">Help &amp; Links</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="mailto:maximilian.wegener@yale.edu?subject=All%20of%20Us%20training%20site%20feedback"> <i class="bi bi-envelope" role="img">
+  <li class="nav-item compact">
+    <a class="nav-link" href="mailto:maximilian.wegener@yale.edu?subject=All%20of%20Us%20training%20site%20feedback"> <i class="bi bi-envelope" role="img" aria-label="Send feedback by email">
 </i> 
-<span class="menu-text">Feedback</span></a>
+<span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/CWML/All-of-Us-Training-Resources"> <i class="bi bi-github" role="img" aria-label="Source code on GitHub">
@@ -390,7 +385,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../pages/workspace/workflows.html">Workflows</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../pages/extras/ai-coding.html">Skills classes</a></li><li class="breadcrumb-item"><a href="../../pages/workspace/workflows.html">Workflows tab</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -404,46 +399,316 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../pages/workspace/workspaces.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Workspaces</span></a>
+  <a href="../../pages/courses/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">All courses</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Before the classes</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../pages/workspace/setup.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Setting Up a Workspace</span></a>
+  <a href="../../pages/courses/get-notebooks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Get the course notebooks</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../pages/workspace/research-use-statement.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Research Use Statement</span></a>
+  <a href="../../pages/courses/core/omop-cdm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">OMOP CDM in All of Us</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Core</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../pages/workspace/resources.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Overview and Resources Tabs</span></a>
+  <a href="../../pages/courses/core/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../pages/workspace/apps.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Apps</span></a>
+  <a href="../../pages/courses/core/1-1-build-cohorts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.1 Cohort with code</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../pages/workspace/storage-costs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Storage &amp; Costs</span></a>
+  <a href="../../pages/courses/core/data-explorer-cohort.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.1 Cohort in Data Explorer</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/courses/core/1-2-survival-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.2 Survival data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/courses/core/2-1-clean.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.1 Clean</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/courses/core/2-2-reshape.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.2 Reshape</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/courses/core/2-3-join-and-bind.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.3 Join and bind</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/courses/core/3-1-table-one.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.1 Table One</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/courses/core/3-2-logistic-regression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.2 Logistic regression</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/courses/core/3-3-linear-regression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.3 Linear regression</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/courses/core/3-4-survival-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.4 Survival analysis</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Omics</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/courses/omics/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/courses/omics/omics-for-beginners.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Omics for beginners</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/courses/omics/4-1-dna-intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.1 Genomic data basics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/courses/omics/4-2-gwas-plink.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.2 GWAS with PLINK</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/courses/omics/4-3-gwas-hail.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.3 GWAS with Hail</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/courses/omics/4-4-phewas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.4 PheWAS</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/courses/omics/4-5-rnaseq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.5 RNA-seq</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/courses/omics/4-6-proteomics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.6 Proteomics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/courses/omics/4-7-rnaseq-proteomics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.7 RNA and protein</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/courses/omics/omics-data-map.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Where the data lives</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Surveys</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/courses/surveys/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/courses/surveys/5-1-survey-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.1 Survey basics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/courses/surveys/5-2-family-history-lifestyle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.2 Family history</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/courses/surveys/5-3-social-factors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.3 Social factors</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">Wearables</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/courses/wearables/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/courses/wearables/6-1-wearables-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.1 Wearables basics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/courses/wearables/6-2-steps-and-t2d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.2 Steps and diabetes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/courses/wearables/6-3-sleep-and-heart-rate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.3 Sleep and heart rate</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Skills classes</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/extras/ai-coding.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">AI and GitHub</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/extras/ai-setups.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">AI setups on your computer</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/extras/ai-coding-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">AI exercises</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/extras/github-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GitHub guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/extras/test-a-branch.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Test a branch</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/extras/workflows-for-beginners.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Workflows for beginners</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/extras/workflows-dsub.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Running workflows</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/extras/cromwell-nextflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cromwell and Nextflow</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../pages/workspace/workflows.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Workflows</span></a>
+ <span class="menu-text">Workflows tab</span></a>
   </div>
 </li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -467,7 +732,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <main class="content" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../pages/extras/ai-coding.html">Skills classes</a></li><li class="breadcrumb-item"><a href="../../pages/workspace/workflows.html">Workflows tab</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">Workflows</h1>
 </div>
@@ -494,7 +759,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="workflows-tab" class="level2">
 <h2 class="anchored" data-anchor-id="workflows-tab">Workflows Tab</h2>
 <div class="annotated">
-<p><img src="../../Intro to workbench 2.0/images/wf_tab.png" class="img-fluid" alt="Workspace Workflows tab highlighted, with the Setup and Job status sub-tabs and the Add workflow button marked as options."></p>
+<p><a href="../../Intro to workbench 2.0/images/wf_tab.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="../../Intro to workbench 2.0/images/wf_tab.png" class="img-fluid" alt="Workspace Workflows tab highlighted, with the Setup and Job status sub-tabs and the Add workflow button marked as options."></a></p>
 <div class="red-circle" style="left: 16.4%; top: 3.0%; width: 8.0%; height: 36.0%;">
 
 </div>
@@ -577,7 +842,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="grid">
 <div class="g-col-12 g-col-md-6">
 <div class="annotated">
-<p><img src="../../Intro to workbench 2.0/images/wf_add.png" class="img-fluid" alt="Adding workflow dialog with the workflow source options marked, and the bucket name field and Next button highlighted."></p>
+<p><a href="../../Intro to workbench 2.0/images/wf_add.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="../../Intro to workbench 2.0/images/wf_add.png" class="img-fluid" alt="Adding workflow dialog with the workflow source options marked, and the bucket name field and Next button highlighted."></a></p>
 <div class="green-box" style="left: 1.2%; top: 16.4%; width: 98.4%; height: 9.8%;">
 
 </div>
@@ -655,7 +920,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="g-col-12 g-col-md-6">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="../../Intro to workbench 2.0/images/wf-job-inputs.png" class="img-fluid figure-img" alt="Creating new job dialog, step 2 Prepare inputs: an input form with the keys plink_freq.bed, .bim, and .fam (type File) and plink_freq.docker_image (type String), each filled in with a gs:// path or the image address."></p>
+<p><a href="../../Intro to workbench 2.0/images/wf-job-inputs.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="The input form"><img src="../../Intro to workbench 2.0/images/wf-job-inputs.png" class="img-fluid figure-img" alt="Creating new job dialog, step 2 Prepare inputs: an input form with the keys plink_freq.bed, .bim, and .fam (type File) and plink_freq.docker_image (type String), each filled in with a gs:// path or the image address."></a></p>
 <figcaption>The input form</figcaption>
 </figure>
 </div>
@@ -663,13 +928,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="g-col-12 g-col-md-6">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="../../Intro to workbench 2.0/images/wf-job-status.png" class="img-fluid figure-img" alt="Workflows tab, Job status sub-tab: one WDL job named plink_freq_job with status Completed, its job ID, and the time it was last updated."></p>
+<p><a href="../../Intro to workbench 2.0/images/wf-job-status.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Job status: finished"><img src="../../Intro to workbench 2.0/images/wf-job-status.png" class="img-fluid figure-img" alt="Workflows tab, Job status sub-tab: one WDL job named plink_freq_job with status Completed, its job ID, and the time it was last updated."></a></p>
 <figcaption>Job status: finished</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p><strong>PLINK on chromosome 21</strong> (a WDL from <em>Optional Extras: Running Workflows</em>): about <strong>4 minutes</strong> from <strong>Submit</strong> to <em>Completed</em>, with the same results as PLINK in an app. No configuration file, and no app needed.</p>
+<p><strong>PLINK on chromosome 21</strong> (a WDL from the skills class <em>Running Workflows</em>): about <strong>4 minutes</strong> from <strong>Submit</strong> to <em>Completed</em>, with the same results as PLINK in an app. No configuration file, and no app needed.</p>
 <div class="callout callout-style-default callout-tip callout-titled" title="Instructor tip">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -721,10 +986,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Source: Verily, “Run dsub jobs”, and the All of Us tutorial notebooks. Tested November 2026 in an All of Us Jupyter app (dsub 0.5.6, CDR v9). Without –use-private-address and the network settings, jobs can’t start inside the perimeter; with it, images must come from Google registries, so Docker Hub images go through the All of Us mirror. DSUB_CLOUD_SDK_IMAGE pins dsub’s helper image: Cloud SDK version 592 (3 November 2026) made every job fail with exit status 127. PET_SA_EMAIL was empty in our app; gcloud config get-value account gives the account to use. Each dsub job starts its own cloud machine, billed to your pod.</p>
 </div>
 </div>
-</div>
-<!-- section-nav -->
-<div class="section-nav">
-<p><a href="../../pages/data/data-collections.html" class="section-nav-next">Next section: Data →</a></p>
 </div>
 
 
@@ -1146,8 +1407,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../../pages/workspace/storage-costs.html" class="pagination-link" aria-label="Storage &amp; Costs">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Storage &amp; Costs</span>
+      <a href="../../pages/extras/cromwell-nextflow.html" class="pagination-link" aria-label="Cromwell and Nextflow">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Cromwell and Nextflow</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
@@ -1167,6 +1428,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

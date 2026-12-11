@@ -9,15 +9,23 @@ code-annotations: below
 [Open the notebook on GitHub](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/core/3.2%20logistic_regression.ipynb){.btn .btn-outline-primary .btn-sm}
 [Core series overview](index.qmd){.btn .btn-outline-secondary .btn-sm}
 
-## Overview
-
 Table 1 showed that cases are older and heavier, with different blood pressure and cholesterol. But those differences overlap: older people are also heavier, on average. **Logistic regression** asks how each characteristic goes with the **odds of type 2 diabetes** while **holding the others constant**.
 
-### Why this class matters
+| Time | Part | You do |
+|---|---|---|
+| 0:00 | [**1. Key concepts**: odds, odds ratios, why logistic, crude vs adjusted](#part-1) | listen, ask |
+| 0:20 | [**2. Load and prepare**: readable scales](#part-2) | run the cells |
+| 0:30 | [**3. One predictor at a time**](#part-3) | run the cells, discuss |
+| 0:45 | [**4. Multivariable models on the same people**; AIC](#part-4) | run the cells |
+| 1:05 | [**5. What the model can't tell us**: HbA1c, LDL and statins](#part-5) | ✋ **Try It Out** (10 min) |
+| 1:20 | [**Wrap-up**](#after-class) | |
 
-Logistic regression is the most common model in health research for yes/no outcomes, and the same model powers the GWAS in 4.2. This class also shows two of its classic traps in real data: adjusting for a variable that **defines** the outcome (HbA1c), and **reverse causation** (LDL cholesterol after treatment).
+::: {.callout-note collapse="true"}
+## About this class: why it matters, goals, time and cost
 
-### By the end you'll be able to
+**Why this class matters.** Logistic regression is the most common model in health research for yes/no outcomes, and the same model powers the GWAS in 4.2. This class also shows two of its classic traps in real data: adjusting for a variable that **defines** the outcome (HbA1c), and **reverse causation** (LDL cholesterol after treatment).
+
+**By the end you'll be able to:**
 
 1. Explain **odds** and **odds ratios**
 2. Fit **univariable** and **multivariable** models with `glm()`, and read them with `broom::tidy()`
@@ -25,42 +33,40 @@ Logistic regression is the most common model in health research for yes/no outco
 4. Compare models fitted on the **same people**
 5. Explain why HbA1c is left out, and what **reverse causation** is
 
-### Analysis at a glance
+**Analysis at a glance**
 
 | | |
 |---|---|
-| ❓ **Question** | Which characteristics go with higher odds of type 2 diabetes, accounting for each other? |
-| 🧪 **The analysis** | **Logistic regression**: type 2 diabetes ~ age + sex + BMI + blood pressure + LDL, built up step by step |
-| 🎯 **Why** | A yes/no outcome; **multivariable**, because the predictors are related (confounding) |
-| ✅ **What we conclude** | Adjusted odds ratios, e.g. per 5 BMI units, at the same age and sex |
-| ⚠️ **What it can't tell us** | Cause. Measurements taken **after** diagnosis can reflect the disease or its treatment |
-| 🔗 **Connections** | The same model as the GWAS in **4.2**; **3.3** is the version for a numeric outcome |
+| **Question** | Which characteristics go with higher odds of type 2 diabetes, accounting for each other? |
+| **The analysis** | **Logistic regression**: type 2 diabetes ~ age + sex + BMI + blood pressure + LDL, built up step by step |
+| **Why** | A yes/no outcome; **multivariable**, because the predictors are related (confounding) |
+| **What we conclude** | Adjusted odds ratios, e.g. per 5 BMI units, at the same age and sex |
+| **What it can't tell us** | Cause. Measurements taken **after** diagnosis can reflect the disease or its treatment |
+| **Connections** | The same model as the GWAS in **4.2**; **3.3** is the version for a numeric outcome |
 
-### Time and cost
+**Time and cost**
 
 | | |
 |---|---|
-| ⏱️ **Class time** | 85 minutes |
-| ⏱️ **Run time** | under 1 minute |
-| 💰 **Cost** | about **$0.40**: no queries, only app time |
-| 📋 **Before class** | run **2.3** |
+| **Class time** | 85 minutes |
+| **Run time** | under 1 minute |
+| **Cost** | about **$0.40**: no queries, only app time |
+| **Before class** | run **2.3** |
+:::
 
-## Class plan
+## Before you start
 
-| Time | Part | You do |
-|---|---|---|
-| 0:00 | **1. Key concepts**: odds, odds ratios, why logistic, crude vs adjusted | listen, ask |
-| 0:20 | **2. Load and prepare**: readable scales | run the cells |
-| 0:30 | **3. One predictor at a time** | run the cells, discuss |
-| 0:45 | **4. Multivariable models on the same people**; AIC | run the cells |
-| 1:05 | **5. What the model can't tell us**: HbA1c, LDL and statins | ✋ **Try It Out** (10 min) |
-| 1:20 | **Wrap-up** | |
+**First time?** [Get the course notebooks](../get-notebooks.qmd) into your app first (about 5 minutes, once).
 
-## Key concepts
+1. Start your app and pull the newest notebooks: see [Before each class](../get-notebooks.qmd#before-each-class).
+2. Open `notebooks/core/3.2 logistic_regression.ipynb`, with the **R** kernel.
+
+## Part 1. Key concepts {#part-1}
+
+*0:00 · 20 minutes · listen, ask*
 
 - **Odds** = chance it happens ÷ chance it doesn't (20% → 0.25).
 - **Odds ratio (OR)**: the odds in one group ÷ another. 1 = no difference; 2 = twice the odds.
-- For a number like BMI, the OR is **per unit**, so we choose a readable unit: **per 5 BMI units**, **per 10 years**.
 - Our sample is **half cases** by design (a **case-control** sample). That makes risk meaningless here, but **odds ratios stay valid**: that's why case-control studies report them.
 
 | | Univariable | Multivariable |
@@ -68,24 +74,61 @@ Logistic regression is the most common model in health research for yes/no outco
 | Model | diabetes ~ **one** predictor | diabetes ~ **several** |
 | OR is | **crude** | **adjusted** for the others |
 
-## Follow along in the Workbench
+## Part 2. Load and prepare {#part-2}
 
-**First time?** [Get the course notebooks](../get-notebooks.qmd) into your app first (about 5 minutes, once).
+*0:20 · 10 minutes · run the cells*
 
-1. Start your app and pull the newest notebooks, as in [1.1](1-1-build-cohorts.qmd#follow-along-in-the-workbench).
-2. Open `notebooks/core/3.2 logistic_regression.ipynb`, with the **R** kernel.
+- For a number like BMI, the OR is **per unit**, so we choose a readable unit: **per 5 BMI units**, **per 10 years**.
 
-## Try It Out
+```r
+fa <- prepare_analysis_data() %>%
+  mutate(t2d_binary = if_else(t2d == "Yes", 1, 0),                            # <1>
+         age10 = age / 10,
+         BMI5  = BMI / 5,
+         SBP10 = SBP / 10,
+         LDL10 = LDL / 10) %>%                                                # <2>
+  filter(sex_at_birth %in% c("Female", "Male")) %>%
+  mutate(sex_at_birth = droplevels(sex_at_birth))
 
-::: {.callout-tip}
-## ✋ Try It Out · 10 minutes · Part 5, "Your turn"
+fa %>% count(t2d, t2d_binary)
+```
+1. Logistic regression needs the outcome as 0 and 1.
+2. Readable scales: per 10 years, per 5 BMI units, per 10 mm Hg, per 10 mg/dL.
 
-Requiring LDL dropped many people. Refit **age + sex + BMI** on everyone with those three variables. How many people does it use, and does the BMI OR change?
+**What to look for:** every *No* is 0 and every *Yes* is 1, with both groups well represented.
 
-**✅ Check:** many more people (especially controls), and a similar BMI OR: a **sensitivity analysis**.
+## Part 3. One predictor at a time {#part-3}
+
+*0:30 · 15 minutes · run the cells, discuss*
+
+`univariable()` fits a model with one predictor and returns its OR. Each model uses everyone who has that predictor, so the number of people (`n`) differs between rows.
+
+```r
+univariable <- function(predictor) {
+  model <- glm(reformulate(predictor, "t2d_binary"), data = fa, family = binomial)
+  tidy(model, exponentiate = TRUE, conf.int = TRUE) %>%
+    filter(term != "(Intercept)") %>%
+    mutate(n = nobs(model))
+}
+
+map(c("age10", "sex_at_birth", "BMI5", "SBP10", "LDL10"), univariable) %>%   # <1>
+  list_rbind() %>%
+  select(term, OR = estimate, conf.low, conf.high, p.value, n) %>%
+  mutate(across(c(OR, conf.low, conf.high), ~ round(.x, 2)))
+```
+1. `map()` runs `univariable()` once per predictor; `list_rbind()` stacks the results into one table.
+
+**What to look for:** the **crude** odds ratios. Age and BMI have strong ORs above 1. Look at **LDL**: its OR is **below 1**; Part 5 explains why. Our results are in the table in [Part 4](#part-4) (the "Crude OR" column).
+
+::: {.callout-tip collapse="true"}
+## Instructor tip
+
+Ask students to guess LDL's OR before running the models. Most expect it above 1.
 :::
 
-## Code walk-through
+## Part 4. Multivariable models on the same people {#part-4}
+
+*0:45 · 20 minutes · run the cells*
 
 ```r
 model_data <- fa %>% drop_na(t2d_binary, age10, sex_at_birth, BMI5, SBP10, LDL10)   # <1>
@@ -103,7 +146,7 @@ imap(models, ~ tidy(.x, exponentiate = TRUE, conf.int = TRUE) %>% mutate(model =
 2. `glm(…, family = binomial)` is logistic regression. `age10`, `BMI5`, … are the predictors divided by 10 or 5, for readable ORs.
 3. `tidy(exponentiate = TRUE)` turns coefficients into **odds ratios**, with 95% confidence intervals; `imap()` labels each model's rows.
 
-## What we found
+### What we found
 
 Results from our test run in October 2026 (CDR v9).
 
@@ -117,21 +160,39 @@ Results from our test run in October 2026 (CDR v9).
 
 - The multivariable models used **6,397** people out of 9,905: mostly controls without an LDL result.
 - **BMI got stronger** after adjusting for age: younger people are heavier on average but have less diabetes, which hid part of BMI's link. Adjustment can move an OR either way.
-- **LDL's OR is below 1**, which looks protective. It isn't: most people with diabetes take **statins**, and our LDL is each person's **latest** value, usually measured after treatment began. That's **reverse causation**: diabetes affects LDL, not the other way round.
 - AIC fell from 8,400 to 7,761 to 7,512: each step improved the fit, BMI most of all.
 
-**💬 Discuss:** which other predictors could be affected by having diabetes or its treatment? (Weight, with some diabetes medicines; blood pressure, often treated too.) What would fix it? (Measurements from **before** diagnosis.)
+## Part 5. What the model can't tell us {#part-5}
 
-## Instructor notes
+*1:05 · 15 minutes · ✋ Try It Out*
+
+- **LDL's OR is below 1**, which looks protective. It isn't: most people with diabetes take **statins**, and our LDL is each person's **latest** value, usually measured after treatment began. That's **reverse causation**: diabetes affects LDL, not the other way round.
+
+:::: {.callout-tip icon=false}
+## ✋ Try It Out · 10 minutes · Part 5, "Your turn"
+
+Requiring LDL dropped many people. Refit **age + sex + BMI** on everyone with those three variables. How many people does it use, and does the BMI OR change?
+
+::: {.callout-note collapse="true"}
+## Check your answer
+
+Many more people (especially controls), and a similar BMI OR: a **sensitivity analysis**.
+:::
+::::
+
+**💬 Discuss:** which other predictors could be affected by having diabetes or its treatment? (Weight, with some diabetes medicines; blood pressure, often treated too.) What would fix it? (Measurements from **before** diagnosis.)
 
 ::: {.callout-tip collapse="true"}
 ## Instructor tip
 
-- Ask students to guess LDL's OR before running the models. Most expect it above 1.
-- HbA1c is left out on purpose: it **defines** diabetes. If a student adds it, the model warns about fitted probabilities of 0 or 1: a nice teaching moment.
+HbA1c is left out on purpose: it **defines** diabetes. If a student adds it, the model warns about fitted probabilities of 0 or 1: a nice teaching moment.
 :::
 
-## Key takeaways
+## After class {#after-class}
+
+**💬 Wrap-up:** LDL's odds ratio is below 1. Why isn't LDL protective, and what data would you need to test it properly?
+
+### Key takeaways
 
 - Logistic regression is for **yes/no** outcomes; `exp(coefficient)` is the **odds ratio**
 - Compare models on the **same people**
@@ -139,6 +200,6 @@ Results from our test run in October 2026 (CDR v9).
 - Don't adjust for what **defines** the outcome
 - Measurements taken **after** diagnosis can show **reverse causation**
 
-## Next
+### Next
 
 **[3.3 Linear regression](3-3-linear-regression.qmd)**: the same idea for a numeric outcome.

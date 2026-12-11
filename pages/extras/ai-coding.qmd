@@ -12,17 +12,29 @@ This class shows a workflow that gets the benefits without the risk: **the AI wo
 
 **Hands-on:** five exercises and copy-ready prompts are on [Coding with AI: Exercises and Prompt Cards](ai-coding-exercises.qmd).
 
-## Before class
+| Time | Part | You do |
+|---|---|---|
+| 0:00 | [**1. The one rule**, and the AI tools inside the Workbench](#part-1) | listen, ask |
+| 0:10 | [**2. The workflow** and the project setup (checked before class)](#part-2) | fix any setup problems |
+| 0:20 | [**3. Exercise 1**: Safe to share?](#part-3) | ✋ 5 min |
+| 0:25 | [**4. The worked example**: the AI's first answer has a bug, and the test finds it](#part-4) | watch |
+| 0:35 | [**5. Exercise 2**: Explain this code](#part-5) | ✋ 5 min |
+| 0:40 | [**5. Exercise 3**: Fix this error](#part-5) | ✋ 10 min |
+| 0:50 | [**6. Check everything the AI writes**, then **Exercise 4**: Spot the mistakes](#part-6) | ✋ 10 min |
+| 1:00 | [**7. Exercise 5**: The full round trip](#part-7) | ✋ 25 min |
+| 1:25 | [**Wrap-up**: using AI responsibly](#after-class) | discuss |
+
+## Before you start {#before-class}
 
 The setup takes about **30 to 45 minutes**, mostly installing. Do it **before** class, so class time goes on the exercises. Each item has a quick way to check it worked.
 
 | | What | How | Check it worked |
 |---|---|---|---|
 | ☐ | **A GitHub account**, with two-factor authentication on | [github.com/signup](https://github.com/signup); then **Settings → Password and authentication** | GitHub shows *Two-factor authentication: Enabled* |
-| ☐ | **Git** | [Step 2 below](#claude-code-in-positron) | `git --version` prints a version |
-| ☐ | **R**, and the course packages | [Step 1 below](#claude-code-in-positron), then `install.packages(c("tidyverse", "lubridate", "broom", "survival"))` | `Rscript -e 'library(tidyverse)'` runs without an error |
-| ☐ | **An editor**: Positron (recommended), VS Code, or RStudio | [Step 3 below](#claude-code-in-positron) | It opens, and shows your R version |
-| ☐ | **An AI tool** | **Claude Code** (needs a Claude subscription or API access: [step 5](#claude-code-in-positron)), or **Yale's Clarity** (free for Yale users: [below](#yales-clarity-platform)), or another chat tool | Ask it *"What is a left join in R?"* |
+| ☐ | **Git** | [Step 2 below](ai-setups.qmd#claude-code-in-positron) | `git --version` prints a version |
+| ☐ | **R**, and the course packages | [Step 1 below](ai-setups.qmd#claude-code-in-positron), then `install.packages(c("tidyverse", "lubridate", "broom", "survival"))` | `Rscript -e 'library(tidyverse)'` runs without an error |
+| ☐ | **An editor**: Positron (recommended), VS Code, or RStudio | [Step 3 below](ai-setups.qmd#claude-code-in-positron) | It opens, and shows your R version |
+| ☐ | **An AI tool** | **Claude Code** (needs a Claude subscription or API access: [step 5](ai-setups.qmd#claude-code-in-positron)), or **Yale's Clarity** (free for Yale users: [below](ai-setups.qmd#yales-clarity-platform)), or another chat tool | Ask it *"What is a left join in R?"* |
 | ☐ | **Your own copy (fork) of the course repository**, on your computer | On [the course repository](https://github.com/CWML/All-of-Us-Training-Resources), click **Fork**. Then clone **your fork** (step 4) and add the pre-commit check ([One-time setup](#one-time-setup), step 3). In your fork's **Actions** tab, click the button to **enable workflows**, so the GitHub safety check runs there too | `git remote -v` shows **your** GitHub username |
 | ☐ | **In the Workbench:** an app connected to GitHub, with your fork cloned | [GitHub Guide](github-guide.qmd), Steps 1 and 2, with **your fork's** address | `git remote -v` in the app's terminal shows your username |
 | ☐ | **In the Workbench:** `0.0 setup` run in your fork's `notebooks/` folder | Step 2 saves your bucket name in `my_settings.R` | `source("aou_setup.R")` ends with *Setup done* |
@@ -31,21 +43,9 @@ The setup takes about **30 to 45 minutes**, mostly installing. Do it **before** 
 
 **No Claude subscription?** Every exercise works with a chat tool such as Clarity: you paste the code in, and copy the answer out.
 
-## Class plan
+## Part 1. The one rule: the AI sees code, never data {#part-1}
 
-| Time | Part | You do |
-|---|---|---|
-| 0:00 | **The one rule**, and the AI tools inside the Workbench | listen, ask |
-| 0:10 | **The workflow** and the project setup (checked before class) | fix any setup problems |
-| 0:20 | [**Exercise 1**: Safe to share?](ai-coding-exercises.qmd#exercise-1-safe-to-share) | ✋ 5 min |
-| 0:25 | **The worked example**: the AI's first answer has a bug, and the test finds it | watch |
-| 0:35 | [**Exercise 2**: Explain this code](ai-coding-exercises.qmd#exercise-2-explain-this-code) | ✋ 5 min |
-| 0:40 | [**Exercise 3**: Fix this error](ai-coding-exercises.qmd#exercise-3-fix-this-error) | ✋ 10 min |
-| 0:50 | **Check everything the AI writes**, then [**Exercise 4**: Spot the mistakes](ai-coding-exercises.qmd#exercise-4-spot-the-mistakes) | ✋ 10 min |
-| 1:00 | [**Exercise 5**: The full round trip](ai-coding-exercises.qmd#exercise-5-the-full-round-trip) | ✋ 25 min |
-| 1:25 | **Wrap-up**: using AI responsibly | discuss |
-
-## The one rule: the AI sees code, never data
+*0:00 · 10 minutes · listen, ask*
 
 *All of Us* allows AI tools, as long as you follow its policies. Its User Support Hub FAQ is clear about where they can run:
 
@@ -64,15 +64,24 @@ So:
 | **made-up** test data with the same columns | error messages that print rows of data |
 | summary results that follow the dissemination policy | anything you'd hesitate to publish |
 
-The **Optional Extras** page has more examples: [What you can share with an AI](extras.qmd#what-you-can-share-with-an-ai).
+**Example prompts** that share no data:
+
+- *"Using these OMOP tables from the data dictionary, write a BigQuery query that finds everyone with concept 201820 or any of its descendants."*
+- *"Here's the All of Us tutorial notebook for loading RNA-seq data. Rewrite it in R."* (public example code, with outputs cleared)
+- *"Here's my R code and the error message. What's wrong?"*
+- *"Make a fake data frame with columns person_id, age, and diabetes so I can test this code."*
 
 ### What about the AI tools inside the Workbench?
 
 Since April 2026, Workbench apps come with **Claude Code** and **Gemini CLI** pre-installed ([Verily](https://support.workbench.verily.com/docs/guides/cloud_apps/ai_tools/)). They're **coding agents**: they open files and run commands on their own, and send what they read to Anthropic's or Google's servers. In a workspace with *All of Us* data, one `head data.csv` or one notebook with outputs would send participant data out of the Workbench: exactly the "outgoing API" the FAQ rules out.
 
-👉 **Don't use them in a workspace with *All of Us* data.** They're fine in a separate practice workspace with only synthetic data (see [Practice with synthetic data](extras.qmd#try-it-practice-with-synthetic-data)).
+👉 **Don't use them in a workspace with *All of Us* data.** They're fine in a separate practice workspace with only synthetic data (see [Practice with synthetic data](extras.qmd#try-it-practice-with-synthetic-data), on the Practice and tips page).
 
-## The workflow: your computer ⇄ GitHub ⇄ the Workbench
+## Part 2. The workflow and the project setup {#part-2}
+
+*0:10 · 10 minutes · fix any setup problems*
+
+### The workflow: your computer ⇄ GitHub ⇄ the Workbench
 
 ```
  YOUR COMPUTER                      GITHUB                     WORKBENCH APP
@@ -92,11 +101,11 @@ Why GitHub, and not copy and paste?
 - **No files to move by hand**: `git pull` in the Workbench brings in the new code in seconds.
 - Colleagues and students get the same code the same way.
 
-## Set up your project: folders, `.gitignore`, and a reference folder
+### Set up your project: folders, `.gitignore`, and a reference folder
 
 An AI assistant works much better on a **tidy, predictable** project: it finds the right file, follows your conventions, and guesses less. A clear structure also makes it obvious what belongs in Git and what never does.
 
-### A folder structure
+#### A folder structure
 
 ```
 my-aou-project/
@@ -115,7 +124,7 @@ my-aou-project/
 
 This is the same layout as this course's repository: settings and helpers in one setup file, notebooks by topic, shared SQL in its own folder. Its files are working examples to copy: [`.gitignore`](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/.gitignore), [`AGENTS.md`](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/AGENTS.md), and [`reference/README.md`](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/reference/README.md).
 
-### The `.gitignore`: your first safety net
+#### The `.gitignore`: your first safety net
 
 A `.gitignore` lists what Git must **never** add. Create it **before** your first commit, so nothing slips in on day one:
 
@@ -153,7 +162,7 @@ Three things worth knowing:
 - **Anchor folder names with `/`** (`/Notes/`, not `Notes/`). Without it, the rule matches a folder with that name **anywhere**. On a Mac, where names ignore upper and lower case, `Notes/` also matched a `notes/` folder deep inside this course's slide files.
 - **A `.gitignore` doesn't remove files Git already tracks.** If a file was committed before the rule existed, remove it from Git (keeping it on disk) with `git rm --cached <file>`, and commit. If it contained data, see [If something slips through](github-guide.qmd#if-something-slips-through).
 
-### A reference folder: public context for the AI
+#### A reference folder: public context for the AI
 
 The AI's most common mistakes in *All of Us* code are **made-up names**: a concept ID from memory, a column that doesn't exist, the wrong table. The fix is to give it the **real documentation**. Keep public documents in `reference/` on your computer, and tell the AI (in `AGENTS.md`) to check them:
 
@@ -181,7 +190,7 @@ Instead:
 2. **Otherwise, use the GitHub route:** in the Workbench, copy the notebook into your repo folder, **clear its outputs there**, then commit and push it. The pre-commit check confirms no outputs leave the Workbench, and the notebook reaches your computer with `git pull`, like your own code.
 :::
 
-## One-time setup
+### One-time setup
 
 **In the Workbench** (once per app), follow the [GitHub Guide](github-guide.qmd), Steps 1 and 2: connect the app to GitHub, then clone your repo.
 
@@ -232,268 +241,29 @@ This repo holds code for the All of Us Researcher Workbench 2.0 (Verily).
 - Test new code on a small made-up data frame with the same columns.
 ```
 
-## Two popular setups
+**Setting up your computer?** Two tested setups, step by step, are on their own page: [AI coding setups on your computer](ai-setups.qmd).
 
-The workflow is the same whatever tool you use. Here's how it looks in two setups that many researchers use.
+## Part 3. Exercise 1: Safe to share? {#part-3}
 
-### Claude Code in Positron
+*0:20 · 5 minutes · ✋ Try It Out*
 
-[**Positron**](https://positron.posit.co/) is a free code editor from Posit (the makers of RStudio), built for R and Python, with notebooks, a console, a data viewer, and a terminal in one window. **Claude Code** is Anthropic's coding agent: it reads your project's files, edits them, and runs commands: asking first, or on its own for steps it judges low-risk, depending on its permission mode. Together they're a good setup for the **computer** side of the round trip.
+:::: {.callout-tip icon=false}
+## ✋ Try It Out 1 · 5 minutes · Safe to share?
 
-**Set up, step by step** (once per computer, about 30 minutes):
+Sort ten items into "may paste" and "never paste". The exercise is on its own page: [**Exercise 1: Safe to share?**](ai-coding-exercises.qmd#exercise-1-safe-to-share).
 
-::: {.callout-note collapse="false"}
-## 1. Install R
+::: {.callout-note collapse="true"}
+## Check your answer
 
-Positron runs R code, but doesn't include R itself.
-
-1. Go to [CRAN](https://cran.r-project.org/) and choose your system:
-   - **macOS:** download the `.pkg` for your Mac's chip: **arm64** for Apple silicon (M1, M2, …; check **Apple menu → About This Mac**), **x86_64** for Intel. Open it and follow the installer.
-   - **Windows:** **Download R for Windows → base → Download R-4.x.x for Windows**. Run the installer, accepting the defaults.
-2. Check it worked: open a terminal (macOS **Terminal**; Windows **Command Prompt**) and type `R --version`. It prints the version number.
-
-Optional: also install [Python](https://www.python.org/downloads/) if you'll work on the Python notebooks.
+See [Exercise 1](ai-coding-exercises.qmd#exercise-1-safe-to-share) on the exercises page.
 :::
+::::
 
-::: {.callout-note collapse="false"}
-## 2. Install Git, and sign in to GitHub
+## Part 4. The worked example {#part-4}
 
-1. Install Git from [git-scm.com/downloads](https://git-scm.com/downloads). On macOS, typing `git --version` in Terminal offers to install it for you.
-2. Tell Git who you are (use the same email as your GitHub account, or GitHub's **noreply** address):
+*0:25 · 10 minutes · watch*
 
-```sh
-git config --global user.name  "Your Name"
-git config --global user.email "you@example.edu"
-```
-
-3. Make sure your GitHub account has **two-factor authentication** turned on (**Settings → Password and authentication**).
-:::
-
-::: {.callout-note collapse="false"}
-## 3. Install Positron
-
-1. Download Positron from [positron.posit.co](https://positron.posit.co/download): choose your system (macOS, Windows, or Linux).
-2. **macOS:** open the `.dmg` and drag **Positron** into **Applications**. **Windows:** run the installer.
-3. Open Positron. At the top right, the **interpreter** picker should show your R version (e.g. *R 4.4.3*). If it doesn't, click it and choose R. Positron finds R and Python on its own.
-
-::: {.annotated}
-![](images/positron-interpreter.png){fig-alt="Positron's interpreter picker, opened from the top right of the window. It lists Running Interpreter Sessions: Python 3.12.12, and R 4.4.3 marked Currently Selected, which is outlined. The picker button at the top right, showing R 4.4.3, is also outlined."}
-
-::: {.red-box style="left: 4.4%; top: 67.5%; width: 44.9%; height: 17%;"}
-:::
-
-::: {.red-box style="left: 87.2%; top: 14.3%; width: 7.4%; height: 10.5%;"}
-:::
-:::
-4. Install the R packages the course uses, in Positron's **Console**:
-
-```r
-install.packages(c("tidyverse", "lubridate", "broom", "survival"))
-```
-
-These are for testing code on made-up data on your computer. (`bigrquery` isn't needed locally: queries only run in the Workbench.)
-:::
-
-::: {.callout-note collapse="false"}
-## 4. Get your repo into Positron
-
-1. In Positron: **View → Command Palette** (Cmd+Shift+P on macOS, Ctrl+Shift+P on Windows), type **Git: Clone**, and paste your repo's URL (e.g. `https://github.com/OWNER/REPO.git`). Choose a folder on your computer **outside** cloud-synced folders if you can (OneDrive and similar can slow Git down).
-
-::: {.annotated}
-![](images/positron-git-clone.png){fig-alt="Positron's Command Palette at the top of the window, with git clone typed. The first result, Git: Clone, is outlined; Git: Clone (Recursive) is below it."}
-
-::: {.red-box style="left: 49.1%; top: 41.5%; width: 44.3%; height: 10.5%;"}
-:::
-:::
-
-   Or click the **Source Control** icon in the left bar, then **Clone Repository**:
-
-::: {.annotated}
-![](images/positron-source-control.png){fig-alt="Positron's Source Control panel before any folder is open, with the buttons Open Folder and Clone Repository. The Clone Repository button and the Source Control icon in the left bar are outlined."}
-
-::: {.red-box style="left: 21.5%; top: 63%; width: 66.5%; height: 10.5%;"}
-:::
-
-::: {.red-box style="left: 0.5%; top: 68.5%; width: 8.5%; height: 14.5%;"}
-:::
-:::
-2. Positron offers to **open** the cloned folder: say yes. Or later: **File → Open Folder**.
-3. The first time you push, Positron asks you to **sign in to GitHub** in your browser. Allow it.
-4. Add the **pre-commit check** (see [Set up your project](#set-up-your-project-folders-.gitignore-and-a-reference-folder) and the [GitHub Guide](github-guide.qmd#safety-nets-make-mistakes-hard)): in Positron's terminal (**Terminal → New Terminal**), run the commands from **One-time setup**, step 3, above.
-:::
-
-::: {.callout-note collapse="false"}
-## 5. Install the Claude Code extension
-
-1. In Positron, open the **Extensions** view: the **squares icon** in the left bar, or **View → Extensions** (Cmd+Shift+X on macOS, Ctrl+Shift+X on Windows).
-2. Search for **claude**. Choose **Claude Code for VS Code**, published by **Anthropic** (with a blue verified tick). It's the official extension; the others in the list are from other companies. Positron gets extensions from the **Open VSX** marketplace, so it's the same extension VS Code users install (identifier `anthropic.claude-code`).
-3. Click **Install**. If Positron shows **Restart Extensions** (or *Restart Required*), click it.
-4. A **Claude** icon (an orange spark) appears at the top right of the editor. Click it, and **sign in** with your Anthropic account: Claude Code needs a Claude subscription or API access (check whether your institution provides one).
-5. Prefer the terminal? The extension page also describes the terminal version: run `claude` in Positron's terminal. It works the same way, with the same `CLAUDE.md` and settings.
-
-::: {.annotated}
-![](images/positron-claude-extension.png){fig-alt="Positron's Extensions view, searched for claude. The first result, Claude Code for VS Code, published by Anthropic with a verified tick, is outlined; other AI extensions from other publishers are listed below it. The Extensions icon in the left bar is also outlined. On the right, the extension's page shows it is from open-vsx.org, with Restart Extensions, Disable, and Uninstall buttons, because it is already installed."}
-
-::: {.red-box style="left: 2.9%; top: 5.8%; width: 27.2%; height: 10.2%;"}
-:::
-
-::: {.red-box style="left: 0.2%; top: 37.6%; width: 2.4%; height: 5%;"}
-:::
-:::
-
-In this screenshot the extension is already installed, so it shows **Uninstall** and **Restart Extensions**; before installing, you'll see an **Install** button instead.
-:::
-
-::: {.callout-note collapse="false"}
-## 6. Give Claude Code the rules, and keep it away from data files
-
-1. Claude Code reads **`CLAUDE.md`** automatically at the start of every session. Point it to your instructions: a one-line `CLAUDE.md` containing `@AGENTS.md` loads them (as in this course's repo).
-2. **Block it from reading data files**, as a second safety net. Create `.claude/settings.json` in the repo:
-
-```json
-{
-  "permissions": {
-    "deny": [
-      "Read(./data/**)",
-      "Read(**/*.csv)",
-      "Read(**/*.tsv)",
-      "Read(**/*.parquet)",
-      "Read(**/*.rds)"
-    ]
-  }
-}
-```
-
-Your computer shouldn't hold any *All of Us* data anyway; this makes sure an agent couldn't read a stray data file even if one appeared.
-
-3. Test it: ask Claude Code *"What's in CLAUDE.md, and which files are you not allowed to read?"* It should describe your rules.
-
-::: {.annotated}
-![](images/positron-claude-panel.png){fig-alt="The Claude Code panel open in Positron, with a notice that Auto mode is now Claude Code's default permission mode. The prompt box at the bottom, containing the question What's in CLAUDE.md, and which files are you not allowed to read?, is outlined, as is the Auto mode button at its bottom right."}
-
-::: {.red-box style="left: 21.3%; top: 87.5%; width: 57.5%; height: 11.2%;"}
-:::
-
-::: {.red-box style="left: 70.6%; top: 94%; width: 5%; height: 3.8%;"}
-:::
-:::
-
-4. **Choose how much Claude Code may do on its own.** The button at the bottom right of the prompt box shows the **permission mode**. In **Auto** mode (the default), Claude Code decides for itself which actions are low-risk and runs them without asking. While you're learning, click it and choose a mode that **asks before editing files** and running commands, so you see and approve each step. Either way, the deny rules above still apply.
-:::
-
-**Working:**
-
-- Ask in the terminal: *"In notebooks/surveys/5.2, add alcohol frequency to the model, as in Part 5. Test it on made-up data first."*
-- Depending on its **permission mode** (step 6), Claude Code either asks before each edit or command, or runs the ones it judges low-risk. Either way, **read every change** before you commit: Positron's **Source Control** panel shows every change in the repo, line by line.
-- Run the test on made-up data in Positron's console or notebook. Then **restart, clear, and save**, and commit and push (Claude Code can do this too, when you ask, and the pre-commit check still runs).
-- In the Workbench: pull, run, and read the results there.
-
-⚠️ Only run Claude Code on **your computer**. Inside a Workbench app with *All of Us* data, it would send what it reads outside the Workbench (see [What about the AI tools inside the Workbench?](#what-about-the-ai-tools-inside-the-workbench)).
-
-### Yale's Clarity platform
-
-[**Clarity**](https://ai.yale.edu/yales-ai-tools-and-resources/clarity-platform) is Yale's AI chat platform ([clarity-ai.yale.edu](https://clarity-ai.yale.edu/)), free for current Yale faculty, staff, and students. It offers several models (agents) to choose from, such as GPT, Claude, and Gemini models, and Yale says conversations are never used to train AI models.
-
-**Can I use it with *All of Us*?** For **code** and **public documents**, yes. For *All of Us* **data**, no, even though Clarity is approved for many kinds of Yale data:
-
-- Clarity runs **outside** the Researcher Workbench. The *All of Us* Data User Code of Conduct doesn't allow participant data to leave the Workbench, whatever the destination.
-- Yale's own Clarity page says users with external obligations, such as **data use agreements**, should confirm their use is appropriate. The *All of Us* Code of Conduct is one.
-
-So Clarity sees exactly what any outside AI may see: code, error messages without data, public documents, and made-up test data.
-
-**Working with a chat tool** is the round trip with copy and paste in the middle:
-
-1. **Start each conversation with the context.** Paste the text of your `AGENTS.md` as your first message, or attach it. A chat tool doesn't read your project folder.
-2. **Attach public reference documents** when they help: the CDR data dictionary (CSV), the genomic data PDF, OMOP pages. Clarity accepts uploads of documents and spreadsheets. **Never** attach a file made in the Workbench.
-3. **Choose a model for the job.** Clarity describes each one when you pick it: for example, one is described as best for writing and code, another for large document sets. Try a second model when the first one struggles.
-4. **Paste the code** you want help with (outputs cleared), and ask for an explanation, a fix, or a test on made-up data.
-5. **Copy the answer into your editor** (Positron, VS Code, or JupyterLab on your computer), review it, test it, then commit and push. In the Workbench: pull and run.
-6. **Organise conversations by project.** Clarity lets you group chats, so you can find the conversation behind a change later. Note the change in your commit message too (e.g. *"5.2: alcohol model; drafted with Clarity, tested on fake data"*).
-
-**Custom agents:** Clarity lets approved users create a **Custom Agent** with its own instructions and knowledge sources. An agent with your `AGENTS.md` as its instructions and the public reference documents as its knowledge would save pasting them each time. Check Yale's requirements for creating one.
-
-| | Claude Code in Positron | Clarity (chat) |
-|---|---|---|
-| Sees | the files in your project folder | only what you paste or attach |
-| Reads `AGENTS.md` / `CLAUDE.md` | automatically | paste it, or use a Custom Agent |
-| Edits files | yes: asking first, or on its own (depends on the permission mode) | no: you copy the answer into your editor |
-| Best for | multi-file changes, running tests, commits | questions, explanations, single functions, reviewing documents |
-| Cost | an Anthropic subscription or API access | free for Yale users |
-| *All of Us* data | never: run it only on your computer | never: code and public documents only |
-
-## The round trip, step by step
-
-### 1. On your computer: ask, review, test
-
-```sh
-cd REPO
-git pull                          # start from the newest code
-git checkout -b fix-smoking-code  # a branch for this change
-```
-
-- Ask the AI for the change. Give it the **code** and the **goal**: *"In 5.2, add alcohol frequency to the model, coded as in Part 5. Explain each step."*
-- **Read every change** it makes: `git diff` shows them line by line. Don't accept code you don't understand: ask the AI to explain it.
-- **Test on made-up data.** Ask the AI for a small fake data frame with the same columns, and run the code on it. This catches most bugs before you spend any Workbench time (see the [worked example](#a-worked-example) below).
-
-::: {.callout-warning}
-## Before every commit: restart, run, clear, save
-
-Wherever you ran the notebook (on your computer or in the Workbench):
-
-1. **Kernel → Restart Kernel and Run All Cells.** Does it run from top to bottom, with nothing left over from earlier runs? If not, fix it first: a notebook that only works in the order you happened to run it isn't reproducible.
-2. **Kernel → Restart Kernel and Clear Outputs of All Cells**, or from the terminal: `jupyter nbconvert --clear-output --inplace notebooks/*.ipynb`
-3. **Save** the notebook (**File → Save**, or Ctrl/Cmd+S). Clearing doesn't change the **file** until you save.
-4. **Commit.** The pre-commit check confirms no outputs slipped through.
-
-In the Workbench, step 1 runs queries again and costs money: skip it for slow or costly notebooks, and run them in full only when needed.
-:::
-
-```sh
-jupyter nbconvert --clear-output --inplace notebooks/*.ipynb   # clear outputs (if not done in the menu)
-git add notebooks
-git commit -m "5.2: add alcohol frequency to the model"         # the pre-commit check runs here
-git push -u origin fix-smoking-code
-```
-
-### 2. In the Workbench: pull, run, read
-
-In your app's terminal:
-
-```sh
-cd ~/REPO
-git fetch
-git checkout fix-smoking-code     # your bucket name is in my_settings.R, which Git ignores
-git pull
-```
-
-Open the notebook and run it. **The results stay here.** Read them in the Workbench. New to this? The GitHub Guide walks through it slowly, with real output: [Try someone else's branch in the Workbench](github-guide.qmd#try-someone-elses-branch-in-the-workbench-step-by-step).
-
-### 3. If something fails: bring back only what's safe
-
-- **An error message:** read it first. If it quotes a value, an ID, a date, or a row, remove those before pasting it to the AI.
-- **A wrong-looking result:** describe it in words, or share an allowed summary: *"the model returns NA for every coefficient"*, *"the odds ratio is 0.26, I expected above 1"*. Never paste the output table.
-- Back on your computer, fix, commit, push, and pull again in the Workbench.
-
-### 4. When it works: merge
-
-Open a **pull request** on GitHub. Read the **Files changed** tab one last time, wait for the green ✓ from the safety check, and merge. Everyone (including your other apps) gets it with `git pull`.
-
-Near the bottom of the pull request's **Conversation** tab, GitHub shows the checks. The safety check runs twice (once for the push, once for the pull request): **wait until every check is green** before you click **Merge pull request**. A red ✗ means it found outputs, data files, or a credential: click **Details** to see which file.
-
-::: {.annotated}
-![](images/github-pr-checks.png){fig-alt="The checks box on a GitHub pull request. It says Some checks haven't completed yet: 1 in progress, 1 successful. The in-progress check, Check for outputs and data / check (pull_request), has a yellow circle; the successful one, Check for outputs and data / check (push), has a green tick. Below: No conflicts with base branch, and the Merge pull request button. The checks are outlined."}
-
-::: {.red-box style="left: 2.5%; top: 27%; width: 95%; height: 34%;"}
-:::
-:::
-
-### Editing in the Workbench too?
-
-You can also edit notebooks in the Workbench. Before pushing from there: **clear outputs** (`jupyter nbconvert --clear-output --inplace …`), commit, and push. Then `git pull` on your computer before asking the AI for more changes, so it works on the newest version.
-
-⚠️ Two people (or you and an AI, in two places) editing the **same notebook** at once leads to merge conflicts that are hard to fix in notebooks. Pull before you start, and push when you stop.
-
-## A worked example
+[]{#a-worked-example}
 
 The full round trip, for a small task. **The prompt** (on your computer, with the instructions file in place):
 
@@ -566,7 +336,50 @@ count_by_group(survey_basics, "smoking_status")                                 
 2. The **real** data, read from your bucket: it never leaves the Workbench.
 3. Run it, and read the result **in the Workbench**. If you want to share it, it's an aggregate table that passes the small-count rule, but remember that sharing results publicly needs the **reporting form**.
 
-## Check everything the AI writes
+## Part 5. Exercises 2 and 3 {#part-5}
+
+*0:35 · 15 minutes · ✋ Try It Out*
+
+### Writing prompts for *All of Us* code
+
+Ready-to-copy prompts, each with what to check in the answer, are on the [prompt cards](ai-coding-exercises.qmd#prompt-cards).
+
+| Do | Example |
+|---|---|
+| Give the setting | *"BigQuery Standard SQL, OMOP CDM, All of Us CDR v9"* (or put it in the instructions file) |
+| Ask for explanations | *"Explain each line, as for someone new to R."* |
+| Ask for tests | *"Make a fake data frame with these columns to test it."* |
+| Ask about cost | *"Which columns does this query read? Can it read less?"* |
+| Ask for checks | *"Add a check that the number of rows doesn't change after the join."* |
+| Ask it to say when unsure | *"If you're not sure of a concept ID or column name, say so."* |
+
+:::: {.callout-tip icon=false}
+## ✋ Try It Out 2 · 5 minutes · Explain this code
+
+An AI explains the cohort query's first step; you check it against the comments. The exercise is on its own page: [**Exercise 2: Explain this code**](ai-coding-exercises.qmd#exercise-2-explain-this-code).
+
+::: {.callout-note collapse="true"}
+## Check your answer
+
+See [Exercise 2](ai-coding-exercises.qmd#exercise-2-explain-this-code) on the exercises page.
+:::
+::::
+
+:::: {.callout-tip icon=false}
+## ✋ Try It Out 3 · 10 minutes · Fix this error
+
+A real join error from the course, on made-up data. The exercise is on its own page: [**Exercise 3: Fix this error**](ai-coding-exercises.qmd#exercise-3-fix-this-error).
+
+::: {.callout-note collapse="true"}
+## Check your answer
+
+See [Exercise 3](ai-coding-exercises.qmd#exercise-3-fix-this-error) on the exercises page.
+:::
+::::
+
+## Part 6. Check everything the AI writes {#part-6}
+
+*0:50 · 10 minutes · ✋ Try It Out*
 
 AI assistants are fluent and confident, and sometimes **wrong**. While building this course, an AI made each of these mistakes; each was caught by a check, not by trusting the answer:
 
@@ -580,20 +393,111 @@ AI assistants are fluent and confident, and sometimes **wrong**. While building 
 
 The pattern: **the AI suggests, the data decides.** Use the checks from the course: print what IDs mean, count before and after every recode, check the number of rows after every join (**2.3**), price queries before running them (**6.1**), and compare results with what's known.
 
-## Writing prompts for *All of Us* code
+:::: {.callout-tip icon=false}
+## ✋ Try It Out 4 · 10 minutes · Spot the mistakes
 
-Ready-to-copy prompts, each with what to check in the answer, are on the [prompt cards](ai-coding-exercises.qmd#prompt-cards).
+An AI's answer that looks right and breaks at least seven rules. The exercise is on its own page: [**Exercise 4: Spot the mistakes**](ai-coding-exercises.qmd#exercise-4-spot-the-mistakes).
 
-| Do | Example |
-|---|---|
-| Give the setting | *"BigQuery Standard SQL, OMOP CDM, All of Us CDR v9"* (or put it in the instructions file) |
-| Ask for explanations | *"Explain each line, as for someone new to R."* |
-| Ask for tests | *"Make a fake data frame with these columns to test it."* |
-| Ask about cost | *"Which columns does this query read? Can it read less?"* |
-| Ask for checks | *"Add a check that the number of rows doesn't change after the join."* |
-| Ask it to say when unsure | *"If you're not sure of a concept ID or column name, say so."* |
+::: {.callout-note collapse="true"}
+## Check your answer
 
-## Use AI responsibly
+See [Exercise 4](ai-coding-exercises.qmd#exercise-4-spot-the-mistakes) on the exercises page.
+:::
+::::
+
+## Part 7. Exercise 5: the full round trip {#part-7}
+
+*1:00 · 25 minutes · ✋ Try It Out*
+
+### The round trip, step by step
+
+#### 1. On your computer: ask, review, test
+
+```sh
+cd REPO
+git pull                          # start from the newest code
+git checkout -b fix-smoking-code  # a branch for this change
+```
+
+- Ask the AI for the change. Give it the **code** and the **goal**: *"In 5.2, add alcohol frequency to the model, coded as in Part 5. Explain each step."*
+- **Read every change** it makes: `git diff` shows them line by line. Don't accept code you don't understand: ask the AI to explain it.
+- **Test on made-up data.** Ask the AI for a small fake data frame with the same columns, and run the code on it. This catches most bugs before you spend any Workbench time (see the [worked example](#a-worked-example) below).
+
+::: {.callout-warning}
+## Before every commit: restart, run, clear, save
+
+Wherever you ran the notebook (on your computer or in the Workbench):
+
+1. **Kernel → Restart Kernel and Run All Cells.** Does it run from top to bottom, with nothing left over from earlier runs? If not, fix it first: a notebook that only works in the order you happened to run it isn't reproducible.
+2. **Kernel → Restart Kernel and Clear Outputs of All Cells**, or from the terminal: `jupyter nbconvert --clear-output --inplace notebooks/*.ipynb`
+3. **Save** the notebook (**File → Save**, or Ctrl/Cmd+S). Clearing doesn't change the **file** until you save.
+4. **Commit.** The pre-commit check confirms no outputs slipped through.
+
+In the Workbench, step 1 runs queries again and costs money: skip it for slow or costly notebooks, and run them in full only when needed.
+:::
+
+```sh
+jupyter nbconvert --clear-output --inplace notebooks/*.ipynb   # clear outputs (if not done in the menu)
+git add notebooks
+git commit -m "5.2: add alcohol frequency to the model"         # the pre-commit check runs here
+git push -u origin fix-smoking-code
+```
+
+#### 2. In the Workbench: pull, run, read
+
+In your app's terminal:
+
+```sh
+cd ~/REPO
+git fetch
+git checkout fix-smoking-code     # your bucket name is in my_settings.R, which Git ignores
+git pull
+```
+
+Open the notebook and run it. **The results stay here.** Read them in the Workbench. New to this? The GitHub Guide walks through it slowly, with real output: [Try someone else's branch in the Workbench](test-a-branch.qmd#try-someone-elses-branch-in-the-workbench-step-by-step).
+
+#### 3. If something fails: bring back only what's safe
+
+- **An error message:** read it first. If it quotes a value, an ID, a date, or a row, remove those before pasting it to the AI.
+- **A wrong-looking result:** describe it in words, or share an allowed summary: *"the model returns NA for every coefficient"*, *"the odds ratio is 0.26, I expected above 1"*. Never paste the output table.
+- Back on your computer, fix, commit, push, and pull again in the Workbench.
+
+#### 4. When it works: merge
+
+Open a **pull request** on GitHub. Read the **Files changed** tab one last time, wait for the green ✓ from the safety check, and merge. Everyone (including your other apps) gets it with `git pull`.
+
+Near the bottom of the pull request's **Conversation** tab, GitHub shows the checks. The safety check runs twice (once for the push, once for the pull request): **wait until every check is green** before you click **Merge pull request**. A red ✗ means it found outputs, data files, or a credential: click **Details** to see which file.
+
+::: {.annotated}
+![](images/github-pr-checks.png){fig-alt="The checks box on a GitHub pull request. It says Some checks haven't completed yet: 1 in progress, 1 successful. The in-progress check, Check for outputs and data / check (pull_request), has a yellow circle; the successful one, Check for outputs and data / check (push), has a green tick. Below: No conflicts with base branch, and the Merge pull request button. The checks are outlined."}
+
+::: {.red-box style="left: 2.5%; top: 27%; width: 95%; height: 34%;"}
+:::
+:::
+
+#### Editing in the Workbench too?
+
+You can also edit notebooks in the Workbench. Before pushing from there: **clear outputs** (`jupyter nbconvert --clear-output --inplace …`), commit, and push. Then `git pull` on your computer before asking the AI for more changes, so it works on the newest version.
+
+⚠️ Two people (or you and an AI, in two places) editing the **same notebook** at once leads to merge conflicts that are hard to fix in notebooks. Pull before you start, and push when you stop.
+
+:::: {.callout-tip icon=false}
+## ✋ Try It Out 5 · 25 minutes · The full round trip
+
+Improve `count_by_group()` on your computer, push it, and run it on real data in the Workbench. The exercise is on its own page: [**Exercise 5: The full round trip**](ai-coding-exercises.qmd#exercise-5-the-full-round-trip).
+
+::: {.callout-note collapse="true"}
+## Check your answer
+
+The function works on both the fake and the real data; the real result never left the Workbench.
+:::
+::::
+
+## After class {#after-class}
+
+**💬 Wrap-up:** an AI wrote code that runs without errors. What do you still check before you trust its results, and what must the AI never see?
+
+### Use AI responsibly
 
 - **You're responsible** for the code and the results, whoever wrote them.
 - **Say so** when AI helped: many journals ask authors to describe how AI was used.
@@ -601,37 +505,9 @@ Ready-to-copy prompts, each with what to check in the answer, are on the [prompt
 - **Your institution's rules** may add to these: check its AI guidance for research.
 - **Learning:** if you're learning to code, ask the AI to explain, then write the next piece yourself.
 
-## Try It Out
+**Teaching this class?** Tips are on the [For instructors](../instructors.qmd#coding-with-ai-and-github) page.
 
-::: {.callout-tip}
-## ✋ Try It Out · 55 minutes · five exercises
-
-The exercises are on their own page: [**Coding with AI: Exercises and Prompt Cards**](ai-coding-exercises.qmd).
-
-1. **Safe to share?** (5 min): sort ten items into "may paste" and "never paste".
-2. **Explain this code** (5 min): an AI explains the cohort query's first step; you check it against the comments.
-3. **Fix this error** (10 min): a real join error from the course, on made-up data.
-4. **Spot the mistakes** (10 min): an AI's answer that looks right and breaks at least seven rules.
-5. **The full round trip** (25 min): improve `count_by_group()` on your computer, push it, and run it on real data in the Workbench.
-
-**✅ Check:** the function works on both the fake and the real data; the real result never left the Workbench.
-:::
-
-## Instructor notes
-
-::: {.callout-tip collapse="true"}
-## Instructor tip
-
-- **Start with the rule and the diagram.** Students' first question is "can I use ChatGPT?": the answer is "yes, for code, outside the Workbench".
-- **Show a real AI mistake** from the table, and how a one-line check caught it. It's the most persuasive part of the class.
-- **The pre-installed Claude Code and Gemini CLI** come up every time. The All of Us FAQ's "no outgoing API" rule is the answer for workspaces with All of Us data.
-- **Live demo:** steps 1 to 4 of the round trip take about 10 minutes with a prepared branch.
-- **Check the setup before class.** Send the [Before class](#before-class) checklist a week ahead. In class, the most common problems are a missing fork in the Workbench and a Workbench app not yet connected to GitHub: pair those students with a neighbour for exercises 2 to 4, and fix their setup during the break.
-- **Exercises 2 to 4** work with any AI tool, and give different answers each time. Compare answers across the room: the differences are a lesson in themselves.
-- Source for the policy: All of Us User Support Hub, "Frequently Asked Questions" (support.researchallofus.org/hc/en-us/articles/52861503885460).
-:::
-
-## Key takeaways
+### Key takeaways
 
 - The AI sees **code, never data**: work with it on **your own computer**, which has no *All of Us* data
 - Give every project a **predictable folder structure** and a **`.gitignore`** from day one
@@ -643,4 +519,4 @@ The exercises are on their own page: [**Coding with AI: Exercises and Prompt Car
 - **Review** every change, **test** on made-up data, and **check** results: the AI suggests, the data decides
 - The safety nets (pre-commit check, GitHub check, pull request review) catch outputs and data before they leave
 
-**Related:** [Exercises and Prompt Cards](ai-coding-exercises.qmd) · [GitHub Guide](github-guide.qmd) · [Optional Extras: AI tools](extras.qmd#ai-tools-use-them-outside-the-workbench)
+**Related:** [Exercises and Prompt Cards](ai-coding-exercises.qmd) · [GitHub Guide](github-guide.qmd) · [Practice and tips](extras.qmd)

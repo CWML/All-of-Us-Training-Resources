@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Short R notebooks: build a diabetes cohort, clean the data, and run Table One, regression, and survival analyses">
+<meta name="description" content="New BigQuery datasets, referencing existing data, and getting and reusing data in another workspace">
 
-<title>Example Notebooks – All of Us Workbench 2.0 Training</title>
+<title>References and Reusing Data – All of Us Workbench 2.0 Training</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -37,7 +37,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<link href="../../pages/examples/tutorial-workspaces.html" rel="prev">
+<link href="../../pages/workspace/apps.html" rel="next">
+<link href="../../pages/workspace/resources.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
@@ -50,8 +51,11 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-e5e84f5a70260acdabf710505354887c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-4143a9d5f9d8f9deb4202a6d60211dcc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-dark-778a9b0a3b80434844dba39ea3c8527e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../site_libs/bootstrap/bootstrap-e5e84f5a70260acdabf710505354887c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -263,7 +267,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
-    <span class="navbar-title">All of Us Workbench 2.0 Training</span>
+    <span class="navbar-title">All of Us Workbench 2.0</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -277,16 +281,12 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../pages/get-started/about.html"> 
-<span class="menu-text">Get Started</span></a>
+    <a class="nav-link active" href="../../pages/get-started/about.html" aria-current="page"> 
+<span class="menu-text">Workbench Basics</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../pages/workspace/workspaces.html"> 
-<span class="menu-text">Your Workspace</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../pages/data/data-collections.html"> 
-<span class="menu-text">Data</span></a>
+    <a class="nav-link" href="../../pages/courses/precision-medicine.html"> 
+<span class="menu-text">Precision Medicine</span></a>
   </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-courses" role="link" data-bs-toggle="dropdown" aria-expanded="false">
@@ -317,26 +317,22 @@ ul.task-list li input[type="checkbox"] {
     <a class="dropdown-item" href="../../pages/courses/wearables/index.html">
  <span class="dropdown-text">Wearables series</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../../pages/extras/ai-coding.html">
+ <span class="dropdown-text">Skills classes</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link active" href="../../pages/examples/tutorial-workspaces.html" aria-current="page"> 
-<span class="menu-text">Learn by Example</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../pages/extras/extras.html"> 
-<span class="menu-text">Optional Extras</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="../../pages/resources.html"> 
-<span class="menu-text">Resources</span></a>
+<span class="menu-text">Help &amp; Links</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="mailto:maximilian.wegener@yale.edu?subject=All%20of%20Us%20training%20site%20feedback"> <i class="bi bi-envelope" role="img">
+  <li class="nav-item compact">
+    <a class="nav-link" href="mailto:maximilian.wegener@yale.edu?subject=All%20of%20Us%20training%20site%20feedback"> <i class="bi bi-envelope" role="img" aria-label="Send feedback by email">
 </i> 
-<span class="menu-text">Feedback</span></a>
+<span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/CWML/All-of-Us-Training-Resources"> <i class="bi bi-github" role="img" aria-label="Source code on GitHub">
@@ -355,7 +351,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../pages/examples/notebooks.html">Example Notebooks</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../pages/workspace/workspaces.html">Your workspace</a></li><li class="breadcrumb-item"><a href="../../pages/workspace/references.html">References and reusing data</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -367,18 +363,134 @@ ul.task-list li input[type="checkbox"] {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Get started</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/get-started/about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About All of Us</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/get-started/whats-new.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">What’s new in 2.0</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/get-started/access.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting access</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/get-started/billing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Billing</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Your workspace</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/workspace/workspaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Workspaces</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/workspace/setup.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Set up a workspace</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/workspace/research-use-statement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Research use statement</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/workspace/resources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview &amp; Resources tabs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/workspace/references.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">References and reusing data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/workspace/apps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Apps</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/workspace/storage-costs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Storage and costs</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Data</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/data/data-collections.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data collections</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/data/data-explorer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Explorer</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Examples</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../pages/examples/tutorial-workspaces.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Tutorial Workspaces</span></a>
+ <span class="menu-text">Tutorial workspaces</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../pages/examples/notebooks.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Example Notebooks</span></a>
-  </div>
-</li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -389,17 +501,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#folder-layout" id="toc-folder-layout" class="nav-link active" data-scroll-target="#folder-layout">Folder layout</a></li>
-  <li><a href="#core-series-core" id="toc-core-series-core" class="nav-link" data-scroll-target="#core-series-core">Core series (<code>core/</code>)</a>
-  <ul class="collapse">
-  <li><a href="#how-they-fit-together" id="toc-how-they-fit-together" class="nav-link" data-scroll-target="#how-they-fit-together">How they fit together</a></li>
-  </ul></li>
-  <li><a href="#omics-series-omics" id="toc-omics-series-omics" class="nav-link" data-scroll-target="#omics-series-omics">Omics series (<code>omics/</code>)</a></li>
-  <li><a href="#getting-started" id="toc-getting-started" class="nav-link" data-scroll-target="#getting-started">Getting started</a></li>
-  <li><a href="#the-study-population" id="toc-the-study-population" class="nav-link" data-scroll-target="#the-study-population">The study population</a></li>
-  <li><a href="#point-and-click-data-explorer" id="toc-point-and-click-data-explorer" class="nav-link" data-scroll-target="#point-and-click-data-explorer">Point and click: Data Explorer</a></li>
-  <li><a href="#files-from-earlier-versions-of-these-notebooks" id="toc-files-from-earlier-versions-of-these-notebooks" class="nav-link" data-scroll-target="#files-from-earlier-versions-of-these-notebooks">Files from earlier versions of these notebooks</a></li>
-  <li><a href="#data-use" id="toc-data-use" class="nav-link" data-scroll-target="#data-use">Data use</a></li>
+  <li><a href="#new-bigquery-dataset" id="toc-new-bigquery-dataset" class="nav-link active" data-scroll-target="#new-bigquery-dataset">New BigQuery Dataset</a></li>
+  <li><a href="#referencing-existing-data" id="toc-referencing-existing-data" class="nav-link" data-scroll-target="#referencing-existing-data">Referencing Existing Data</a></li>
+  <li><a href="#getting-and-reusing-data" id="toc-getting-and-reusing-data" class="nav-link" data-scroll-target="#getting-and-reusing-data">Getting and Reusing Data</a></li>
+  <li><a href="#reference-bucket-or-object" id="toc-reference-bucket-or-object" class="nav-link" data-scroll-target="#reference-bucket-or-object">Reference: Bucket or Object</a></li>
+  <li><a href="#reference-bigquery-dataset-or-table" id="toc-reference-bigquery-dataset-or-table" class="nav-link" data-scroll-target="#reference-bigquery-dataset-or-table">Reference: BigQuery Dataset or Table</a></li>
   </ul>
 </nav>
     </div>
@@ -407,14 +513,14 @@ ul.task-list li input[type="checkbox"] {
 <main class="content" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../pages/workspace/workspaces.html">Your workspace</a></li><li class="breadcrumb-item"><a href="../../pages/workspace/references.html">References and reusing data</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Example Notebooks</h1>
+<h1 class="title">References and Reusing Data</h1>
 </div>
 
 <div>
   <div class="description">
-    Short R notebooks: build a diabetes cohort, clean the data, and run Table One, regression, and survival analyses
+    New BigQuery datasets, referencing existing data, and getting and reusing data in another workspace
   </div>
 </div>
 
@@ -431,212 +537,171 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>R and Python notebooks for learning to analyse <em>All of Us</em> data in the Researcher Workbench 2.0, organised in <strong>series</strong>. <strong>Each notebook does one thing</strong>, so each can be taught as its own class.</p>
-<p><strong>Written for beginners.</strong> Each notebook has learning objectives, a plain-language primer on the key concepts, an explanation of every step and function, “Read the output” guides, exercises with hidden answers, common errors, and key takeaways. Notebook <strong>0.0</strong> includes a 5-minute introduction to Jupyter and R.</p>
-<section id="folder-layout" class="level2">
-<h2 class="anchored" data-anchor-id="folder-layout">Folder layout</h2>
-<pre><code>notebooks/
-├── 0.0 setup.ipynb        start here
-├── aou_setup.R            shared settings + helper functions (R)
-├── aou_setup.py           the same settings for Python notebooks (read from the .R files)
-├── my_settings.R          your bucket name (made by 0.0 setup; Git ignores it)
-├── sql/                   the shared type 2 diabetes cohort query
-├── core/                  1.1 – 3.4: build a cohort; clean, reshape, join; analyse
-├── omics/                 4.1 – 4.7: genomes, GWAS, PheWAS, RNA-seq, proteomics
-├── surveys/               5.1 – 5.3 (coming soon)
-├── wearables/             6.1 – 6.3 (coming soon)
-├── workflows/             an Optional Extras class: run one analysis on many files with dsub
-└── archive/               earlier versions</code></pre>
-<p>Notebooks in a series folder load the shared files from the folder above (<code>source("../aou_setup.R")</code>), so <strong>keep this layout</strong>: cloning the repository does that for you.</p>
+<p>Continues <a href="../../pages/workspace/resources.html">Overview and Resources tabs</a>.</p>
+<section id="new-bigquery-dataset" class="level2">
+<h2 class="anchored" data-anchor-id="new-bigquery-dataset">New BigQuery Dataset</h2>
+<div class="grid">
+<div class="g-col-12 g-col-md-6">
+<div class="annotated">
+<p><a href="../../Intro to workbench 2.0/images/res_bq_dataset.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="../../Intro to workbench 2.0/images/res_bq_dataset.png" class="img-fluid" alt="Creating BigQuery dataset dialog with resource ID, folder, description, and dataset ID fields, and Create dataset circled."></a></p>
+<div class="red-circle" style="left: 72.6%; top: 90.0%; width: 24.8%; height: 8.4%;">
+
+</div>
+</div>
+</div>
+<div class="g-col-12 g-col-md-6">
+<p><strong>Why:</strong> save large query results as <strong>tables</strong>, then query them again with SQL instead of re-running long queries or loading big CSVs</p>
+<ul>
+<li><strong>Resource ID</strong>, <strong>Folder path</strong>, <strong>Description</strong></li>
+<li><strong>Dataset ID:</strong> the name in Google Cloud. Unique within your project; letters, numbers, <code>_</code> only. Keep the generated one or choose your own. <strong>Can’t be changed later.</strong></li>
+</ul>
+<p>Click <strong>Create dataset</strong>. Collaborators may wait <strong>up to 15 min</strong>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Instructor tip">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Instructor tip
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Optional for most class projects; a bucket with CSV files is usually enough. BigQuery storage and queries are billed to your pod.</p>
+</div>
+</div>
+</div>
 </section>
-<section id="core-series-core" class="level2">
-<h2 class="anchored" data-anchor-id="core-series-core">Core series (<code>core/</code>)</h2>
-<p>Nine R notebooks that take one study from start to finish: people <strong>with type 2 diabetes</strong> (cases) compared with people <strong>without diabetes</strong> (controls), including <strong>time to chronic kidney disease</strong> (CKD) after diagnosis. They use the same cohort query as every other series (<code>sql/t2d_cohort.sql</code>) and a sample of 5,000 cases and 5,000 controls. Every notebook opens with an “Analysis at a glance” box and a time and cost estimate.</p>
+<section id="referencing-existing-data" class="level2">
+<h2 class="anchored" data-anchor-id="referencing-existing-data">Referencing Existing Data</h2>
+<p>A <strong>reference</strong> points to data that already exists elsewhere. Nothing is copied.</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>Notebook</th>
-<th>What it does</th>
-<th>Time</th>
+<th>Reference</th>
+<th>You’ll need</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><a href="https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/aou_setup.R"><code>aou_setup.R</code></a></td>
-<td>Shared settings (the dataset) and helper functions. Your bucket name goes in <code>my_settings.R</code>, made by <code>0.0 setup</code> and ignored by Git</td>
-<td></td>
+<td><strong>Cloud Storage bucket</strong></td>
+<td>The bucket name</td>
 </tr>
 <tr class="even">
-<td><a href="https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/0.0%20setup.ipynb"><code>0.0 setup</code></a></td>
-<td>Checks your settings and the connection to the data</td>
-<td></td>
+<td><strong>Cloud Storage object</strong> (one file)</td>
+<td>Its URL, e.g., <code>gs://bucket-name/path/file.csv</code></td>
 </tr>
 <tr class="odd">
-<td><a href="https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/core/1.1%20build_cohorts.ipynb"><code>1.1 build_cohorts</code></a></td>
-<td>The OMOP tables, concept IDs, and SQL; the cohort query; a sample; survey answers and measurements</td>
-<td>90 min</td>
+<td><strong>BigQuery dataset</strong></td>
+<td>Project ID + Dataset ID</td>
 </tr>
 <tr class="even">
-<td><a href="https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/core/omop_cdm.ipynb"><code>omop_cdm</code></a></td>
-<td><em>Companion class.</em> OMOP tables, concepts and vocabularies, standard vs source codes (“Maps to”), the hierarchy for conditions and drugs, Athena, the tables <em>All of Us</em> adds</td>
-<td>120 min</td>
-</tr>
-<tr class="odd">
-<td><a href="https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/core/1.2%20survival_data.ipynb"><code>1.2 survival_data</code></a></td>
-<td>Time zero, event, and censoring; first CKD dates; follow-up</td>
-<td>60 min</td>
-</tr>
-<tr class="even">
-<td><a href="https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/core/2.1%20clean.ipynb"><code>2.1 clean</code></a></td>
-<td>Types, non-answers, messy text, duplicates, units, plausible ranges, missing data, a cleaning log</td>
-<td>105 min</td>
-</tr>
-<tr class="odd">
-<td><a href="https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/core/2.2%20reshape.ipynb"><code>2.2 reshape</code></a></td>
-<td>Long vs wide; one value per person; <code>pivot_wider()</code> and <code>pivot_longer()</code></td>
-<td>70 min</td>
-</tr>
-<tr class="even">
-<td><a href="https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/core/2.3%20join_and_bind.ipynb"><code>2.3 join_and_bind</code></a></td>
-<td><code>bind_rows()</code>; left, inner, full, and anti joins; checks after every join; the analysis table</td>
-<td>75 min</td>
-</tr>
-<tr class="odd">
-<td><a href="https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/core/3.1%20table_one.ipynb"><code>3.1 table_one</code></a></td>
-<td>A Table 1 with your own functions; missing data; the small-count check</td>
-<td>75 min</td>
-</tr>
-<tr class="even">
-<td><a href="https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/core/3.2%20logistic_regression.ipynb"><code>3.2 logistic_regression</code></a></td>
-<td>Odds ratios for type 2 diabetes; adjustment; reverse causation</td>
-<td>85 min</td>
-</tr>
-<tr class="odd">
-<td><a href="https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/core/3.3%20linear_regression.ipynb"><code>3.3 linear_regression</code></a></td>
-<td>Systolic blood pressure; model comparison; residuals</td>
-<td>75 min</td>
-</tr>
-<tr class="even">
-<td><a href="https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/core/3.4%20survival_analysis.ipynb"><code>3.4 survival_analysis</code></a></td>
-<td>Kaplan–Meier curves (ggplot2), log-rank test, Cox model, proportional hazards</td>
-<td>90 min</td>
+<td><strong>BigQuery table</strong></td>
+<td>Project ID + Dataset ID + Table ID</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Variables used:</strong> age, sex at birth, gender, race, ethnicity; two PTSD survey questions (asked only of people who reported PTSD); BMI, systolic blood pressure, LDL cholesterol, and HbA1c; type 2 diabetes and CKD dates; EHR and death dates.</p>
-<section id="how-they-fit-together" class="level3">
-<h3 class="anchored" data-anchor-id="how-they-fit-together">How they fit together</h3>
-<pre><code>sql/t2d_cohort.sql
-     │
-1.1 build_cohorts ──► cohort_sample.csv, survey_raw.csv, measurement_raw.csv
-1.2 survival_data ──► ckd_dates.csv
-     │
-2.1 clean ─────────► cohort_clean.csv, survey_clean.csv, measurement_clean.csv
-2.2 reshape ───────► survey_wide.csv, measurements_wide.csv
-2.3 join_and_bind ─► final_analysis.csv
-     │
-3.1 table_one · 3.2 logistic · 3.3 linear · 3.4 survival</code></pre>
-<p>Only <strong>1.1</strong> and <strong>1.2</strong> query BigQuery (about $2 to $3 in total); every later notebook reads the saved files, so a class can start at any notebook once the data is saved.</p>
+<p>Every reference also has a <strong>Resource ID</strong>, <strong>Folder path</strong>, and <strong>Description</strong>. Then click <strong>Add to resources</strong>.</p>
+<p>⚠️ <strong>Access isn’t shared automatically.</strong> The data’s owner controls it. In a Controlled Tier workspace, the <strong>perimeter</strong> may also block data from outside it.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Instructor tip">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Instructor tip
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Example uses: point to a collaborator’s bucket, or to a shared file without copying it. The All of Us data collection resources you added earlier are references too. Deleting a reference removes the pointer, not the data. You can edit a reference’s name and description, but not the bucket name, project ID, dataset ID, or table ID; to fix those, delete the reference and add it again. Some outside buckets are “Requester Pays”: reading or browsing them is billed to your pod, and mounting them when an app starts can cost money too. The Workbench shows a warning when you add one.</p>
+</div>
+</div>
+</div>
 </section>
-</section>
-<section id="omics-series-omics" class="level2">
-<h2 class="anchored" data-anchor-id="omics-series-omics">Omics series (<code>omics/</code>)</h2>
-<p>Each class starts with a short cohort section, so it works on its own (4.2 and 4.3 build on 4.1). Details, costs, and setup notes: <a href="https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/omics/README.md"><code>omics/README.md</code></a>. One research question runs through the series: <strong>type 2 diabetes</strong> and the <em>TCF7L2</em> variant <strong>rs7903146</strong>. Every notebook opens with an “Analysis at a glance” box and a time and cost estimate (about <strong>$1 to $2</strong> per student per class on the default app).</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Notebook</th>
-<th>Language</th>
-<th>What it does</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><a href="https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/omics/4.1%20dna_intro.ipynb"><code>4.1 dna_intro</code></a></td>
-<td>R + PLINK</td>
-<td>The genomic data, file formats, linking genomes to the cohort, genetic ancestry, and one famous variant</td>
-</tr>
-<tr class="even">
-<td><a href="https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/omics/4.2%20gwas_plink.ipynb"><code>4.2 gwas_plink</code></a></td>
-<td>R + PLINK</td>
-<td>A regional GWAS: QC, logistic regression per variant, regional and Q-Q plots, why adjust</td>
-</tr>
-<tr class="odd">
-<td><a href="https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/omics/4.3%20gwas_hail.ipynb"><code>4.3 gwas_hail</code></a></td>
-<td>Python + Hail</td>
-<td>The same GWAS in Hail, compared with PLINK</td>
-</tr>
-<tr class="even">
-<td><a href="https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/omics/4.4%20phewas.ipynb"><code>4.4 phewas</code></a></td>
-<td>R</td>
-<td>The All by All browser, then a PheWAS of rs7903146 in a random sample; selection and collider bias</td>
-</tr>
-<tr class="odd">
-<td><a href="https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/omics/4.5%20rnaseq.ipynb"><code>4.5 rnaseq</code></a></td>
-<td>R (edgeR, limma)</td>
-<td>Normalization, differential expression in blood, an eQTL check of <em>TCF7L2</em></td>
-</tr>
-<tr class="even">
-<td><a href="https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/omics/4.6%20proteomics.ipynb"><code>4.6 proteomics</code></a></td>
-<td>R (limma)</td>
-<td>Olink proteins: QC, batch checks, differential abundance, pQTLs</td>
-</tr>
-<tr class="odd">
-<td><a href="https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/omics/4.7%20rnaseq_proteomics.ipynb"><code>4.7 rnaseq_proteomics</code></a></td>
-<td>R</td>
-<td>RNA and protein in the same people, and a summary of the series</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Next step:</strong> the Optional Extras class <a href="https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/workflows/workflows_dsub.ipynb"><code>workflows/workflows_dsub</code></a> (R + dsub + PLINK) runs the 4.2 GWAS on <strong>all 22 chromosomes at once</strong>, each in its own cloud job, with the settings dsub needs in <em>All of Us</em>. Companion page: <a href="https://cwml.github.io/All-of-Us-Training-Resources/pages/extras/workflows-dsub.html">Running Workflows</a>.</p>
-<p><strong>Before the omics classes:</strong> run <strong>0.0 setup</strong> once. Don’t <code>pip install</code> packages into the shared app without checking what they replace: installing PheTK, for example, downgraded a package Hail needs.</p>
-</section>
-<section id="getting-started" class="level2">
-<h2 class="anchored" data-anchor-id="getting-started">Getting started</h2>
-<p>You need an <em>All of Us</em> workspace with the <strong>Controlled Tier</strong> data collection and a <strong>bucket</strong> (Resources tab → <strong>+ New resource</strong> → Cloud Storage bucket).</p>
-<ol type="1">
-<li><strong>Get the notebooks</strong> into your workspace (step by step, with troubleshooting: <a href="https://cwml.github.io/All-of-Us-Training-Resources/pages/courses/get-notebooks.html">Get the course notebooks</a>):
+<section id="getting-and-reusing-data" class="level2">
+<h2 class="anchored" data-anchor-id="getting-and-reusing-data">Getting and Reusing Data</h2>
+<p><strong>Someone else’s data.</strong> A <code>gs://</code> address says <em>where</em> data is, not that you may read it. The owner has to give you access:</p>
 <ul>
-<li><strong>In a terminal</strong> in your app: <code>mkdir -p ~/repos &amp;&amp; cd ~/repos &amp;&amp; git clone https://github.com/CWML/All-of-Us-Training-Resources.git</code></li>
-<li><strong>Clone this repository:</strong> in your workspace, go to <strong>Apps</strong> → <strong>Git repositories</strong> → <strong>+ Add repository</strong> and enter <code>https://github.com/CWML/All-of-Us-Training-Resources.git</code>. It’s cloned into apps you create afterward.</li>
-<li><strong>Download and upload:</strong> download the whole <code>notebooks/</code> folder and upload it to your app <strong>with its subfolders</strong>, so <code>aou_setup.R</code> and <code>sql/</code> stay one level above the series folders.</li>
-</ul></li>
-<li><strong>Launch an app</strong>, e.g.&nbsp;AoU Jupyter (it has R and Python kernels).</li>
-<li>Open <strong><code>0.0 setup</code></strong> and follow it. It saves your bucket’s folder name in <code>my_settings.R</code>, a file Git ignores, so <code>git pull</code> never clashes with it. The dataset (<code>CURRENT_DATASET</code> in <code>aou_setup.R</code>) is already set to Controlled Tier CDR v9 (<code>wb-silky-artichoke-2408.C2025Q4R6</code>). <strong>Don’t</strong> copy one from a Data Explorer query: the Data Explorer currently uses CDR v8 (<code>C2024Q3R9</code>)</li>
-<li>Run a series in order: core <code>1.1</code> → <code>1.2</code> → <code>2.1</code> → <code>2.2</code> → <code>2.3</code> → <code>3.1</code> to <code>3.4</code>; or omics <code>4.1</code> → <code>4.7</code>.</li>
-</ol>
-<p><strong>R packages:</strong> <code>tidyverse</code>, <code>lubridate</code>, <code>bigrquery</code>, <code>broom</code>, <code>survival</code>. <code>aou_setup.R</code> installs any that are missing the first time it runs (this can take a few minutes).</p>
-</section>
-<section id="the-study-population" class="level2">
-<h2 class="anchored" data-anchor-id="the-study-population">The study population</h2>
-<p>Every series uses the cohort in <code>sql/t2d_cohort.sql</code>:</p>
-<ul>
-<li>Adults (<strong>18+</strong> on 2025-01-01, the CDR v9 data cutoff, or at death) with at least one <strong>EHR</strong> visit</li>
-<li><strong>Cases:</strong> a type 2 diabetes diagnosis (concept 201826 or anything under it), and no type 1 diabetes diagnosis</li>
-<li><strong>Controls:</strong> no diabetes diagnosis of any type (concept 201820 or anything under it)</li>
-<li>Race and ethnicity are <strong>described</strong>, not used to choose people</li>
+<li><strong>Share the workspace</strong> (the expected route for All of Us data): the owner clicks <strong>Share</strong> and adds you as Reader or Writer. You get the buckets and datasets they created there, and you need your own All of Us access at the same tier.</li>
+<li><strong>A bucket outside a shared workspace:</strong> the owner grants your account access, then you add a <strong>reference</strong> to it.</li>
+<li>References inside a shared workspace <strong>aren’t passed on</strong>: the original data’s owner has to grant access separately.</li>
 </ul>
-<p>The core series takes a random sample of 5,000 cases and 5,000 controls (ages 18 to 100); the omics classes take their own samples among people with each data type.</p>
-</section>
-<section id="point-and-click-data-explorer" class="level2">
-<h2 class="anchored" data-anchor-id="point-and-click-data-explorer">Point and click: Data Explorer</h2>
-<p>The <strong>Data Explorer</strong>, Workbench 2.0’s point-and-click tool, can build a similar cohort without SQL. Two cautions: it currently uses <strong>CDR v8</strong> (<code>C2024Q3R9</code>), while these notebooks use <strong>CDR v9</strong>, and participant IDs changed between v8 and v9, so <strong>Data Explorer exports can’t be combined with the notebooks’ files</strong>. Its rules also differ a little (e.g.&nbsp;age today instead of on 2025-01-01), so its counts won’t match. Step-by-step instructions, with screenshots, are on the course website: <a href="https://cwml.github.io/All-of-Us-Training-Resources/pages/courses/core/data-explorer-cohort.html">Optional: build the cohort in the Data Explorer</a>.</p>
-</section>
-<section id="files-from-earlier-versions-of-these-notebooks" class="level2">
-<h2 class="anchored" data-anchor-id="files-from-earlier-versions-of-these-notebooks">Files from earlier versions of these notebooks</h2>
-<p>Files saved by earlier versions (<code>person_study.csv</code>, <code>final_analysis.csv</code> with diabetes of any type, …) <strong>don’t work</strong> with the current notebooks: the cohort, file names, and columns have changed. Files saved from CDR v8 also can’t be combined with CDR v9 data, because participant IDs changed between v8 and v9. The earlier notebooks are in <a href="https://github.com/CWML/All-of-Us-Training-Resources/tree/main/notebooks/archive"><code>archive/</code></a> and in the repository’s history.</p>
-</section>
-<section id="data-use" class="level2">
-<h2 class="anchored" data-anchor-id="data-use">Data use</h2>
-<p>This repository contains <strong>code only, no <em>All of Us</em> data</strong>.</p>
+<p><strong>Your own data from another workspace:</strong> add a <strong>reference</strong> to that workspace’s bucket or dataset. Limits:</p>
 <ul>
-<li>Don’t download, screenshot, or share <strong>participant-level data</strong></li>
-<li>Don’t share counts of <strong>1 to 20</strong>, or numbers they could be calculated from (notebook 3.1 checks for these)</li>
-<li><strong>Clear notebook outputs</strong> before you share or commit a notebook</li>
+<li>⚠️ Controlled Tier data, or anything made from it, can’t go to a Registered Tier workspace or outside the perimeter</li>
+<li>⚠️ Person IDs changed between <strong>v8 and v9</strong>: files saved from v8 (or the classic Workbench) can’t be joined to v9 data</li>
+<li>⚠️ Each workspace is one project with its own Research Use Statement: check with All of Us support before reusing participant-level results in another project</li>
 </ul>
-<!-- section-nav -->
-<div class="section-nav">
-<p><a href="../../pages/extras/extras.html" class="section-nav-next">Next section: Optional Extras →</a></p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Instructor tip">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Instructor tip
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>To confirm before teaching: the exact Verily steps for granting someone access to a single bucket (Verily resource settings or Google Cloud permissions), and All of Us’s rule on reusing participant-level results across projects. Between two of your Controlled Tier workspaces, references should work, but the perimeter is enforced per workspace, so test with a small file first. For classes, rerunning the queries in each workspace is simplest. Source for the v8 to v9 ID change: CDR v9 release, All of Us Office Hours, 2026-07-24.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="reference-bucket-or-object" class="level2">
+<h2 class="anchored" data-anchor-id="reference-bucket-or-object">Reference: Bucket or Object</h2>
+<div class="grid">
+<div class="g-col-12 g-col-md-6">
+<div class="annotated">
+<p><a href="../../Intro to workbench 2.0/images/res_ref_bucket.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="../../Intro to workbench 2.0/images/res_ref_bucket.png" class="img-fluid" alt="Adding Cloud Storage bucket reference dialog with the Bucket name field highlighted."></a></p>
+<div class="red-box" style="left: 2.6%; top: 62.6%; width: 94.8%; height: 8.4%;">
+
+</div>
+</div>
+<p><strong>Bucket:</strong> enter the <strong>bucket name</strong></p>
+</div>
+<div class="g-col-12 g-col-md-6">
+<div class="annotated">
+<p><a href="../../Intro to workbench 2.0/images/res_ref_object.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="../../Intro to workbench 2.0/images/res_ref_object.png" class="img-fluid" alt="Adding Cloud Storage object reference dialog with the Object URL field, which takes a gs:// address, highlighted."></a></p>
+<div class="red-box" style="left: 2.4%; top: 63.4%; width: 94.4%; height: 9.0%;">
+
+</div>
+</div>
+<p><strong>Object:</strong> enter its <strong><code>gs://</code> URL</strong></p>
+</div>
+</div>
+</section>
+<section id="reference-bigquery-dataset-or-table" class="level2">
+<h2 class="anchored" data-anchor-id="reference-bigquery-dataset-or-table">Reference: BigQuery Dataset or Table</h2>
+<div class="grid">
+<div class="g-col-12 g-col-md-6">
+<div class="annotated">
+<p><a href="../../Intro to workbench 2.0/images/res_ref_bq_dataset.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="../../Intro to workbench 2.0/images/res_ref_bq_dataset.png" class="img-fluid" alt="Adding a BigQuery dataset dialog with the Project ID and Dataset ID fields highlighted."></a></p>
+<div class="red-box" style="left: 2.6%; top: 62.4%; width: 94.8%; height: 25.4%;">
+
+</div>
+</div>
+<p><strong>Dataset:</strong> Project ID + Dataset ID</p>
+</div>
+<div class="g-col-12 g-col-md-6">
+<div class="annotated">
+<p><a href="../../Intro to workbench 2.0/images/res_ref_bq_table.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="../../Intro to workbench 2.0/images/res_ref_bq_table.png" class="img-fluid" alt="Adding BigQuery table dialog with the Project ID, Dataset ID, and Table ID fields highlighted."></a></p>
+<div class="red-box" style="left: 2.4%; top: 54.8%; width: 94.8%; height: 32.4%;">
+
+</div>
+</div>
+<p><strong>Table:</strong> same, <strong>+ Table ID</strong></p>
+</div>
 </div>
 
 
@@ -1058,11 +1123,14 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../../pages/examples/tutorial-workspaces.html" class="pagination-link" aria-label="Tutorial Workspaces">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Tutorial Workspaces</span>
+      <a href="../../pages/workspace/resources.html" class="pagination-link" aria-label="Overview &amp; Resources tabs">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Overview &amp; Resources tabs</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="../../pages/workspace/apps.html" class="pagination-link" aria-label="Apps">
+        <span class="nav-page-text">Apps</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav>
 </div> <!-- /content -->
@@ -1079,6 +1147,38 @@ ul.task-list li input[type="checkbox"] {
 </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

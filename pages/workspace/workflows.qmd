@@ -115,7 +115,7 @@ Source: Verily, "Use the Cromwell engine to run WDL workflows" and "Create batch
 :::
 ::::
 
-**PLINK on chromosome 21** (a WDL from *Optional Extras: Running Workflows*): about **4 minutes** from **Submit** to *Completed*, with the same results as PLINK in an app. No configuration file, and no app needed.
+**PLINK on chromosome 21** (a WDL from the skills class *Running Workflows*): about **4 minutes** from **Submit** to *Completed*, with the same results as PLINK in an app. No configuration file, and no app needed.
 
 ::: {.callout-tip collapse="true" title="Instructor tip"}
 Tested November 2026 in an All of Us workspace: a single WDL job from the workspace bucket, with the PLINK image from the All of Us mirror. The Workflows tab's Cromwell wasn't affected by the Cloud SDK 592 break that stops Cromwell in an app (see Running Workflows). Also tested: a batch job (chromosomes 19 to 22 from a CSV table, about 11 minutes) and the same WDL from GitHub (3 minutes 55); both matched. One job's outputs went to the dataproc-staging bucket because the output step had picked it, and that bucket's gs:// address (Cloud ID: dataproc-staging-wb-…) differed from its name on the page (dataproc-staging-aou-rw-…). The job's Inputs view showed -- for every value, though the job used them. The job details page shows who started it (an email): paint it out in screenshots.
@@ -147,9 +147,4 @@ dsub --provider google-batch \
 
 ::: {.callout-tip collapse="true" title="Instructor tip"}
 Source: Verily, "Run dsub jobs", and the All of Us tutorial notebooks. Tested November 2026 in an All of Us Jupyter app (dsub 0.5.6, CDR v9). Without --use-private-address and the network settings, jobs can't start inside the perimeter; with it, images must come from Google registries, so Docker Hub images go through the All of Us mirror. DSUB_CLOUD_SDK_IMAGE pins dsub's helper image: Cloud SDK version 592 (3 November 2026) made every job fail with exit status 127. PET_SA_EMAIL was empty in our app; gcloud config get-value account gives the account to use. Each dsub job starts its own cloud machine, billed to your pod.
-:::
-
-<!-- section-nav -->
-::: {.section-nav}
-[Next section: Data →](../data/data-collections.qmd){.section-nav-next}
 :::

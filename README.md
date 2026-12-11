@@ -33,19 +33,13 @@ quarto render
 
 This writes the site to `docs/`. Commit `docs/` along with your changes; GitHub Pages publishes it.
 
-### Updating pages from the slides
+### Pages and slides are now edited separately
 
-Most pages are generated from `Intro to workbench 2.0/Introduction.qmd`. After changing the slides, regenerate them with:
+The Workbench pages (Get Started, Your Workspace, Data, Learn by Example, Optional Extras) were first generated from the slide deck, `Intro to workbench 2.0/Introduction.qmd`. Since December 2026 **every page is edited by hand**: change the page itself. The slide deck is still the slide deck, but changes to it no longer flow into the website.
 
-```bash
-python3 tools/deck2site.py "Intro to workbench 2.0/Introduction.qmd" .
-python3 tools/site_fixups.py .
-quarto render
-```
+The old scripts are kept in `tools/archive/` (`deck2site.py`, `site_fixups.py`) for reference only. **Don't run them**: they would overwrite the edited pages.
 
-⚠️ This **overwrites** the generated pages, so make lasting edits in the slides (or in `tools/site_fixups.py`), not in those pages. Pages kept by hand and not overwritten: `index.qmd`, `pages/get-started/billing.qmd`, `pages/workspace/apps.qmd`, `pages/extras/github-guide.qmd`, and `pages/examples/notebooks.qmd`.
-
-The **"Previous section / Next section"** buttons at the bottom of each section's first and last page are added by `tools/site_fixups.py` (see `SECTIONS` there). If you add, remove, or reorder sections in `_quarto.yml`, update that list too and rerun the commands above.
+The **"Previous section / Next section"** buttons at the bottom of each section's first and last page are now ordinary text in those pages. If you add, remove, or reorder sections in `_quarto.yml`, update those buttons by hand.
 
 `tools/redact.py` paints over parts of a screenshot (e.g., names or emails) before it's committed.
 
@@ -89,7 +83,7 @@ R and Python notebooks in **series**, in `notebooks/`: each notebook does one th
 
 - **`notebooks/core/`** (1.1–3.4): one study from start to finish, people **with type 2 diabetes** vs **without diabetes**, including time to chronic kidney disease (CKD): build the cohort with SQL; clean, reshape, and join; Table 1, logistic and linear regression, survival analysis.
 - **`notebooks/omics/`** (4.1–4.7): genomes, GWAS with PLINK and Hail, PheWAS, RNA-seq, and proteomics, around type 2 diabetes and the *TCF7L2* variant rs7903146.
-- **`notebooks/workflows/`** (Optional Extras): run one analysis on many files at once with **dsub**, e.g. the 4.2 GWAS on all 22 chromosomes, with the settings *All of Us* needs.
+- **`notebooks/workflows/`** (skills class): run one analysis on many files at once with **dsub**, e.g. the 4.2 GWAS on all 22 chromosomes, with the settings *All of Us* needs.
 - Planned: **surveys** (5.x) and **wearables** (6.x).
 
 Every series uses the same cohort query, `notebooks/sql/t2d_cohort.sql`.

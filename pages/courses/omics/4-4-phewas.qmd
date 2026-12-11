@@ -10,15 +10,24 @@ code-annotations: below
 [Omics series overview](index.qmd){.btn .btn-outline-secondary .btn-sm}
 [Omics for Beginners](omics-for-beginners.qmd){.btn .btn-outline-secondary .btn-sm}
 
-## Overview
-
 A GWAS asks *which variants are linked to one disease?* A **PheWAS** flips it: *which diseases are linked to one variant?* We take **rs7903146** and test it against **hundreds of diseases** in the health records: first in *All of Us*'s free **All by All** browser, then ourselves, in R, on a random sample of 20,000 participants.
 
-### Why this class matters
+| Time | Part | You do |
+|---|---|---|
+| 0:00 | [**1. Key concepts**: PheWAS vs GWAS, phecodes, why a random sample](#part-1) | listen, ask |
+| 0:20 | [**2. All by All, in the browser** (no code)](#part-2) | ✋ **Try It Out 1** (10 min) |
+| 0:40 | [**3. A random sample and its genotypes**: start the queries](#part-3) | run the cells |
+| 0:55 | [**4. Diagnosis codes and phecodes**](#part-4) | run the cells |
+| 1:15 | [**5. Run the PheWAS**: start the loop (about 5 min), then a break](#part-5) | **Break** while it runs |
+| 1:25 | [**6. Read the results**: top phecodes, the PheWAS plot, consequences, collider bias](#part-6) | ✋ **Try It Out 2** (5 min) |
+| 1:55 | [**Wrap-up**](#after-class) | discuss |
 
-A PheWAS shows **everything** a variant is linked to: its main disease, that disease's **treatments** and **complications**, and sometimes surprises. It also teaches two of the most important ideas in observational research, through real examples: **selection bias** (why the sample must be random) and **collider bias** (why adjusting can create a link that isn't there).
+::: {.callout-note collapse="true"}
+## About this class: why it matters, goals, time and cost
 
-### By the end you'll be able to
+**Why this class matters.** A PheWAS shows **everything** a variant is linked to: its main disease, that disease's **treatments** and **complications**, and sometimes surprises. It also teaches two of the most important ideas in observational research, through real examples: **selection bias** (why the sample must be random) and **collider bias** (why adjusting can create a link that isn't there).
+
+**By the end you'll be able to:**
 
 1. Explain what a PheWAS tests, and how it differs from a GWAS
 2. Explain **phecodes**: how diagnosis codes become diseases, with case and control rules
@@ -26,39 +35,38 @@ A PheWAS shows **everything** a variant is linked to: its main disease, that dis
 4. Build phecode phenotypes from the EHR, and run a PheWAS with `glm()`
 5. Explain why a PheWAS needs a **random** sample, and why many hits are **consequences**
 
-### Analysis at a glance
+**Analysis at a glance**
 
 | | |
 |---|---|
-| ❓ **Question** | Which diseases are linked to rs7903146? |
-| 🧪 **The analysis** | **Logistic regression** once per disease (phecode, with at least 100 cases), adjusted for age, sex, and 10 PCs, in a random sample of 20,000; Bonferroni correction |
-| 🎯 **Why** | One variant can affect several traits, and a disease's consequences show up too. A random sample, because one chosen by diabetes status creates false links |
-| ✅ **What we conclude** | Which diseases are linked, and whether they look like consequences of diabetes |
-| ⚠️ **What it can't tell us** | Direct effects vs consequences, without care: adjusting for diabetes can **create** associations |
-| 🔗 **Connections** | The variant comes from **4.2**; All by All checks our results in a much bigger sample; **4.5** asks whether it changes gene activity |
+| **Question** | Which diseases are linked to rs7903146? |
+| **The analysis** | **Logistic regression** once per disease (phecode, with at least 100 cases), adjusted for age, sex, and 10 PCs, in a random sample of 20,000; Bonferroni correction |
+| **Why** | One variant can affect several traits, and a disease's consequences show up too. A random sample, because one chosen by diabetes status creates false links |
+| **What we conclude** | Which diseases are linked, and whether they look like consequences of diabetes |
+| **What it can't tell us** | Direct effects vs consequences, without care: adjusting for diabetes can **create** associations |
+| **Connections** | The variant comes from **4.2**; All by All checks our results in a much bigger sample; **4.5** asks whether it changes gene activity |
 
-### Time and cost
+**Time and cost**
 
 | | |
 |---|---|
-| ⏱️ **Class time** | 120 minutes |
-| ⏱️ **Run time** | about 15 minutes. Slowest: the diagnosis-code query and download, and the PheWAS loop (about 5 minutes) |
-| 💰 **Cost** | about **$1 to $2** per student: two BigQuery queries, plus the app |
-| 📋 **Before class** | nothing: this class works on its own |
+| **Class time** | 120 minutes |
+| **Run time** | about 15 minutes. Slowest: the diagnosis-code query and download, and the PheWAS loop (about 5 minutes) |
+| **Cost** | about **$1 to $2** per student: two BigQuery queries, plus the app |
+| **Before class** | nothing: this class works on its own |
+:::
 
-## Class plan
+## Before you start
 
-| Time | Part | You do |
-|---|---|---|
-| 0:00 | **1. Key concepts**: PheWAS vs GWAS, phecodes, why a random sample | listen, ask |
-| 0:20 | **2. All by All, in the browser** (no code) | ✋ **Try It Out 1** (10 min) |
-| 0:40 | **3. A random sample and its genotypes**: start the queries | run the cells |
-| 0:55 | **4. Diagnosis codes and phecodes** | run the cells |
-| 1:15 | **5. Run the PheWAS**: start the loop (about 5 min), then a break | ☕ **Break** while it runs |
-| 1:25 | **6. Read the results**: top phecodes, the PheWAS plot, consequences, collider bias | ✋ **Try It Out 2** (5 min) |
-| 1:55 | **Wrap-up** | discuss |
+**First time?** [Get the course notebooks](../get-notebooks.qmd) into your app first (about 5 minutes, once).
 
-## Key concepts
+1. Start your app and pull the newest notebooks: see [Before each class](../get-notebooks.qmd#before-each-class).
+2. Open `notebooks/omics/4.4 phewas.ipynb`, with the **R** kernel.
+3. For Part 2, open [allbyall.researchallofus.org](https://allbyall.researchallofus.org) in a **new browser tab**. It's public: no login needed.
+
+## Part 1. Key concepts {#part-1}
+
+*0:00 · 20 minutes · listen, ask*
 
 ### Phecodes
 
@@ -75,13 +83,9 @@ Diagnoses are recorded as **ICD codes**: tens of thousands, very specific, in tw
 
 The case-control sample from 4.1–4.3 is **half** diabetes cases. In it, anything that goes with diabetes (blood pressure, kidney disease, obesity, diabetes medicines) also goes with the T allele, just because of how the sample was chosen: **selection bias**. So this class takes a **random** 20,000, with diabetes at its natural rate (about 1 in 5).
 
-## Follow along in the Workbench
+## Part 2. All by All, in the browser {#part-2}
 
-**First time?** [Get the course notebooks](../get-notebooks.qmd) into your app first (about 5 minutes, once).
-
-1. Start your app and pull the newest notebooks, as in [4.1](4-1-dna-intro.qmd#follow-along-in-the-workbench).
-2. Open `notebooks/omics/4.4 phewas.ipynb`, with the **R** kernel.
-3. For Part 2, open [allbyall.researchallofus.org](https://allbyall.researchallofus.org) in a **new browser tab**. It's public: no login needed.
+*0:20 · 20 minutes · ✋ Try It Out 1*
 
 ### All by All, step by step
 
@@ -103,31 +107,56 @@ The browser's results come from **CDR v8** (about 400,000 samples), an earlier r
 
 ![](images/aba-gene.png){fig-alt="All by All gene page for TCF7L2 with the phenotype alkaline phosphatase. A table of gene burden tests shows p-values between 0.13 and 0.83, none significant, and a regional plot of single variants below the dotted significance line, above a map of the TCF7L2 gene."}
 
-
-
-## Try It Out
-
-::: {.callout-tip}
+:::: {.callout-tip icon=false}
 ## ✋ Try It Out 1 · 10 minutes · Part 2 (in the browser)
 
 1. In All by All, search for **`chr10-112998590-C-T`** and sort the table by p-value. Convert type 2 diabetes's **beta** to an odds ratio (OR = e^beta).
 2. Find **waist circumference**. Is its beta positive or negative? What does that mean?
 3. Search for the gene **`TCF7L2`**. Are any of the **burden** tests (rare variants that break the gene) significant?
 
-**✅ Check:** beta ≈ 0.22, so OR ≈ 1.24; waist circumference has a **negative** beta; no burden test is significant.
+::: {.callout-note collapse="true"}
+## Check your answer
+
+Beta ≈ 0.22, so OR ≈ 1.24; waist circumference has a **negative** beta; no burden test is significant.
+:::
+::::
+
+### What we found
+
+Results from our test run in October 2026 (CDR v9).
+
+**In All by All** (CDR v8, about 400,000 participants): type 2 diabetes p = 2 × 10⁻¹⁵², beta 0.22 (**OR ≈ 1.24**); also blood glucose, HbA1c, diabetes medicines (metformin, insulins, sulfonylureas); and waist circumference with a **negative** beta (−0.015, p = 4 × 10⁻⁸). The *TCF7L2* rare-variant burden tests: nothing significant.
+
+## Part 3. A random sample and its genotypes {#part-3}
+
+*0:40 · 15 minutes · run the cells*
+
+```r
+N_PEOPLE <- 20000
+
+people <- genomic_people()
+nrow(people)   # everyone eligible
+
+set.seed(2026)
+phewas_samples <- people %>% slice_sample(n = N_PEOPLE)                           # <1>
+
+phewas_samples %>% count(cohort) %>% mutate(percent = round(100 * n / sum(n), 1))
+```
+1. A **random** 20,000: diabetes status doesn't affect who is picked. The notebook then extracts their rs7903146 genotypes with PLINK, as in 4.1.
+
+**What to look for:** over 300,000 people eligible. In our random 20,000, about **1 in 5** has type 2 diabetes, not 50% as in the GWAS sample. The genotype column name ends in `_T`, and the T allele frequency is close to *All of Us* overall (`AF=0.276`, 4.1).
+
+::: {.callout-tip collapse="true"}
+## Instructor tip
+
+- Start the **diagnosis-code query** and the **PheWAS loop** at natural pauses: together they take 10 minutes or more.
 :::
 
-::: {.callout-tip}
-## ✋ Try It Out 2 · 5 minutes · Part 6, "Your turn"
+## Part 4. Diagnosis codes and phecodes {#part-4}
 
-Test rs7903146 against **phecode 278.1, Obesity**. Is the T allele linked to obesity? Does adding `extra_covariates = "has_t2d"` change the answer, and should you trust the adjusted version?
+*0:55 · 20 minutes · run the cells*
 
-**✅ Check:** an OR **below 1**; adjusting for diabetes pushes it further below 1, which is **collider bias**, so prefer the unadjusted result.
-:::
-
-## Code walk-through
-
-### From ICD codes to phecodes
+From ICD codes to phecodes:
 
 ```r
 person_phecodes <- icd %>%
@@ -140,7 +169,7 @@ person_phecodes <- icd %>%
 2. Add each phecode's **parents** (e.g. 250.2 also counts for 250).
 3. One row per person per phecode, with the number of days it was coded.
 
-### Cases, controls, and excluded
+Cases, controls, and excluded:
 
 ```r
 phecode_status <- function(pc) {
@@ -162,11 +191,67 @@ phecode_status <- function(pc) {
 2. **Related** phecodes, from the PheWAS project's exclusion table.
 3. For everyone in the sample: 1 = case, `NA` = excluded (one code day, or a related phecode), 0 = control. `case_when()` uses the first rule that matches, so cases come first.
 
-## What we found
+**What to look for:** two definitions of type 2 diabetes side by side, the cohort query and phecode 250.2. Most people agree; many cases are `NA` for the phecode (a code on only **one** day, or a code for another kind of diabetes). **Different definitions give different cohorts**: always report which one you used.
 
-Results from our test run in October 2026 (CDR v9).
+::: {.callout-tip collapse="true"}
+## Instructor tip
 
-**In All by All** (CDR v8, about 400,000 participants): type 2 diabetes p = 2 × 10⁻¹⁵², beta 0.22 (**OR ≈ 1.24**); also blood glucose, HbA1c, diabetes medicines (metformin, insulins, sulfonylureas); and waist circumference with a **negative** beta (−0.015, p = 4 × 10⁻⁸). The *TCF7L2* rare-variant burden tests: nothing significant.
+- PheTK (a Python PheWAS tool) **breaks Hail** if installed into the shared app; the PheWAS R package doesn't install (a dependency fails to build). The notebook loads only the PheWAS project's **lookup tables**.
+:::
+
+## Part 5. Run the PheWAS {#part-5}
+
+*1:15 · 10 minutes · start the loop, then a break while it runs*
+
+```r
+test_phecode <- function(pc, extra_covariates = character()) {
+  data <- phewas_samples %>%
+    mutate(status = phecode_status(pc)) %>%
+    filter(!is.na(status), !is.na(dosage), !is.na(PC1))
+
+  covariates <- c("age", "sex_male", PCS, extra_covariates)                       # <1>
+  …
+  n_cases <- sum(data$status == 1)
+  if (n_cases < MIN_CASES) return(NULL)                                            # <2>
+
+  fit <- suppressWarnings(glm(reformulate(c("dosage", covariates), response = "status"),
+                              family = binomial, data = data))                    # <3>
+  …
+}
+
+results <- map(phecodes_to_test, test_phecode, .progress = TRUE) %>% list_rbind()
+```
+1. Age, sex, and 10 principal components (`PCS`), plus any extra covariates. Sex-specific phecodes are tested in one sex only (lines left out here).
+2. Only phecodes with at least **100 cases**: with fewer, an odds ratio is very uncertain, and counts could be small enough to identify people.
+3. One logistic regression per phecode, as in a GWAS, but one variant against many diseases.
+
+**What to look for:** how long it took, and how many phecodes were tested. In our test run: just under 5 minutes, and 992 phecodes.
+
+## Part 6. Read the results {#part-6}
+
+*1:25 · 30 minutes · ✋ Try It Out 2*
+
+```r
+BONFERRONI <- 0.05 / nrow(results)                                                # <1>
+
+adjusted <- map(top_other, test_phecode, extra_covariates = "has_t2d") %>% list_rbind()   # <2>
+```
+1. The **Bonferroni** threshold: 0.05 divided by the number of phecodes tested.
+2. The 5 non-diabetes phecodes with the smallest p-values, tested again **adjusted for type 2 diabetes**: direct effects, or consequences of diabetes?
+
+:::: {.callout-tip icon=false}
+## ✋ Try It Out 2 · 5 minutes · Part 6, "Your turn"
+
+Test rs7903146 against **phecode 278.1, Obesity**. Is the T allele linked to obesity? Does adding `extra_covariates = "has_t2d"` change the answer, and should you trust the adjusted version?
+
+::: {.callout-note collapse="true"}
+## Check your answer
+
+An OR **below 1**; adjusting for diabetes pushes it further below 1, which is **collider bias**, so prefer the unadjusted result.
+:::
+::::
+
+### What we found
 
 **Our PheWAS** (20,000 random participants; 18.7% with type 2 diabetes):
 
@@ -190,17 +275,17 @@ Results from our test run in October 2026 (CDR v9).
 T allele ──→ type 2 diabetes ←── obesity
 ```
 
-## Instructor notes
-
 ::: {.callout-tip collapse="true"}
-## Instructor tip: timing and pitfalls
+## Instructor tip
 
-- Start the **diagnosis-code query** and the **PheWAS loop** at natural pauses: together they take 10 minutes or more.
-- PheTK (a Python PheWAS tool) **breaks Hail** if installed into the shared app; the PheWAS R package doesn't install (a dependency fails to build). The notebook loads only the PheWAS project's **lookup tables**.
 - The collider example is the most memorable part of the class: draw the arrows on the board.
 :::
 
-## Key takeaways
+## After class {#after-class}
+
+**💬 Wrap-up:** why did this class use a **random** sample instead of the case-control sample from 4.2, and why can adjusting for diabetes make a result **less** trustworthy?
+
+### Key takeaways
 
 - A **PheWAS** tests one variant against many phenotypes, with the same regression as a GWAS
 - **Phecodes** turn thousands of ICD codes into about 1,800 research diseases
@@ -208,11 +293,11 @@ T allele ──→ type 2 diabetes ←── obesity
 - Many hits are **consequences** of the main disease; adjusting for it can create **collider bias**
 - **All by All** has free, ready-made results: look there first
 
-## Further reading
+### Further reading
 
 - [All by All browser](https://allbyall.researchallofus.org)
 - [PheWAS resources (phecodes), Vanderbilt](https://phewascatalog.org/)
 
-## Next
+### Next
 
 **[4.5 RNA-seq](4-5-rnaseq.qmd)**: from DNA to gene activity. Does rs7903146 change how much *TCF7L2* is made in blood?

@@ -1,0 +1,77 @@
+---
+title: "For Instructors"
+description: "Teaching from this site: session plans, what to send participants, timing and pitfalls"
+---
+
+This page collects what instructors need and learners don't: session plans, checklists, and timing. Notes about one part of a class stay on that class page, in a collapsed **Instructor tip** box under the Part.
+
+## Teaching from the site {#teaching-from-the-site}
+
+The class pages are written to be projected and followed from top to bottom. A checklist for the room:
+
+1. **Set the browser zoom to 125–150%.** At 150% the left sidebar folds away, so the lesson gets most of the width.
+2. **Use full screen** (F11, or Ctrl+Cmd+F on a Mac): the top menu hides as you scroll.
+3. **Jump with the class plan:** each Part in the plan at the top of a class page is a link.
+4. **Click a screenshot to enlarge it.** The red circles and boxes don't appear in the enlarged view, so point to the spot first.
+5. **Leave the Instructor tip boxes and the Check your answer boxes closed** on the shared screen, unless you mean to show them.
+6. **Show copy-paste commands from the class page,** and check before class that none scroll sideways at your zoom.
+7. **Before class:** turn off notifications, and hide the bookmarks bar and browser extensions.
+8. **Do a dry run** on the room's projector: light colours can wash out.
+
+## Core series in 2-hour sessions {#core-series-in-2-hour-sessions}
+
+The classes add up to about 13 hours. In a 2-hour session, teach the key parts live; participants run the rest of the notebooks afterwards, at their own pace.
+
+### Session 1: building the cohort (1.1, with the Data Explorer and 1.2)
+
+**Before the session**, each participant needs (send this a week ahead):
+
+1. A **Controlled Tier** workspace with a bucket, and the **AoU Jupyter** app created (see [Workbench Basics](get-started/about.qmd)).
+2. The course notebooks cloned into the app (see [Get the course notebooks](courses/get-notebooks.qmd)), and **0.0 setup** run once.
+3. The app **started 10 minutes before** the session: it takes a few minutes to start.
+
+| Time | Part | How |
+|---|---|---|
+| 0:00 | **Welcome**: is everyone's app running? | helpers fix setup problems in a breakout room |
+| 0:05 | **Key concepts**: the CDR, OMOP tables, concept IDs, the hierarchy, our cohort ([1.1](courses/core/1-1-build-cohorts.qmd) Part 1) | slides or the 1.1 page |
+| 0:20 | **The Data Explorer**: build the cases, show the SQL it writes (the [Data Explorer page](courses/core/data-explorer-cohort.qmd), steps 1 and 2) | instructor demonstrates; participants watch |
+| 0:35 | **1.1 Parts 2 and 3**: setup; start the cohort query, then read the SQL while it runs | everyone runs; ✋ Try It Out 1 |
+| 1:00 | ☕ **Break** (5 min) | |
+| 1:05 | **1.1 Part 4**: choose a sample | everyone runs |
+| 1:15 | **1.1 Parts 5 and 6**: survey answers; measurements and their units | everyone runs; ✋ Try It Out 2 |
+| 1:40 | **1.2 in 10 minutes**: time zero, event, censoring; why follow-up ends at the last record | draw the three timelines; no code |
+| 1:50 | **Wrap-up and homework** | |
+
+**Homework:** run **1.2** (about 3 minutes of running; it saves `ckd_dates.csv`, which **2.3** needs). Stop the app when done.
+
+**What to cut if time runs short:** Try It Out 2, then the Data Explorer demonstration (point to its page instead). **Don't cut** saving the files in Parts 4 to 6: every later class reads them.
+
+**Cost per participant:** about \$3 in queries (1.1 and 1.2), plus the app (about \$0.27 an hour).
+
+## Running workflows (dsub): timing and pitfalls {#running-workflows-dsub}
+
+For the class [Running workflows](extras/workflows-dsub.qmd).
+
+- **Start the 22-task job before the break**, or before Part 8: it runs while you teach. Machines take a few minutes to start.
+- Students in the same workspace share the project's **limits** on machines and CPUs. In a large class, have pairs share one run.
+- The commonest failures are **settings**, not code: a missing network flag, an image straight from Docker Hub, or a helper image that changed. The settings in `aou_dsub()` were tested in November 2026; if jobs fail with exit status 127 before the script runs, check the [dsub issues on GitHub](https://github.com/DataBiosphere/dsub/issues) for a newer working helper version.
+- The **comparison** in Part 4 (app vs job) is the key check. A small difference in p-values comes from the PLINK version (the image's 2020 version vs the app's newer one): a good moment to talk about **pinning and reporting versions**.
+- dsub's printed messages include the workspace project ID, the bucket address, and your service account: **clear outputs** before committing, and share the notebook through GitHub, never by downloading it.
+- Students may look for their jobs on the **Workflows** tab: dsub jobs aren't there (it shows Cromwell and Nextflow). Use `dstat`.
+
+## Coding with AI and GitHub {#coding-with-ai-and-github}
+
+For the class [Coding with AI and GitHub](extras/ai-coding.qmd).
+
+- **Start with the rule and the diagram.** Students' first question is "can I use ChatGPT?": the answer is "yes, for code, outside the Workbench".
+- **Show a real AI mistake** from the table, and how a one-line check caught it. It's the most persuasive part of the class.
+- **The pre-installed Claude Code and Gemini CLI** come up every time. The All of Us FAQ's "no outgoing API" rule is the answer for workspaces with All of Us data.
+- **Live demo:** steps 1 to 4 of the round trip take about 10 minutes with a prepared branch.
+- **Check the setup before class.** Send the [Before class](extras/ai-coding.qmd#before-class) checklist a week ahead. In class, the most common problems are a missing fork in the Workbench and a Workbench app not yet connected to GitHub: pair those students with a neighbour for exercises 2 to 4, and fix their setup during the break.
+- **Exercises 2 to 4** work with any AI tool, and give different answers each time. Compare answers across the room: the differences are a lesson in themselves.
+- Source for the policy: All of Us User Support Hub, "Frequently Asked Questions" (support.researchallofus.org/hc/en-us/articles/52861503885460).
+
+<!-- section-nav -->
+::: {.section-nav}
+[Back to Home →](../index.qmd){.section-nav-next}
+:::

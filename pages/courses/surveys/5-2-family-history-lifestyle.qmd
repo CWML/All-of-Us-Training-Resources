@@ -9,15 +9,25 @@ code-annotations: below
 [Open the notebook on GitHub](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/surveys/5.2%20family_history_lifestyle.ipynb){.btn .btn-outline-primary .btn-sm}
 [Survey series overview](index.qmd){.btn .btn-outline-secondary .btn-sm}
 
-## Overview
-
 Type 2 diabetes runs in families, and is linked to habits like smoking and drinking. Health records rarely capture these, but the *All of Us* surveys do. In this class we turn **family history of diabetes**, **smoking**, and **alcohol** into variables, and ask how they relate to type 2 diabetes. Along the way we meet the biggest trap in survey analysis: answers given **after** a diagnosis.
 
-### Why this class matters
+| Time | Part | You do |
+|---|---|---|
+| 0:00 | [**1. Key concepts**: family history, denominators, reverse causation, confounding](#part-1) | listen, ask |
+| 0:15 | [**2. Setup**: find the alcohol questions by concept code](#part-2) | run the cells |
+| 0:20 | [**3. When did people answer?**](#part-3) | run the cells, discuss |
+| 0:30 | [**4. Family history**: group relatives, the denominator, self-report vs records](#part-4) | ✋ **Try It Out 1** (5 min) |
+| 0:50 | [**5. Alcohol**](#part-5) | run the cells |
+| 1:00 | [**6. Describe and model**; a forest plot](#part-6) | ✋ **Try It Out 2** (5 min) |
+| 1:15 | [**7. Sensitivity analyses**: before diagnosis; what a skip means](#part-7) | discuss |
+| 1:25 | [**Wrap-up**](#after-class) | |
 
-A survey answer describes a person **when they answered**, and most people with diabetes answered years after their diagnosis. Their answers can reflect the diagnosis (people quit smoking after it), and other differences between groups, like income, can create links that aren't causal. This class shows how to **check** these explanations, not just name them.
+::: {.callout-note collapse="true"}
+## About this class: why it matters, goals, time and cost
 
-### By the end you'll be able to
+**Why this class matters.** A survey answer describes a person **when they answered**, and most people with diabetes answered years after their diagnosis. Their answers can reflect the diagnosis (people quit smoking after it), and other differences between groups, like income, can create links that aren't causal. This class shows how to **check** these explanations, not just name them.
+
+**By the end you'll be able to:**
 
 1. Code a **select all that apply** family history question into one variable per relative
 2. Choose the right **denominator**: who could have answered a question at all
@@ -25,40 +35,37 @@ A survey answer describes a person **when they answered**, and most people with 
 4. Check **when** a survey was answered relative to a diagnosis, and explain **reverse causation**
 5. Fit age- and sex-adjusted **logistic regression** models, and run **sensitivity analyses**
 
-### Analysis at a glance
+**Analysis at a glance**
 
 | | |
 |---|---|
-| ❓ **Question** | Are family history of diabetes, smoking, and alcohol use linked to type 2 diabetes? |
-| 🧪 **The analysis** | Percents by group; **logistic regression** adjusted for age and sex; the same model with only cases who answered **before** diagnosis; two ways to code a skipped answer |
-| 🎯 **Why** | Logistic regression compares the **odds** of diabetes, adjusted for age and sex, which differ between groups |
-| ✅ **What we conclude** | How strongly each factor is linked to type 2 diabetes, and how much answer timing and coding choices matter |
-| ⚠️ **What it can't tell us** | Cause. Most answers came after diagnosis; income and health can confound; family history is reported, not verified |
-| 🔗 **Connections** | Uses files from **5.1**; models from **3.2**; family history connects to the genetics of **4.2**; confounding by income leads to **5.3** |
+| **Question** | Are family history of diabetes, smoking, and alcohol use linked to type 2 diabetes? |
+| **The analysis** | Percents by group; **logistic regression** adjusted for age and sex; the same model with only cases who answered **before** diagnosis; two ways to code a skipped answer |
+| **Why** | Logistic regression compares the **odds** of diabetes, adjusted for age and sex, which differ between groups |
+| **What we conclude** | How strongly each factor is linked to type 2 diabetes, and how much answer timing and coding choices matter |
+| **What it can't tell us** | Cause. Most answers came after diagnosis; income and health can confound; family history is reported, not verified |
+| **Connections** | Uses files from **5.1**; models from **3.2**; family history connects to the genetics of **4.2**; confounding by income leads to **5.3** |
 
-### Time and cost
+**Time and cost**
 
 | | |
 |---|---|
-| ⏱️ **Class time** | 90 minutes |
-| ⏱️ **Run time** | about 3 minutes |
-| 💰 **Cost** | about **$1.50** per student: two queries on `ds_survey`, plus the app |
-| 📋 **Before class** | run **5.1**: this class uses its question dictionary and `survey_basics.csv` |
+| **Class time** | 90 minutes |
+| **Run time** | about 3 minutes |
+| **Cost** | about **$1.50** per student: two queries on `ds_survey`, plus the app |
+| **Before class** | run **5.1**: this class uses its question dictionary and `survey_basics.csv` |
+:::
 
-## Class plan
+## Before you start
 
-| Time | Part | You do |
-|---|---|---|
-| 0:00 | **1. Key concepts**: family history, denominators, reverse causation, confounding | listen, ask |
-| 0:15 | **2. Setup**: find the alcohol questions by concept code | run the cells |
-| 0:20 | **3. When did people answer?** | run the cells, discuss |
-| 0:30 | **4. Family history**: group relatives, the denominator, self-report vs records | ✋ **Try It Out 1** (5 min) |
-| 0:50 | **5. Alcohol** | run the cells |
-| 1:00 | **6. Describe and model**; a forest plot | ✋ **Try It Out 2** (5 min) |
-| 1:15 | **7. Sensitivity analyses**: before diagnosis; what a skip means | discuss |
-| 1:25 | **Wrap-up** | |
+**First time?** [Get the course notebooks](../get-notebooks.qmd) into your app first (about 5 minutes, once).
 
-## Key concepts
+1. Start your app and pull the newest notebooks: see [Before each class](../get-notebooks.qmd#before-each-class).
+2. Open `notebooks/surveys/5.2 family_history_lifestyle.ipynb`, with the **R** kernel.
+
+## Part 1. Key concepts {#part-1}
+
+*0:00 · 15 minutes · listen, ask*
 
 ### Family history, and its denominator
 
@@ -82,34 +89,49 @@ The question is in **Personal and Family Health History**, which only about half
 | **Confounding** | a third factor is linked to both | income is linked to drinking **and** to diabetes |
 | **Sensitivity analysis** | rerun with a different, defensible choice | only cases who answered **before** diagnosis |
 
-## Follow along in the Workbench
+## Part 2. Setup {#part-2}
 
-**First time?** [Get the course notebooks](../get-notebooks.qmd) into your app first (about 5 minutes, once).
+*0:15 · 5 minutes · run the cells*
 
-1. Start your app and pull the newest notebooks, as in [1.1](../core/1-1-build-cohorts.qmd#follow-along-in-the-workbench).
-2. Open `notebooks/surveys/5.2 family_history_lifestyle.ipynb`, with the **R** kernel.
+```r
+CODES <- c(alcohol_ever    = "Alcohol_AlcoholParticipant",
+           drink_frequency = "Alcohol_DrinkFrequencyPastYear")             # <1>
 
-## Try It Out
+alcohol_questions <- questions %>%
+  filter(concept_code %in% CODES) %>%                                      # <2>
+  mutate(name = names(CODES)[match(concept_code, CODES)])
+```
+1. The alcohol questions, by their **concept code**: the names used in the Survey Explorer codebooks.
+2. `questions` is the question dictionary from **5.1**.
 
-::: {.callout-tip}
-## ✋ Try It Out 1 · 5 minutes · Part 4, "Your turn"
+**What to look for:** two rows, one per code. If a row is missing, the code is spelled differently: find it in the dictionary and fix `CODES`.
 
-Is a **mother** with type 2 diabetes reported more often than a **father**?
+## Part 3. When did people answer? {#part-3}
 
-**✅ Check:** mothers were reported a little more often in our test run. People often know more about their mother's health: reporting shapes survey data.
-:::
+*0:20 · 10 minutes · run the cells, discuss*
 
-::: {.callout-tip}
-## ✋ Try It Out 2 · 5 minutes · Part 6, "Your turn"
+```r
+people %>%
+  filter(cohort == "case") %>%
+  summarise(cases_with_lifestyle       = sum(!is.na(lifestyle_date)),
+            pct_answered_after_dx      = round(100 * mean(lifestyle_date > first_t2d_date, na.rm = TRUE), 1),   # <1>
+            median_years_after_dx      = round(median(as.numeric(lifestyle_date - first_t2d_date) / 365.25, na.rm = TRUE), 1))
+```
+1. The percent of cases who answered the Lifestyle survey **after** their first type 2 diabetes date.
 
-Does the family history odds ratio change if you also adjust for **smoking** and **alcohol**?
+### What we found
 
-**✅ Check:** compare the two odds ratios. If they're close, family history isn't explained by smoking or drinking.
-:::
+Results from our test run in October 2026 (CDR v9), 5,000 cases and 5,000 controls.
 
-## Code walk-through
+- **77%** of cases answered the Lifestyle survey **after** their diabetes was first recorded, a median of **2.6 years** after.
 
-### One column per relative
+For most cases, "do you smoke now?" describes life **with** diabetes, not before it. Part 7 tests how much that matters.
+
+## Part 4. Family history {#part-4}
+
+*0:30 · 20 minutes · ✋ Try It Out 1*
+
+One column per relative:
 
 ```r
 family <- family %>%
@@ -133,7 +155,96 @@ family_wide <- family %>%
 3. One row per person per group: *Mother* and *Father* make one `parent`.
 4. One `TRUE`/`FALSE` column per group (**2.2**).
 
-### Only cases who answered before diagnosis
+:::: {.callout-tip icon=false}
+## ✋ Try It Out 1 · 5 minutes · Part 4, "Your turn"
+
+Is a **mother** with type 2 diabetes reported more often than a **father**?
+
+::: {.callout-note collapse="true"}
+## Check your answer
+
+Mothers were reported a little more often in our test run. People often know more about their mother's health: reporting shapes survey data.
+:::
+::::
+
+### What we found
+
+- **Family history** (a parent or sibling): **45%** of cases and **26%** of controls who took the survey.
+- **Self-report vs records:** only **59%** of cases reported *Self*, and about **2%** of controls did. Neither source is perfect.
+- **PMI: Skip** was one of the most common answers to the select-all family question: about 1 in 5 people who took the survey had only a skip, more often controls.
+
+::: {.callout-tip collapse="true"}
+## Instructor tip
+
+- **The "self" bug** is worth showing: searching the whole answer for *self* matches every row, because the question says "Including yourself". Always check how answers were grouped.
+- **Family history and genes:** link back to 4.2. Family history captures many genes **and** a shared household.
+- **Why not count everyone without an answer as "no family history"?** Half the sample never took the survey: they're unknown, not "no".
+:::
+
+## Part 5. Alcohol {#part-5}
+
+*0:50 · 10 minutes · run the cells*
+
+```r
+alcohol <- alcohol %>%
+  mutate(alcohol_use = case_when(
+    str_detect(alcohol_ever, regex("^no$", ignore_case = TRUE))         ~ "Never drank",          # <1>
+    str_detect(alcohol_ever, regex("^yes$", ignore_case = TRUE)) &
+      str_detect(drink_frequency, regex("never", ignore_case = TRUE))   ~ "None in past year",
+    str_detect(drink_frequency, regex("monthly", ignore_case = TRUE))   ~ "Monthly or less",
+    str_detect(drink_frequency, regex("month", ignore_case = TRUE))     ~ "2-4 times a month",    # <2>
+    str_detect(drink_frequency, regex("week", ignore_case = TRUE))      ~ "2+ times a week",
+    TRUE                                                                ~ NA_character_),
+    alcohol_use = factor(alcohol_use, levels = c("Never drank", "None in past year", "Monthly or less",
+                                                 "2-4 times a month", "2+ times a week")))
+```
+1. Skip logic, as with smoking in **5.1**: *No* to ever drinking means the frequency question was never asked.
+2. Order matters: "monthly" is checked before "month".
+
+**What to look for:** each frequency answer and the group it went into. Check that none landed in the wrong group (e.g. a *week* answer in *month*), and that only non-answers are `NA`.
+
+## Part 6. Describe and model {#part-6}
+
+*1:00 · 15 minutes · ✋ Try It Out 2*
+
+```r
+m_lifestyle <- glm(t2d ~ age10 + sex_at_birth + smoking_status + alcohol_use,
+                   family = binomial, data = model_data)                   # <1>
+m_family    <- glm(t2d ~ age10 + sex_at_birth + family_history,
+                   family = binomial, data = model_data)                   # <2>
+```
+1. Smoking and alcohol, adjusted for age and sex (**3.2**).
+2. Family history, in its own model: it has a different denominator (only people who took the survey).
+
+:::: {.callout-tip icon=false}
+## ✋ Try It Out 2 · 5 minutes · Part 6, "Your turn"
+
+Does the family history odds ratio change if you also adjust for **smoking** and **alcohol**?
+
+::: {.callout-note collapse="true"}
+## Check your answer
+
+Compare the two odds ratios. If they're close, family history isn't explained by smoking or drinking.
+:::
+::::
+
+### What we found
+
+![](images/5-2-forest.png){fig-alt="Forest plot of odds ratios for type 2 diabetes, adjusted for age and sex, on a log scale with a dashed line at 1. Former and current smoking are a little above 1, about 1.2 and 1.3. The four alcohol groups fall below 1, decreasing with drinking frequency from about 0.87 for none in the past year to 0.26 for 2 or more times a week. Family history of a parent or sibling with type 2 diabetes is highest, about 2.5."}
+
+The odds ratios are in the table in [Part 7](#part-7) (the "All cases" column).
+
+::: {.callout-tip collapse="true"}
+## Instructor tip
+
+- **The alcohol result** always prompts "so drinking prevents diabetes?" Ask students for explanations **before** Part 7: reverse causation, sick quitters, confounding by income and health. Part 7 rules out the first as the main one; 5.3 looks at income.
+:::
+
+## Part 7. Sensitivity analyses {#part-7}
+
+*1:15 · 10 minutes · discuss*
+
+Only cases who answered before diagnosis:
 
 ```r
 before_data <- model_data %>%
@@ -145,18 +256,7 @@ m_before <- glm(t2d ~ age10 + sex_at_birth + smoking_status + alcohol_use,
 1. All controls, and only the cases whose Lifestyle answers came **before** their first type 2 diabetes date: their answers can't reflect the diagnosis.
 2. The same model as before, so the odds ratios can be compared side by side.
 
-## What we found
-
-Results from our test run in October 2026 (CDR v9), 5,000 cases and 5,000 controls.
-
-### Timing and family history
-
-- **77%** of cases answered the Lifestyle survey **after** their diabetes was first recorded, a median of **2.6 years** after.
-- **Family history** (a parent or sibling): **45%** of cases and **26%** of controls who took the survey.
-- **Self-report vs records:** only **59%** of cases reported *Self*, and about **2%** of controls did. Neither source is perfect.
-- **PMI: Skip** was one of the most common answers to the select-all family question: about 1 in 5 people who took the survey had only a skip, more often controls.
-
-### Odds ratios
+### What we found
 
 | Adjusted for age and sex | All cases | Cases who answered before diagnosis |
 |---|---|---|
@@ -168,26 +268,17 @@ Results from our test run in October 2026 (CDR v9), 5,000 cases and 5,000 contro
 | Alcohol: 2–4 times a month | 0.48 (0.41 to 0.57) | 0.59 (0.46 to 0.77) |
 | Alcohol: 2+ times a week | **0.26** (0.22 to 0.30) | **0.31** (0.24 to 0.41) |
 
-![](images/5-2-forest.png){fig-alt="Forest plot of odds ratios for type 2 diabetes, adjusted for age and sex, on a log scale with a dashed line at 1. Former and current smoking are a little above 1, about 1.2 and 1.3. The four alcohol groups fall below 1, decreasing with drinking frequency from about 0.87 for none in the past year to 0.26 for 2 or more times a week. Family history of a parent or sibling with type 2 diabetes is highest, about 2.5."}
-
 - **Family history** had the strongest link: about two and a half times the odds. Counting a skipped answer as "no family history" instead of unknown raised it to **2.95** (2.59 to 3.36), because controls skipped more often. The link is strong either way, but its size depends on the coding choice: report both.
 - **Current smoking** rose from 1.32 to **1.71** with cases who answered before diagnosis, as reverse causation predicts: some smokers quit after diagnosis, which hides part of the link in later answers.
 - **Alcohol:** the more often people drank, the lower their odds, and this **barely changed** with answers given before diagnosis. So it isn't mainly people cutting down after diagnosis. It still doesn't show that alcohol prevents diabetes: **confounding** by income, education, and health is a likely explanation, which **5.3** examines.
 
 **💬 Discuss:** cases who answered before their diagnosis were diagnosed **after** joining *All of Us*. How might they differ from cases diagnosed long ago?
 
-## Instructor notes
+## After class {#after-class}
 
-::: {.callout-tip collapse="true"}
-## Instructor tip
+**💬 Wrap-up:** current smoking's odds ratio rose when we used only answers given before diagnosis. Why, and why didn't the same check explain the alcohol result?
 
-- **The alcohol result** always prompts "so drinking prevents diabetes?" Ask students for explanations **before** Part 7: reverse causation, sick quitters, confounding by income and health. Part 7 rules out the first as the main one; 5.3 looks at income.
-- **The "self" bug** is worth showing: searching the whole answer for *self* matches every row, because the question says "Including yourself". Always check how answers were grouped.
-- **Family history and genes:** link back to 4.2. Family history captures many genes **and** a shared household.
-- **Why not count everyone without an answer as "no family history"?** Half the sample never took the survey: they're unknown, not "no".
-:::
-
-## Key takeaways
+### Key takeaways
 
 - A select-all question becomes **one column per relative**, after checking how each answer was grouped
 - Choose the **denominator** carefully: no answer can mean "no", "never asked", or "skipped"
@@ -195,6 +286,6 @@ Results from our test run in October 2026 (CDR v9), 5,000 cases and 5,000 contro
 - Most answers came **after** diagnosis: test for **reverse causation**, and think about **confounding**
 - **Sensitivity analyses** show which conclusions hold up
 
-## Next
+### Next
 
 **[5.3 Social factors](5-3-social-factors.qmd)**: income, education, food security, and health care access, and type 2 diabetes.
