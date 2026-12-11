@@ -717,22 +717,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a>
+  <li><a href="#before-you-start" id="toc-before-you-start" class="nav-link active" data-scroll-target="#before-you-start">Before you start</a></li>
+  <li><a href="#part-1" id="toc-part-1" class="nav-link" data-scroll-target="#part-1">Part 1. Key concepts</a></li>
+  <li><a href="#part-2" id="toc-part-2" class="nav-link" data-scroll-target="#part-2">Part 2. Load and prepare</a></li>
+  <li><a href="#part-3" id="toc-part-3" class="nav-link" data-scroll-target="#part-3">Part 3. One predictor at a time</a></li>
+  <li><a href="#part-4" id="toc-part-4" class="nav-link" data-scroll-target="#part-4">Part 4. Multivariable models on the same people</a>
   <ul class="collapse">
-  <li><a href="#why-this-class-matters" id="toc-why-this-class-matters" class="nav-link" data-scroll-target="#why-this-class-matters">Why this class matters</a></li>
-  <li><a href="#by-the-end-youll-be-able-to" id="toc-by-the-end-youll-be-able-to" class="nav-link" data-scroll-target="#by-the-end-youll-be-able-to">By the end you’ll be able to</a></li>
-  <li><a href="#analysis-at-a-glance" id="toc-analysis-at-a-glance" class="nav-link" data-scroll-target="#analysis-at-a-glance">Analysis at a glance</a></li>
-  <li><a href="#time-and-cost" id="toc-time-and-cost" class="nav-link" data-scroll-target="#time-and-cost">Time and cost</a></li>
-  </ul></li>
-  <li><a href="#class-plan" id="toc-class-plan" class="nav-link" data-scroll-target="#class-plan">Class plan</a></li>
-  <li><a href="#key-concepts" id="toc-key-concepts" class="nav-link" data-scroll-target="#key-concepts">Key concepts</a></li>
-  <li><a href="#follow-along-in-the-workbench" id="toc-follow-along-in-the-workbench" class="nav-link" data-scroll-target="#follow-along-in-the-workbench">Follow along in the Workbench</a></li>
-  <li><a href="#try-it-out" id="toc-try-it-out" class="nav-link" data-scroll-target="#try-it-out">Try It Out</a></li>
-  <li><a href="#code-walk-through" id="toc-code-walk-through" class="nav-link" data-scroll-target="#code-walk-through">Code walk-through</a></li>
   <li><a href="#what-we-found" id="toc-what-we-found" class="nav-link" data-scroll-target="#what-we-found">What we found</a></li>
-  <li><a href="#instructor-notes" id="toc-instructor-notes" class="nav-link" data-scroll-target="#instructor-notes">Instructor notes</a></li>
+  </ul></li>
+  <li><a href="#part-5" id="toc-part-5" class="nav-link" data-scroll-target="#part-5">Part 5. What the model can’t tell us</a></li>
+  <li><a href="#after-class" id="toc-after-class" class="nav-link" data-scroll-target="#after-class">After class</a>
+  <ul class="collapse">
   <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways">Key takeaways</a></li>
   <li><a href="#next" id="toc-next" class="nav-link" data-scroll-target="#next">Next</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -766,90 +764,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <p><strong>Core series, class 7 of 9</strong> · R · 85 minutes</p>
 <p><a href="https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/core/3.2%20logistic_regression.ipynb" class="btn btn-outline-primary btn-sm">Open the notebook on GitHub</a> <a href="../../../pages/courses/core/index.html" class="btn btn-outline-secondary btn-sm">Core series overview</a></p>
-<section id="overview" class="level2">
-<h2 class="anchored" data-anchor-id="overview">Overview</h2>
 <p>Table 1 showed that cases are older and heavier, with different blood pressure and cholesterol. But those differences overlap: older people are also heavier, on average. <strong>Logistic regression</strong> asks how each characteristic goes with the <strong>odds of type 2 diabetes</strong> while <strong>holding the others constant</strong>.</p>
-<section id="why-this-class-matters" class="level3">
-<h3 class="anchored" data-anchor-id="why-this-class-matters">Why this class matters</h3>
-<p>Logistic regression is the most common model in health research for yes/no outcomes, and the same model powers the GWAS in 4.2. This class also shows two of its classic traps in real data: adjusting for a variable that <strong>defines</strong> the outcome (HbA1c), and <strong>reverse causation</strong> (LDL cholesterol after treatment).</p>
-</section>
-<section id="by-the-end-youll-be-able-to" class="level3">
-<h3 class="anchored" data-anchor-id="by-the-end-youll-be-able-to">By the end you’ll be able to</h3>
-<ol type="1">
-<li>Explain <strong>odds</strong> and <strong>odds ratios</strong></li>
-<li>Fit <strong>univariable</strong> and <strong>multivariable</strong> models with <code>glm()</code>, and read them with <code>broom::tidy()</code></li>
-<li>Put predictors on <strong>readable scales</strong></li>
-<li>Compare models fitted on the <strong>same people</strong></li>
-<li>Explain why HbA1c is left out, and what <strong>reverse causation</strong> is</li>
-</ol>
-</section>
-<section id="analysis-at-a-glance" class="level3">
-<h3 class="anchored" data-anchor-id="analysis-at-a-glance">Analysis at a glance</h3>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<tbody>
-<tr class="odd">
-<td>❓ <strong>Question</strong></td>
-<td>Which characteristics go with higher odds of type 2 diabetes, accounting for each other?</td>
-</tr>
-<tr class="even">
-<td>🧪 <strong>The analysis</strong></td>
-<td><strong>Logistic regression</strong>: type 2 diabetes ~ age + sex + BMI + blood pressure + LDL, built up step by step</td>
-</tr>
-<tr class="odd">
-<td>🎯 <strong>Why</strong></td>
-<td>A yes/no outcome; <strong>multivariable</strong>, because the predictors are related (confounding)</td>
-</tr>
-<tr class="even">
-<td>✅ <strong>What we conclude</strong></td>
-<td>Adjusted odds ratios, e.g.&nbsp;per 5 BMI units, at the same age and sex</td>
-</tr>
-<tr class="odd">
-<td>⚠️ <strong>What it can’t tell us</strong></td>
-<td>Cause. Measurements taken <strong>after</strong> diagnosis can reflect the disease or its treatment</td>
-</tr>
-<tr class="even">
-<td>🔗 <strong>Connections</strong></td>
-<td>The same model as the GWAS in <strong>4.2</strong>; <strong>3.3</strong> is the version for a numeric outcome</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="time-and-cost" class="level3">
-<h3 class="anchored" data-anchor-id="time-and-cost">Time and cost</h3>
-<table class="caption-top table">
-<tbody>
-<tr class="odd">
-<td>⏱️ <strong>Class time</strong></td>
-<td>85 minutes</td>
-</tr>
-<tr class="even">
-<td>⏱️ <strong>Run time</strong></td>
-<td>under 1 minute</td>
-</tr>
-<tr class="odd">
-<td>💰 <strong>Cost</strong></td>
-<td>about <strong>$0.40</strong>: no queries, only app time</td>
-</tr>
-<tr class="even">
-<td>📋 <strong>Before class</strong></td>
-<td>run <strong>2.3</strong></td>
-</tr>
-</tbody>
-</table>
-</section>
-</section>
-<section id="class-plan" class="level2">
-<h2 class="anchored" data-anchor-id="class-plan">Class plan</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Time</th>
@@ -860,43 +776,128 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td>0:00</td>
-<td><strong>1. Key concepts</strong>: odds, odds ratios, why logistic, crude vs adjusted</td>
+<td><a href="#part-1"><strong>1. Key concepts</strong>: odds, odds ratios, why logistic, crude vs adjusted</a></td>
 <td>listen, ask</td>
 </tr>
 <tr class="even">
 <td>0:20</td>
-<td><strong>2. Load and prepare</strong>: readable scales</td>
+<td><a href="#part-2"><strong>2. Load and prepare</strong>: readable scales</a></td>
 <td>run the cells</td>
 </tr>
 <tr class="odd">
 <td>0:30</td>
-<td><strong>3. One predictor at a time</strong></td>
+<td><a href="#part-3"><strong>3. One predictor at a time</strong></a></td>
 <td>run the cells, discuss</td>
 </tr>
 <tr class="even">
 <td>0:45</td>
-<td><strong>4. Multivariable models on the same people</strong>; AIC</td>
+<td><a href="#part-4"><strong>4. Multivariable models on the same people</strong>; AIC</a></td>
 <td>run the cells</td>
 </tr>
 <tr class="odd">
 <td>1:05</td>
-<td><strong>5. What the model can’t tell us</strong>: HbA1c, LDL and statins</td>
+<td><a href="#part-5"><strong>5. What the model can’t tell us</strong>: HbA1c, LDL and statins</a></td>
 <td>✋ <strong>Try It Out</strong> (10 min)</td>
 </tr>
 <tr class="even">
 <td>1:20</td>
-<td><strong>Wrap-up</strong></td>
+<td><a href="#after-class"><strong>Wrap-up</strong></a></td>
 <td></td>
 </tr>
 </tbody>
 </table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>About this class: why it matters, goals, time and cost
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Why this class matters.</strong> Logistic regression is the most common model in health research for yes/no outcomes, and the same model powers the GWAS in 4.2. This class also shows two of its classic traps in real data: adjusting for a variable that <strong>defines</strong> the outcome (HbA1c), and <strong>reverse causation</strong> (LDL cholesterol after treatment).</p>
+<p><strong>By the end you’ll be able to:</strong></p>
+<ol type="1">
+<li>Explain <strong>odds</strong> and <strong>odds ratios</strong></li>
+<li>Fit <strong>univariable</strong> and <strong>multivariable</strong> models with <code>glm()</code>, and read them with <code>broom::tidy()</code></li>
+<li>Put predictors on <strong>readable scales</strong></li>
+<li>Compare models fitted on the <strong>same people</strong></li>
+<li>Explain why HbA1c is left out, and what <strong>reverse causation</strong> is</li>
+</ol>
+<p><strong>Analysis at a glance</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Question</strong></td>
+<td>Which characteristics go with higher odds of type 2 diabetes, accounting for each other?</td>
+</tr>
+<tr class="even">
+<td><strong>The analysis</strong></td>
+<td><strong>Logistic regression</strong>: type 2 diabetes ~ age + sex + BMI + blood pressure + LDL, built up step by step</td>
+</tr>
+<tr class="odd">
+<td><strong>Why</strong></td>
+<td>A yes/no outcome; <strong>multivariable</strong>, because the predictors are related (confounding)</td>
+</tr>
+<tr class="even">
+<td><strong>What we conclude</strong></td>
+<td>Adjusted odds ratios, e.g.&nbsp;per 5 BMI units, at the same age and sex</td>
+</tr>
+<tr class="odd">
+<td><strong>What it can’t tell us</strong></td>
+<td>Cause. Measurements taken <strong>after</strong> diagnosis can reflect the disease or its treatment</td>
+</tr>
+<tr class="even">
+<td><strong>Connections</strong></td>
+<td>The same model as the GWAS in <strong>4.2</strong>; <strong>3.3</strong> is the version for a numeric outcome</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Time and cost</strong></p>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td><strong>Class time</strong></td>
+<td>85 minutes</td>
+</tr>
+<tr class="even">
+<td><strong>Run time</strong></td>
+<td>under 1 minute</td>
+</tr>
+<tr class="odd">
+<td><strong>Cost</strong></td>
+<td>about <strong>$0.40</strong>: no queries, only app time</td>
+</tr>
+<tr class="even">
+<td><strong>Before class</strong></td>
+<td>run <strong>2.3</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<section id="before-you-start" class="level2">
+<h2 class="anchored" data-anchor-id="before-you-start">Before you start</h2>
+<p><strong>First time?</strong> <a href="../../../pages/courses/get-notebooks.html">Get the course notebooks</a> into your app first (about 5 minutes, once).</p>
+<ol type="1">
+<li>Start your app and pull the newest notebooks, as in <a href="../../../pages/courses/core/1-1-build-cohorts.html#follow-along-in-the-workbench">1.1</a>.</li>
+<li>Open <code>notebooks/core/3.2 logistic_regression.ipynb</code>, with the <strong>R</strong> kernel.</li>
+</ol>
 </section>
-<section id="key-concepts" class="level2">
-<h2 class="anchored" data-anchor-id="key-concepts">Key concepts</h2>
+<section id="part-1" class="level2">
+<h2 class="anchored" data-anchor-id="part-1">Part 1. Key concepts</h2>
+<p><em>0:00 · 20 minutes · listen, ask</em></p>
 <ul>
 <li><strong>Odds</strong> = chance it happens ÷ chance it doesn’t (20% → 0.25).</li>
 <li><strong>Odds ratio (OR)</strong>: the odds in one group ÷ another. 1 = no difference; 2 = twice the odds.</li>
-<li>For a number like BMI, the OR is <strong>per unit</strong>, so we choose a readable unit: <strong>per 5 BMI units</strong>, <strong>per 10 years</strong>.</li>
 <li>Our sample is <strong>half cases</strong> by design (a <strong>case-control</strong> sample). That makes risk meaningless here, but <strong>odds ratios stay valid</strong>: that’s why case-control studies report them.</li>
 </ul>
 <table class="caption-top table">
@@ -921,60 +922,102 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="follow-along-in-the-workbench" class="level2">
-<h2 class="anchored" data-anchor-id="follow-along-in-the-workbench">Follow along in the Workbench</h2>
-<p><strong>First time?</strong> <a href="../../../pages/courses/get-notebooks.html">Get the course notebooks</a> into your app first (about 5 minutes, once).</p>
-<ol type="1">
-<li>Start your app and pull the newest notebooks, as in <a href="../../../pages/courses/core/1-1-build-cohorts.html#follow-along-in-the-workbench">1.1</a>.</li>
-<li>Open <code>notebooks/core/3.2 logistic_regression.ipynb</code>, with the <strong>R</strong> kernel.</li>
-</ol>
+<section id="part-2" class="level2">
+<h2 class="anchored" data-anchor-id="part-2">Part 2. Load and prepare</h2>
+<p><em>0:20 · 10 minutes · run the cells</em></p>
+<ul>
+<li>For a number like BMI, the OR is <strong>per unit</strong>, so we choose a readable unit: <strong>per 5 BMI units</strong>, <strong>per 10 years</strong>.</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-1"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-1-1"><a href="#annotated-cell-1-1" aria-hidden="true" tabindex="-1"></a>fa <span class="ot">&lt;-</span> <span class="fu">prepare_analysis_data</span>() <span class="sc">%&gt;%</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-1-2" class="code-annotation-target"><a href="#annotated-cell-1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">t2d_binary =</span> <span class="fu">if_else</span>(t2d <span class="sc">==</span> <span class="st">"Yes"</span>, <span class="dv">1</span>, <span class="dv">0</span>),</span>
+<span id="annotated-cell-1-3"><a href="#annotated-cell-1-3" aria-hidden="true" tabindex="-1"></a>         <span class="at">age10 =</span> age <span class="sc">/</span> <span class="dv">10</span>,</span>
+<span id="annotated-cell-1-4"><a href="#annotated-cell-1-4" aria-hidden="true" tabindex="-1"></a>         <span class="at">BMI5  =</span> BMI <span class="sc">/</span> <span class="dv">5</span>,</span>
+<span id="annotated-cell-1-5"><a href="#annotated-cell-1-5" aria-hidden="true" tabindex="-1"></a>         <span class="at">SBP10 =</span> SBP <span class="sc">/</span> <span class="dv">10</span>,</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-1-6" class="code-annotation-target"><a href="#annotated-cell-1-6" aria-hidden="true" tabindex="-1"></a>         <span class="at">LDL10 =</span> LDL <span class="sc">/</span> <span class="dv">10</span>) <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-1-7"><a href="#annotated-cell-1-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(sex_at_birth <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Female"</span>, <span class="st">"Male"</span>)) <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-1-8"><a href="#annotated-cell-1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">sex_at_birth =</span> <span class="fu">droplevels</span>(sex_at_birth))</span>
+<span id="annotated-cell-1-9"><a href="#annotated-cell-1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-1-10"><a href="#annotated-cell-1-10" aria-hidden="true" tabindex="-1"></a>fa <span class="sc">%&gt;%</span> <span class="fu">count</span>(t2d, t2d_binary)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-1" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-1" data-code-lines="2" data-code-annotation="1">Logistic regression needs the outcome as 0 and 1.</span>
+</dd>
+<dt data-target-cell="annotated-cell-1" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-1" data-code-lines="6" data-code-annotation="2">Readable scales: per 10 years, per 5 BMI units, per 10 mm Hg, per 10 mg/dL.</span>
+</dd>
+</dl>
+<p><strong>What to look for:</strong> every <em>No</em> is 0 and every <em>Yes</em> is 1, with both groups well represented.</p>
 </section>
-<section id="try-it-out" class="level2">
-<h2 class="anchored" data-anchor-id="try-it-out">Try It Out</h2>
+<section id="part-3" class="level2">
+<h2 class="anchored" data-anchor-id="part-3">Part 3. One predictor at a time</h2>
+<p><em>0:30 · 15 minutes · run the cells, discuss</em></p>
+<p><code>univariable()</code> fits a model with one predictor and returns its OR. Each model uses everyone who has that predictor, so the number of people (<code>n</code>) differs between rows.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-2"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-2-1"><a href="#annotated-cell-2-1" aria-hidden="true" tabindex="-1"></a>univariable <span class="ot">&lt;-</span> <span class="cf">function</span>(predictor) {</span>
+<span id="annotated-cell-2-2"><a href="#annotated-cell-2-2" aria-hidden="true" tabindex="-1"></a>  model <span class="ot">&lt;-</span> <span class="fu">glm</span>(<span class="fu">reformulate</span>(predictor, <span class="st">"t2d_binary"</span>), <span class="at">data =</span> fa, <span class="at">family =</span> binomial)</span>
+<span id="annotated-cell-2-3"><a href="#annotated-cell-2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(model, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-2-4"><a href="#annotated-cell-2-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(term <span class="sc">!=</span> <span class="st">"(Intercept)"</span>) <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-2-5"><a href="#annotated-cell-2-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">n =</span> <span class="fu">nobs</span>(model))</span>
+<span id="annotated-cell-2-6"><a href="#annotated-cell-2-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="annotated-cell-2-7"><a href="#annotated-cell-2-7" aria-hidden="true" tabindex="-1"></a></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-2-8" class="code-annotation-target"><a href="#annotated-cell-2-8" aria-hidden="true" tabindex="-1"></a><span class="fu">map</span>(<span class="fu">c</span>(<span class="st">"age10"</span>, <span class="st">"sex_at_birth"</span>, <span class="st">"BMI5"</span>, <span class="st">"SBP10"</span>, <span class="st">"LDL10"</span>), univariable) <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-2-9"><a href="#annotated-cell-2-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list_rbind</span>() <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-2-10"><a href="#annotated-cell-2-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, <span class="at">OR =</span> estimate, conf.low, conf.high, p.value, n) <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-2-11"><a href="#annotated-cell-2-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">c</span>(OR, conf.low, conf.high), <span class="sc">~</span> <span class="fu">round</span>(.x, <span class="dv">2</span>)))</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-2" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-2" data-code-lines="8" data-code-annotation="1"><code>map()</code> runs <code>univariable()</code> once per predictor; <code>list_rbind()</code> stacks the results into one table.</span>
+</dd>
+</dl>
+<p><strong>What to look for:</strong> the <strong>crude</strong> odds ratios. Age and BMI have strong ORs above 1. Look at <strong>LDL</strong>: its OR is <strong>below 1</strong>; Part 5 explains why. Our results are in the table in <a href="#part-4">Part 4</a> (the “Crude OR” column).</p>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>✋ Try It Out · 10 minutes · Part 5, “Your turn”
+<span class="screen-reader-only">Tip</span>Instructor tip
 </div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Requiring LDL dropped many people. Refit <strong>age + sex + BMI</strong> on everyone with those three variables. How many people does it use, and does the BMI OR change?</p>
-<p><strong>✅ Check:</strong> many more people (especially controls), and a similar BMI OR: a <strong>sensitivity analysis</strong>.</p>
+<p>Ask students to guess LDL’s OR before running the models. Most expect it above 1.</p>
+</div>
 </div>
 </div>
 </section>
-<section id="code-walk-through" class="level2">
-<h2 class="anchored" data-anchor-id="code-walk-through">Code walk-through</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-1"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-1-1" class="code-annotation-target"><a href="#annotated-cell-1-1" aria-hidden="true" tabindex="-1"></a>model_data <span class="ot">&lt;-</span> fa <span class="sc">%&gt;%</span> <span class="fu">drop_na</span>(t2d_binary, age10, sex_at_birth, BMI5, SBP10, LDL10)</span>
-<span id="annotated-cell-1-2"><a href="#annotated-cell-1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-1-3"><a href="#annotated-cell-1-3" aria-hidden="true" tabindex="-1"></a>models <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-1-4" class="code-annotation-target"><a href="#annotated-cell-1-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"1. Age + sex"</span>             <span class="ot">=</span> <span class="fu">glm</span>(t2d_binary <span class="sc">~</span> age10 <span class="sc">+</span> sex_at_birth,  <span class="at">data =</span> model_data, <span class="at">family =</span> binomial),</span>
-<span id="annotated-cell-1-5"><a href="#annotated-cell-1-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"2. + BMI"</span>                 <span class="ot">=</span> <span class="fu">glm</span>(t2d_binary <span class="sc">~</span> age10 <span class="sc">+</span> sex_at_birth <span class="sc">+</span> BMI5, <span class="at">data =</span> model_data, <span class="at">family =</span> binomial),</span>
-<span id="annotated-cell-1-6"><a href="#annotated-cell-1-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"3. + blood pressure, LDL"</span> <span class="ot">=</span> <span class="fu">glm</span>(t2d_binary <span class="sc">~</span> age10 <span class="sc">+</span> sex_at_birth <span class="sc">+</span> BMI5 <span class="sc">+</span> SBP10 <span class="sc">+</span> LDL10,</span>
-<span id="annotated-cell-1-7"><a href="#annotated-cell-1-7" aria-hidden="true" tabindex="-1"></a>                                   <span class="at">data =</span> model_data, <span class="at">family =</span> binomial)</span>
-<span id="annotated-cell-1-8"><a href="#annotated-cell-1-8" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="annotated-cell-1-9"><a href="#annotated-cell-1-9" aria-hidden="true" tabindex="-1"></a></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-1-10" class="code-annotation-target"><a href="#annotated-cell-1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">imap</span>(models, <span class="sc">~</span> <span class="fu">tidy</span>(.x, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">model =</span> .y))</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="part-4" class="level2">
+<h2 class="anchored" data-anchor-id="part-4">Part 4. Multivariable models on the same people</h2>
+<p><em>0:45 · 20 minutes · run the cells</em></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-3"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-3-1" class="code-annotation-target"><a href="#annotated-cell-3-1" aria-hidden="true" tabindex="-1"></a>model_data <span class="ot">&lt;-</span> fa <span class="sc">%&gt;%</span> <span class="fu">drop_na</span>(t2d_binary, age10, sex_at_birth, BMI5, SBP10, LDL10)</span>
+<span id="annotated-cell-3-2"><a href="#annotated-cell-3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-3-3"><a href="#annotated-cell-3-3" aria-hidden="true" tabindex="-1"></a>models <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-3-4" class="code-annotation-target"><a href="#annotated-cell-3-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"1. Age + sex"</span>             <span class="ot">=</span> <span class="fu">glm</span>(t2d_binary <span class="sc">~</span> age10 <span class="sc">+</span> sex_at_birth,  <span class="at">data =</span> model_data, <span class="at">family =</span> binomial),</span>
+<span id="annotated-cell-3-5"><a href="#annotated-cell-3-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"2. + BMI"</span>                 <span class="ot">=</span> <span class="fu">glm</span>(t2d_binary <span class="sc">~</span> age10 <span class="sc">+</span> sex_at_birth <span class="sc">+</span> BMI5, <span class="at">data =</span> model_data, <span class="at">family =</span> binomial),</span>
+<span id="annotated-cell-3-6"><a href="#annotated-cell-3-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"3. + blood pressure, LDL"</span> <span class="ot">=</span> <span class="fu">glm</span>(t2d_binary <span class="sc">~</span> age10 <span class="sc">+</span> sex_at_birth <span class="sc">+</span> BMI5 <span class="sc">+</span> SBP10 <span class="sc">+</span> LDL10,</span>
+<span id="annotated-cell-3-7"><a href="#annotated-cell-3-7" aria-hidden="true" tabindex="-1"></a>                                   <span class="at">data =</span> model_data, <span class="at">family =</span> binomial)</span>
+<span id="annotated-cell-3-8"><a href="#annotated-cell-3-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="annotated-cell-3-9"><a href="#annotated-cell-3-9" aria-hidden="true" tabindex="-1"></a></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-3-10" class="code-annotation-target"><a href="#annotated-cell-3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">imap</span>(models, <span class="sc">~</span> <span class="fu">tidy</span>(.x, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">model =</span> .y))</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <dl class="code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-1" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-3" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="1" data-code-annotation="1">One data set with <strong>every</strong> model variable present, so all three models use the <strong>same people</strong>. Otherwise a change in an OR could just be a change in who’s in the model.</span>
+<span data-code-cell="annotated-cell-3" data-code-lines="1" data-code-annotation="1">One data set with <strong>every</strong> model variable present, so all three models use the <strong>same people</strong>. Otherwise a change in an OR could just be a change in who’s in the model.</span>
 </dd>
-<dt data-target-cell="annotated-cell-1" data-target-annotation="2">2</dt>
+<dt data-target-cell="annotated-cell-3" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="4" data-code-annotation="2"><code>glm(…, family = binomial)</code> is logistic regression. <code>age10</code>, <code>BMI5</code>, … are the predictors divided by 10 or 5, for readable ORs.</span>
+<span data-code-cell="annotated-cell-3" data-code-lines="4" data-code-annotation="2"><code>glm(…, family = binomial)</code> is logistic regression. <code>age10</code>, <code>BMI5</code>, … are the predictors divided by 10 or 5, for readable ORs.</span>
 </dd>
-<dt data-target-cell="annotated-cell-1" data-target-annotation="3">3</dt>
+<dt data-target-cell="annotated-cell-3" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="10" data-code-annotation="3"><code>tidy(exponentiate = TRUE)</code> turns coefficients into <strong>odds ratios</strong>, with 95% confidence intervals; <code>imap()</code> labels each model’s rows.</span>
+<span data-code-cell="annotated-cell-3" data-code-lines="10" data-code-annotation="3"><code>tidy(exponentiate = TRUE)</code> turns coefficients into <strong>odds ratios</strong>, with 95% confidence intervals; <code>imap()</code> labels each model’s rows.</span>
 </dd>
 </dl>
-</section>
-<section id="what-we-found" class="level2">
-<h2 class="anchored" data-anchor-id="what-we-found">What we found</h2>
+<section id="what-we-found" class="level3">
+<h3 class="anchored" data-anchor-id="what-we-found">What we found</h3>
 <p>Results from our test run in October 2026 (CDR v9).</p>
 <table class="caption-top table">
 <thead>
@@ -1015,15 +1058,48 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li>The multivariable models used <strong>6,397</strong> people out of 9,905: mostly controls without an LDL result.</li>
 <li><strong>BMI got stronger</strong> after adjusting for age: younger people are heavier on average but have less diabetes, which hid part of BMI’s link. Adjustment can move an OR either way.</li>
-<li><strong>LDL’s OR is below 1</strong>, which looks protective. It isn’t: most people with diabetes take <strong>statins</strong>, and our LDL is each person’s <strong>latest</strong> value, usually measured after treatment began. That’s <strong>reverse causation</strong>: diabetes affects LDL, not the other way round.</li>
 <li>AIC fell from 8,400 to 7,761 to 7,512: each step improved the fit, BMI most of all.</li>
 </ul>
-<p><strong>💬 Discuss:</strong> which other predictors could be affected by having diabetes or its treatment? (Weight, with some diabetes medicines; blood pressure, often treated too.) What would fix it? (Measurements from <strong>before</strong> diagnosis.)</p>
 </section>
-<section id="instructor-notes" class="level2">
-<h2 class="anchored" data-anchor-id="instructor-notes">Instructor notes</h2>
+</section>
+<section id="part-5" class="level2">
+<h2 class="anchored" data-anchor-id="part-5">Part 5. What the model can’t tell us</h2>
+<p><em>1:05 · 15 minutes · ✋ Try It Out</em></p>
+<ul>
+<li><strong>LDL’s OR is below 1</strong>, which looks protective. It isn’t: most people with diabetes take <strong>statins</strong>, and our LDL is each person’s <strong>latest</strong> value, usually measured after treatment began. That’s <strong>reverse causation</strong>: diabetes affects LDL, not the other way round.</li>
+</ul>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>✋ Try It Out · 10 minutes · Part 5, “Your turn”
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Requiring LDL dropped many people. Refit <strong>age + sex + BMI</strong> on everyone with those three variables. How many people does it use, and does the BMI OR change?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Many more people (especially controls), and a similar BMI OR: a <strong>sensitivity analysis</strong>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p><strong>💬 Discuss:</strong> which other predictors could be affected by having diabetes or its treatment? (Weight, with some diabetes medicines; blood pressure, often treated too.) What would fix it? (Measurements from <strong>before</strong> diagnosis.)</p>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1032,18 +1108,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<ul>
-<li>Ask students to guess LDL’s OR before running the models. Most expect it above 1.</li>
-<li>HbA1c is left out on purpose: it <strong>defines</strong> diabetes. If a student adds it, the model warns about fitted probabilities of 0 or 1: a nice teaching moment.</li>
-</ul>
+<p>HbA1c is left out on purpose: it <strong>defines</strong> diabetes. If a student adds it, the model warns about fitted probabilities of 0 or 1: a nice teaching moment.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="key-takeaways" class="level2">
-<h2 class="anchored" data-anchor-id="key-takeaways">Key takeaways</h2>
+<section id="after-class" class="level2">
+<h2 class="anchored" data-anchor-id="after-class">After class</h2>
+<p><strong>💬 Wrap-up:</strong> LDL’s odds ratio is below 1. Why isn’t LDL protective, and what data would you need to test it properly?</p>
+<section id="key-takeaways" class="level3">
+<h3 class="anchored" data-anchor-id="key-takeaways">Key takeaways</h3>
 <ul>
 <li>Logistic regression is for <strong>yes/no</strong> outcomes; <code>exp(coefficient)</code> is the <strong>odds ratio</strong></li>
 <li>Compare models on the <strong>same people</strong></li>
@@ -1052,11 +1128,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Measurements taken <strong>after</strong> diagnosis can show <strong>reverse causation</strong></li>
 </ul>
 </section>
-<section id="next" class="level2">
-<h2 class="anchored" data-anchor-id="next">Next</h2>
+<section id="next" class="level3">
+<h3 class="anchored" data-anchor-id="next">Next</h3>
 <p><strong><a href="../../../pages/courses/core/3-3-linear-regression.html">3.3 Linear regression</a></strong>: the same idea for a numeric outcome.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

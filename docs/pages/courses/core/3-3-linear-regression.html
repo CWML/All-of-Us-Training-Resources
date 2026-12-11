@@ -746,22 +746,20 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a>
+  <li><a href="#before-you-start" id="toc-before-you-start" class="nav-link active" data-scroll-target="#before-you-start">Before you start</a></li>
+  <li><a href="#part-1" id="toc-part-1" class="nav-link" data-scroll-target="#part-1">Part 1. Key concepts</a></li>
+  <li><a href="#part-2" id="toc-part-2" class="nav-link" data-scroll-target="#part-2">Part 2. Load and look at the outcome</a></li>
+  <li><a href="#part-3" id="toc-part-3" class="nav-link" data-scroll-target="#part-3">Part 3. One predictor</a></li>
+  <li><a href="#part-4" id="toc-part-4" class="nav-link" data-scroll-target="#part-4">Part 4. Multivariable models</a>
   <ul class="collapse">
-  <li><a href="#why-this-class-matters" id="toc-why-this-class-matters" class="nav-link" data-scroll-target="#why-this-class-matters">Why this class matters</a></li>
-  <li><a href="#by-the-end-youll-be-able-to" id="toc-by-the-end-youll-be-able-to" class="nav-link" data-scroll-target="#by-the-end-youll-be-able-to">By the end you’ll be able to</a></li>
-  <li><a href="#analysis-at-a-glance" id="toc-analysis-at-a-glance" class="nav-link" data-scroll-target="#analysis-at-a-glance">Analysis at a glance</a></li>
-  <li><a href="#time-and-cost" id="toc-time-and-cost" class="nav-link" data-scroll-target="#time-and-cost">Time and cost</a></li>
-  </ul></li>
-  <li><a href="#class-plan" id="toc-class-plan" class="nav-link" data-scroll-target="#class-plan">Class plan</a></li>
-  <li><a href="#key-concepts" id="toc-key-concepts" class="nav-link" data-scroll-target="#key-concepts">Key concepts</a></li>
-  <li><a href="#follow-along-in-the-workbench" id="toc-follow-along-in-the-workbench" class="nav-link" data-scroll-target="#follow-along-in-the-workbench">Follow along in the Workbench</a></li>
-  <li><a href="#try-it-out" id="toc-try-it-out" class="nav-link" data-scroll-target="#try-it-out">Try It Out</a></li>
-  <li><a href="#code-walk-through" id="toc-code-walk-through" class="nav-link" data-scroll-target="#code-walk-through">Code walk-through</a></li>
   <li><a href="#what-we-found" id="toc-what-we-found" class="nav-link" data-scroll-target="#what-we-found">What we found</a></li>
-  <li><a href="#instructor-notes" id="toc-instructor-notes" class="nav-link" data-scroll-target="#instructor-notes">Instructor notes</a></li>
+  </ul></li>
+  <li><a href="#part-5" id="toc-part-5" class="nav-link" data-scroll-target="#part-5">Part 5. Check the residuals</a></li>
+  <li><a href="#after-class" id="toc-after-class" class="nav-link" data-scroll-target="#after-class">After class</a>
+  <ul class="collapse">
   <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways">Key takeaways</a></li>
   <li><a href="#next" id="toc-next" class="nav-link" data-scroll-target="#next">Next</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -795,89 +793,8 @@ window.Quarto = {
 
 <p><strong>Core series, class 8 of 9</strong> · R · 75 minutes</p>
 <p><a href="https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/core/3.3%20linear_regression.ipynb" class="btn btn-outline-primary btn-sm">Open the notebook on GitHub</a> <a href="../../../pages/courses/core/index.html" class="btn btn-outline-secondary btn-sm">Core series overview</a></p>
-<section id="overview" class="level2">
-<h2 class="anchored" data-anchor-id="overview">Overview</h2>
 <p>Diabetes and high blood pressure often go together. Here the outcome is a <strong>number</strong>, systolic blood pressure (SBP), so we use <strong>linear regression</strong>: how much higher, on average, is SBP for each year of age, each BMI unit, and in people with type 2 diabetes, holding the others constant?</p>
-<section id="why-this-class-matters" class="level3">
-<h3 class="anchored" data-anchor-id="why-this-class-matters">Why this class matters</h3>
-<p>Linear regression is the foundation of most statistical models, including the gene-by-gene models in 4.5 and 4.6. This class also shows that a model can explain little of the variation (a <strong>low R²</strong>) and still estimate a real difference well, and how to <strong>check</strong> a model with its residuals.</p>
-</section>
-<section id="by-the-end-youll-be-able-to" class="level3">
-<h3 class="anchored" data-anchor-id="by-the-end-youll-be-able-to">By the end you’ll be able to</h3>
-<ol type="1">
-<li>Explain a <strong>coefficient</strong>: the average change in the outcome per unit of a predictor</li>
-<li>Fit and read models with <code>lm()</code>, <code>tidy()</code>, and <code>glance()</code></li>
-<li>Compare models with <strong>R²</strong>, <strong>adjusted R²</strong>, and <strong>AIC</strong></li>
-<li>Check a model’s <strong>residuals</strong></li>
-</ol>
-</section>
-<section id="analysis-at-a-glance" class="level3">
-<h3 class="anchored" data-anchor-id="analysis-at-a-glance">Analysis at a glance</h3>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<tbody>
-<tr class="odd">
-<td>❓ <strong>Question</strong></td>
-<td>Is type 2 diabetes linked to higher SBP, after accounting for age, sex, BMI, and LDL?</td>
-</tr>
-<tr class="even">
-<td>🧪 <strong>The analysis</strong></td>
-<td><strong>Linear regression</strong>, built up step by step, on the same people</td>
-</tr>
-<tr class="odd">
-<td>🎯 <strong>Why</strong></td>
-<td>SBP is a number; adjusting separates diabetes from age and weight</td>
-</tr>
-<tr class="even">
-<td>✅ <strong>What we conclude</strong></td>
-<td>The adjusted difference in SBP (mm Hg), and how much each model explains</td>
-</tr>
-<tr class="odd">
-<td>⚠️ <strong>What it can’t tell us</strong></td>
-<td>Cause, or <strong>untreated</strong> blood pressure: many people take medicine for it</td>
-</tr>
-<tr class="even">
-<td>🔗 <strong>Connections</strong></td>
-<td>The logistic version is <strong>3.2</strong>; the same kind of model is used per gene in <strong>4.5</strong></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="time-and-cost" class="level3">
-<h3 class="anchored" data-anchor-id="time-and-cost">Time and cost</h3>
-<table class="caption-top table">
-<tbody>
-<tr class="odd">
-<td>⏱️ <strong>Class time</strong></td>
-<td>75 minutes</td>
-</tr>
-<tr class="even">
-<td>⏱️ <strong>Run time</strong></td>
-<td>under 1 minute</td>
-</tr>
-<tr class="odd">
-<td>💰 <strong>Cost</strong></td>
-<td>about <strong>$0.35</strong>: no queries, only app time</td>
-</tr>
-<tr class="even">
-<td>📋 <strong>Before class</strong></td>
-<td>run <strong>2.3</strong></td>
-</tr>
-</tbody>
-</table>
-</section>
-</section>
-<section id="class-plan" class="level2">
-<h2 class="anchored" data-anchor-id="class-plan">Class plan</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Time</th>
@@ -888,39 +805,124 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td>0:00</td>
-<td><strong>1. Key concepts</strong>: coefficients, R², AIC, assumptions</td>
+<td><a href="#part-1"><strong>1. Key concepts</strong>: coefficients, R², AIC, assumptions</a></td>
 <td>listen, ask</td>
 </tr>
 <tr class="even">
 <td>0:15</td>
-<td><strong>2. Load and look at the outcome</strong></td>
+<td><a href="#part-2"><strong>2. Load and look at the outcome</strong></a></td>
 <td>run the cells</td>
 </tr>
 <tr class="odd">
 <td>0:25</td>
-<td><strong>3. One predictor</strong></td>
+<td><a href="#part-3"><strong>3. One predictor</strong></a></td>
 <td>✋ <strong>Try It Out</strong> (5 min)</td>
 </tr>
 <tr class="even">
 <td>0:40</td>
-<td><strong>4. Multivariable models</strong></td>
+<td><a href="#part-4"><strong>4. Multivariable models</strong></a></td>
 <td>run the cells, discuss</td>
 </tr>
 <tr class="odd">
 <td>1:00</td>
-<td><strong>5. Check the residuals</strong></td>
+<td><a href="#part-5"><strong>5. Check the residuals</strong></a></td>
 <td>run the cells</td>
 </tr>
 <tr class="even">
 <td>1:10</td>
-<td><strong>Wrap-up</strong></td>
+<td><a href="#after-class"><strong>Wrap-up</strong></a></td>
 <td></td>
 </tr>
 </tbody>
 </table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>About this class: why it matters, goals, time and cost
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Why this class matters.</strong> Linear regression is the foundation of most statistical models, including the gene-by-gene models in 4.5 and 4.6. This class also shows that a model can explain little of the variation (a <strong>low R²</strong>) and still estimate a real difference well, and how to <strong>check</strong> a model with its residuals.</p>
+<p><strong>By the end you’ll be able to:</strong></p>
+<ol type="1">
+<li>Explain a <strong>coefficient</strong>: the average change in the outcome per unit of a predictor</li>
+<li>Fit and read models with <code>lm()</code>, <code>tidy()</code>, and <code>glance()</code></li>
+<li>Compare models with <strong>R²</strong>, <strong>adjusted R²</strong>, and <strong>AIC</strong></li>
+<li>Check a model’s <strong>residuals</strong></li>
+</ol>
+<p><strong>Analysis at a glance</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Question</strong></td>
+<td>Is type 2 diabetes linked to higher SBP, after accounting for age, sex, BMI, and LDL?</td>
+</tr>
+<tr class="even">
+<td><strong>The analysis</strong></td>
+<td><strong>Linear regression</strong>, built up step by step, on the same people</td>
+</tr>
+<tr class="odd">
+<td><strong>Why</strong></td>
+<td>SBP is a number; adjusting separates diabetes from age and weight</td>
+</tr>
+<tr class="even">
+<td><strong>What we conclude</strong></td>
+<td>The adjusted difference in SBP (mm Hg), and how much each model explains</td>
+</tr>
+<tr class="odd">
+<td><strong>What it can’t tell us</strong></td>
+<td>Cause, or <strong>untreated</strong> blood pressure: many people take medicine for it</td>
+</tr>
+<tr class="even">
+<td><strong>Connections</strong></td>
+<td>The logistic version is <strong>3.2</strong>; the same kind of model is used per gene in <strong>4.5</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Time and cost</strong></p>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td><strong>Class time</strong></td>
+<td>75 minutes</td>
+</tr>
+<tr class="even">
+<td><strong>Run time</strong></td>
+<td>under 1 minute</td>
+</tr>
+<tr class="odd">
+<td><strong>Cost</strong></td>
+<td>about <strong>$0.35</strong>: no queries, only app time</td>
+</tr>
+<tr class="even">
+<td><strong>Before class</strong></td>
+<td>run <strong>2.3</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<section id="before-you-start" class="level2">
+<h2 class="anchored" data-anchor-id="before-you-start">Before you start</h2>
+<p><strong>First time?</strong> <a href="../../../pages/courses/get-notebooks.html">Get the course notebooks</a> into your app first (about 5 minutes, once).</p>
+<ol type="1">
+<li>Start your app and pull the newest notebooks, as in <a href="../../../pages/courses/core/1-1-build-cohorts.html#follow-along-in-the-workbench">1.1</a>.</li>
+<li>Open <code>notebooks/core/3.3 linear_regression.ipynb</code>, with the <strong>R</strong> kernel.</li>
+</ol>
 </section>
-<section id="key-concepts" class="level2">
-<h2 class="anchored" data-anchor-id="key-concepts">Key concepts</h2>
+<section id="part-1" class="level2">
+<h2 class="anchored" data-anchor-id="part-1">Part 1. Key concepts</h2>
+<p><em>0:00 · 15 minutes · listen, ask</em></p>
 <p><span class="math display">\[\text{SBP} = \beta_0 + \beta_1 \times \text{age} + \beta_2 \times \text{BMI} + \dots + \text{error}\]</span></p>
 <ul>
 <li>Each <strong>coefficient</strong> is the average change in SBP (mm Hg) per unit of that predictor, holding the others constant. For type 2 diabetes (yes/no), it’s the average <strong>difference</strong> between the groups.</li>
@@ -928,20 +930,40 @@ window.Quarto = {
 <li>Blood pressure varies a lot from reading to reading, so R² is <strong>low</strong> here. That doesn’t make the coefficients wrong.</li>
 </ul>
 </section>
-<section id="follow-along-in-the-workbench" class="level2">
-<h2 class="anchored" data-anchor-id="follow-along-in-the-workbench">Follow along in the Workbench</h2>
-<p><strong>First time?</strong> <a href="../../../pages/courses/get-notebooks.html">Get the course notebooks</a> into your app first (about 5 minutes, once).</p>
-<ol type="1">
-<li>Start your app and pull the newest notebooks, as in <a href="../../../pages/courses/core/1-1-build-cohorts.html#follow-along-in-the-workbench">1.1</a>.</li>
-<li>Open <code>notebooks/core/3.3 linear_regression.ipynb</code>, with the <strong>R</strong> kernel.</li>
-</ol>
+<section id="part-2" class="level2">
+<h2 class="anchored" data-anchor-id="part-2">Part 2. Load and look at the outcome</h2>
+<p><em>0:15 · 10 minutes · run the cells</em></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-1"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-1-1" class="code-annotation-target"><a href="#annotated-cell-1-1" aria-hidden="true" tabindex="-1"></a>fa <span class="ot">&lt;-</span> <span class="fu">prepare_analysis_data</span>() <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-1-2"><a href="#annotated-cell-1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(sex_at_birth <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Female"</span>, <span class="st">"Male"</span>)) <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-1-3"><a href="#annotated-cell-1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">sex_at_birth =</span> <span class="fu">droplevels</span>(sex_at_birth),</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-1-4" class="code-annotation-target"><a href="#annotated-cell-1-4" aria-hidden="true" tabindex="-1"></a>         <span class="at">age10 =</span> age <span class="sc">/</span> <span class="dv">10</span>, <span class="at">BMI5 =</span> BMI <span class="sc">/</span> <span class="dv">5</span>, <span class="at">LDL10 =</span> LDL <span class="sc">/</span> <span class="dv">10</span>)</span>
+<span id="annotated-cell-1-5"><a href="#annotated-cell-1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-1-6"><a href="#annotated-cell-1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(fa, <span class="fu">aes</span>(SBP)) <span class="sc">+</span></span>
+<span id="annotated-cell-1-7"><a href="#annotated-cell-1-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">40</span>, <span class="at">fill =</span> <span class="st">"#3182bd"</span>) <span class="sc">+</span></span>
+<span id="annotated-cell-1-8"><a href="#annotated-cell-1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="annotated-cell-1-9"><a href="#annotated-cell-1-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Systolic blood pressure, latest reading (mm Hg)"</span>, <span class="at">y =</span> <span class="st">"People"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-1" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-1" data-code-lines="1" data-code-annotation="1">The analysis table from 2.3, prepared by a helper in <code>aou_setup.R</code>.</span>
+</dd>
+<dt data-target-cell="annotated-cell-1" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-1" data-code-lines="4" data-code-annotation="2">Readable units: age per 10 years, BMI per 5 units, LDL per 10 mg/dL.</span>
+</dd>
+</dl>
+<p><strong>What to look for:</strong> most values fall between about 100 and 160 mm Hg, in a hump with a longer tail to the right. Normal is below 120; 130 or more is high blood pressure in US guidelines.</p>
 </section>
-<section id="try-it-out" class="level2">
-<h2 class="anchored" data-anchor-id="try-it-out">Try It Out</h2>
-<div class="callout callout-style-default callout-tip callout-titled">
+<section id="part-3" class="level2">
+<h2 class="anchored" data-anchor-id="part-3">Part 3. One predictor</h2>
+<p><em>0:25 · 15 minutes · ✋ Try It Out</em></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>m_age <span class="ot">&lt;-</span> <span class="fu">lm</span>(SBP <span class="sc">~</span> age10, <span class="at">data =</span> fa)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(m_age, <span class="at">conf.int =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>What to look for:</strong> the <code>age10</code> row’s <code>estimate</code>, the average increase in SBP <strong>per 10 years</strong> of age, in mm Hg. In the scatter plot, each dot is a person, and the scatter around the line is large: age explains only part of the variation.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
-<i class="callout-icon"></i>
+<i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
 <span class="screen-reader-only">Tip</span>✋ Try It Out · 5 minutes · Part 3, “Your turn”
@@ -949,42 +971,73 @@ window.Quarto = {
 </div>
 <div class="callout-body-container callout-body">
 <p>Fit SBP ~ <strong>t2d</strong> on its own. How much higher is SBP in cases, before any adjustment?</p>
-<p><strong>✅ Check:</strong> the <code>t2dYes</code> row: the crude difference in mm Hg. Compare it with the adjusted one in Part 4.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The <code>t2dYes</code> row: the crude difference in mm Hg. Compare it with the adjusted one in Part 4.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Instructor tip
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The scatter and residual plots show <strong>one dot per person</strong>: keep them in the notebook, not on slides.</p>
+</div>
 </div>
 </div>
 </section>
-<section id="code-walk-through" class="level2">
-<h2 class="anchored" data-anchor-id="code-walk-through">Code walk-through</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-1"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-1-1" class="code-annotation-target"><a href="#annotated-cell-1-1" aria-hidden="true" tabindex="-1"></a>model_data <span class="ot">&lt;-</span> fa <span class="sc">%&gt;%</span> <span class="fu">drop_na</span>(SBP, age10, sex_at_birth, BMI5, LDL10, t2d)</span>
-<span id="annotated-cell-1-2"><a href="#annotated-cell-1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-1-3"><a href="#annotated-cell-1-3" aria-hidden="true" tabindex="-1"></a>m1 <span class="ot">&lt;-</span> <span class="fu">lm</span>(SBP <span class="sc">~</span> age10 <span class="sc">+</span> sex_at_birth,                      <span class="at">data =</span> model_data)</span>
-<span id="annotated-cell-1-4"><a href="#annotated-cell-1-4" aria-hidden="true" tabindex="-1"></a>m2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(SBP <span class="sc">~</span> age10 <span class="sc">+</span> sex_at_birth <span class="sc">+</span> BMI5 <span class="sc">+</span> LDL10,       <span class="at">data =</span> model_data)</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-1-5" class="code-annotation-target"><a href="#annotated-cell-1-5" aria-hidden="true" tabindex="-1"></a>m3 <span class="ot">&lt;-</span> <span class="fu">lm</span>(SBP <span class="sc">~</span> age10 <span class="sc">+</span> sex_at_birth <span class="sc">+</span> BMI5 <span class="sc">+</span> LDL10 <span class="sc">+</span> t2d, <span class="at">data =</span> model_data)</span>
-<span id="annotated-cell-1-6"><a href="#annotated-cell-1-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-1-7"><a href="#annotated-cell-1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(<span class="st">"1. Age + sex"</span> <span class="ot">=</span> <span class="fu">glance</span>(m1), <span class="st">"2. + BMI, LDL"</span> <span class="ot">=</span> <span class="fu">glance</span>(m2),</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-1-8" class="code-annotation-target"><a href="#annotated-cell-1-8" aria-hidden="true" tabindex="-1"></a>          <span class="st">"3. + type 2 diabetes"</span> <span class="ot">=</span> <span class="fu">glance</span>(m3), <span class="at">.id =</span> <span class="st">"model"</span>)</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-1-9" class="code-annotation-target"><a href="#annotated-cell-1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(m3, <span class="at">conf.int =</span> <span class="cn">TRUE</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="part-4" class="level2">
+<h2 class="anchored" data-anchor-id="part-4">Part 4. Multivariable models</h2>
+<p><em>0:40 · 20 minutes · run the cells, discuss</em></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-3"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-3-1" class="code-annotation-target"><a href="#annotated-cell-3-1" aria-hidden="true" tabindex="-1"></a>model_data <span class="ot">&lt;-</span> fa <span class="sc">%&gt;%</span> <span class="fu">drop_na</span>(SBP, age10, sex_at_birth, BMI5, LDL10, t2d)</span>
+<span id="annotated-cell-3-2"><a href="#annotated-cell-3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-3-3"><a href="#annotated-cell-3-3" aria-hidden="true" tabindex="-1"></a>m1 <span class="ot">&lt;-</span> <span class="fu">lm</span>(SBP <span class="sc">~</span> age10 <span class="sc">+</span> sex_at_birth,                      <span class="at">data =</span> model_data)</span>
+<span id="annotated-cell-3-4"><a href="#annotated-cell-3-4" aria-hidden="true" tabindex="-1"></a>m2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(SBP <span class="sc">~</span> age10 <span class="sc">+</span> sex_at_birth <span class="sc">+</span> BMI5 <span class="sc">+</span> LDL10,       <span class="at">data =</span> model_data)</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-3-5" class="code-annotation-target"><a href="#annotated-cell-3-5" aria-hidden="true" tabindex="-1"></a>m3 <span class="ot">&lt;-</span> <span class="fu">lm</span>(SBP <span class="sc">~</span> age10 <span class="sc">+</span> sex_at_birth <span class="sc">+</span> BMI5 <span class="sc">+</span> LDL10 <span class="sc">+</span> t2d, <span class="at">data =</span> model_data)</span>
+<span id="annotated-cell-3-6"><a href="#annotated-cell-3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-3-7"><a href="#annotated-cell-3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(<span class="st">"1. Age + sex"</span> <span class="ot">=</span> <span class="fu">glance</span>(m1), <span class="st">"2. + BMI, LDL"</span> <span class="ot">=</span> <span class="fu">glance</span>(m2),</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-3-8" class="code-annotation-target"><a href="#annotated-cell-3-8" aria-hidden="true" tabindex="-1"></a>          <span class="st">"3. + type 2 diabetes"</span> <span class="ot">=</span> <span class="fu">glance</span>(m3), <span class="at">.id =</span> <span class="st">"model"</span>)</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-3-9" class="code-annotation-target"><a href="#annotated-cell-3-9" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(m3, <span class="at">conf.int =</span> <span class="cn">TRUE</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <dl class="code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-1" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-3" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="1" data-code-annotation="1">Every model on the <strong>same people</strong>, as in 3.2.</span>
+<span data-code-cell="annotated-cell-3" data-code-lines="1" data-code-annotation="1">Every model on the <strong>same people</strong>, as in 3.2.</span>
 </dd>
-<dt data-target-cell="annotated-cell-1" data-target-annotation="2">2</dt>
+<dt data-target-cell="annotated-cell-3" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="5" data-code-annotation="2"><code>lm()</code> fits a linear regression. Model 3 adds type 2 diabetes last, so its coefficient is <strong>adjusted</strong> for everything before it.</span>
+<span data-code-cell="annotated-cell-3" data-code-lines="5" data-code-annotation="2"><code>lm()</code> fits a linear regression. Model 3 adds type 2 diabetes last, so its coefficient is <strong>adjusted</strong> for everything before it.</span>
 </dd>
-<dt data-target-cell="annotated-cell-1" data-target-annotation="3">3</dt>
+<dt data-target-cell="annotated-cell-3" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="8" data-code-annotation="3"><code>glance()</code> gives one row of fit statistics per model (R², AIC); <code>bind_rows(.id = "model")</code> labels them.</span>
+<span data-code-cell="annotated-cell-3" data-code-lines="8" data-code-annotation="3"><code>glance()</code> gives one row of fit statistics per model (R², AIC); <code>bind_rows(.id = "model")</code> labels them.</span>
 </dd>
-<dt data-target-cell="annotated-cell-1" data-target-annotation="4">4</dt>
+<dt data-target-cell="annotated-cell-3" data-target-annotation="4">4</dt>
 <dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="9" data-code-annotation="4"><code>tidy()</code> gives each coefficient with its 95% confidence interval.</span>
+<span data-code-cell="annotated-cell-3" data-code-lines="9" data-code-annotation="4"><code>tidy()</code> gives each coefficient with its 95% confidence interval.</span>
 </dd>
 </dl>
-</section>
-<section id="what-we-found" class="level2">
-<h2 class="anchored" data-anchor-id="what-we-found">What we found</h2>
+<section id="what-we-found" class="level3">
+<h3 class="anchored" data-anchor-id="what-we-found">What we found</h3>
 <p>Results from our test run in October 2026 (CDR v9), 6,397 people.</p>
 <table class="caption-top table">
 <thead>
@@ -1045,14 +1098,10 @@ window.Quarto = {
 <ul>
 <li>Type 2 diabetes goes with <strong>2.8 mm Hg</strong> higher SBP, after adjustment: real, but modest.</li>
 <li>Even the best model explains only about <strong>6%</strong> of the variation. Blood pressure depends on much more than these variables (and on the moment it was measured).</li>
-<li>The residual plot was centred on zero with an even spread: the model’s assumptions look reasonable.</li>
 </ul>
 <p><strong>💬 Discuss:</strong> many people with diabetes take blood pressure medicines. How does that affect the diabetes coefficient? (It makes it <strong>smaller</strong> than the untreated difference: treatment hides part of the link.)</p>
-</section>
-<section id="instructor-notes" class="level2">
-<h2 class="anchored" data-anchor-id="instructor-notes">Instructor notes</h2>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1061,18 +1110,38 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<ul>
-<li>The scatter and residual plots show <strong>one dot per person</strong>: keep them in the notebook, not on slides.</li>
-<li>Students often think a low R² means a useless model. Ask: “Is the 2.8 mm Hg wrong because R² is 0.06?” (No: R² measures prediction of individuals, not the accuracy of an average difference.)</li>
-</ul>
+<p>Students often think a low R² means a useless model. Ask: “Is the 2.8 mm Hg wrong because R² is 0.06?” (No: R² measures prediction of individuals, not the accuracy of an average difference.)</p>
 </div>
 </div>
 </div>
 </section>
-<section id="key-takeaways" class="level2">
-<h2 class="anchored" data-anchor-id="key-takeaways">Key takeaways</h2>
+</section>
+<section id="part-5" class="level2">
+<h2 class="anchored" data-anchor-id="part-5">Part 5. Check the residuals</h2>
+<p><em>1:00 · 10 minutes · run the cells</em></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-4"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-4-1" class="code-annotation-target"><a href="#annotated-cell-4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">augment</span>(m3) <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-4-2"><a href="#annotated-cell-4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(.fitted, .resid)) <span class="sc">+</span></span>
+<span id="annotated-cell-4-3"><a href="#annotated-cell-4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.05</span>) <span class="sc">+</span></span>
+<span id="annotated-cell-4-4"><a href="#annotated-cell-4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">"#d95f02"</span>) <span class="sc">+</span></span>
+<span id="annotated-cell-4-5"><a href="#annotated-cell-4-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"loess"</span>, <span class="at">formula =</span> y <span class="sc">~</span> x, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">colour =</span> <span class="st">"black"</span>) <span class="sc">+</span></span>
+<span id="annotated-cell-4-6"><a href="#annotated-cell-4-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="annotated-cell-4-7"><a href="#annotated-cell-4-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Predicted SBP (mm Hg)"</span>, <span class="at">y =</span> <span class="st">"Residual (actual - predicted)"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-4" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-4" data-code-lines="1" data-code-annotation="1"><code>augment()</code> adds each person’s predicted value (<code>.fitted</code>) and residual (<code>.resid</code>, actual minus predicted).</span>
+</dd>
+</dl>
+<p><strong>What to look for:</strong> the cloud should be centred on the orange line at 0, with the black trend line close to flat and a similar spread from left to right.</p>
+<p><strong>What we found:</strong> The residual plot was centred on zero with an even spread: the model’s assumptions look reasonable.</p>
+</section>
+<section id="after-class" class="level2">
+<h2 class="anchored" data-anchor-id="after-class">After class</h2>
+<p><strong>💬 Wrap-up:</strong> the best model explains only about 6% of the variation in blood pressure. Does that make the 2.8 mm Hg difference wrong? Why not?</p>
+<section id="key-takeaways" class="level3">
+<h3 class="anchored" data-anchor-id="key-takeaways">Key takeaways</h3>
 <ul>
 <li>Linear regression is for <strong>numeric</strong> outcomes; coefficients are average changes per unit</li>
 <li>A low <strong>R²</strong> doesn’t make a coefficient wrong</li>
@@ -1081,11 +1150,12 @@ window.Quarto = {
 <li><strong>Treatment</strong> can hide a link in observational data</li>
 </ul>
 </section>
-<section id="next" class="level2">
-<h2 class="anchored" data-anchor-id="next">Next</h2>
+<section id="next" class="level3">
+<h3 class="anchored" data-anchor-id="next">Next</h3>
 <p><strong><a href="../../../pages/courses/core/3-4-survival-analysis.html">3.4 Survival analysis</a></strong>: time from type 2 diabetes to chronic kidney disease.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

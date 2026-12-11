@@ -717,22 +717,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a>
+  <li><a href="#before-you-start" id="toc-before-you-start" class="nav-link active" data-scroll-target="#before-you-start">Before you start</a></li>
+  <li><a href="#part-1" id="toc-part-1" class="nav-link" data-scroll-target="#part-1">Part 1. Key concepts</a></li>
+  <li><a href="#part-2-3" id="toc-part-2-3" class="nav-link" data-scroll-target="#part-2-3">Parts 2–3. Load; binding rows</a></li>
+  <li><a href="#part-4" id="toc-part-4" class="nav-link" data-scroll-target="#part-4">Part 4. The join types, on a tiny example</a></li>
+  <li><a href="#part-5" id="toc-part-5" class="nav-link" data-scroll-target="#part-5">Part 5. Checks before joining</a></li>
+  <li><a href="#part-6" id="toc-part-6" class="nav-link" data-scroll-target="#part-6">Part 6. Build the analysis table</a>
   <ul class="collapse">
-  <li><a href="#why-this-class-matters" id="toc-why-this-class-matters" class="nav-link" data-scroll-target="#why-this-class-matters">Why this class matters</a></li>
-  <li><a href="#by-the-end-youll-be-able-to" id="toc-by-the-end-youll-be-able-to" class="nav-link" data-scroll-target="#by-the-end-youll-be-able-to">By the end you’ll be able to</a></li>
-  <li><a href="#analysis-at-a-glance" id="toc-analysis-at-a-glance" class="nav-link" data-scroll-target="#analysis-at-a-glance">Analysis at a glance</a></li>
-  <li><a href="#time-and-cost" id="toc-time-and-cost" class="nav-link" data-scroll-target="#time-and-cost">Time and cost</a></li>
-  </ul></li>
-  <li><a href="#class-plan" id="toc-class-plan" class="nav-link" data-scroll-target="#class-plan">Class plan</a></li>
-  <li><a href="#key-concepts" id="toc-key-concepts" class="nav-link" data-scroll-target="#key-concepts">Key concepts</a></li>
-  <li><a href="#follow-along-in-the-workbench" id="toc-follow-along-in-the-workbench" class="nav-link" data-scroll-target="#follow-along-in-the-workbench">Follow along in the Workbench</a></li>
-  <li><a href="#try-it-out" id="toc-try-it-out" class="nav-link" data-scroll-target="#try-it-out">Try It Out</a></li>
-  <li><a href="#code-walk-through" id="toc-code-walk-through" class="nav-link" data-scroll-target="#code-walk-through">Code walk-through</a></li>
   <li><a href="#what-we-found" id="toc-what-we-found" class="nav-link" data-scroll-target="#what-we-found">What we found</a></li>
-  <li><a href="#instructor-notes" id="toc-instructor-notes" class="nav-link" data-scroll-target="#instructor-notes">Instructor notes</a></li>
+  </ul></li>
+  <li><a href="#after-class" id="toc-after-class" class="nav-link" data-scroll-target="#after-class">After class</a>
+  <ul class="collapse">
   <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways">Key takeaways</a></li>
   <li><a href="#next" id="toc-next" class="nav-link" data-scroll-target="#next">Next</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -766,89 +764,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <p><strong>Core series, class 5 of 9</strong> · R · 75 minutes</p>
 <p><a href="https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/core/2.3%20join_and_bind.ipynb" class="btn btn-outline-primary btn-sm">Open the notebook on GitHub</a> <a href="../../../pages/courses/core/index.html" class="btn btn-outline-secondary btn-sm">Core series overview</a></p>
-<section id="overview" class="level2">
-<h2 class="anchored" data-anchor-id="overview">Overview</h2>
 <p>Our data is in four tables: the cohort, the measurements, the survey answers, and the CKD dates. An analysis needs them <strong>together</strong>, one row per person. <strong>Binding</strong> stacks tables on top of each other; <strong>joining</strong> lines them up side by side by a shared <strong>key</strong> (<code>person_id</code>). We learn the join types on a tiny example first, then <strong>check</strong> every real join.</p>
-<section id="why-this-class-matters" class="level3">
-<h3 class="anchored" data-anchor-id="why-this-class-matters">Why this class matters</h3>
-<p>Joins are where analyses most often go <strong>silently</strong> wrong. An inner join where a left join was meant quietly drops people; a key that isn’t unique quietly duplicates them. The numbers still look reasonable, which is what makes these mistakes dangerous. A few routine checks catch nearly all of them.</p>
-</section>
-<section id="by-the-end-youll-be-able-to" class="level3">
-<h3 class="anchored" data-anchor-id="by-the-end-youll-be-able-to">By the end you’ll be able to</h3>
-<ol type="1">
-<li>Stack tables with <code>bind_rows()</code></li>
-<li>Explain <strong>left</strong>, <strong>inner</strong>, <strong>full</strong>, and <strong>anti</strong> joins, and choose the right one</li>
-<li>Check a join: <strong>key types</strong>, <strong>unique keys</strong>, <strong>unmatched IDs</strong>, and <strong>row counts</strong></li>
-<li>Build the analysis table that 3.1–3.4 use</li>
-</ol>
-</section>
-<section id="analysis-at-a-glance" class="level3">
-<h3 class="anchored" data-anchor-id="analysis-at-a-glance">Analysis at a glance</h3>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<tbody>
-<tr class="odd">
-<td>❓ <strong>Question</strong></td>
-<td>How do we combine four tables without losing or duplicating people?</td>
-</tr>
-<tr class="even">
-<td>🧪 <strong>The analysis</strong></td>
-<td><code>bind_rows()</code> to stack; <code>left_join()</code> by <code>person_id</code>; <code>anti_join()</code> and counts to check</td>
-</tr>
-<tr class="odd">
-<td>🎯 <strong>Why</strong></td>
-<td>A wrong join can silently drop or duplicate people, changing every result after it</td>
-</tr>
-<tr class="even">
-<td>✅ <strong>What we conclude</strong></td>
-<td>One analysis table: 10,000 rows, one per person</td>
-</tr>
-<tr class="odd">
-<td>⚠️ <strong>What it can’t tell us</strong></td>
-<td>Anything about diabetes yet</td>
-</tr>
-<tr class="even">
-<td>🔗 <strong>Connections</strong></td>
-<td>Uses files from <strong>1.2</strong>, <strong>2.1</strong>, <strong>2.2</strong>; saves <code>final_analysis.csv</code> for <strong>3.1–3.4</strong></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="time-and-cost" class="level3">
-<h3 class="anchored" data-anchor-id="time-and-cost">Time and cost</h3>
-<table class="caption-top table">
-<tbody>
-<tr class="odd">
-<td>⏱️ <strong>Class time</strong></td>
-<td>75 minutes</td>
-</tr>
-<tr class="even">
-<td>⏱️ <strong>Run time</strong></td>
-<td>under 1 minute</td>
-</tr>
-<tr class="odd">
-<td>💰 <strong>Cost</strong></td>
-<td>about <strong>$0.35</strong>: no queries, only app time</td>
-</tr>
-<tr class="even">
-<td>📋 <strong>Before class</strong></td>
-<td>run <strong>1.2</strong>, <strong>2.1</strong>, and <strong>2.2</strong></td>
-</tr>
-</tbody>
-</table>
-</section>
-</section>
-<section id="class-plan" class="level2">
-<h2 class="anchored" data-anchor-id="class-plan">Class plan</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Time</th>
@@ -859,39 +776,124 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td>0:00</td>
-<td><strong>1. Key concepts</strong>: bind vs join, the join types</td>
+<td><a href="#part-1"><strong>1. Key concepts</strong>: bind vs join, the join types</a></td>
 <td>listen, ask</td>
 </tr>
 <tr class="even">
 <td>0:15</td>
-<td><strong>2–3. Load; binding rows</strong></td>
+<td><a href="#part-2-3"><strong>2–3. Load; binding rows</strong></a></td>
 <td>run the cells</td>
 </tr>
 <tr class="odd">
 <td>0:30</td>
-<td><strong>4. The join types, on a tiny example</strong></td>
+<td><a href="#part-4"><strong>4. The join types, on a tiny example</strong></a></td>
 <td>✋ <strong>Try It Out</strong> (5 min)</td>
 </tr>
 <tr class="even">
 <td>0:45</td>
-<td><strong>5. Checks before joining</strong></td>
+<td><a href="#part-5"><strong>5. Checks before joining</strong></a></td>
 <td>run the cells</td>
 </tr>
 <tr class="odd">
 <td>0:55</td>
-<td><strong>6. Build the analysis table</strong></td>
+<td><a href="#part-6"><strong>6. Build the analysis table</strong></a></td>
 <td>run the cells, discuss</td>
 </tr>
 <tr class="even">
 <td>1:10</td>
-<td><strong>Wrap-up</strong></td>
+<td><a href="#after-class"><strong>Wrap-up</strong></a></td>
 <td></td>
 </tr>
 </tbody>
 </table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>About this class: why it matters, goals, time and cost
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Why this class matters.</strong> Joins are where analyses most often go <strong>silently</strong> wrong. An inner join where a left join was meant quietly drops people; a key that isn’t unique quietly duplicates them. The numbers still look reasonable, which is what makes these mistakes dangerous. A few routine checks catch nearly all of them.</p>
+<p><strong>By the end you’ll be able to:</strong></p>
+<ol type="1">
+<li>Stack tables with <code>bind_rows()</code></li>
+<li>Explain <strong>left</strong>, <strong>inner</strong>, <strong>full</strong>, and <strong>anti</strong> joins, and choose the right one</li>
+<li>Check a join: <strong>key types</strong>, <strong>unique keys</strong>, <strong>unmatched IDs</strong>, and <strong>row counts</strong></li>
+<li>Build the analysis table that 3.1–3.4 use</li>
+</ol>
+<p><strong>Analysis at a glance</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Question</strong></td>
+<td>How do we combine four tables without losing or duplicating people?</td>
+</tr>
+<tr class="even">
+<td><strong>The analysis</strong></td>
+<td><code>bind_rows()</code> to stack; <code>left_join()</code> by <code>person_id</code>; <code>anti_join()</code> and counts to check</td>
+</tr>
+<tr class="odd">
+<td><strong>Why</strong></td>
+<td>A wrong join can silently drop or duplicate people, changing every result after it</td>
+</tr>
+<tr class="even">
+<td><strong>What we conclude</strong></td>
+<td>One analysis table: 10,000 rows, one per person</td>
+</tr>
+<tr class="odd">
+<td><strong>What it can’t tell us</strong></td>
+<td>Anything about diabetes yet</td>
+</tr>
+<tr class="even">
+<td><strong>Connections</strong></td>
+<td>Uses files from <strong>1.2</strong>, <strong>2.1</strong>, <strong>2.2</strong>; saves <code>final_analysis.csv</code> for <strong>3.1–3.4</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Time and cost</strong></p>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td><strong>Class time</strong></td>
+<td>75 minutes</td>
+</tr>
+<tr class="even">
+<td><strong>Run time</strong></td>
+<td>under 1 minute</td>
+</tr>
+<tr class="odd">
+<td><strong>Cost</strong></td>
+<td>about <strong>$0.35</strong>: no queries, only app time</td>
+</tr>
+<tr class="even">
+<td><strong>Before class</strong></td>
+<td>run <strong>1.2</strong>, <strong>2.1</strong>, and <strong>2.2</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<section id="before-you-start" class="level2">
+<h2 class="anchored" data-anchor-id="before-you-start">Before you start</h2>
+<p><strong>First time?</strong> <a href="../../../pages/courses/get-notebooks.html">Get the course notebooks</a> into your app first (about 5 minutes, once).</p>
+<ol type="1">
+<li>Start your app and pull the newest notebooks, as in <a href="../../../pages/courses/core/1-1-build-cohorts.html#follow-along-in-the-workbench">1.1</a>.</li>
+<li>Open <code>notebooks/core/2.3 join_and_bind.ipynb</code>, with the <strong>R</strong> kernel.</li>
+</ol>
 </section>
-<section id="key-concepts" class="level2">
-<h2 class="anchored" data-anchor-id="key-concepts">Key concepts</h2>
+<section id="part-1" class="level2">
+<h2 class="anchored" data-anchor-id="part-1">Part 1. Key concepts</h2>
+<p><em>0:00 · 15 minutes · listen, ask</em></p>
 <pre><code>     x            y
   ┌─────┐      ┌─────┐
   │  A  │      │  A  │      A, B: in both
@@ -942,20 +944,48 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <p>If the key appears <strong>more than once</strong> in y, each x row is repeated once per match (<strong>one-to-many</strong>): usually a sign you forgot to reshape first.</p>
 </section>
-<section id="follow-along-in-the-workbench" class="level2">
-<h2 class="anchored" data-anchor-id="follow-along-in-the-workbench">Follow along in the Workbench</h2>
-<p><strong>First time?</strong> <a href="../../../pages/courses/get-notebooks.html">Get the course notebooks</a> into your app first (about 5 minutes, once).</p>
-<ol type="1">
-<li>Start your app and pull the newest notebooks, as in <a href="../../../pages/courses/core/1-1-build-cohorts.html#follow-along-in-the-workbench">1.1</a>.</li>
-<li>Open <code>notebooks/core/2.3 join_and_bind.ipynb</code>, with the <strong>R</strong> kernel.</li>
-</ol>
+<section id="part-2-3" class="level2">
+<h2 class="anchored" data-anchor-id="part-2-3">Parts 2–3. Load; binding rows</h2>
+<p><em>0:15 · 15 minutes · run the cells</em></p>
+<p>Part 2 loads the four tables. Part 3 stacks two tables with the same columns:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-2"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-2-1"><a href="#annotated-cell-2-1" aria-hidden="true" tabindex="-1"></a>cases    <span class="ot">&lt;-</span> cohort_clean <span class="sc">%&gt;%</span> <span class="fu">filter</span>(t2d <span class="sc">==</span> <span class="st">"Yes"</span>)</span>
+<span id="annotated-cell-2-2"><a href="#annotated-cell-2-2" aria-hidden="true" tabindex="-1"></a>controls <span class="ot">&lt;-</span> cohort_clean <span class="sc">%&gt;%</span> <span class="fu">filter</span>(t2d <span class="sc">==</span> <span class="st">"No"</span>)</span>
+<span id="annotated-cell-2-3"><a href="#annotated-cell-2-3" aria-hidden="true" tabindex="-1"></a></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-2-4" class="code-annotation-target"><a href="#annotated-cell-2-4" aria-hidden="true" tabindex="-1"></a>everyone <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(<span class="at">case =</span> cases, <span class="at">control =</span> controls, <span class="at">.id =</span> <span class="st">"source"</span>)</span>
+<span id="annotated-cell-2-5"><a href="#annotated-cell-2-5" aria-hidden="true" tabindex="-1"></a></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-2-6" class="code-annotation-target"><a href="#annotated-cell-2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">cases =</span> <span class="fu">nrow</span>(cases), <span class="at">controls =</span> <span class="fu">nrow</span>(controls), <span class="at">together =</span> <span class="fu">nrow</span>(everyone))</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-2-7" class="code-annotation-target"><a href="#annotated-cell-2-7" aria-hidden="true" tabindex="-1"></a>everyone <span class="sc">%&gt;%</span> <span class="fu">count</span>(source, t2d)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-2" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-2" data-code-lines="4" data-code-annotation="1">Stack the rows. <code>.id = "source"</code> adds a column saying which table each row came from.</span>
+</dd>
+<dt data-target-cell="annotated-cell-2" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-2" data-code-lines="6" data-code-annotation="2">Check that the rows add up.</span>
+</dd>
+<dt data-target-cell="annotated-cell-2" data-target-annotation="3">3</dt>
+<dd>
+<span data-code-cell="annotated-cell-2" data-code-lines="7" data-code-annotation="3">Check that each row’s <code>source</code> matches its group.</span>
+</dd>
+</dl>
+<p><strong>What to look for:</strong> 10,000 people in the cohort, and fewer in each of the other tables, because not everyone has measurements, survey answers, or CKD. After binding, the rows add up (5,000 + 5,000 = 10,000), and <code>source</code> matches <code>t2d</code>.</p>
 </section>
-<section id="try-it-out" class="level2">
-<h2 class="anchored" data-anchor-id="try-it-out">Try It Out</h2>
-<div class="callout callout-style-default callout-tip callout-titled">
+<section id="part-4" class="level2">
+<h2 class="anchored" data-anchor-id="part-4">Part 4. The join types, on a tiny example</h2>
+<p><em>0:30 · 15 minutes · ✋ Try It Out</em></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>people <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">person_id =</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>), <span class="at">age =</span> <span class="fu">c</span>(<span class="dv">45</span>, <span class="dv">60</span>, <span class="dv">52</span>))</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>labs   <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">person_id =</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"D"</span>), <span class="at">BMI =</span> <span class="fu">c</span>(<span class="dv">31</span>, <span class="dv">24</span>, <span class="dv">28</span>))</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">left_join</span>(people, labs, <span class="at">by =</span> <span class="st">"person_id"</span>)    <span class="co"># every person; BMI where known</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">inner_join</span>(people, labs, <span class="at">by =</span> <span class="st">"person_id"</span>)   <span class="co"># only people in both</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">full_join</span>(people, labs, <span class="at">by =</span> <span class="st">"person_id"</span>)    <span class="co"># everyone in either</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="fu">anti_join</span>(people, labs, <span class="at">by =</span> <span class="st">"person_id"</span>)    <span class="co"># people with no BMI</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>What to look for:</strong> <code>left_join</code> keeps A, B, and C (C has <code>BMI = NA</code>); <code>inner_join</code> keeps only A and B (<strong>C disappeared</strong>, silently); <code>full_join</code> keeps A, B, C, and D; <code>anti_join</code> returns just C, the person an inner join would lose. <code>by = "person_id"</code> names the key: always write it.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
-<i class="callout-icon"></i>
+<i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
 <span class="screen-reader-only">Tip</span>✋ Try It Out · 5 minutes · Part 4, “Your turn”
@@ -963,41 +993,118 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-body-container callout-body">
 <p>Add a <strong>second</strong> BMI row for person A to the tiny <code>labs</code> table, then <code>left_join()</code> again. How many rows do you get, and why?</p>
-<p><strong>✅ Check:</strong> 4 rows: A appears twice. The key wasn’t unique, so the join became one-to-many.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>4 rows: A appears twice. The key wasn’t unique, so the join became one-to-many.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Instructor tip
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Teach the joins on the 3-person example <strong>before</strong> touching real data: it’s the only way to see every row.</p>
+</div>
 </div>
 </div>
 </section>
-<section id="code-walk-through" class="level2">
-<h2 class="anchored" data-anchor-id="code-walk-through">Code walk-through</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-2"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-2-1" class="code-annotation-target"><a href="#annotated-cell-2-1" aria-hidden="true" tabindex="-1"></a>final_analysis <span class="ot">&lt;-</span> cohort_clean <span class="sc">%&gt;%</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-2-2" class="code-annotation-target"><a href="#annotated-cell-2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(measurements_wide, <span class="at">by =</span> <span class="st">"person_id"</span>) <span class="sc">%&gt;%</span></span>
-<span id="annotated-cell-2-3"><a href="#annotated-cell-2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(survey_wide,       <span class="at">by =</span> <span class="st">"person_id"</span>) <span class="sc">%&gt;%</span></span>
-<span id="annotated-cell-2-4"><a href="#annotated-cell-2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(ckd_dates,         <span class="at">by =</span> <span class="st">"person_id"</span>) <span class="sc">%&gt;%</span></span>
-<span id="annotated-cell-2-5"><a href="#annotated-cell-2-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">age_group =</span> <span class="fu">cut</span>(age, <span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">18</span>, <span class="dv">40</span>, <span class="dv">65</span>, <span class="cn">Inf</span>), <span class="at">right =</span> <span class="cn">FALSE</span>,</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-2-6" class="code-annotation-target"><a href="#annotated-cell-2-6" aria-hidden="true" tabindex="-1"></a>                         <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"18-39"</span>, <span class="st">"40-64"</span>, <span class="st">"65+"</span>)))</span>
-<span id="annotated-cell-2-7"><a href="#annotated-cell-2-7" aria-hidden="true" tabindex="-1"></a></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-2-8" class="code-annotation-target"><a href="#annotated-cell-2-8" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">rows =</span> <span class="fu">nrow</span>(final_analysis), <span class="at">people =</span> <span class="fu">n_distinct</span>(final_analysis<span class="sc">$</span>person_id))</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="part-5" class="level2">
+<h2 class="anchored" data-anchor-id="part-5">Part 5. Checks before joining</h2>
+<p><em>0:45 · 10 minutes · run the cells</em></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-4"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-4-1"><a href="#annotated-cell-4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Key types</span></span>
+<span id="annotated-cell-4-2"><a href="#annotated-cell-4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(<span class="fu">list</span>(<span class="at">cohort =</span> cohort_clean, <span class="at">measurements =</span> measurements_wide, <span class="at">survey =</span> survey_wide, <span class="at">ckd =</span> ckd_dates),</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-4-3" class="code-annotation-target"><a href="#annotated-cell-4-3" aria-hidden="true" tabindex="-1"></a>       <span class="cf">function</span>(df) <span class="fu">class</span>(df<span class="sc">$</span>person_id))</span>
+<span id="annotated-cell-4-4"><a href="#annotated-cell-4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-4-5"><a href="#annotated-cell-4-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Unique keys: the number of duplicated IDs in each table (should all be 0)</span></span>
+<span id="annotated-cell-4-6"><a href="#annotated-cell-4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(<span class="fu">list</span>(<span class="at">cohort =</span> cohort_clean, <span class="at">measurements =</span> measurements_wide, <span class="at">survey =</span> survey_wide, <span class="at">ckd =</span> ckd_dates),</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-4-7" class="code-annotation-target"><a href="#annotated-cell-4-7" aria-hidden="true" tabindex="-1"></a>       <span class="cf">function</span>(df) <span class="fu">sum</span>(<span class="fu">duplicated</span>(df<span class="sc">$</span>person_id)))</span>
+<span id="annotated-cell-4-8"><a href="#annotated-cell-4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-4-9"><a href="#annotated-cell-4-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Unmatched IDs</span></span>
+<span id="annotated-cell-4-10"><a href="#annotated-cell-4-10" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">cohort_without_measurements =</span> <span class="fu">nrow</span>(<span class="fu">anti_join</span>(cohort_clean, measurements_wide, <span class="at">by =</span> <span class="st">"person_id"</span>)),</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-4-11" class="code-annotation-target"><a href="#annotated-cell-4-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">measurements_not_in_cohort  =</span> <span class="fu">nrow</span>(<span class="fu">anti_join</span>(measurements_wide, cohort_clean, <span class="at">by =</span> <span class="st">"person_id"</span>)))</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <dl class="code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-2" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-4" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="1" data-code-annotation="1">Start from the <strong>cohort</strong>: everyone we want in the analysis.</span>
+<span data-code-cell="annotated-cell-4" data-code-lines="3" data-code-annotation="1"><strong>Key types:</strong> every <code>person_id</code> should be the same type (<code>character</code>).</span>
 </dd>
-<dt data-target-cell="annotated-cell-2" data-target-annotation="2">2</dt>
+<dt data-target-cell="annotated-cell-4" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="2" data-code-annotation="2"><code>left_join()</code> each table onto it, so nobody is lost. People without measurements get <code>NA</code>. <code>by = "person_id"</code> names the key: always write it.</span>
+<span data-code-cell="annotated-cell-4" data-code-lines="7" data-code-annotation="2"><strong>Unique keys:</strong> <code>sapply()</code> runs the same check on each of the four tables.</span>
 </dd>
-<dt data-target-cell="annotated-cell-2" data-target-annotation="3">3</dt>
+<dt data-target-cell="annotated-cell-4" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="6" data-code-annotation="3">Age groups for tables. <code>right = FALSE</code> means each group includes its lower bound (18 is in “18-39”).</span>
-</dd>
-<dt data-target-cell="annotated-cell-2" data-target-annotation="4">4</dt>
-<dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="8" data-code-annotation="4">The check that matters most: still <strong>one row per person</strong>?</span>
+<span data-code-cell="annotated-cell-4" data-code-lines="11" data-code-annotation="3"><strong>Unmatched IDs:</strong> who is in one table but not the other. The second number should be 0.</span>
 </dd>
 </dl>
+<p><strong>What to look for:</strong> every key is <code>character</code>; all zeros for duplicates, so no join will duplicate anyone; and some people in the cohort have <strong>no</strong> measurements: a left join gives them <code>NA</code>s, an inner join would drop them. The notebook also shows what a <strong>type mismatch</strong> looks like: <em>Can’t join … due to incompatible types</em>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Instructor tip
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The type-mismatch demo (Part 5) produces a clear error message. Point out that an error is the <strong>good</strong> outcome: a silent mismatch would be worse.</p>
+</div>
+</div>
+</div>
 </section>
-<section id="what-we-found" class="level2">
-<h2 class="anchored" data-anchor-id="what-we-found">What we found</h2>
+<section id="part-6" class="level2">
+<h2 class="anchored" data-anchor-id="part-6">Part 6. Build the analysis table</h2>
+<p><em>0:55 · 15 minutes · run the cells, discuss</em></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-5"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><a class="code-annotation-anchor" data-target-cell="annotated-cell-5" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-5-1" class="code-annotation-target"><a href="#annotated-cell-5-1" aria-hidden="true" tabindex="-1"></a>final_analysis <span class="ot">&lt;-</span> cohort_clean <span class="sc">%&gt;%</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-5" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-5-2" class="code-annotation-target"><a href="#annotated-cell-5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(measurements_wide, <span class="at">by =</span> <span class="st">"person_id"</span>) <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-5-3"><a href="#annotated-cell-5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(survey_wide,       <span class="at">by =</span> <span class="st">"person_id"</span>) <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-5-4"><a href="#annotated-cell-5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(ckd_dates,         <span class="at">by =</span> <span class="st">"person_id"</span>) <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-5-5"><a href="#annotated-cell-5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">age_group =</span> <span class="fu">cut</span>(age, <span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">18</span>, <span class="dv">40</span>, <span class="dv">65</span>, <span class="cn">Inf</span>), <span class="at">right =</span> <span class="cn">FALSE</span>,</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-5" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-5-6" class="code-annotation-target"><a href="#annotated-cell-5-6" aria-hidden="true" tabindex="-1"></a>                         <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"18-39"</span>, <span class="st">"40-64"</span>, <span class="st">"65+"</span>)))</span>
+<span id="annotated-cell-5-7"><a href="#annotated-cell-5-7" aria-hidden="true" tabindex="-1"></a></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-5" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-5-8" class="code-annotation-target"><a href="#annotated-cell-5-8" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">rows =</span> <span class="fu">nrow</span>(final_analysis), <span class="at">people =</span> <span class="fu">n_distinct</span>(final_analysis<span class="sc">$</span>person_id))</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-5" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-5" data-code-lines="1" data-code-annotation="1">Start from the <strong>cohort</strong>: everyone we want in the analysis.</span>
+</dd>
+<dt data-target-cell="annotated-cell-5" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-5" data-code-lines="2" data-code-annotation="2"><code>left_join()</code> each table onto it, so nobody is lost. People without measurements get <code>NA</code>. <code>by = "person_id"</code> names the key: always write it.</span>
+</dd>
+<dt data-target-cell="annotated-cell-5" data-target-annotation="3">3</dt>
+<dd>
+<span data-code-cell="annotated-cell-5" data-code-lines="6" data-code-annotation="3">Age groups for tables. <code>right = FALSE</code> means each group includes its lower bound (18 is in “18-39”).</span>
+</dd>
+<dt data-target-cell="annotated-cell-5" data-target-annotation="4">4</dt>
+<dd>
+<span data-code-cell="annotated-cell-5" data-code-lines="8" data-code-annotation="4">The check that matters most: still <strong>one row per person</strong>?</span>
+</dd>
+</dl>
+<section id="what-we-found" class="level3">
+<h3 class="anchored" data-anchor-id="what-we-found">What we found</h3>
 <p>Results from our test run in October 2026 (CDR v9).</p>
 <ul>
 <li><strong>10,000 rows, 10,000 people</strong>: nobody lost, nobody duplicated.</li>
@@ -1027,30 +1134,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <p><strong>💬 Discuss:</strong> the old version of this course ended this step with <code>drop_na()</code>, keeping only people with <strong>every</strong> variable. With these numbers, how many would that have left, and who would they be? (Only people who answered the PTSD questions, and had LDL and HbA1c tested: a few hundred, and a very unusual group.)</p>
 </section>
-<section id="instructor-notes" class="level2">
-<h2 class="anchored" data-anchor-id="instructor-notes">Instructor notes</h2>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Instructor tip
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<ul>
-<li>Teach the joins on the 3-person example <strong>before</strong> touching real data: it’s the only way to see every row.</li>
-<li>The type-mismatch demo (Part 5) produces a clear error message. Point out that an error is the <strong>good</strong> outcome: a silent mismatch would be worse.</li>
-</ul>
-</div>
-</div>
-</div>
 </section>
-<section id="key-takeaways" class="level2">
-<h2 class="anchored" data-anchor-id="key-takeaways">Key takeaways</h2>
+<section id="after-class" class="level2">
+<h2 class="anchored" data-anchor-id="after-class">After class</h2>
+<p><strong>💬 Wrap-up:</strong> you want to add lab results to your cohort without losing anyone. Which join do you use, and which checks do you run before and after?</p>
+<section id="key-takeaways" class="level3">
+<h3 class="anchored" data-anchor-id="key-takeaways">Key takeaways</h3>
 <ul>
 <li><strong>Bind</strong> stacks tables with the same columns; <strong>join</strong> combines tables by a key</li>
 <li><code>left_join()</code> from your main table keeps <strong>everyone</strong>; <code>inner_join()</code> silently drops people</li>
@@ -1058,11 +1147,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Keep <code>NA</code>s; decide per analysis</li>
 </ul>
 </section>
-<section id="next" class="level2">
-<h2 class="anchored" data-anchor-id="next">Next</h2>
+<section id="next" class="level3">
+<h3 class="anchored" data-anchor-id="next">Next</h3>
 <p><strong><a href="../../../pages/courses/core/3-1-table-one.html">3.1 Table One</a></strong>: describe cases and controls.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

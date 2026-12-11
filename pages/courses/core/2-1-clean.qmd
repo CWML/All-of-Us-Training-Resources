@@ -9,15 +9,25 @@ code-annotations: below
 [Open the notebook on GitHub](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/core/2.1%20clean.ipynb){.btn .btn-outline-primary .btn-sm}
 [Core series overview](index.qmd){.btn .btn-outline-secondary .btn-sm}
 
-## Overview
-
 Real health data is messy: the same answer written several ways, people who skipped a question, the same measurement in different units, impossible values typed by mistake, and duplicate rows. **Cleaning** turns that into data you can analyse, with **every decision written down**. We clean the cohort, the survey answers, and the measurements from 1.1.
 
-### Why this class matters
+| Time | Part | You do |
+|---|---|---|
+| 0:00 | [**1. Key concepts**: the cleaning problems, `NA` is not "No", write every decision down](#part-1) | listen, ask |
+| 0:15 | [**2. Load and check types**](#part-2) | run the cells |
+| 0:25 | [**3. The cohort: non-answers**](#part-3) | run the cells |
+| 0:40 | [**4. The survey answers**: extract, duplicates](#part-4) | ✋ **Try It Out 1** (5 min) |
+| 1:00 | **Break** (5 min) | |
+| 1:05 | [**5. The measurements**: units value by value, ranges, the cleaning log](#part-5) | ✋ **Try It Out 2** (5 min) |
+| 1:35 | [**6. Missing data**](#part-6) | discuss |
+| 1:45 | [**Wrap-up**](#after-class) | |
 
-An impossible BMI of 999, or "PMI: Skip" counted as an answer, can change a mean, a model, or a conclusion, and nobody would notice. Cleaning is where most of the real work of a study happens, and where the most judgment calls are made. Doing it carefully, and **logging** it, is what makes the rest of the analysis trustworthy.
+::: {.callout-note collapse="true"}
+## About this class: why it matters, goals, time and cost
 
-### By the end you'll be able to
+**Why this class matters.** An impossible BMI of 999, or "PMI: Skip" counted as an answer, can change a mean, a model, or a conclusion, and nobody would notice. Cleaning is where most of the real work of a study happens, and where the most judgment calls are made. Doing it carefully, and **logging** it, is what makes the rest of the analysis trustworthy.
+
+**By the end you'll be able to:**
 
 1. Check that every column has the right **type**
 2. Tell **real answers** from **non-answers**, and turn non-answers into `NA`
@@ -26,40 +36,37 @@ An impossible BMI of 999, or "PMI: Skip" counted as an answer, can change a mean
 5. Clean measurements with **units** and **plausible ranges**, after looking at the values unit by unit
 6. Explain what **missing data** costs, and keep a **cleaning log**
 
-### Analysis at a glance
+**Analysis at a glance**
 
 | | |
 |---|---|
-| ❓ **Question** | Which values can we trust, and what do we do with the rest? |
-| 🧪 **The analysis** | Counting labels and values, then rules: recode non-answers, extract answers, remove duplicates, keep plausible measurements |
-| 🎯 **Why** | Every later result depends on it |
-| ✅ **What we conclude** | Clean versions of the three files, and a log of what was removed and why |
-| ⚠️ **What it can't tell us** | Whether a **plausible** value is **correct**: cleaning removes the impossible, not every error |
-| 🔗 **Connections** | Uses the files from **1.1**; **2.2** reshapes them; **2.3** joins them |
+| **Question** | Which values can we trust, and what do we do with the rest? |
+| **The analysis** | Counting labels and values, then rules: recode non-answers, extract answers, remove duplicates, keep plausible measurements |
+| **Why** | Every later result depends on it |
+| **What we conclude** | Clean versions of the three files, and a log of what was removed and why |
+| **What it can't tell us** | Whether a **plausible** value is **correct**: cleaning removes the impossible, not every error |
+| **Connections** | Uses the files from **1.1**; **2.2** reshapes them; **2.3** joins them |
 
-### Time and cost
+**Time and cost**
 
 | | |
 |---|---|
-| ⏱️ **Class time** | 105 minutes |
-| ⏱️ **Run time** | about 2 minutes |
-| 💰 **Cost** | about **$0.50**: no queries, only app time |
-| 📋 **Before class** | run **1.1** |
+| **Class time** | 105 minutes |
+| **Run time** | about 2 minutes |
+| **Cost** | about **$0.50**: no queries, only app time |
+| **Before class** | run **1.1** |
+:::
 
-## Class plan
+## Before you start
 
-| Time | Part | You do |
-|---|---|---|
-| 0:00 | **1. Key concepts**: the cleaning problems, `NA` is not "No", write every decision down | listen, ask |
-| 0:15 | **2. Load and check types** | run the cells |
-| 0:25 | **3. The cohort: non-answers** | run the cells |
-| 0:40 | **4. The survey answers**: extract, duplicates | ✋ **Try It Out 1** (5 min) |
-| 1:00 | ☕ **Break** (5 min) | |
-| 1:05 | **5. The measurements**: units value by value, ranges, the cleaning log | ✋ **Try It Out 2** (5 min) |
-| 1:35 | **6. Missing data** | discuss |
-| 1:45 | **Wrap-up** | |
+**First time?** [Get the course notebooks](../get-notebooks.qmd) into your app first (about 5 minutes, once).
 
-## Key concepts
+1. Start your app and pull the newest notebooks, as in [1.1](1-1-build-cohorts.qmd#follow-along-in-the-workbench).
+2. Open `notebooks/core/2.1 clean.ipynb`, with the **R** kernel.
+
+## Part 1. Key concepts {#part-1}
+
+*0:00 · 15 minutes · listen, ask*
 
 | Problem | Example from our data | What we do |
 |---|---|---|
@@ -75,34 +82,54 @@ An impossible BMI of 999, or "PMI: Skip" counted as an answer, can change a mean
 
 Someone may have no answer because they **skipped** the question, **preferred not to answer**, or **were never asked** (follow-up questions appear only after certain answers: **skip logic**). None of these means "No".
 
-## Follow along in the Workbench
+## Part 2. Load and check types {#part-2}
 
-**First time?** [Get the course notebooks](../get-notebooks.qmd) into your app first (about 5 minutes, once).
+*0:15 · 10 minutes · run the cells*
 
-1. Start your app and pull the newest notebooks, as in [1.1](1-1-build-cohorts.qmd#follow-along-in-the-workbench).
-2. Open `notebooks/core/2.1 clean.ipynb`, with the **R** kernel.
+```r
+cohort          <- load_data("cohort_sample.csv",   col_types = cols(person_id = "c"))   # <1>
+survey_raw      <- load_data("survey_raw.csv",      col_types = cols(person_id = "c"))
+measurement_raw <- load_data("measurement_raw.csv", col_types = cols(person_id = "c"))
 
-## Try It Out
+c(cohort = nrow(cohort), survey = nrow(survey_raw), measurements = nrow(measurement_raw))
 
-::: {.callout-tip}
-## ✋ Try It Out 1 · 5 minutes · Part 4, "Your turn"
+# Each column's type: chr = text, dbl = number, date, lgl = TRUE/FALSE
+sapply(cohort, function(x) class(x)[1])                                                  # <2>
+```
+1. `col_types = cols(person_id = "c")` reads the ID as **text**, so it can't be mistaken for a number.
+2. One type per column.
 
-What share of our 10,000 people answered the PTSD doctor question at all? What does that mean for using it in a model?
+**What to look for:** 10,000 people; about 1,000 survey answers; and about 1.8 million measurements. In the type list, `person_id` should be `character`, the `_date` columns `Date`, and `age` a number. If a date column says `logical`, the column was **empty** in the file: `as.Date()` fixes that.
 
-**✅ Check:** about 5%. It was asked only of people who reported PTSD, so for 95% the answer is unknown, not "No".
-:::
+## Part 3. The cohort: non-answers {#part-3}
 
-::: {.callout-tip}
-## ✋ Try It Out 2 · 5 minutes · Part 5, "Your turn"
+*0:25 · 15 minutes · run the cells*
 
-What if the BMI range were narrower, 15 to 60? How many more rows would be removed? Would the median change?
+```r
+NON_ANSWERS <- c("PMI: Skip", "PMI: Prefer Not To Answer", "I prefer not to answer", "Prefer not to answer",
+                 "None Indicated", "None", "No matching concept", "PMI: Dont Know", "I don't know")   # <1>
 
-**✅ Check:** a small number of rows, and almost no change to the median: the median is **robust** to extreme values.
-:::
+cohort_clean <- cohort %>%
+  mutate(across(c(sex_at_birth, gender, race, ethnicity, self_reported_category),
+                ~ if_else(.x %in% NON_ANSWERS, NA_character_, .x)),                 # <2>
+         t2d = if_else(cohort == "case", "Yes", "No"))     # the outcome, as Yes / No
 
-## Code walk-through
+# How many are now missing?
+cohort_clean %>%
+  summarise(across(c(sex_at_birth, race, ethnicity), ~ sum(is.na(.x))))
+```
+1. The labels that mean "no answer", written down once.
+2. `across()` applies the same rule to each demographic column: a non-answer becomes `NA`.
 
-### Extracting the survey answer
+### What we found
+
+Results from our test run in October 2026 (CDR v9).
+
+- **Non-answers** were common in demographics: for race, *None Indicated* (about 1,400 people), *PMI: Skip*, and *I prefer not to answer*. Some odd-looking labels, such as *Sex At Birth: Sex At Birth None Of These*, are **real** answers ("none of these describe me").
+
+## Part 4. The survey answers {#part-4}
+
+*0:40 · 20 minutes · ✋ Try It Out 1*
 
 ```r
 survey_clean <- survey_raw %>%
@@ -116,7 +143,21 @@ survey_clean %>% count(question, answer_clean)                                  
 2. A **regular expression**: `(?<= - )` means "just after ' - '", `.*$` "everything to the end". *PMI: Skip* has no " - ", so it becomes `NA`: exactly right for a non-answer.
 3. **Always check a recoding** by counting the new values: a typo in a pattern can silently turn everything into `NA`.
 
-### The measurement cleaning log
+:::: {.callout-tip icon=false}
+## ✋ Try It Out 1 · 5 minutes · Part 4, "Your turn"
+
+What share of our 10,000 people answered the PTSD doctor question at all? What does that mean for using it in a model?
+
+::: {.callout-note collapse="true"}
+## Check your answer
+
+About 5%. It was asked only of people who reported PTSD, so for 95% the answer is unknown, not "No".
+:::
+::::
+
+## Part 5. The measurements {#part-5}
+
+*1:05 · 30 minutes · ✋ Try It Out 2*
 
 ```r
 step1 <- step0 %>% anti_join(WRONG_UNITS, by = c("measure", "unit"))          # <1>
@@ -136,7 +177,19 @@ cleaning_log <- tibble(step = c("Start", "1. …", "2. …", "3. …"),
 3. Drop **exact duplicates**: the same person, measure, date, and value.
 4. The **log**: rows left after each step, and how many each removed. Report a table like this with your results.
 
-## What we found
+:::: {.callout-tip icon=false}
+## ✋ Try It Out 2 · 5 minutes · Part 5, "Your turn"
+
+What if the BMI range were narrower, 15 to 60? How many more rows would be removed? Would the median change?
+
+::: {.callout-note collapse="true"}
+## Check your answer
+
+A small number of rows, and almost no change to the median: the median is **robust** to extreme values.
+:::
+::::
+
+### What we found
 
 Results from our test run in October 2026 (CDR v9).
 
@@ -151,21 +204,42 @@ Results from our test run in October 2026 (CDR v9).
 
 - **Duplicates** were by far the biggest problem: 13% of all rows, likely the same result recorded by two systems.
 - **Checking values unit by unit changed a decision.** We'd planned to drop BMI recorded in "percent", assuming they were children's BMI percentiles. The values were ordinary adult BMIs (median 28.6), so we **kept** them. HbA1c in "milligram per deciliter" had a median of 132: probably an estimated average glucose, so we dropped it.
-- **Non-answers** were common in demographics: for race, *None Indicated* (about 1,400 people), *PMI: Skip*, and *I prefer not to answer*. Some odd-looking labels, such as *Sex At Birth: Sex At Birth None Of These*, are **real** answers ("none of these describe me").
-
-**💬 Discuss:** cases had HbA1c and LDL results far more often than controls. Why is that a warning sign for any analysis that uses only people with those results?
-
-## Instructor notes
 
 ::: {.callout-tip collapse="true"}
-## Instructor tip: timing and pitfalls
+## Instructor tip
 
 - The unit-check table (Part 5) is the heart of the class: give students two minutes to spot the odd units themselves before discussing.
 - Expect "why not just drop every row with an odd unit?": because many odd units hold perfectly good values (*No matching concept* was almost half of blood pressure rows).
 - Ask students to predict the biggest step in the cleaning log before running it. Almost nobody guesses duplicates.
 :::
 
-## Key takeaways
+## Part 6. Missing data {#part-6}
+
+*1:35 · 10 minutes · discuss*
+
+Missing values aren't a cleaning error to fix: they're part of the data. What matters is how you handle them **in each analysis**.
+
+```r
+has %>%
+  group_by(t2d) %>%
+  summarise(across(BMI:PTSD_answer, ~ round(100 * mean(.x), 1)))   # <1>
+
+# What would "drop every incomplete row" leave?
+has %>% summarise(all_four_measures = sum(BMI & SBP & HbA1c & LDL),
+                  all_four_and_PTSD = sum(BMI & SBP & HbA1c & LDL & PTSD_answer))   # <2>
+```
+1. `has` is one row per person, with TRUE/FALSE for each piece of data. This gives the percent of cases and of controls with each one.
+2. How many people would be left if we required **everything**.
+
+**What to look for:** **cases** have HbA1c and LDL much more often: their diabetes is monitored. Requiring the PTSD answers would leave only a few hundred people, out of 10,000. **Decision:** we **keep** `NA`s in the files; each analysis (3.1–3.4) uses the people who have **its** variables, and says how many that is.
+
+**💬 Discuss:** cases had HbA1c and LDL results far more often than controls. Why is that a warning sign for any analysis that uses only people with those results?
+
+## After class {#after-class}
+
+**💬 Wrap-up:** you find BMI values recorded in an unexpected unit. What do you check before deciding to keep or drop them, and where do you write the decision down?
+
+### Key takeaways
 
 - **Look first**: count every label and summarise every value before writing rules
 - Non-answers become **`NA`**, never "No"
@@ -173,6 +247,6 @@ Results from our test run in October 2026 (CDR v9).
 - Choose **plausible ranges** before the analysis, and keep a **cleaning log**
 - Keep missing values; decide how to handle them **per analysis**
 
-## Next
+### Next
 
 **[2.2 Reshape](2-2-reshape.qmd)**: from many rows per person to one row per person.

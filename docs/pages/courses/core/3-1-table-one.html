@@ -717,25 +717,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a>
+  <li><a href="#before-you-start" id="toc-before-you-start" class="nav-link active" data-scroll-target="#before-you-start">Before you start</a></li>
+  <li><a href="#part-1" id="toc-part-1" class="nav-link" data-scroll-target="#part-1">Part 1. Key concepts</a></li>
+  <li><a href="#part-2-3" id="toc-part-2-3" class="nav-link" data-scroll-target="#part-2-3">Parts 2–3. Load; categorical variables</a></li>
+  <li><a href="#part-4" id="toc-part-4" class="nav-link" data-scroll-target="#part-4">Part 4. Continuous variables</a></li>
+  <li><a href="#part-5" id="toc-part-5" class="nav-link" data-scroll-target="#part-5">Part 5. Missing data, the full table</a>
   <ul class="collapse">
-  <li><a href="#why-this-class-matters" id="toc-why-this-class-matters" class="nav-link" data-scroll-target="#why-this-class-matters">Why this class matters</a></li>
-  <li><a href="#by-the-end-youll-be-able-to" id="toc-by-the-end-youll-be-able-to" class="nav-link" data-scroll-target="#by-the-end-youll-be-able-to">By the end you’ll be able to</a></li>
-  <li><a href="#analysis-at-a-glance" id="toc-analysis-at-a-glance" class="nav-link" data-scroll-target="#analysis-at-a-glance">Analysis at a glance</a></li>
-  <li><a href="#time-and-cost" id="toc-time-and-cost" class="nav-link" data-scroll-target="#time-and-cost">Time and cost</a></li>
-  </ul></li>
-  <li><a href="#class-plan" id="toc-class-plan" class="nav-link" data-scroll-target="#class-plan">Class plan</a></li>
-  <li><a href="#key-concepts" id="toc-key-concepts" class="nav-link" data-scroll-target="#key-concepts">Key concepts</a>
-  <ul class="collapse">
-  <li><a href="#small-and-derived-counts" id="toc-small-and-derived-counts" class="nav-link" data-scroll-target="#small-and-derived-counts">Small and derived counts</a></li>
-  </ul></li>
-  <li><a href="#follow-along-in-the-workbench" id="toc-follow-along-in-the-workbench" class="nav-link" data-scroll-target="#follow-along-in-the-workbench">Follow along in the Workbench</a></li>
-  <li><a href="#try-it-out" id="toc-try-it-out" class="nav-link" data-scroll-target="#try-it-out">Try It Out</a></li>
-  <li><a href="#code-walk-through" id="toc-code-walk-through" class="nav-link" data-scroll-target="#code-walk-through">Code walk-through</a></li>
   <li><a href="#what-we-found" id="toc-what-we-found" class="nav-link" data-scroll-target="#what-we-found">What we found</a></li>
-  <li><a href="#instructor-notes" id="toc-instructor-notes" class="nav-link" data-scroll-target="#instructor-notes">Instructor notes</a></li>
+  </ul></li>
+  <li><a href="#part-6" id="toc-part-6" class="nav-link" data-scroll-target="#part-6">Part 6. Small and derived counts; a shareable table</a>
+  <ul class="collapse">
+  <li><a href="#what-we-found-1" id="toc-what-we-found-1" class="nav-link" data-scroll-target="#what-we-found-1">What we found</a></li>
+  </ul></li>
+  <li><a href="#after-class" id="toc-after-class" class="nav-link" data-scroll-target="#after-class">After class</a>
+  <ul class="collapse">
   <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways">Key takeaways</a></li>
   <li><a href="#next" id="toc-next" class="nav-link" data-scroll-target="#next">Next</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -769,90 +767,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <p><strong>Core series, class 6 of 9</strong> · R · 75 minutes</p>
 <p><a href="https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/core/3.1%20table_one.ipynb" class="btn btn-outline-primary btn-sm">Open the notebook on GitHub</a> <a href="../../../pages/courses/core/index.html" class="btn btn-outline-secondary btn-sm">Core series overview</a></p>
-<section id="overview" class="level2">
-<h2 class="anchored" data-anchor-id="overview">Overview</h2>
 <p>Almost every health study starts with a <strong>Table 1</strong>: who is in each group, and how they differ. It describes the groups, shows differences that later models must account for (like age), and reveals <strong>missing data</strong>. We build one for our cases and controls, writing small <strong>functions</strong> to do it, and then make a version that’s safe to <strong>share</strong>.</p>
-<section id="why-this-class-matters" class="level3">
-<h3 class="anchored" data-anchor-id="why-this-class-matters">Why this class matters</h3>
-<p>A Table 1 is the first thing readers check, and the first place a study’s problems show: groups that differ in age, data missing mostly in one group. It’s also where the <em>All of Us</em> rule on <strong>small counts</strong> bites most often, including counts that aren’t printed but can be <strong>worked out</strong> from the others.</p>
-</section>
-<section id="by-the-end-youll-be-able-to" class="level3">
-<h3 class="anchored" data-anchor-id="by-the-end-youll-be-able-to">By the end you’ll be able to</h3>
-<ol type="1">
-<li>Explain what a Table 1 shows, and why every study has one</li>
-<li>Summarise <strong>categorical</strong> variables (n, %) and <strong>continuous</strong> ones (mean and SD, or median and IQR)</li>
-<li>Choose and read a <strong>chi-square test</strong> and a <strong>t-test</strong></li>
-<li>Write your own <strong>function</strong>, and run it on many variables with <code>map()</code></li>
-<li>Report <strong>missing data</strong>, and make a table safe to share</li>
-</ol>
-</section>
-<section id="analysis-at-a-glance" class="level3">
-<h3 class="anchored" data-anchor-id="analysis-at-a-glance">Analysis at a glance</h3>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<tbody>
-<tr class="odd">
-<td>❓ <strong>Question</strong></td>
-<td>How do people with and without type 2 diabetes differ?</td>
-</tr>
-<tr class="even">
-<td>🧪 <strong>The analysis</strong></td>
-<td>n (%) with chi-square tests; mean (SD) with t-tests; percent missing by group</td>
-</tr>
-<tr class="odd">
-<td>🎯 <strong>Why</strong></td>
-<td>To describe the groups, and spot <strong>confounders</strong> (age, most of all)</td>
-</tr>
-<tr class="even">
-<td>✅ <strong>What we conclude</strong></td>
-<td>Where the groups differ, and how much data each variable has</td>
-</tr>
-<tr class="odd">
-<td>⚠️ <strong>What it can’t tell us</strong></td>
-<td><strong>Why</strong> they differ. And our sample is half cases, so percents describe the <strong>sample</strong>, not the population</td>
-</tr>
-<tr class="even">
-<td>🔗 <strong>Connections</strong></td>
-<td>Uses <code>final_analysis.csv</code> from <strong>2.3</strong>; guides the models in <strong>3.2–3.4</strong></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="time-and-cost" class="level3">
-<h3 class="anchored" data-anchor-id="time-and-cost">Time and cost</h3>
-<table class="caption-top table">
-<tbody>
-<tr class="odd">
-<td>⏱️ <strong>Class time</strong></td>
-<td>75 minutes</td>
-</tr>
-<tr class="even">
-<td>⏱️ <strong>Run time</strong></td>
-<td>under 1 minute</td>
-</tr>
-<tr class="odd">
-<td>💰 <strong>Cost</strong></td>
-<td>about <strong>$0.35</strong>: no queries, only app time</td>
-</tr>
-<tr class="even">
-<td>📋 <strong>Before class</strong></td>
-<td>run <strong>2.1</strong>, <strong>2.2</strong>, and <strong>2.3</strong></td>
-</tr>
-</tbody>
-</table>
-</section>
-</section>
-<section id="class-plan" class="level2">
-<h2 class="anchored" data-anchor-id="class-plan">Class plan</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Time</th>
@@ -863,39 +779,125 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td>0:00</td>
-<td><strong>1. Key concepts</strong>: Table 1, tests, functions</td>
+<td><a href="#part-1"><strong>1. Key concepts</strong>: Table 1, tests, functions</a></td>
 <td>listen, ask</td>
 </tr>
 <tr class="even">
 <td>0:15</td>
-<td><strong>2–3. Load; categorical variables</strong></td>
+<td><a href="#part-2-3"><strong>2–3. Load; categorical variables</strong></a></td>
 <td>✋ <strong>Try It Out 1</strong> (5 min)</td>
 </tr>
 <tr class="odd">
 <td>0:40</td>
-<td><strong>4. Continuous variables</strong></td>
+<td><a href="#part-4"><strong>4. Continuous variables</strong></a></td>
 <td>run the cells, discuss</td>
 </tr>
 <tr class="even">
 <td>0:55</td>
-<td><strong>5. Missing data, the full table</strong></td>
+<td><a href="#part-5"><strong>5. Missing data, the full table</strong></a></td>
 <td>run the cells</td>
 </tr>
 <tr class="odd">
 <td>1:05</td>
-<td><strong>6. Small and derived counts; a shareable table</strong></td>
+<td><a href="#part-6"><strong>6. Small and derived counts; a shareable table</strong></a></td>
 <td>✋ <strong>Try It Out 2</strong> (5 min)</td>
 </tr>
 <tr class="even">
 <td>1:15</td>
-<td><strong>Wrap-up</strong></td>
+<td><a href="#after-class"><strong>Wrap-up</strong></a></td>
 <td></td>
 </tr>
 </tbody>
 </table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>About this class: why it matters, goals, time and cost
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Why this class matters.</strong> A Table 1 is the first thing readers check, and the first place a study’s problems show: groups that differ in age, data missing mostly in one group. It’s also where the <em>All of Us</em> rule on <strong>small counts</strong> bites most often, including counts that aren’t printed but can be <strong>worked out</strong> from the others.</p>
+<p><strong>By the end you’ll be able to:</strong></p>
+<ol type="1">
+<li>Explain what a Table 1 shows, and why every study has one</li>
+<li>Summarise <strong>categorical</strong> variables (n, %) and <strong>continuous</strong> ones (mean and SD, or median and IQR)</li>
+<li>Choose and read a <strong>chi-square test</strong> and a <strong>t-test</strong></li>
+<li>Write your own <strong>function</strong>, and run it on many variables with <code>map()</code></li>
+<li>Report <strong>missing data</strong>, and make a table safe to share</li>
+</ol>
+<p><strong>Analysis at a glance</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Question</strong></td>
+<td>How do people with and without type 2 diabetes differ?</td>
+</tr>
+<tr class="even">
+<td><strong>The analysis</strong></td>
+<td>n (%) with chi-square tests; mean (SD) with t-tests; percent missing by group</td>
+</tr>
+<tr class="odd">
+<td><strong>Why</strong></td>
+<td>To describe the groups, and spot <strong>confounders</strong> (age, most of all)</td>
+</tr>
+<tr class="even">
+<td><strong>What we conclude</strong></td>
+<td>Where the groups differ, and how much data each variable has</td>
+</tr>
+<tr class="odd">
+<td><strong>What it can’t tell us</strong></td>
+<td><strong>Why</strong> they differ. And our sample is half cases, so percents describe the <strong>sample</strong>, not the population</td>
+</tr>
+<tr class="even">
+<td><strong>Connections</strong></td>
+<td>Uses <code>final_analysis.csv</code> from <strong>2.3</strong>; guides the models in <strong>3.2–3.4</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Time and cost</strong></p>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td><strong>Class time</strong></td>
+<td>75 minutes</td>
+</tr>
+<tr class="even">
+<td><strong>Run time</strong></td>
+<td>under 1 minute</td>
+</tr>
+<tr class="odd">
+<td><strong>Cost</strong></td>
+<td>about <strong>$0.35</strong>: no queries, only app time</td>
+</tr>
+<tr class="even">
+<td><strong>Before class</strong></td>
+<td>run <strong>2.1</strong>, <strong>2.2</strong>, and <strong>2.3</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<section id="before-you-start" class="level2">
+<h2 class="anchored" data-anchor-id="before-you-start">Before you start</h2>
+<p><strong>First time?</strong> <a href="../../../pages/courses/get-notebooks.html">Get the course notebooks</a> into your app first (about 5 minutes, once).</p>
+<ol type="1">
+<li>Start your app and pull the newest notebooks, as in <a href="../../../pages/courses/core/1-1-build-cohorts.html#follow-along-in-the-workbench">1.1</a>.</li>
+<li>Open <code>notebooks/core/3.1 table_one.ipynb</code>, with the <strong>R</strong> kernel.</li>
+</ol>
 </section>
-<section id="key-concepts" class="level2">
-<h2 class="anchored" data-anchor-id="key-concepts">Key concepts</h2>
+<section id="part-1" class="level2">
+<h2 class="anchored" data-anchor-id="part-1">Part 1. Key concepts</h2>
+<p><em>0:00 · 15 minutes · listen, ask</em></p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -927,52 +929,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <p>With <strong>thousands</strong> of people, even tiny differences give small p-values: judge the <strong>size</strong> of a difference, not just the p-value.</p>
-<section id="small-and-derived-counts" class="level3">
-<h3 class="anchored" data-anchor-id="small-and-derived-counts">Small and derived counts</h3>
-<p><em>All of Us</em> policy: no counts of <strong>1 to 20</strong> in anything you share, <strong>including counts that can be calculated</strong>. If a group has 5,000 people, 3,092 female and 1,858 male, then 50 people have another answer <strong>or</strong> a missing one. If the missing answers were left out of the table, the small count could be worked out exactly. So small categories are combined <strong>with the missing answers</strong>.</p>
 </section>
-</section>
-<section id="follow-along-in-the-workbench" class="level2">
-<h2 class="anchored" data-anchor-id="follow-along-in-the-workbench">Follow along in the Workbench</h2>
-<p><strong>First time?</strong> <a href="../../../pages/courses/get-notebooks.html">Get the course notebooks</a> into your app first (about 5 minutes, once).</p>
-<ol type="1">
-<li>Start your app and pull the newest notebooks, as in <a href="../../../pages/courses/core/1-1-build-cohorts.html#follow-along-in-the-workbench">1.1</a>.</li>
-<li>Open <code>notebooks/core/3.1 table_one.ipynb</code>, with the <strong>R</strong> kernel.</li>
-</ol>
-</section>
-<section id="try-it-out" class="level2">
-<h2 class="anchored" data-anchor-id="try-it-out">Try It Out</h2>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>✋ Try It Out 1 · 5 minutes · Part 3, “Your turn”
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Add <code>self_reported_category</code> (<em>All of Us</em>’s combined race and ethnicity variable) to the table.</p>
-<p><strong>✅ Check:</strong> one row per category; check the small-count rule before sharing.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>✋ Try It Out 2 · 5 minutes · Part 6, “Your turn”
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>BMI is <strong>skewed</strong>. Report it as <strong>median (IQR)</strong>, with a Wilcoxon test.</p>
-<p><strong>✅ Check:</strong> medians and quartiles for each group.</p>
-</div>
-</div>
-</section>
-<section id="code-walk-through" class="level2">
-<h2 class="anchored" data-anchor-id="code-walk-through">Code walk-through</h2>
+<section id="part-2-3" class="level2">
+<h2 class="anchored" data-anchor-id="part-2-3">Parts 2–3. Load; categorical variables</h2>
+<p><em>0:15 · 25 minutes · ✋ Try It Out 1</em></p>
+<p>Part 2 loads <code>final_analysis.csv</code> with <code>prepare_analysis_data()</code>. Part 3 writes a function for the categorical rows:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-1"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-1-1" class="code-annotation-target"><a href="#annotated-cell-1-1" aria-hidden="true" tabindex="-1"></a>summarise_categorical <span class="ot">&lt;-</span> <span class="cf">function</span>(data, var) {</span>
 <span id="annotated-cell-1-2"><a href="#annotated-cell-1-2" aria-hidden="true" tabindex="-1"></a>  counts <span class="ot">&lt;-</span> data <span class="sc">%&gt;%</span></span>
 <a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-1-3" class="code-annotation-target"><a href="#annotated-cell-1-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(.data[[var]])) <span class="sc">%&gt;%</span></span>
@@ -983,10 +944,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="annotated-cell-1-8"><a href="#annotated-cell-1-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="annotated-cell-1-9"><a href="#annotated-cell-1-9" aria-hidden="true" tabindex="-1"></a>  counts <span class="sc">%&gt;%</span></span>
 <a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="5" onclick="event.preventDefault();">5</a><span id="annotated-cell-1-10" class="code-annotation-target"><a href="#annotated-cell-1-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="st">`</span><span class="at">No diabetes</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sprintf</span>(<span class="st">"%d (%.1f%%)"</span>, No,  <span class="dv">100</span> <span class="sc">*</span> No  <span class="sc">/</span> <span class="fu">sum</span>(No)),</span>
-<span id="annotated-cell-1-11"><a href="#annotated-cell-1-11" aria-hidden="true" tabindex="-1"></a>           <span class="st">`</span><span class="at">Diabetes</span><span class="st">`</span>    <span class="ot">=</span> <span class="fu">sprintf</span>(<span class="st">"%d (%.1f%%)"</span>, Yes, <span class="dv">100</span> <span class="sc">*</span> Yes <span class="sc">/</span> <span class="fu">sum</span>(Yes)), …)</span>
-<span id="annotated-cell-1-12"><a href="#annotated-cell-1-12" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="annotated-cell-1-13"><a href="#annotated-cell-1-13" aria-hidden="true" tabindex="-1"></a></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="6" onclick="event.preventDefault();">6</a><span id="annotated-cell-1-14" class="code-annotation-target"><a href="#annotated-cell-1-14" aria-hidden="true" tabindex="-1"></a>table_cat <span class="ot">&lt;-</span> <span class="fu">map</span>(categorical_vars, <span class="sc">~</span> <span class="fu">summarise_categorical</span>(fa, .x)) <span class="sc">%&gt;%</span> <span class="fu">list_rbind</span>()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="annotated-cell-1-11"><a href="#annotated-cell-1-11" aria-hidden="true" tabindex="-1"></a>           <span class="st">`</span><span class="at">Diabetes</span><span class="st">`</span>    <span class="ot">=</span> <span class="fu">sprintf</span>(<span class="st">"%d (%.1f%%)"</span>, Yes, <span class="dv">100</span> <span class="sc">*</span> Yes <span class="sc">/</span> <span class="fu">sum</span>(Yes)),</span>
+<span id="annotated-cell-1-12"><a href="#annotated-cell-1-12" aria-hidden="true" tabindex="-1"></a>           <span class="at">variable =</span> var,</span>
+<span id="annotated-cell-1-13"><a href="#annotated-cell-1-13" aria-hidden="true" tabindex="-1"></a>           <span class="at">p_value  =</span> <span class="fu">c</span>(<span class="fu">format.pval</span>(p, <span class="at">digits =</span> <span class="dv">2</span>, <span class="at">eps =</span> <span class="fl">0.001</span>), <span class="fu">rep</span>(<span class="st">""</span>, <span class="fu">n</span>() <span class="sc">-</span> <span class="dv">1</span>))) <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-1-14"><a href="#annotated-cell-1-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(variable, level, <span class="st">`</span><span class="at">No diabetes</span><span class="st">`</span>, <span class="st">`</span><span class="at">Diabetes</span><span class="st">`</span>, p_value, <span class="at">n_no =</span> No, <span class="at">n_yes =</span> Yes)</span>
+<span id="annotated-cell-1-15"><a href="#annotated-cell-1-15" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="annotated-cell-1-16"><a href="#annotated-cell-1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-1-17"><a href="#annotated-cell-1-17" aria-hidden="true" tabindex="-1"></a>categorical_vars <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"sex_at_birth"</span>, <span class="st">"age_group"</span>, <span class="st">"race"</span>, <span class="st">"ethnicity"</span>)</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="6" onclick="event.preventDefault();">6</a><span id="annotated-cell-1-18" class="code-annotation-target"><a href="#annotated-cell-1-18" aria-hidden="true" tabindex="-1"></a>table_cat <span class="ot">&lt;-</span> <span class="fu">map</span>(categorical_vars, <span class="sc">~</span> <span class="fu">summarise_categorical</span>(fa, .x)) <span class="sc">%&gt;%</span> <span class="fu">list_rbind</span>()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <dl class="code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-1" data-target-annotation="1">1</dt>
 <dd>
@@ -1010,12 +975,164 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </dd>
 <dt data-target-cell="annotated-cell-1" data-target-annotation="6">6</dt>
 <dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="14" data-code-annotation="6">Run the function once per variable and stack the results.</span>
+<span data-code-cell="annotated-cell-1" data-code-lines="18" data-code-annotation="6">Run the function once per variable and stack the results.</span>
 </dd>
 </dl>
+<p><strong>What to look for:</strong> one row per level, with <strong>n (%)</strong> in each group and one p-value per variable. Age group shows the biggest difference. Our results are in the table in <a href="#part-6">Part 6</a> (the shareable version).</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>✋ Try It Out 1 · 5 minutes · Part 3, “Your turn”
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Add <code>self_reported_category</code> (<em>All of Us</em>’s combined race and ethnicity variable) to the table.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>One row per category; check the small-count rule before sharing.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Instructor tip
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Race and ethnicity are described, not used to choose people. Differences between groups reflect many things (access to care, diagnosis, where people live), not biology: worth saying explicitly.</p>
+</div>
+</div>
+</div>
 </section>
-<section id="what-we-found" class="level2">
-<h2 class="anchored" data-anchor-id="what-we-found">What we found</h2>
+<section id="part-4" class="level2">
+<h2 class="anchored" data-anchor-id="part-4">Part 4. Continuous variables</h2>
+<p><em>0:40 · 15 minutes · run the cells, discuss</em></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-2"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-2-1"><a href="#annotated-cell-2-1" aria-hidden="true" tabindex="-1"></a>summarise_continuous <span class="ot">&lt;-</span> <span class="cf">function</span>(data, var) {</span>
+<span id="annotated-cell-2-2"><a href="#annotated-cell-2-2" aria-hidden="true" tabindex="-1"></a>  x_no  <span class="ot">&lt;-</span> data[[var]][data<span class="sc">$</span>t2d <span class="sc">==</span> <span class="st">"No"</span>]</span>
+<span id="annotated-cell-2-3"><a href="#annotated-cell-2-3" aria-hidden="true" tabindex="-1"></a>  x_yes <span class="ot">&lt;-</span> data[[var]][data<span class="sc">$</span>t2d <span class="sc">==</span> <span class="st">"Yes"</span>]</span>
+<span id="annotated-cell-2-4"><a href="#annotated-cell-2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tibble</span>(</span>
+<span id="annotated-cell-2-5"><a href="#annotated-cell-2-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">variable      =</span> var,</span>
+<span id="annotated-cell-2-6"><a href="#annotated-cell-2-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">level         =</span> <span class="st">"mean (SD)"</span>,</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-2-7" class="code-annotation-target"><a href="#annotated-cell-2-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">No diabetes</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sprintf</span>(<span class="st">"%.1f (%.1f), n = %d"</span>, <span class="fu">mean</span>(x_no,  <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="fu">sd</span>(x_no,  <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(x_no))),</span>
+<span id="annotated-cell-2-8"><a href="#annotated-cell-2-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Diabetes</span><span class="st">`</span>    <span class="ot">=</span> <span class="fu">sprintf</span>(<span class="st">"%.1f (%.1f), n = %d"</span>, <span class="fu">mean</span>(x_yes, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="fu">sd</span>(x_yes, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(x_yes))),</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-2-9" class="code-annotation-target"><a href="#annotated-cell-2-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">p_value       =</span> <span class="fu">format.pval</span>(<span class="fu">t.test</span>(x_yes, x_no)<span class="sc">$</span>p.value, <span class="at">digits =</span> <span class="dv">2</span>, <span class="at">eps =</span> <span class="fl">0.001</span>)</span>
+<span id="annotated-cell-2-10"><a href="#annotated-cell-2-10" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="annotated-cell-2-11"><a href="#annotated-cell-2-11" aria-hidden="true" tabindex="-1"></a>}</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-2" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-2" data-code-lines="7" data-code-annotation="1"><strong>Mean (SD)</strong> in each group, and <code>n</code>, the number of people with a value. <code>na.rm = TRUE</code> ignores missing values.</span>
+</dd>
+<dt data-target-cell="annotated-cell-2" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-2" data-code-lines="9" data-code-annotation="2">A <strong>t-test</strong> comparing the two groups.</span>
+</dd>
+</dl>
+<p><strong>What to look for:</strong> cases are older and have higher BMI. <strong>LDL</strong> is often <strong>lower</strong> in cases: they’re usually on <strong>statins</strong> (3.2 comes back to this). <strong>HbA1c</strong> is higher in cases <strong>by definition</strong>. <code>n</code> is far smaller for LDL and HbA1c.</p>
+<p><strong>💬 Discuss:</strong> if many controls never had an HbA1c test, who <strong>are</strong> the controls who did? (Often people whose doctor suspected diabetes: a selected group.)</p>
+</section>
+<section id="part-5" class="level2">
+<h2 class="anchored" data-anchor-id="part-5">Part 5. Missing data, the full table</h2>
+<p><em>0:55 · 10 minutes · run the cells</em></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-3"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-3-1"><a href="#annotated-cell-3-1" aria-hidden="true" tabindex="-1"></a>missing_rows <span class="ot">&lt;-</span> <span class="fu">map</span>(<span class="fu">c</span>(<span class="st">"sex_at_birth"</span>, <span class="st">"race"</span>, <span class="st">"ethnicity"</span>, continuous_vars),</span>
+<span id="annotated-cell-3-2"><a href="#annotated-cell-3-2" aria-hidden="true" tabindex="-1"></a>                    <span class="sc">~</span> <span class="fu">tibble</span>(<span class="at">variable =</span> .x, <span class="at">level =</span> <span class="st">"% missing"</span>,</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-3-3" class="code-annotation-target"><a href="#annotated-cell-3-3" aria-hidden="true" tabindex="-1"></a>                             <span class="st">`</span><span class="at">No diabetes</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sprintf</span>(<span class="st">"%.1f%%"</span>, <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(<span class="fu">is.na</span>(fa[[.x]][fa<span class="sc">$</span>t2d <span class="sc">==</span> <span class="st">"No"</span>]))),</span>
+<span id="annotated-cell-3-4"><a href="#annotated-cell-3-4" aria-hidden="true" tabindex="-1"></a>                             <span class="st">`</span><span class="at">Diabetes</span><span class="st">`</span>    <span class="ot">=</span> <span class="fu">sprintf</span>(<span class="st">"%.1f%%"</span>, <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(<span class="fu">is.na</span>(fa[[.x]][fa<span class="sc">$</span>t2d <span class="sc">==</span> <span class="st">"Yes"</span>]))),</span>
+<span id="annotated-cell-3-5"><a href="#annotated-cell-3-5" aria-hidden="true" tabindex="-1"></a>                             <span class="at">p_value =</span> <span class="st">""</span>)) <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-3-6"><a href="#annotated-cell-3-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list_rbind</span>()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-3" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-3" data-code-lines="3" data-code-annotation="1">The percent missing for each variable, <strong>in each group</strong>. The notebook then stacks everything into <code>table_one</code> with <code>bind_rows()</code>.</span>
+</dd>
+</dl>
+<section id="what-we-found" class="level3">
+<h3 class="anchored" data-anchor-id="what-we-found">What we found</h3>
+<ul>
+<li><strong>HbA1c and LDL</strong> were measured far more often in cases (their diabetes is monitored), so missing data differs by group.</li>
+</ul>
+</section>
+</section>
+<section id="part-6" class="level2">
+<h2 class="anchored" data-anchor-id="part-6">Part 6. Small and derived counts; a shareable table</h2>
+<p><em>1:05 · 10 minutes · ✋ Try It Out 2</em></p>
+<p><em>All of Us</em> policy: no counts of <strong>1 to 20</strong> in anything you share, <strong>including counts that can be calculated</strong>. If a group has 5,000 people, 3,092 female and 1,858 male, then 50 people have another answer <strong>or</strong> a missing one. If the missing answers were left out of the table, the small count could be worked out exactly. So small categories are combined <strong>with the missing answers</strong>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-4"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-4-1"><a href="#annotated-cell-4-1" aria-hidden="true" tabindex="-1"></a>table_cat <span class="sc">%&gt;%</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-4-2" class="code-annotation-target"><a href="#annotated-cell-4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">between</span>(n_no, <span class="dv">1</span>, <span class="dv">20</span>) <span class="sc">|</span> <span class="fu">between</span>(n_yes, <span class="dv">1</span>, <span class="dv">20</span>)) <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-4-3"><a href="#annotated-cell-4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(variable, level, n_no, n_yes)</span>
+<span id="annotated-cell-4-4"><a href="#annotated-cell-4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-4-5"><a href="#annotated-cell-4-5" aria-hidden="true" tabindex="-1"></a>fa_shared <span class="ot">&lt;-</span> fa <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-4-6"><a href="#annotated-cell-4-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">sex_at_birth =</span> <span class="fu">if_else</span>(sex_at_birth <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Female"</span>, <span class="st">"Male"</span>), <span class="fu">as.character</span>(sex_at_birth),</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-4-7" class="code-annotation-target"><a href="#annotated-cell-4-7" aria-hidden="true" tabindex="-1"></a>                                <span class="st">"Another answer or not reported"</span>),   <span class="co"># includes NA (missing)</span></span>
+<span id="annotated-cell-4-8"><a href="#annotated-cell-4-8" aria-hidden="true" tabindex="-1"></a>         <span class="at">race =</span> <span class="fu">fct_other</span>(race, <span class="at">keep =</span> <span class="fu">c</span>(<span class="st">"White"</span>, <span class="st">"Black or African American"</span>, <span class="st">"Asian"</span>,</span>
+<span id="annotated-cell-4-9"><a href="#annotated-cell-4-9" aria-hidden="true" tabindex="-1"></a>                                         <span class="st">"American Indian or Alaska Native"</span>, <span class="st">"More than one population"</span>),</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-4-10" class="code-annotation-target"><a href="#annotated-cell-4-10" aria-hidden="true" tabindex="-1"></a>                          <span class="at">other_level =</span> <span class="st">"Another race"</span>))</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-4" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-4" data-code-lines="2" data-code-annotation="1">List every cell with a count of 1 to 20: ideally <strong>no rows</strong>.</span>
+</dd>
+<dt data-target-cell="annotated-cell-4" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-4" data-code-lines="7" data-code-annotation="2">Combine the small sex-at-birth answers <strong>with the missing ones</strong>, so no small count can be worked out.</span>
+</dd>
+<dt data-target-cell="annotated-cell-4" data-target-annotation="3">3</dt>
+<dd>
+<span data-code-cell="annotated-cell-4" data-code-lines="10" data-code-annotation="3"><code>fct_other()</code> keeps the listed levels and puts every other level into <em>Another race</em>. The notebook then rebuilds the rows and shows any count still from 1 to 20 as “20 or fewer”.</span>
+</dd>
+</dl>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>✋ Try It Out 2 · 5 minutes · Part 6, “Your turn”
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>BMI is <strong>skewed</strong>. Report it as <strong>median (IQR)</strong>, with a Wilcoxon test.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Medians and quartiles for each group.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<section id="what-we-found-1" class="level3">
+<h3 class="anchored" data-anchor-id="what-we-found-1">What we found</h3>
 <p>Results from our test run in October 2026 (CDR v9), 5,000 cases and 5,000 controls (the shareable version).</p>
 <table class="caption-top table">
 <thead>
@@ -1060,15 +1177,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <ul>
 <li><strong>Age</strong> is the biggest difference: it must be in every model.</li>
-<li><strong>HbA1c and LDL</strong> were measured far more often in cases (their diabetes is monitored), so missing data differs by group.</li>
 <li><strong>The small-count check</strong> flagged four rows (rare sex-at-birth and race categories). The shareable table combines them: <em>Another race</em>, and <em>Another answer or not reported</em> for sex at birth, so no count of 1 to 20 is shown <strong>or derivable</strong>.</li>
 </ul>
-<p><strong>💬 Discuss:</strong> if many controls never had an HbA1c test, who <strong>are</strong> the controls who did? (Often people whose doctor suspected diabetes: a selected group.)</p>
-</section>
-<section id="instructor-notes" class="level2">
-<h2 class="anchored" data-anchor-id="instructor-notes">Instructor notes</h2>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1077,18 +1189,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<ul>
-<li>The <strong>derived counts</strong> point surprises even experienced researchers: work through the arithmetic on the board.</li>
-<li>Race and ethnicity are described, not used to choose people. Differences between groups reflect many things (access to care, diagnosis, where people live), not biology: worth saying explicitly.</li>
-</ul>
+<p>The <strong>derived counts</strong> point surprises even experienced researchers: work through the arithmetic on the board.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="key-takeaways" class="level2">
-<h2 class="anchored" data-anchor-id="key-takeaways">Key takeaways</h2>
+</section>
+<section id="after-class" class="level2">
+<h2 class="anchored" data-anchor-id="after-class">After class</h2>
+<p><strong>💬 Wrap-up:</strong> a category in your table has 14 people. What are your two options before sharing, and what else must you check so the hidden number can’t be worked out?</p>
+<section id="key-takeaways" class="level3">
+<h3 class="anchored" data-anchor-id="key-takeaways">Key takeaways</h3>
 <ul>
 <li>A <strong>Table 1</strong> describes each group: n (%) for categories, mean (SD) or median (IQR) for numbers</li>
 <li>Judge the <strong>size</strong> of a difference, not just the p-value</li>
@@ -1096,11 +1209,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Check for counts of <strong>1 to 20</strong>, and counts that can be <strong>worked out</strong>, before sharing</li>
 </ul>
 </section>
-<section id="next" class="level2">
-<h2 class="anchored" data-anchor-id="next">Next</h2>
+<section id="next" class="level3">
+<h3 class="anchored" data-anchor-id="next">Next</h3>
 <p><strong><a href="../../../pages/courses/core/3-2-logistic-regression.html">3.2 Logistic regression</a></strong>: which characteristics go with higher odds of type 2 diabetes, adjusted for each other?</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
