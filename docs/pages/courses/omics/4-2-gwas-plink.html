@@ -749,37 +749,31 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a>
-  <ul class="collapse">
-  <li><a href="#why-this-class-matters" id="toc-why-this-class-matters" class="nav-link" data-scroll-target="#why-this-class-matters">Why this class matters</a></li>
-  <li><a href="#by-the-end-youll-be-able-to" id="toc-by-the-end-youll-be-able-to" class="nav-link" data-scroll-target="#by-the-end-youll-be-able-to">By the end you’ll be able to</a></li>
-  <li><a href="#analysis-at-a-glance" id="toc-analysis-at-a-glance" class="nav-link" data-scroll-target="#analysis-at-a-glance">Analysis at a glance</a></li>
-  <li><a href="#time-and-cost" id="toc-time-and-cost" class="nav-link" data-scroll-target="#time-and-cost">Time and cost</a></li>
-  </ul></li>
-  <li><a href="#class-plan" id="toc-class-plan" class="nav-link" data-scroll-target="#class-plan">Class plan</a></li>
-  <li><a href="#key-concepts" id="toc-key-concepts" class="nav-link" data-scroll-target="#key-concepts">Key concepts</a>
+  <li><a href="#before-you-start" id="toc-before-you-start" class="nav-link active" data-scroll-target="#before-you-start">Before you start</a></li>
+  <li><a href="#part-1" id="toc-part-1" class="nav-link" data-scroll-target="#part-1">Part 1. Key concepts</a>
   <ul class="collapse">
   <li><a href="#one-regression-per-variant" id="toc-one-regression-per-variant" class="nav-link" data-scroll-target="#one-regression-per-variant">One regression per variant</a></li>
   <li><a href="#many-tests-a-strict-threshold" id="toc-many-tests-a-strict-threshold" class="nav-link" data-scroll-target="#many-tests-a-strict-threshold">Many tests, a strict threshold</a></li>
   <li><a href="#linkage-disequilibrium-ld" id="toc-linkage-disequilibrium-ld" class="nav-link" data-scroll-target="#linkage-disequilibrium-ld">Linkage disequilibrium (LD)</a></li>
-  <li><a href="#does-the-phenotype-definition-matter" id="toc-does-the-phenotype-definition-matter" class="nav-link" data-scroll-target="#does-the-phenotype-definition-matter">Does the phenotype definition matter?</a></li>
-  <li><a href="#quality-control" id="toc-quality-control" class="nav-link" data-scroll-target="#quality-control">Quality control</a></li>
   </ul></li>
-  <li><a href="#follow-along-in-the-workbench" id="toc-follow-along-in-the-workbench" class="nav-link" data-scroll-target="#follow-along-in-the-workbench">Follow along in the Workbench</a></li>
-  <li><a href="#try-it-out" id="toc-try-it-out" class="nav-link" data-scroll-target="#try-it-out">Try It Out</a></li>
-  <li><a href="#code-walk-through" id="toc-code-walk-through" class="nav-link" data-scroll-target="#code-walk-through">Code walk-through</a>
+  <li><a href="#part-2" id="toc-part-2" class="nav-link" data-scroll-target="#part-2">Part 2. Setup and samples</a></li>
+  <li><a href="#part-3" id="toc-part-3" class="nav-link" data-scroll-target="#part-3">Part 3. Quality control</a></li>
+  <li><a href="#part-4" id="toc-part-4" class="nav-link" data-scroll-target="#part-4">Part 4. Run the GWAS</a></li>
+  <li><a href="#part-5" id="toc-part-5" class="nav-link" data-scroll-target="#part-5">Part 5. Read the results</a>
   <ul class="collapse">
-  <li><a href="#quality-control-1" id="toc-quality-control-1" class="nav-link" data-scroll-target="#quality-control-1">Quality control</a></li>
-  <li><a href="#the-association-test" id="toc-the-association-test" class="nav-link" data-scroll-target="#the-association-test">The association test</a></li>
+  <li><a href="#what-we-found" id="toc-what-we-found" class="nav-link" data-scroll-target="#what-we-found">What we found</a></li>
   </ul></li>
-  <li><a href="#what-we-found" id="toc-what-we-found" class="nav-link" data-scroll-target="#what-we-found">What we found</a>
+  <li><a href="#part-6" id="toc-part-6" class="nav-link" data-scroll-target="#part-6">Part 6. Why adjust?</a>
   <ul class="collapse">
-  <li><a href="#the-plots" id="toc-the-plots" class="nav-link" data-scroll-target="#the-plots">The plots</a></li>
+  <li><a href="#what-we-found-1" id="toc-what-we-found-1" class="nav-link" data-scroll-target="#what-we-found-1">What we found</a></li>
   </ul></li>
-  <li><a href="#instructor-notes" id="toc-instructor-notes" class="nav-link" data-scroll-target="#instructor-notes">Instructor notes</a></li>
+  <li><a href="#part-7" id="toc-part-7" class="nav-link" data-scroll-target="#part-7">Part 7. Scaling up</a></li>
+  <li><a href="#after-class" id="toc-after-class" class="nav-link" data-scroll-target="#after-class">After class</a>
+  <ul class="collapse">
   <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways">Key takeaways</a></li>
   <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">Further reading</a></li>
   <li><a href="#next" id="toc-next" class="nav-link" data-scroll-target="#next">Next</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -813,94 +807,8 @@ window.Quarto = {
 
 <p><strong>Omics series, class 2 of 7</strong> · R + PLINK · 120 minutes</p>
 <p><a href="https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/omics/4.2%20gwas_plink.ipynb" class="btn btn-outline-primary btn-sm">Open the notebook on GitHub</a> <a href="../../../pages/courses/omics/index.html" class="btn btn-outline-secondary btn-sm">Omics series overview</a> <a href="../../../pages/courses/omics/omics-for-beginners.html" class="btn btn-outline-secondary btn-sm">Omics for Beginners</a></p>
-<section id="overview" class="level2">
-<h2 class="anchored" data-anchor-id="overview">Overview</h2>
 <p>In 4.1 we saw that people with type 2 diabetes carry the <strong>T</strong> allele of rs7903146 a little more often. A <strong>genome-wide association study (GWAS)</strong> does that for <strong>every</strong> variant, one at a time, adjusted for age, sex, and genetic ancestry. To keep it fast and cheap, we test every variant in <strong>one region</strong> (around the gene <em>TCF7L2</em>) instead of the whole genome. The steps are the same.</p>
-<section id="why-this-class-matters" class="level3">
-<h3 class="anchored" data-anchor-id="why-this-class-matters">Why this class matters</h3>
-<p>GWAS is the main tool for finding genetic risk factors, and its results appear in thousands of papers. Knowing what goes into one (quality control, covariates, the significance threshold, linkage disequilibrium) is what lets you read those papers critically, and run your own.</p>
-</section>
-<section id="by-the-end-youll-be-able-to" class="level3">
-<h3 class="anchored" data-anchor-id="by-the-end-youll-be-able-to">By the end you’ll be able to</h3>
-<ol type="1">
-<li>Explain what a GWAS tests, and why it adjusts for covariates such as ancestry</li>
-<li>Apply standard <strong>quality-control</strong> filters to variants, and say why each matters</li>
-<li>Prepare phenotype and covariate files, and run <code>plink2 --glm</code></li>
-<li>Read GWAS results: odds ratios, p-values, and the genome-wide threshold</li>
-<li>Make and read a <strong>regional plot</strong> (coloured by linkage disequilibrium) and a <strong>Q-Q plot</strong></li>
-</ol>
-</section>
-<section id="analysis-at-a-glance" class="level3">
-<h3 class="anchored" data-anchor-id="analysis-at-a-glance">Analysis at a glance</h3>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<tbody>
-<tr class="odd">
-<td>❓ <strong>Question</strong></td>
-<td>Which variants in the <em>TCF7L2</em> region are linked to type 2 diabetes?</td>
-</tr>
-<tr class="even">
-<td>🧪 <strong>The analysis</strong></td>
-<td><strong>Logistic regression</strong> once per variant: case/control ~ copies of the allele + age + sex + 10 ancestry PCs, after variant QC</td>
-</tr>
-<tr class="odd">
-<td>🎯 <strong>Why</strong></td>
-<td>The outcome is yes/no; one test per variant because we don’t know in advance which matters; adjusted so age, sex, or ancestry don’t masquerade as genetic effects</td>
-</tr>
-<tr class="even">
-<td>✅ <strong>What we conclude</strong></td>
-<td>Which variants pass the thresholds, their odds ratios, and whether the known variant replicates</td>
-</tr>
-<tr class="odd">
-<td>⚠️ <strong>What it can’t tell us</strong></td>
-<td>Which variant is <strong>causal</strong> (neighbours in LD move together), or how it acts; small samples miss real effects</td>
-</tr>
-<tr class="even">
-<td>🔗 <strong>Connections</strong></td>
-<td>Builds on <strong>4.1</strong>; repeated in Hail in <strong>4.3</strong>; its top variant starts <strong>4.4</strong></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="time-and-cost" class="level3">
-<h3 class="anchored" data-anchor-id="time-and-cost">Time and cost</h3>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<tbody>
-<tr class="odd">
-<td>⏱️ <strong>Class time</strong></td>
-<td>120 minutes</td>
-</tr>
-<tr class="even">
-<td>⏱️ <strong>Run time</strong></td>
-<td>about 3 minutes; every PLINK step takes seconds</td>
-</tr>
-<tr class="odd">
-<td>💰 <strong>Cost</strong></td>
-<td>about <strong>$1</strong> per student: no BigQuery query if 4.1’s sample is saved, plus the app (about $0.27 an hour)</td>
-</tr>
-<tr class="even">
-<td>📋 <strong>Before class</strong></td>
-<td>run <strong>4.1</strong>, which saves the sample this class reuses</td>
-</tr>
-</tbody>
-</table>
-</section>
-</section>
-<section id="class-plan" class="level2">
-<h2 class="anchored" data-anchor-id="class-plan">Class plan</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Time</th>
@@ -911,49 +819,141 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td>0:00</td>
-<td><strong>1. Key concepts</strong>: what a GWAS tests, covariates, multiple testing, LD, the plots</td>
+<td><a href="#part-1"><strong>1. Key concepts</strong>: what a GWAS tests, covariates, multiple testing, LD, the plots</a></td>
 <td>listen, ask</td>
 </tr>
 <tr class="even">
 <td>0:25</td>
-<td><strong>2. Setup and samples</strong>: load 4.1’s sample, extract the region</td>
+<td><a href="#part-2"><strong>2. Setup and samples</strong>: load 4.1’s sample, extract the region</a></td>
 <td>run the cells</td>
 </tr>
 <tr class="odd">
 <td>0:35</td>
-<td><strong>3. Quality control</strong></td>
+<td><a href="#part-3"><strong>3. Quality control</strong></a></td>
 <td>run the cells; ✋ <strong>Try It Out 1</strong> (5 min)</td>
 </tr>
 <tr class="even">
 <td>0:50</td>
-<td><strong>4. Run the GWAS</strong>: phenotype and covariate files, <code>plink2 --glm</code></td>
+<td><a href="#part-4"><strong>4. Run the GWAS</strong>: phenotype and covariate files, <code>plink2 --glm</code></a></td>
 <td>run the cells</td>
 </tr>
 <tr class="odd">
 <td>1:10</td>
-<td>☕ <strong>Break</strong> (5 min)</td>
+<td><strong>Break</strong> (5 min)</td>
 <td></td>
 </tr>
 <tr class="even">
 <td>1:15</td>
-<td><strong>5. Read the results</strong>: top variants, rs7903146, the regional plot</td>
+<td><a href="#part-5"><strong>5. Read the results</strong>: top variants, rs7903146, the regional plot</a></td>
 <td>✋ <strong>Try It Out 2</strong> (5 min)</td>
 </tr>
 <tr class="odd">
 <td>1:40</td>
-<td><strong>6. Why adjust?</strong> Adjusted vs unadjusted, the Q-Q plot; optional: a stricter phenotype</td>
+<td><a href="#part-6"><strong>6. Why adjust?</strong> Adjusted vs unadjusted, the Q-Q plot; optional: a stricter phenotype</a></td>
 <td>✋ <strong>Try It Out 3</strong> (10 min)</td>
 </tr>
 <tr class="even">
 <td>1:55</td>
-<td><strong>7. Scaling up; wrap-up</strong></td>
+<td><a href="#part-7"><strong>7. Scaling up; wrap-up</strong></a></td>
 <td>discuss</td>
 </tr>
 </tbody>
 </table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>About this class: why it matters, goals, time and cost
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Why this class matters.</strong> GWAS is the main tool for finding genetic risk factors, and its results appear in thousands of papers. Knowing what goes into one (quality control, covariates, the significance threshold, linkage disequilibrium) is what lets you read those papers critically, and run your own.</p>
+<p><strong>By the end you’ll be able to:</strong></p>
+<ol type="1">
+<li>Explain what a GWAS tests, and why it adjusts for covariates such as ancestry</li>
+<li>Apply standard <strong>quality-control</strong> filters to variants, and say why each matters</li>
+<li>Prepare phenotype and covariate files, and run <code>plink2 --glm</code></li>
+<li>Read GWAS results: odds ratios, p-values, and the genome-wide threshold</li>
+<li>Make and read a <strong>regional plot</strong> (coloured by linkage disequilibrium) and a <strong>Q-Q plot</strong></li>
+</ol>
+<p><strong>Analysis at a glance</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Question</strong></td>
+<td>Which variants in the <em>TCF7L2</em> region are linked to type 2 diabetes?</td>
+</tr>
+<tr class="even">
+<td><strong>The analysis</strong></td>
+<td><strong>Logistic regression</strong> once per variant: case/control ~ copies of the allele + age + sex + 10 ancestry PCs, after variant QC</td>
+</tr>
+<tr class="odd">
+<td><strong>Why</strong></td>
+<td>The outcome is yes/no; one test per variant because we don’t know in advance which matters; adjusted so age, sex, or ancestry don’t masquerade as genetic effects</td>
+</tr>
+<tr class="even">
+<td><strong>What we conclude</strong></td>
+<td>Which variants pass the thresholds, their odds ratios, and whether the known variant replicates</td>
+</tr>
+<tr class="odd">
+<td><strong>What it can’t tell us</strong></td>
+<td>Which variant is <strong>causal</strong> (neighbours in LD move together), or how it acts; small samples miss real effects</td>
+</tr>
+<tr class="even">
+<td><strong>Connections</strong></td>
+<td>Builds on <strong>4.1</strong>; repeated in Hail in <strong>4.3</strong>; its top variant starts <strong>4.4</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Time and cost</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Class time</strong></td>
+<td>120 minutes</td>
+</tr>
+<tr class="even">
+<td><strong>Run time</strong></td>
+<td>about 3 minutes; every PLINK step takes seconds</td>
+</tr>
+<tr class="odd">
+<td><strong>Cost</strong></td>
+<td>about <strong>$1</strong> per student: no BigQuery query if 4.1’s sample is saved, plus the app (about $0.27 an hour)</td>
+</tr>
+<tr class="even">
+<td><strong>Before class</strong></td>
+<td>run <strong>4.1</strong>, which saves the sample this class reuses</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<section id="before-you-start" class="level2">
+<h2 class="anchored" data-anchor-id="before-you-start">Before you start</h2>
+<p><strong>First time?</strong> <a href="../../../pages/courses/get-notebooks.html">Get the course notebooks</a> into your app first (about 5 minutes, once).</p>
+<ol type="1">
+<li>Start your app and pull the newest notebooks: see <a href="../../../pages/courses/get-notebooks.html#before-each-class">Before each class</a>.</li>
+<li>Open <code>notebooks/omics/4.2 gwas_plink.ipynb</code>, with the <strong>R</strong> kernel.</li>
+<li>Run the setup cell: it ends with <em>Setup done</em>.</li>
+<li>The samples cell should say <strong>“Loaded the sample saved in 4.1”</strong>. If it says “Built a new sample”, 4.1’s file wasn’t found, and the notebook rebuilt it (one cohort query, under $1).</li>
+</ol>
 </section>
-<section id="key-concepts" class="level2">
-<h2 class="anchored" data-anchor-id="key-concepts">Key concepts</h2>
+<section id="part-1" class="level2">
+<h2 class="anchored" data-anchor-id="part-1">Part 1. Key concepts</h2>
+<p><em>0:00 · 25 minutes · listen, ask</em></p>
 <section id="one-regression-per-variant" class="level3">
 <h3 class="anchored" data-anchor-id="one-regression-per-variant">One regression per variant</h3>
 <p><span class="math display">\[\text{log odds of type 2 diabetes} = \beta_0 + \beta_1 \times \text{copies of the allele} + \beta_2 \times \text{age} + \dots\]</span></p>
@@ -967,12 +967,53 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="linkage-disequilibrium-ld">Linkage disequilibrium (LD)</h3>
 <p>Nearby variants are inherited together, so when one is truly linked to diabetes, its neighbours show a signal too. A GWAS finds <strong>regions</strong>; finding the causal variant (<strong>fine-mapping</strong>) is a separate step. The regional plot colours each variant by its <strong>r²</strong> with rs7903146.</p>
 </section>
-<section id="does-the-phenotype-definition-matter" class="level3">
-<h3 class="anchored" data-anchor-id="does-the-phenotype-definition-matter">Does the phenotype definition matter?</h3>
-<p>Our cases need a type 2 diabetes code on <strong>one</strong> day, and our controls only need <strong>no</strong> diabetes code. Some may be in the wrong group, which shrinks real effects toward no effect. Part 6 ends with a <strong>sensitivity analysis</strong>: the same GWAS with <strong>stricter</strong> groups (cases with a code on 2 or more days; controls with at least a year of health records). If rs7903146’s odds ratio holds, the finding doesn’t depend on that choice. See also <a href="../../../pages/courses/omics/omics-for-beginners.html#confounders-in-omics">Confounders in omics</a>.</p>
 </section>
-<section id="quality-control" class="level3">
-<h3 class="anchored" data-anchor-id="quality-control">Quality control</h3>
+<section id="part-2" class="level2">
+<h2 class="anchored" data-anchor-id="part-2">Part 2. Setup and samples</h2>
+<p><em>0:25 · 10 minutes · run the cells</em></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-1"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-1-1"><a href="#annotated-cell-1-1" aria-hidden="true" tabindex="-1"></a>keep_file     <span class="ot">&lt;-</span> <span class="fu">file.path</span>(GENO_DIR, <span class="st">"keep.txt"</span>)</span>
+<span id="annotated-cell-1-2"><a href="#annotated-cell-1-2" aria-hidden="true" tabindex="-1"></a>region_prefix <span class="ot">&lt;-</span> <span class="fu">file.path</span>(GENO_DIR, <span class="st">"tcf7l2"</span>)</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-1-3" class="code-annotation-target"><a href="#annotated-cell-1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">write_lines</span>(gwas_samples<span class="sc">$</span>person_id, keep_file)</span>
+<span id="annotated-cell-1-4"><a href="#annotated-cell-1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-1-5"><a href="#annotated-cell-1-5" aria-hidden="true" tabindex="-1"></a>plink_output <span class="ot">&lt;-</span> <span class="fu">system</span>(<span class="fu">str_glue</span>(</span>
+<span id="annotated-cell-1-6"><a href="#annotated-cell-1-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"plink2 --pfile {shQuote(file.path(pgen_dir, 'acaf_threshold.chr10'))} "</span>,</span>
+<span id="annotated-cell-1-7"><a href="#annotated-cell-1-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--keep {shQuote(keep_file)} "</span>,</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-1-8" class="code-annotation-target"><a href="#annotated-cell-1-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--chr 10 --from-bp {REGION_START} --to-bp {REGION_END} "</span>,</span>
+<span id="annotated-cell-1-9"><a href="#annotated-cell-1-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--make-pgen --out {shQuote(region_prefix)}"</span></span>
+<span id="annotated-cell-1-10"><a href="#annotated-cell-1-10" aria-hidden="true" tabindex="-1"></a>), <span class="at">intern =</span> <span class="cn">TRUE</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-1" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-1" data-code-lines="3" data-code-annotation="1">The IDs of the 2,500 cases and 2,500 controls saved in 4.1.</span>
+</dd>
+<dt data-target-cell="annotated-cell-1" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-1" data-code-lines="8" data-code-annotation="2">Keep only the <em>TCF7L2</em> region of chromosome 10.</span>
+</dd>
+</dl>
+<p><strong>What to look for:</strong> 2,500 cases and 2,500 controls, with cases <strong>older</strong> on average (that’s why age and sex go in the model). Then <code>--keep: 5000 samples remaining</code> and about <strong>14,000 variants</strong> in the region, as in 4.1.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Instructor tip
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li>If 4.1 wasn’t run, the samples cell rebuilds the sample: allow 2 extra minutes.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="part-3" class="level2">
+<h2 class="anchored" data-anchor-id="part-3">Part 3. Quality control</h2>
+<p><em>0:35 · 15 minutes · run the cells; ✋ Try It Out 1</em></p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -1004,24 +1045,35 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-</section>
-</section>
-<section id="follow-along-in-the-workbench" class="level2">
-<h2 class="anchored" data-anchor-id="follow-along-in-the-workbench">Follow along in the Workbench</h2>
-<p><strong>First time?</strong> <a href="../../../pages/courses/get-notebooks.html">Get the course notebooks</a> into your app first (about 5 minutes, once).</p>
-<ol type="1">
-<li>Start your app and pull the newest notebooks: see <a href="../../../pages/courses/get-notebooks.html#before-each-class">Before each class</a>.</li>
-<li>Open <code>notebooks/omics/4.2 gwas_plink.ipynb</code>, with the <strong>R</strong> kernel.</li>
-<li>Run the setup cell: it ends with <em>Setup done</em>.</li>
-<li>The samples cell should say <strong>“Loaded the sample saved in 4.1”</strong>. If it says “Built a new sample”, 4.1’s file wasn’t found, and the notebook rebuilt it (one cohort query, under $1).</li>
-</ol>
-</section>
-<section id="try-it-out" class="level2">
-<h2 class="anchored" data-anchor-id="try-it-out">Try It Out</h2>
-<div class="callout callout-style-default callout-tip callout-titled">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-2"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-2-1"><a href="#annotated-cell-2-1" aria-hidden="true" tabindex="-1"></a>qc_output <span class="ot">&lt;-</span> <span class="fu">system</span>(<span class="fu">str_glue</span>(</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-2-2" class="code-annotation-target"><a href="#annotated-cell-2-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"plink2 --pfile {shQuote(region_prefix)} "</span>,</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-2-3" class="code-annotation-target"><a href="#annotated-cell-2-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--maf 0.01 --geno 0.1 --hwe 1e-10 "</span>,</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-2-4" class="code-annotation-target"><a href="#annotated-cell-2-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--make-pgen --out {shQuote(qc_prefix)}"</span></span>
+<span id="annotated-cell-2-5"><a href="#annotated-cell-2-5" aria-hidden="true" tabindex="-1"></a>), <span class="at">intern =</span> <span class="cn">TRUE</span>)</span>
+<span id="annotated-cell-2-6"><a href="#annotated-cell-2-6" aria-hidden="true" tabindex="-1"></a></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-2-7" class="code-annotation-target"><a href="#annotated-cell-2-7" aria-hidden="true" tabindex="-1"></a><span class="fu">str_subset</span>(<span class="fu">read_lines</span>(<span class="fu">paste0</span>(qc_prefix, <span class="st">".log"</span>)), <span class="st">"removed|remaining"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-2" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-2" data-code-lines="2" data-code-annotation="1">Start from the region files extracted earlier (5,000 people, about 14,000 variants).</span>
+</dd>
+<dt data-target-cell="annotated-cell-2" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-2" data-code-lines="3" data-code-annotation="2">The three filters, in one command. PLINK applies them all and reports each one’s effect.</span>
+</dd>
+<dt data-target-cell="annotated-cell-2" data-target-annotation="3">3</dt>
+<dd>
+<span data-code-cell="annotated-cell-2" data-code-lines="4" data-code-annotation="3">Save the variants that pass as new PLINK 2 files.</span>
+</dd>
+<dt data-target-cell="annotated-cell-2" data-target-annotation="4">4</dt>
+<dd>
+<span data-code-cell="annotated-cell-2" data-code-lines="7" data-code-annotation="4">PLINK writes a <code>.log</code> file; <code>str_subset()</code> keeps only the lines saying how many variants each filter removed and how many remain.</span>
+</dd>
+</dl>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
-<i class="callout-icon"></i>
+<i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
 <span class="screen-reader-only">Tip</span>✋ Try It Out 1 · 5 minutes · Part 3
@@ -1029,13 +1081,80 @@ window.Quarto = {
 </div>
 <div class="callout-body-container callout-body">
 <p>Run the QC cell. Which filter removed the <strong>most</strong> variants, and is rs7903146 still there?</p>
-<p><strong>✅ Check:</strong> most variants are removed by the frequency filter (<code>--maf</code>); the <code>lead_variant</code> table has one row at position 112,998,590.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Most variants are removed by the frequency filter (<code>--maf</code>); the <code>lead_variant</code> table has one row at position 112,998,590.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p><strong>💬 Discuss:</strong> why not just test every variant, rare ones included? (Think about what an odds ratio means when only 3 people carry the allele.)</p>
+</section>
+<section id="part-4" class="level2">
+<h2 class="anchored" data-anchor-id="part-4">Part 4. Run the GWAS</h2>
+<p><em>0:50 · 20 minutes · run the cells</em></p>
+<p>The association test:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-3"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-3-1"><a href="#annotated-cell-3-1" aria-hidden="true" tabindex="-1"></a>glm_output <span class="ot">&lt;-</span> <span class="fu">system</span>(<span class="fu">str_glue</span>(</span>
+<span id="annotated-cell-3-2"><a href="#annotated-cell-3-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"plink2 --pfile {shQuote(qc_prefix)} "</span>,</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-3-3" class="code-annotation-target"><a href="#annotated-cell-3-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--pheno {shQuote(pheno_file)} --pheno-name t2d "</span>,</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-3-4" class="code-annotation-target"><a href="#annotated-cell-3-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--covar {shQuote(covar_file)} --covar-variance-standardize "</span>,</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-3-5" class="code-annotation-target"><a href="#annotated-cell-3-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--glm hide-covar firth-fallback "</span>,</span>
+<span id="annotated-cell-3-6"><a href="#annotated-cell-3-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--out {shQuote(gwas_prefix)}"</span></span>
+<span id="annotated-cell-3-7"><a href="#annotated-cell-3-7" aria-hidden="true" tabindex="-1"></a>), <span class="at">intern =</span> <span class="cn">TRUE</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-3" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-3" data-code-lines="3" data-code-annotation="1">The phenotype file: one row per person, <code>t2d</code> coded <strong>2 = case, 1 = control</strong> (PLINK’s convention).</span>
+</dd>
+<dt data-target-cell="annotated-cell-3" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-3" data-code-lines="4" data-code-annotation="2">The covariates (age, sex, PC1–PC10). Standardizing puts them on similar scales, which avoids a common <em>multicollinearity</em> error.</span>
+</dd>
+<dt data-target-cell="annotated-cell-3" data-target-annotation="3">3</dt>
+<dd>
+<span data-code-cell="annotated-cell-3" data-code-lines="5" data-code-annotation="3"><code>--glm</code> runs logistic regression for every variant. <code>hide-covar</code> reports only the variant’s result; <code>firth-fallback</code> switches to Firth regression when the standard fit fails (e.g.&nbsp;a rare allele).</span>
+</dd>
+</dl>
+<p><strong>What to look for:</strong> PLINK reports how many cases and controls it used (fewer than 2,500 each if some people were missing a covariate), and writes the results to a file ending in <code>.glm.logistic.hybrid</code> (<em>hybrid</em> = logistic, with Firth where needed). Our results are in the table in <a href="#part-6">Part 6</a>.</p>
+</section>
+<section id="part-5" class="level2">
+<h2 class="anchored" data-anchor-id="part-5">Part 5. Read the results</h2>
+<p><em>1:15 · 25 minutes · ✋ Try It Out 2</em></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-4"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-4-1"><a href="#annotated-cell-4-1" aria-hidden="true" tabindex="-1"></a>N_TESTS          <span class="ot">&lt;-</span> <span class="fu">nrow</span>(results)</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-4-2" class="code-annotation-target"><a href="#annotated-cell-4-2" aria-hidden="true" tabindex="-1"></a>REGION_THRESHOLD <span class="ot">&lt;-</span> <span class="fl">0.05</span> <span class="sc">/</span> N_TESTS   <span class="co"># Bonferroni for this region</span></span>
+<span id="annotated-cell-4-3"><a href="#annotated-cell-4-3" aria-hidden="true" tabindex="-1"></a>GENOME_THRESHOLD <span class="ot">&lt;-</span> <span class="fl">5e-8</span>             <span class="co"># genome-wide significance</span></span>
+<span id="annotated-cell-4-4"><a href="#annotated-cell-4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-4-5"><a href="#annotated-cell-4-5" aria-hidden="true" tabindex="-1"></a>results <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-4-6"><a href="#annotated-cell-4-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(P) <span class="sc">%&gt;%</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-4-7" class="code-annotation-target"><a href="#annotated-cell-4-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">10</span>) <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-4-8"><a href="#annotated-cell-4-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(POS, <span class="at">REF =</span> <span class="fu">str_trunc</span>(REF, <span class="dv">12</span>), <span class="at">A1 =</span> <span class="fu">str_trunc</span>(A1, <span class="dv">12</span>),</span>
+<span id="annotated-cell-4-9"><a href="#annotated-cell-4-9" aria-hidden="true" tabindex="-1"></a>            <span class="at">n_alt_alleles =</span> <span class="fu">str_count</span>(ALT, <span class="st">","</span>) <span class="sc">+</span> <span class="dv">1</span>,   <span class="co"># how many ALT alleles the variant has</span></span>
+<span id="annotated-cell-4-10"><a href="#annotated-cell-4-10" aria-hidden="true" tabindex="-1"></a>            <span class="at">OR =</span> <span class="fu">round</span>(OR, <span class="dv">2</span>), <span class="at">P =</span> <span class="fu">signif</span>(P, <span class="dv">2</span>))</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-4" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-4" data-code-lines="2" data-code-annotation="1">Two thresholds: Bonferroni for the variants in this region, and genome-wide significance.</span>
+</dd>
+<dt data-target-cell="annotated-cell-4" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-4" data-code-lines="7" data-code-annotation="2">The ten smallest p-values.</span>
+</dd>
+</dl>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
 <span class="screen-reader-only">Tip</span>✋ Try It Out 2 · 5 minutes · Part 5, “Your turn”
@@ -1043,13 +1162,75 @@ window.Quarto = {
 </div>
 <div class="callout-body-container callout-body">
 <p>How many variants pass the <strong>region</strong> threshold, and how many the <strong>genome-wide</strong> threshold?</p>
-<p><strong>✅ Check:</strong> a small number pass the region threshold and at most one or two the genome-wide one. The answer is under <strong>Show answer</strong> in the notebook.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>A small number pass the region threshold and at most one or two the genome-wide one. The answer is under <strong>Show answer</strong> in the notebook.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<section id="what-we-found" class="level3">
+<h3 class="anchored" data-anchor-id="what-we-found">What we found</h3>
+<p>Results from our test run in October 2026 (CDR v9), 2,500 cases and 2,500 controls.</p>
+<p><a href="images/4-2-regional.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="images/4-2-regional.png" class="img-fluid" alt="Regional association plot of the TCF7L2 region on chromosome 10. Each dot is a variant, plotted by position and minus log10 p-value, coloured by linkage with rs7903146. A tall peak rises inside the TCF7L2 gene near 113.0 million; rs7903146, a red diamond, sits near minus log10 p of 5.5, below the dashed genome-wide line at 7.3, with one variant just above it."></a></p>
+<p><strong>💬 Discuss:</strong></p>
+<ul>
+<li>The top hit is a <strong>repeat</strong>, which is harder to sequence than single-letter variants. Why should a result like that be treated with caution? (Check that nearby SNPs show the same signal: here they did.)</li>
+<li>rs7903146 isn’t genome-wide significant with 5,000 people. The published finding came from tens of thousands: <strong>power</strong>.</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Instructor tip
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li>The regional plot needs the <strong>LD</strong> step (exporting everyone’s genotypes in the region); on a small app it can take a minute.</li>
+<li>Expect “is the top hit the cause?”: no, a GWAS finds regions. Point to fine-mapping, and to the eQTL check in 4.5.</li>
+<li>The plot is often called a <strong>LocusZoom</strong> plot, after the tool that popularised it.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="part-6" class="level2">
+<h2 class="anchored" data-anchor-id="part-6">Part 6. Why adjust?</h2>
+<p><em>1:40 · 15 minutes · ✋ Try It Out 3</em></p>
+<p><strong>Does the phenotype definition matter?</strong> Our cases need a type 2 diabetes code on <strong>one</strong> day, and our controls only need <strong>no</strong> diabetes code. Some may be in the wrong group, which shrinks real effects toward no effect. Part 6 ends with a <strong>sensitivity analysis</strong>: the same GWAS with <strong>stricter</strong> groups (cases with a code on 2 or more days; controls with at least a year of health records). If rs7903146’s odds ratio holds, the finding doesn’t depend on that choice. See also <a href="../../../pages/courses/omics/omics-for-beginners.html#confounders-in-omics">Confounders in omics</a>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-5"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-5-1"><a href="#annotated-cell-5-1" aria-hidden="true" tabindex="-1"></a>unadj_output <span class="ot">&lt;-</span> <span class="fu">system</span>(<span class="fu">str_glue</span>(</span>
+<span id="annotated-cell-5-2"><a href="#annotated-cell-5-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"plink2 --pfile {shQuote(qc_prefix)} "</span>,</span>
+<span id="annotated-cell-5-3"><a href="#annotated-cell-5-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--pheno {shQuote(pheno_file)} --pheno-name t2d "</span>,</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-5" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-5-4" class="code-annotation-target"><a href="#annotated-cell-5-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--glm allow-no-covars firth-fallback "</span>,</span>
+<span id="annotated-cell-5-5"><a href="#annotated-cell-5-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--out {shQuote(unadj_prefix)}"</span></span>
+<span id="annotated-cell-5-6"><a href="#annotated-cell-5-6" aria-hidden="true" tabindex="-1"></a>), <span class="at">intern =</span> <span class="cn">TRUE</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-5" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-5" data-code-lines="4" data-code-annotation="1">The same test with <strong>no</strong> covariates, to see what adjusting changes.</span>
+</dd>
+</dl>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
 <span class="screen-reader-only">Tip</span>✋ Try It Out 3 · 10 minutes · Part 6, “Your turn”
@@ -1057,68 +1238,26 @@ window.Quarto = {
 </div>
 <div class="callout-body-container callout-body">
 <p>Rerun the GWAS for people of <strong>European</strong> genetic ancestry only. Is rs7903146’s odds ratio closer to the published 1.3–1.4? What happened to its p-value, and why?</p>
-<p><strong>✅ Check:</strong> about 3,000 people in the model; a p-value <strong>larger</strong> than in the full sample (less power).</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>About 3,000 people in the model; a p-value <strong>larger</strong> than in the full sample (less power).</p>
 </div>
 </div>
-</section>
-<section id="code-walk-through" class="level2">
-<h2 class="anchored" data-anchor-id="code-walk-through">Code walk-through</h2>
-<section id="quality-control-1" class="level3">
-<h3 class="anchored" data-anchor-id="quality-control-1">Quality control</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-1"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-1-1"><a href="#annotated-cell-1-1" aria-hidden="true" tabindex="-1"></a>qc_output <span class="ot">&lt;-</span> <span class="fu">system</span>(<span class="fu">str_glue</span>(</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-1-2" class="code-annotation-target"><a href="#annotated-cell-1-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"plink2 --pfile {shQuote(region_prefix)} "</span>,</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-1-3" class="code-annotation-target"><a href="#annotated-cell-1-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--maf 0.01 --geno 0.1 --hwe 1e-10 "</span>,</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-1-4" class="code-annotation-target"><a href="#annotated-cell-1-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--make-pgen --out {shQuote(qc_prefix)}"</span></span>
-<span id="annotated-cell-1-5"><a href="#annotated-cell-1-5" aria-hidden="true" tabindex="-1"></a>), <span class="at">intern =</span> <span class="cn">TRUE</span>)</span>
-<span id="annotated-cell-1-6"><a href="#annotated-cell-1-6" aria-hidden="true" tabindex="-1"></a></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-1-7" class="code-annotation-target"><a href="#annotated-cell-1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">str_subset</span>(<span class="fu">read_lines</span>(<span class="fu">paste0</span>(qc_prefix, <span class="st">".log"</span>)), <span class="st">"removed|remaining"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<dl class="code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-1" data-target-annotation="1">1</dt>
-<dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="2" data-code-annotation="1">Start from the region files extracted earlier (5,000 people, about 14,000 variants).</span>
-</dd>
-<dt data-target-cell="annotated-cell-1" data-target-annotation="2">2</dt>
-<dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="3" data-code-annotation="2">The three filters, in one command. PLINK applies them all and reports each one’s effect.</span>
-</dd>
-<dt data-target-cell="annotated-cell-1" data-target-annotation="3">3</dt>
-<dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="4" data-code-annotation="3">Save the variants that pass as new PLINK 2 files.</span>
-</dd>
-<dt data-target-cell="annotated-cell-1" data-target-annotation="4">4</dt>
-<dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="7" data-code-annotation="4">PLINK writes a <code>.log</code> file; <code>str_subset()</code> keeps only the lines saying how many variants each filter removed and how many remain.</span>
-</dd>
-</dl>
-</section>
-<section id="the-association-test" class="level3">
-<h3 class="anchored" data-anchor-id="the-association-test">The association test</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-2"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-2-1"><a href="#annotated-cell-2-1" aria-hidden="true" tabindex="-1"></a>glm_output <span class="ot">&lt;-</span> <span class="fu">system</span>(<span class="fu">str_glue</span>(</span>
-<span id="annotated-cell-2-2"><a href="#annotated-cell-2-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"plink2 --pfile {shQuote(qc_prefix)} "</span>,</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-2-3" class="code-annotation-target"><a href="#annotated-cell-2-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--pheno {shQuote(pheno_file)} --pheno-name t2d "</span>,</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-2-4" class="code-annotation-target"><a href="#annotated-cell-2-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--covar {shQuote(covar_file)} --covar-variance-standardize "</span>,</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-2-5" class="code-annotation-target"><a href="#annotated-cell-2-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--glm hide-covar firth-fallback "</span>,</span>
-<span id="annotated-cell-2-6"><a href="#annotated-cell-2-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"--out {shQuote(gwas_prefix)}"</span></span>
-<span id="annotated-cell-2-7"><a href="#annotated-cell-2-7" aria-hidden="true" tabindex="-1"></a>), <span class="at">intern =</span> <span class="cn">TRUE</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<dl class="code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-2" data-target-annotation="1">1</dt>
-<dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="3" data-code-annotation="1">The phenotype file: one row per person, <code>t2d</code> coded <strong>2 = case, 1 = control</strong> (PLINK’s convention).</span>
-</dd>
-<dt data-target-cell="annotated-cell-2" data-target-annotation="2">2</dt>
-<dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="4" data-code-annotation="2">The covariates (age, sex, PC1–PC10). Standardizing puts them on similar scales, which avoids a common <em>multicollinearity</em> error.</span>
-</dd>
-<dt data-target-cell="annotated-cell-2" data-target-annotation="3">3</dt>
-<dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="5" data-code-annotation="3"><code>--glm</code> runs logistic regression for every variant. <code>hide-covar</code> reports only the variant’s result; <code>firth-fallback</code> switches to Firth regression when the standard fit fails (e.g.&nbsp;a rare allele).</span>
-</dd>
-</dl>
-</section>
-</section>
-<section id="what-we-found" class="level2">
-<h2 class="anchored" data-anchor-id="what-we-found">What we found</h2>
-<p>Results from our test run in October 2026 (CDR v9), 2,500 cases and 2,500 controls.</p>
+</div>
+</div>
+</div>
+<section id="what-we-found-1" class="level3">
+<h3 class="anchored" data-anchor-id="what-we-found-1">What we found</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -1147,46 +1286,62 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
+<p><a href="images/4-2-qq.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="images/4-2-qq.png" class="img-fluid" alt="Q-Q plot of observed against expected minus log10 p-values for the adjusted and unadjusted models, with a table of genomic inflation: adjusted 1.16, unadjusted 3.63. The unadjusted points rise above the diagonal almost from the start; the adjusted points follow the diagonal until the strongest variants at the end."></a></p>
 <p><strong>💬 Discuss:</strong></p>
 <ul>
-<li>The top hit is a <strong>repeat</strong>, which is harder to sequence than single-letter variants. Why should a result like that be treated with caution? (Check that nearby SNPs show the same signal: here they did.)</li>
 <li>Adjusting <strong>raised</strong> the odds ratio. How? Cases include more people of African and Admixed American ancestry, and the T allele’s frequency differs by ancestry: mixing groups pulled the unadjusted estimate toward 1. Adding a strong predictor (age) also sharpens the other estimates.</li>
 <li>In the Q-Q plot, the <strong>unadjusted</strong> p-values were inflated across the board (confounding by ancestry); the <strong>adjusted</strong> ones followed the diagonal until the real signal at the end.</li>
 <li><strong>The stricter phenotype</strong> (cases with a code on 2 or more days; controls with at least a year of records) left out 749 people, and the odds ratio stayed at 1.26: the finding doesn’t depend on how we defined diabetes. The p-value grew a little: fewer people, less power.</li>
-<li>rs7903146 isn’t genome-wide significant with 5,000 people. The published finding came from tens of thousands: <strong>power</strong>.</li>
 </ul>
-<section id="the-plots" class="level3">
-<h3 class="anchored" data-anchor-id="the-plots">The plots</h3>
-<p><a href="images/4-2-regional.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="images/4-2-regional.png" class="img-fluid" alt="Regional association plot of the TCF7L2 region on chromosome 10. Each dot is a variant, plotted by position and minus log10 p-value, coloured by linkage with rs7903146. A tall peak rises inside the TCF7L2 gene near 113.0 million; rs7903146, a red diamond, sits near minus log10 p of 5.5, below the dashed genome-wide line at 7.3, with one variant just above it."></a></p>
-<p><a href="images/4-2-qq.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="images/4-2-qq.png" class="img-fluid" alt="Q-Q plot of observed against expected minus log10 p-values for the adjusted and unadjusted models, with a table of genomic inflation: adjusted 1.16, unadjusted 3.63. The unadjusted points rise above the diagonal almost from the start; the adjusted points follow the diagonal until the strongest variants at the end."></a></p>
 </section>
 </section>
-<section id="instructor-notes" class="level2">
-<h2 class="anchored" data-anchor-id="instructor-notes">Instructor notes</h2>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Instructor tip: timing and pitfalls
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<ul>
-<li>If 4.1 wasn’t run, the samples cell rebuilds the sample: allow 2 extra minutes.</li>
-<li>The regional plot needs the <strong>LD</strong> step (exporting everyone’s genotypes in the region); on a small app it can take a minute.</li>
-<li>Expect “is the top hit the cause?”: no, a GWAS finds regions. Point to fine-mapping, and to the eQTL check in 4.5.</li>
-<li>The plot is often called a <strong>LocusZoom</strong> plot, after the tool that popularised it.</li>
-</ul>
-</div>
-</div>
-</div>
+<section id="part-7" class="level2">
+<h2 class="anchored" data-anchor-id="part-7">Part 7. Scaling up</h2>
+<p><em>1:55 · 5 minutes · discuss</em></p>
+<p>Everything we did works genome-wide: drop <code>--chr 10 --from-bp … --to-bp …</code>, and run the same steps <strong>for each chromosome</strong>. But the scale changes:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Today</th>
+<th>Genome-wide, short-read genomes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Variants tested</td>
+<td>thousands</td>
+<td>tens of millions</td>
+</tr>
+<tr class="even">
+<td>Data read</td>
+<td>a few MB</td>
+<td>the ACAF files for all 22 chromosomes: terabytes (chromosome 10 alone is 80 GB)</td>
+</tr>
+<tr class="odd">
+<td>Time</td>
+<td>seconds</td>
+<td>many hours, on a much bigger app or a cluster</td>
+</tr>
+<tr class="even">
+<td>Cost</td>
+<td>cents</td>
+<td>can be tens to hundreds of dollars: estimate on a small piece first</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What to look for:</strong> the notebook lists the options for a real genome-wide study: the genotyping arrays, <strong>REGENIE</strong> or <strong>SAIGE</strong>, <strong>Hail</strong> (4.3), and results that already exist in the <strong>All by All</strong> browser (4.4).</p>
 </section>
-<section id="key-takeaways" class="level2">
-<h2 class="anchored" data-anchor-id="key-takeaways">Key takeaways</h2>
+<section id="after-class" class="level2">
+<h2 class="anchored" data-anchor-id="after-class">After class</h2>
+<p><strong>💬 Wrap-up:</strong> rs7903146 is the best-known type 2 diabetes variant, yet it wasn’t genome-wide significant here. Why not, and what would you change to find it?</p>
+<section id="key-takeaways" class="level3">
+<h3 class="anchored" data-anchor-id="key-takeaways">Key takeaways</h3>
 <ul>
 <li>A GWAS runs <strong>one regression per variant</strong>, adjusted for covariates</li>
 <li><strong>QC first</strong>: remove rare, poorly measured, and suspicious variants</li>
@@ -1196,18 +1351,19 @@ window.Quarto = {
 <li>Nearby variants move together (<strong>LD</strong>): a GWAS finds regions</li>
 </ul>
 </section>
-<section id="further-reading" class="level2">
-<h2 class="anchored" data-anchor-id="further-reading">Further reading</h2>
+<section id="further-reading" class="level3">
+<h3 class="anchored" data-anchor-id="further-reading">Further reading</h3>
 <ul>
 <li><a href="https://www.cog-genomics.org/plink/2.0/assoc#glm">PLINK 2: <code>--glm</code></a></li>
 <li><a href="https://allbyall.researchallofus.org">All by All browser</a>: <em>All of Us</em>’s genome-wide results for thousands of phenotypes</li>
 </ul>
 </section>
-<section id="next" class="level2">
-<h2 class="anchored" data-anchor-id="next">Next</h2>
+<section id="next" class="level3">
+<h3 class="anchored" data-anchor-id="next">Next</h3>
 <p><strong><a href="../../../pages/courses/omics/4-3-gwas-hail.html">4.3 GWAS with Hail</a></strong>: the same analysis in Python, and a check that two tools agree.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

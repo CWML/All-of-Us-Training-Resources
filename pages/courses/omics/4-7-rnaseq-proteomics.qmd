@@ -10,15 +10,25 @@ code-annotations: below
 [Omics series overview](index.qmd){.btn .btn-outline-secondary .btn-sm}
 [Omics for Beginners](omics-for-beginners.qmd){.btn .btn-outline-secondary .btn-sm}
 
-## Overview
-
 Almost everyone in *All of Us* with RNA-seq also has proteomics. In this class we put the two **side by side, for the same people**: for each gene, does a person's RNA level go with their protein level? And do RNA and protein tell the **same story** about type 2 diabetes? Then we pull together what the whole series showed.
 
-### Why this class matters
+| Time | Part | You do |
+|---|---|---|
+| 0:00 | [**1. Key concepts**: why RNA and protein disagree; correlation; multi-omics](#part-1) | listen, ask |
+| 0:15 | [**2. Who has both, and the cohort**](#part-2) | run the cells |
+| 0:25 | [**3. Load RNA and proteins** (about 10 minutes)](#part-3) | **Break** while they load |
+| 0:40 | [**4. Match proteins to genes**](#part-4) | run the cells |
+| 0:50 | [**5. RNA vs protein, gene by gene**](#part-5) | ✋ **Try It Out** (10 min) |
+| 1:15 | [**6. Do the diabetes signals agree?**](#part-6) | discuss |
+| 1:40 | [**7. The whole series**](#part-7) | discuss (10 min) |
+| 1:55 | [**Wrap-up**](#after-class) | |
 
-It's tempting to assume more RNA means more protein. Often it doesn't, especially when RNA comes from blood cells and proteins from plasma. Seeing **where** the layers agree and disagree, and why, is the basic skill of **multi-omics integration**, and a guard against over-reading any single layer.
+::: {.callout-note collapse="true"}
+## About this class: why it matters, goals, time and cost
 
-### By the end you'll be able to
+**Why this class matters.** It's tempting to assume more RNA means more protein. Often it doesn't, especially when RNA comes from blood cells and proteins from plasma. Seeing **where** the layers agree and disagree, and why, is the basic skill of **multi-omics integration**, and a guard against over-reading any single layer.
+
+**By the end you'll be able to:**
 
 1. Explain why RNA and protein levels often **don't** agree, especially in blood
 2. Load both layers for the same people, and match each protein to its gene with **stable IDs**
@@ -26,40 +36,38 @@ It's tempting to assume more RNA means more protein. Often it doesn't, especiall
 4. Compare differential results across two layers
 5. Summarise what each layer can and can't tell us about a disease
 
-### Analysis at a glance
+**Analysis at a glance**
 
 | | |
 |---|---|
-| ❓ **Questions** | Does a gene's RNA go with its protein, across people? Do RNA and protein tell the same story about type 2 diabetes? |
-| 🧪 **The analysis** | A **Spearman correlation** for each gene–protein pair; the diabetes results from both layers (limma), compared pair by pair |
-| 🎯 **Why** | Spearman uses ranks, so extreme values don't dominate; comparing **t-statistics** combines each effect's size and certainty |
-| ✅ **What we conclude** | Which proteins track their blood RNA, and whether diabetes signals are shared |
-| ⚠️ **What it can't tell us** | Anything outside blood; which layer is closer to the cause |
-| 🔗 **Connections** | Combines **4.5** and **4.6**, and summarises the series |
+| **Questions** | Does a gene's RNA go with its protein, across people? Do RNA and protein tell the same story about type 2 diabetes? |
+| **The analysis** | A **Spearman correlation** for each gene–protein pair; the diabetes results from both layers (limma), compared pair by pair |
+| **Why** | Spearman uses ranks, so extreme values don't dominate; comparing **t-statistics** combines each effect's size and certainty |
+| **What we conclude** | Which proteins track their blood RNA, and whether diabetes signals are shared |
+| **What it can't tell us** | Anything outside blood; which layer is closer to the cause |
+| **Connections** | Combines **4.5** and **4.6**, and summarises the series |
 
-### Time and cost
+**Time and cost**
 
 | | |
 |---|---|
-| ⏱️ **Class time** | 120 minutes |
-| ⏱️ **Run time** | about 15 minutes. Slowest: loading the proteins (3–5 min) and the RNA counts (a few min) |
-| 💰 **Cost** | about **$1 to $2** per student: one BigQuery query, reading two large files (pennies), plus the app |
-| 📋 **Before class** | easier after **4.5** and **4.6**; run the setup cell to install the packages |
+| **Class time** | 120 minutes |
+| **Run time** | about 15 minutes. Slowest: loading the proteins (3–5 min) and the RNA counts (a few min) |
+| **Cost** | about **$1 to $2** per student: one BigQuery query, reading two large files (pennies), plus the app |
+| **Before class** | easier after **4.5** and **4.6**; run the setup cell to install the packages |
+:::
 
-## Class plan
+## Before you start
 
-| Time | Part | You do |
-|---|---|---|
-| 0:00 | **1. Key concepts**: why RNA and protein disagree; correlation; multi-omics | listen, ask |
-| 0:15 | **2. Who has both, and the cohort** | run the cells |
-| 0:25 | **3. Load RNA and proteins** (about 10 minutes) | ☕ **Break** while they load |
-| 0:40 | **4. Match proteins to genes** | run the cells |
-| 0:50 | **5. RNA vs protein, gene by gene** | ✋ **Try It Out 1** (10 min) |
-| 1:15 | **6. Do the diabetes signals agree?** | discuss |
-| 1:40 | **7. The whole series** | ✋ **Try It Out 2** (10 min, discussion) |
-| 1:55 | **Wrap-up** | |
+**First time?** [Get the course notebooks](../get-notebooks.qmd) into your app first (about 5 minutes, once).
 
-## Key concepts
+1. Start your app and pull the newest notebooks: see [Before each class](../get-notebooks.qmd#before-each-class).
+2. Open `notebooks/omics/4.7 rnaseq_proteomics.ipynb`, with the **R** kernel.
+3. Part 3 loads both large files: about 10 minutes in total.
+
+## Part 1. Key concepts {#part-1}
+
+*0:00 · 15 minutes · listen, ask*
 
 ### Why RNA and protein disagree
 
@@ -76,33 +84,47 @@ Using the [IKEA analogy](omics-for-beginners.qmd#the-big-picture-dna-rna-protein
 
 The usual correlation, but on **ranks**, so a few extreme values don't dominate. From −1 to 1; 0 means no relationship.
 
-## Follow along in the Workbench
+## Part 2. Who has both, and the cohort {#part-2}
 
-**First time?** [Get the course notebooks](../get-notebooks.qmd) into your app first (about 5 minutes, once).
+*0:15 · 10 minutes · run the cells*
 
-1. Start your app and pull the newest notebooks: see [Before each class](../get-notebooks.qmd#before-each-class).
-2. Open `notebooks/omics/4.7 rnaseq_proteomics.ipynb`, with the **R** kernel.
-3. Part 3 loads both large files: about 10 minutes in total.
+```r
+rna_people  <- unique(rna_manifest$research_id)
+prot_people <- unique(prot_manifest$research_id)
+both_people <- intersect(rna_people, prot_people)                          # <1>
 
-## Try It Out
+c(rna = length(rna_people), protein = length(prot_people), both = length(both_people))
+```
+1. People with **both** RNA-seq and proteomics. The notebook then keeps the shared type 2 diabetes cohort to these people, and picks up to 300 cases and 300 controls.
 
-::: {.callout-tip}
-## ✋ Try It Out 1 · 10 minutes · Part 5, "Your turn"
+**What to look for:** how many participants have RNA-seq, proteomics, and **both**. *All of Us* measured both in almost the same people, on purpose, so that the layers can be compared. Our results are in the table in [Part 6](#part-6).
 
-Look up the RNA–protein correlations for proteins from 4.6 (*HAVCR1*, *UMOD*, *FABP4*, *LPL*) and neutrophil genes from 4.5 (*LTF*, *MMP8*, *CRISP3*, *HP*). Which agree?
+## Part 3. Load RNA and proteins {#part-3}
 
-**✅ Check:** the kidney and fat proteins correlate little or are missing (blood cells barely make their RNA); neutrophil proteins have a better chance.
+*0:25 · 15 minutes · break while they load*
+
+Both files are read as in 4.5 and 4.6. Then both layers are kept to the same people, in the same order:
+
+```r
+samples <- samples %>% filter(person_id %in% colnames(counts), person_id %in% colnames(npx))
+counts  <- counts[, samples$person_id]
+npx     <- npx[, samples$person_id]
+stopifnot(identical(colnames(counts), samples$person_id), identical(colnames(npx), samples$person_id))   # <1>
+```
+1. Stop with an error if the columns of either matrix aren't exactly our people, in our order: every correlation below depends on it.
+
+**What to look for:** the number of people in both, by group; then about 29,000 genes and 5,400 proteins for the same people, both on a **log₂ scale**.
+
+::: {.callout-tip collapse="true"}
+## Instructor tip
+
+- Loading takes about 10 minutes: a good time for the "why RNA and protein disagree" discussion.
+- If students have little time, run Parts 2–4 before class and save the matrices.
 :::
 
-::: {.callout-tip}
-## ✋ Try It Out 2 · 10 minutes · Part 7 (discussion)
+## Part 4. Match proteins to genes {#part-4}
 
-If you could design one more analysis with *All of Us* data to understand type 2 diabetes better, what would it be, and which layers (DNA, RNA, protein, health records) would it use?
-:::
-
-## Code walk-through
-
-### Matching proteins to genes
+*0:40 · 10 minutes · run the cells*
 
 ```r
 uniprot_to_gene <- read_tsv(file.path(PROT_DIR, "pqtl", "cis_pqtl", "AoU_v9_COMB.cis_pqtl.txt.gz"),
@@ -115,7 +137,13 @@ uniprot_to_gene <- read_tsv(file.path(PROT_DIR, "pqtl", "cis_pqtl", "AoU_v9_COMB
 2. The **UniProt** ID: everything before the underscore.
 3. The **Ensembl gene** ID: everything after the underscore, without the version number (`.13`), which can differ between files.
 
-### Correlation, pair by pair
+**What to look for:** how many proteins we could pair with their gene's RNA. Some drop out: their gene was filtered out of the RNA data (too little RNA in blood), or they had no pQTL entry.
+
+## Part 5. RNA vs protein, gene by gene {#part-5}
+
+*0:50 · 25 minutes · ✋ Try It Out*
+
+Correlation, pair by pair:
 
 ```r
 pairs <- pairs %>%
@@ -125,7 +153,34 @@ pairs <- pairs %>%
 1. `map2_dbl()` runs the next line once for each pair: `.x` is the gene's row in the RNA matrix, `.y` the protein's row in the protein matrix.
 2. The Spearman correlation across our people, using everyone with both values.
 
-## What we found
+:::: {.callout-tip icon=false}
+## ✋ Try It Out · 10 minutes · Part 5, "Your turn"
+
+Look up the RNA–protein correlations for proteins from 4.6 (*HAVCR1*, *UMOD*, *FABP4*, *LPL*) and neutrophil genes from 4.5 (*LTF*, *MMP8*, *CRISP3*, *HP*). Which agree?
+
+::: {.callout-note collapse="true"}
+## Check your answer
+
+The kidney and fat proteins correlate little or are missing (blood cells barely make their RNA); neutrophil proteins have a better chance.
+:::
+::::
+
+### What we found
+
+![](images/4-7-histogram.png){fig-alt="Histogram of Spearman correlations between RNA and protein for each gene-protein pair. The distribution peaks just above zero, with a long tail to the right reaching about 0.75."}
+
+**💬 Discuss:** why might proteins that aren't made by blood cells (*MDGA1*, *PVALB*) still correlate with their RNA? (A genetic variant that raises both: an eQTL and a pQTL at once.)
+
+## Part 6. Do the diabetes signals agree? {#part-6}
+
+*1:15 · 25 minutes · discuss*
+
+```r
+cor(pairs$t_rna, pairs$t_prot, use = "complete.obs")                      # <1>
+```
+1. The correlation between each pair's diabetes **t-statistic** in RNA (4.5) and in protein (4.6). The notebook also plots one against the other.
+
+### What we found
 
 Results from our test run in October 2026 (CDR v9), 300 cases and 300 controls with both layers.
 
@@ -138,12 +193,13 @@ Results from our test run in October 2026 (CDR v9), 300 cases and 300 controls w
 | Diabetes effects, RNA vs protein | correlation of t-statistics about **0** (−0.04): the layers **don't** line up |
 | Proteins overall | shifted a little **higher** in diabetes, whatever their RNA did |
 
-**💬 Discuss:**
+![](images/4-7-scatter.png){fig-alt="Scatter plot of t-statistics for type 2 diabetes in RNA (x-axis) and protein (y-axis), one point per gene-protein pair. The cloud shows no clear diagonal trend and sits mostly above zero on the protein axis; pairs whose RNA and protein correlate above 0.3 are highlighted in blue, and SAT2 and SERPINF1 are labelled at the left."}
 
-- Why might proteins that aren't made by blood cells (*MDGA1*, *PVALB*) still correlate with their RNA? (A genetic variant that raises both: an eQTL and a pQTL at once.)
-- Why might many proteins be higher in diabetes regardless of RNA? (One idea: lower **kidney** clearance, since the kidneys remove many proteins from the blood. Test it by adjusting for kidney function, eGFR.)
+**💬 Discuss:** why might many proteins be higher in diabetes regardless of RNA? (One idea: lower **kidney** clearance, since the kidneys remove many proteins from the blood. Test it by adjusting for kidney function, eGFR.)
 
-## The whole series
+## Part 7. The whole series {#part-7}
+
+*1:40 · 15 minutes · discuss*
 
 | Class | Layer | Main finding (our test runs) | What it can't tell us |
 |---|---|---|---|
@@ -156,34 +212,30 @@ Results from our test run in October 2026 (CDR v9), 300 cases and 300 controls w
 
 **DNA** tells us about lifelong risk and can help argue about **cause**. **RNA and proteins** show what's happening **now**, including consequences and treatment. Each layer answers a different question; combining them carefully is how multi-omics studies get closer to how a disease works.
 
-### The plots
-
-![](images/4-7-histogram.png){fig-alt="Histogram of Spearman correlations between RNA and protein for each gene-protein pair. The distribution peaks just above zero, with a long tail to the right reaching about 0.75."}
-
-![](images/4-7-scatter.png){fig-alt="Scatter plot of t-statistics for type 2 diabetes in RNA (x-axis) and protein (y-axis), one point per gene-protein pair. The cloud shows no clear diagonal trend and sits mostly above zero on the protein axis; pairs whose RNA and protein correlate above 0.3 are highlighted in blue, and SAT2 and SERPINF1 are labelled at the left."}
-
-## Instructor notes
+**💬 Discuss** (10 minutes): If you could design one more analysis with *All of Us* data to understand type 2 diabetes better, what would it be, and which layers (DNA, RNA, protein, health records) would it use?
 
 ::: {.callout-tip collapse="true"}
-## Instructor tip: timing and pitfalls
+## Instructor tip
 
-- Loading takes about 10 minutes: a good time for the "why RNA and protein disagree" discussion.
-- If students have little time, run Parts 2–4 before class and save the matrices.
 - End with the series table: it's the main takeaway of the whole omics series.
 :::
 
-## Key takeaways
+## After class {#after-class}
+
+**💬 Wrap-up:** a protein is higher in diabetes, but its gene's RNA in blood isn't. Give two possible reasons.
+
+### Key takeaways
 
 - **RNA and protein** often disagree, especially in blood: many plasma proteins are made elsewhere
 - Match layers with **stable IDs** (UniProt, Ensembl), not names
 - **Correlation across people** shows which genes' RNA and protein go together
 - Each omics layer answers a **different question**
 
-## Further reading
+### Further reading
 
 - [All by All browser](https://allbyall.researchallofus.org)
 - [Omics for Beginners](omics-for-beginners.qmd): the vocabulary of the series in one place
 
-## Next
+### Next
 
 That's the end of the omics series. Back to the [series overview](index.qmd), or the [Courses](../index.qmd) page for the other series.

@@ -720,35 +720,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a>
-  <ul class="collapse">
-  <li><a href="#why-this-class-matters" id="toc-why-this-class-matters" class="nav-link" data-scroll-target="#why-this-class-matters">Why this class matters</a></li>
-  <li><a href="#by-the-end-youll-be-able-to" id="toc-by-the-end-youll-be-able-to" class="nav-link" data-scroll-target="#by-the-end-youll-be-able-to">By the end you’ll be able to</a></li>
-  <li><a href="#analysis-at-a-glance" id="toc-analysis-at-a-glance" class="nav-link" data-scroll-target="#analysis-at-a-glance">Analysis at a glance</a></li>
-  <li><a href="#time-and-cost" id="toc-time-and-cost" class="nav-link" data-scroll-target="#time-and-cost">Time and cost</a></li>
-  </ul></li>
-  <li><a href="#class-plan" id="toc-class-plan" class="nav-link" data-scroll-target="#class-plan">Class plan</a></li>
-  <li><a href="#key-concepts" id="toc-key-concepts" class="nav-link" data-scroll-target="#key-concepts">Key concepts</a>
+  <li><a href="#before-you-start" id="toc-before-you-start" class="nav-link active" data-scroll-target="#before-you-start">Before you start</a></li>
+  <li><a href="#part-1" id="toc-part-1" class="nav-link" data-scroll-target="#part-1">Part 1. Key concepts</a>
   <ul class="collapse">
   <li><a href="#why-rna-and-protein-disagree" id="toc-why-rna-and-protein-disagree" class="nav-link" data-scroll-target="#why-rna-and-protein-disagree">Why RNA and protein disagree</a></li>
   <li><a href="#spearman-correlation" id="toc-spearman-correlation" class="nav-link" data-scroll-target="#spearman-correlation">Spearman correlation</a></li>
   </ul></li>
-  <li><a href="#follow-along-in-the-workbench" id="toc-follow-along-in-the-workbench" class="nav-link" data-scroll-target="#follow-along-in-the-workbench">Follow along in the Workbench</a></li>
-  <li><a href="#try-it-out" id="toc-try-it-out" class="nav-link" data-scroll-target="#try-it-out">Try It Out</a></li>
-  <li><a href="#code-walk-through" id="toc-code-walk-through" class="nav-link" data-scroll-target="#code-walk-through">Code walk-through</a>
+  <li><a href="#part-2" id="toc-part-2" class="nav-link" data-scroll-target="#part-2">Part 2. Who has both, and the cohort</a></li>
+  <li><a href="#part-3" id="toc-part-3" class="nav-link" data-scroll-target="#part-3">Part 3. Load RNA and proteins</a></li>
+  <li><a href="#part-4" id="toc-part-4" class="nav-link" data-scroll-target="#part-4">Part 4. Match proteins to genes</a></li>
+  <li><a href="#part-5" id="toc-part-5" class="nav-link" data-scroll-target="#part-5">Part 5. RNA vs protein, gene by gene</a>
   <ul class="collapse">
-  <li><a href="#matching-proteins-to-genes" id="toc-matching-proteins-to-genes" class="nav-link" data-scroll-target="#matching-proteins-to-genes">Matching proteins to genes</a></li>
-  <li><a href="#correlation-pair-by-pair" id="toc-correlation-pair-by-pair" class="nav-link" data-scroll-target="#correlation-pair-by-pair">Correlation, pair by pair</a></li>
-  </ul></li>
   <li><a href="#what-we-found" id="toc-what-we-found" class="nav-link" data-scroll-target="#what-we-found">What we found</a></li>
-  <li><a href="#the-whole-series" id="toc-the-whole-series" class="nav-link" data-scroll-target="#the-whole-series">The whole series</a>
-  <ul class="collapse">
-  <li><a href="#the-plots" id="toc-the-plots" class="nav-link" data-scroll-target="#the-plots">The plots</a></li>
   </ul></li>
-  <li><a href="#instructor-notes" id="toc-instructor-notes" class="nav-link" data-scroll-target="#instructor-notes">Instructor notes</a></li>
+  <li><a href="#part-6" id="toc-part-6" class="nav-link" data-scroll-target="#part-6">Part 6. Do the diabetes signals agree?</a>
+  <ul class="collapse">
+  <li><a href="#what-we-found-1" id="toc-what-we-found-1" class="nav-link" data-scroll-target="#what-we-found-1">What we found</a></li>
+  </ul></li>
+  <li><a href="#part-7" id="toc-part-7" class="nav-link" data-scroll-target="#part-7">Part 7. The whole series</a></li>
+  <li><a href="#after-class" id="toc-after-class" class="nav-link" data-scroll-target="#after-class">After class</a>
+  <ul class="collapse">
   <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways">Key takeaways</a></li>
   <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">Further reading</a></li>
   <li><a href="#next" id="toc-next" class="nav-link" data-scroll-target="#next">Next</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -782,94 +777,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <p><strong>Omics series, class 7 of 7</strong> · R · 120 minutes</p>
 <p><a href="https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/omics/4.7%20rnaseq_proteomics.ipynb" class="btn btn-outline-primary btn-sm">Open the notebook on GitHub</a> <a href="../../../pages/courses/omics/index.html" class="btn btn-outline-secondary btn-sm">Omics series overview</a> <a href="../../../pages/courses/omics/omics-for-beginners.html" class="btn btn-outline-secondary btn-sm">Omics for Beginners</a></p>
-<section id="overview" class="level2">
-<h2 class="anchored" data-anchor-id="overview">Overview</h2>
 <p>Almost everyone in <em>All of Us</em> with RNA-seq also has proteomics. In this class we put the two <strong>side by side, for the same people</strong>: for each gene, does a person’s RNA level go with their protein level? And do RNA and protein tell the <strong>same story</strong> about type 2 diabetes? Then we pull together what the whole series showed.</p>
-<section id="why-this-class-matters" class="level3">
-<h3 class="anchored" data-anchor-id="why-this-class-matters">Why this class matters</h3>
-<p>It’s tempting to assume more RNA means more protein. Often it doesn’t, especially when RNA comes from blood cells and proteins from plasma. Seeing <strong>where</strong> the layers agree and disagree, and why, is the basic skill of <strong>multi-omics integration</strong>, and a guard against over-reading any single layer.</p>
-</section>
-<section id="by-the-end-youll-be-able-to" class="level3">
-<h3 class="anchored" data-anchor-id="by-the-end-youll-be-able-to">By the end you’ll be able to</h3>
-<ol type="1">
-<li>Explain why RNA and protein levels often <strong>don’t</strong> agree, especially in blood</li>
-<li>Load both layers for the same people, and match each protein to its gene with <strong>stable IDs</strong></li>
-<li>Calculate and interpret RNA–protein <strong>correlations</strong></li>
-<li>Compare differential results across two layers</li>
-<li>Summarise what each layer can and can’t tell us about a disease</li>
-</ol>
-</section>
-<section id="analysis-at-a-glance" class="level3">
-<h3 class="anchored" data-anchor-id="analysis-at-a-glance">Analysis at a glance</h3>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<tbody>
-<tr class="odd">
-<td>❓ <strong>Questions</strong></td>
-<td>Does a gene’s RNA go with its protein, across people? Do RNA and protein tell the same story about type 2 diabetes?</td>
-</tr>
-<tr class="even">
-<td>🧪 <strong>The analysis</strong></td>
-<td>A <strong>Spearman correlation</strong> for each gene–protein pair; the diabetes results from both layers (limma), compared pair by pair</td>
-</tr>
-<tr class="odd">
-<td>🎯 <strong>Why</strong></td>
-<td>Spearman uses ranks, so extreme values don’t dominate; comparing <strong>t-statistics</strong> combines each effect’s size and certainty</td>
-</tr>
-<tr class="even">
-<td>✅ <strong>What we conclude</strong></td>
-<td>Which proteins track their blood RNA, and whether diabetes signals are shared</td>
-</tr>
-<tr class="odd">
-<td>⚠️ <strong>What it can’t tell us</strong></td>
-<td>Anything outside blood; which layer is closer to the cause</td>
-</tr>
-<tr class="even">
-<td>🔗 <strong>Connections</strong></td>
-<td>Combines <strong>4.5</strong> and <strong>4.6</strong>, and summarises the series</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="time-and-cost" class="level3">
-<h3 class="anchored" data-anchor-id="time-and-cost">Time and cost</h3>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<tbody>
-<tr class="odd">
-<td>⏱️ <strong>Class time</strong></td>
-<td>120 minutes</td>
-</tr>
-<tr class="even">
-<td>⏱️ <strong>Run time</strong></td>
-<td>about 15 minutes. Slowest: loading the proteins (3–5 min) and the RNA counts (a few min)</td>
-</tr>
-<tr class="odd">
-<td>💰 <strong>Cost</strong></td>
-<td>about <strong>$1 to $2</strong> per student: one BigQuery query, reading two large files (pennies), plus the app</td>
-</tr>
-<tr class="even">
-<td>📋 <strong>Before class</strong></td>
-<td>easier after <strong>4.5</strong> and <strong>4.6</strong>; run the setup cell to install the packages</td>
-</tr>
-</tbody>
-</table>
-</section>
-</section>
-<section id="class-plan" class="level2">
-<h2 class="anchored" data-anchor-id="class-plan">Class plan</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Time</th>
@@ -880,49 +789,140 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td>0:00</td>
-<td><strong>1. Key concepts</strong>: why RNA and protein disagree; correlation; multi-omics</td>
+<td><a href="#part-1"><strong>1. Key concepts</strong>: why RNA and protein disagree; correlation; multi-omics</a></td>
 <td>listen, ask</td>
 </tr>
 <tr class="even">
 <td>0:15</td>
-<td><strong>2. Who has both, and the cohort</strong></td>
+<td><a href="#part-2"><strong>2. Who has both, and the cohort</strong></a></td>
 <td>run the cells</td>
 </tr>
 <tr class="odd">
 <td>0:25</td>
-<td><strong>3. Load RNA and proteins</strong> (about 10 minutes)</td>
-<td>☕ <strong>Break</strong> while they load</td>
+<td><a href="#part-3"><strong>3. Load RNA and proteins</strong> (about 10 minutes)</a></td>
+<td><strong>Break</strong> while they load</td>
 </tr>
 <tr class="even">
 <td>0:40</td>
-<td><strong>4. Match proteins to genes</strong></td>
+<td><a href="#part-4"><strong>4. Match proteins to genes</strong></a></td>
 <td>run the cells</td>
 </tr>
 <tr class="odd">
 <td>0:50</td>
-<td><strong>5. RNA vs protein, gene by gene</strong></td>
-<td>✋ <strong>Try It Out 1</strong> (10 min)</td>
+<td><a href="#part-5"><strong>5. RNA vs protein, gene by gene</strong></a></td>
+<td>✋ <strong>Try It Out</strong> (10 min)</td>
 </tr>
 <tr class="even">
 <td>1:15</td>
-<td><strong>6. Do the diabetes signals agree?</strong></td>
+<td><a href="#part-6"><strong>6. Do the diabetes signals agree?</strong></a></td>
 <td>discuss</td>
 </tr>
 <tr class="odd">
 <td>1:40</td>
-<td><strong>7. The whole series</strong></td>
-<td>✋ <strong>Try It Out 2</strong> (10 min, discussion)</td>
+<td><a href="#part-7"><strong>7. The whole series</strong></a></td>
+<td>discuss (10 min)</td>
 </tr>
 <tr class="even">
 <td>1:55</td>
-<td><strong>Wrap-up</strong></td>
+<td><a href="#after-class"><strong>Wrap-up</strong></a></td>
 <td></td>
 </tr>
 </tbody>
 </table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>About this class: why it matters, goals, time and cost
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Why this class matters.</strong> It’s tempting to assume more RNA means more protein. Often it doesn’t, especially when RNA comes from blood cells and proteins from plasma. Seeing <strong>where</strong> the layers agree and disagree, and why, is the basic skill of <strong>multi-omics integration</strong>, and a guard against over-reading any single layer.</p>
+<p><strong>By the end you’ll be able to:</strong></p>
+<ol type="1">
+<li>Explain why RNA and protein levels often <strong>don’t</strong> agree, especially in blood</li>
+<li>Load both layers for the same people, and match each protein to its gene with <strong>stable IDs</strong></li>
+<li>Calculate and interpret RNA–protein <strong>correlations</strong></li>
+<li>Compare differential results across two layers</li>
+<li>Summarise what each layer can and can’t tell us about a disease</li>
+</ol>
+<p><strong>Analysis at a glance</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Questions</strong></td>
+<td>Does a gene’s RNA go with its protein, across people? Do RNA and protein tell the same story about type 2 diabetes?</td>
+</tr>
+<tr class="even">
+<td><strong>The analysis</strong></td>
+<td>A <strong>Spearman correlation</strong> for each gene–protein pair; the diabetes results from both layers (limma), compared pair by pair</td>
+</tr>
+<tr class="odd">
+<td><strong>Why</strong></td>
+<td>Spearman uses ranks, so extreme values don’t dominate; comparing <strong>t-statistics</strong> combines each effect’s size and certainty</td>
+</tr>
+<tr class="even">
+<td><strong>What we conclude</strong></td>
+<td>Which proteins track their blood RNA, and whether diabetes signals are shared</td>
+</tr>
+<tr class="odd">
+<td><strong>What it can’t tell us</strong></td>
+<td>Anything outside blood; which layer is closer to the cause</td>
+</tr>
+<tr class="even">
+<td><strong>Connections</strong></td>
+<td>Combines <strong>4.5</strong> and <strong>4.6</strong>, and summarises the series</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Time and cost</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Class time</strong></td>
+<td>120 minutes</td>
+</tr>
+<tr class="even">
+<td><strong>Run time</strong></td>
+<td>about 15 minutes. Slowest: loading the proteins (3–5 min) and the RNA counts (a few min)</td>
+</tr>
+<tr class="odd">
+<td><strong>Cost</strong></td>
+<td>about <strong>$1 to $2</strong> per student: one BigQuery query, reading two large files (pennies), plus the app</td>
+</tr>
+<tr class="even">
+<td><strong>Before class</strong></td>
+<td>easier after <strong>4.5</strong> and <strong>4.6</strong>; run the setup cell to install the packages</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<section id="before-you-start" class="level2">
+<h2 class="anchored" data-anchor-id="before-you-start">Before you start</h2>
+<p><strong>First time?</strong> <a href="../../../pages/courses/get-notebooks.html">Get the course notebooks</a> into your app first (about 5 minutes, once).</p>
+<ol type="1">
+<li>Start your app and pull the newest notebooks: see <a href="../../../pages/courses/get-notebooks.html#before-each-class">Before each class</a>.</li>
+<li>Open <code>notebooks/omics/4.7 rnaseq_proteomics.ipynb</code>, with the <strong>R</strong> kernel.</li>
+<li>Part 3 loads both large files: about 10 minutes in total.</li>
+</ol>
 </section>
-<section id="key-concepts" class="level2">
-<h2 class="anchored" data-anchor-id="key-concepts">Key concepts</h2>
+<section id="part-1" class="level2">
+<h2 class="anchored" data-anchor-id="part-1">Part 1. Key concepts</h2>
+<p><em>0:00 · 15 minutes · listen, ask</em></p>
 <section id="why-rna-and-protein-disagree" class="level3">
 <h3 class="anchored" data-anchor-id="why-rna-and-protein-disagree">Why RNA and protein disagree</h3>
 <p>Using the <a href="../../../pages/courses/omics/omics-for-beginners.html#the-big-picture-dna-rna-protein">IKEA analogy</a>: RNA is the copy of the assembly instructions, protein is the furniture.</p>
@@ -968,88 +968,145 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The usual correlation, but on <strong>ranks</strong>, so a few extreme values don’t dominate. From −1 to 1; 0 means no relationship.</p>
 </section>
 </section>
-<section id="follow-along-in-the-workbench" class="level2">
-<h2 class="anchored" data-anchor-id="follow-along-in-the-workbench">Follow along in the Workbench</h2>
-<p><strong>First time?</strong> <a href="../../../pages/courses/get-notebooks.html">Get the course notebooks</a> into your app first (about 5 minutes, once).</p>
-<ol type="1">
-<li>Start your app and pull the newest notebooks: see <a href="../../../pages/courses/get-notebooks.html#before-each-class">Before each class</a>.</li>
-<li>Open <code>notebooks/omics/4.7 rnaseq_proteomics.ipynb</code>, with the <strong>R</strong> kernel.</li>
-<li>Part 3 loads both large files: about 10 minutes in total.</li>
-</ol>
+<section id="part-2" class="level2">
+<h2 class="anchored" data-anchor-id="part-2">Part 2. Who has both, and the cohort</h2>
+<p><em>0:15 · 10 minutes · run the cells</em></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-1"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-1-1"><a href="#annotated-cell-1-1" aria-hidden="true" tabindex="-1"></a>rna_people  <span class="ot">&lt;-</span> <span class="fu">unique</span>(rna_manifest<span class="sc">$</span>research_id)</span>
+<span id="annotated-cell-1-2"><a href="#annotated-cell-1-2" aria-hidden="true" tabindex="-1"></a>prot_people <span class="ot">&lt;-</span> <span class="fu">unique</span>(prot_manifest<span class="sc">$</span>research_id)</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-1-3" class="code-annotation-target"><a href="#annotated-cell-1-3" aria-hidden="true" tabindex="-1"></a>both_people <span class="ot">&lt;-</span> <span class="fu">intersect</span>(rna_people, prot_people)</span>
+<span id="annotated-cell-1-4"><a href="#annotated-cell-1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-1-5"><a href="#annotated-cell-1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">rna =</span> <span class="fu">length</span>(rna_people), <span class="at">protein =</span> <span class="fu">length</span>(prot_people), <span class="at">both =</span> <span class="fu">length</span>(both_people))</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-1" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-1" data-code-lines="3" data-code-annotation="1">People with <strong>both</strong> RNA-seq and proteomics. The notebook then keeps the shared type 2 diabetes cohort to these people, and picks up to 300 cases and 300 controls.</span>
+</dd>
+</dl>
+<p><strong>What to look for:</strong> how many participants have RNA-seq, proteomics, and <strong>both</strong>. <em>All of Us</em> measured both in almost the same people, on purpose, so that the layers can be compared. Our results are in the table in <a href="#part-6">Part 6</a>.</p>
 </section>
-<section id="try-it-out" class="level2">
-<h2 class="anchored" data-anchor-id="try-it-out">Try It Out</h2>
+<section id="part-3" class="level2">
+<h2 class="anchored" data-anchor-id="part-3">Part 3. Load RNA and proteins</h2>
+<p><em>0:25 · 15 minutes · break while they load</em></p>
+<p>Both files are read as in 4.5 and 4.6. Then both layers are kept to the same people, in the same order:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-2"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-2-1"><a href="#annotated-cell-2-1" aria-hidden="true" tabindex="-1"></a>samples <span class="ot">&lt;-</span> samples <span class="sc">%&gt;%</span> <span class="fu">filter</span>(person_id <span class="sc">%in%</span> <span class="fu">colnames</span>(counts), person_id <span class="sc">%in%</span> <span class="fu">colnames</span>(npx))</span>
+<span id="annotated-cell-2-2"><a href="#annotated-cell-2-2" aria-hidden="true" tabindex="-1"></a>counts  <span class="ot">&lt;-</span> counts[, samples<span class="sc">$</span>person_id]</span>
+<span id="annotated-cell-2-3"><a href="#annotated-cell-2-3" aria-hidden="true" tabindex="-1"></a>npx     <span class="ot">&lt;-</span> npx[, samples<span class="sc">$</span>person_id]</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-2-4" class="code-annotation-target"><a href="#annotated-cell-2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">identical</span>(<span class="fu">colnames</span>(counts), samples<span class="sc">$</span>person_id), <span class="fu">identical</span>(<span class="fu">colnames</span>(npx), samples<span class="sc">$</span>person_id))</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-2" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-2" data-code-lines="4" data-code-annotation="1">Stop with an error if the columns of either matrix aren’t exactly our people, in our order: every correlation below depends on it.</span>
+</dd>
+</dl>
+<p><strong>What to look for:</strong> the number of people in both, by group; then about 29,000 genes and 5,400 proteins for the same people, both on a <strong>log₂ scale</strong>.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>✋ Try It Out 1 · 10 minutes · Part 5, “Your turn”
+<span class="screen-reader-only">Tip</span>Instructor tip
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li>Loading takes about 10 minutes: a good time for the “why RNA and protein disagree” discussion.</li>
+<li>If students have little time, run Parts 2–4 before class and save the matrices.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="part-4" class="level2">
+<h2 class="anchored" data-anchor-id="part-4">Part 4. Match proteins to genes</h2>
+<p><em>0:40 · 10 minutes · run the cells</em></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-3"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-3-1"><a href="#annotated-cell-3-1" aria-hidden="true" tabindex="-1"></a>uniprot_to_gene <span class="ot">&lt;-</span> <span class="fu">read_tsv</span>(<span class="fu">file.path</span>(PROT_DIR, <span class="st">"pqtl"</span>, <span class="st">"cis_pqtl"</span>, <span class="st">"AoU_v9_COMB.cis_pqtl.txt.gz"</span>),</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-3-2" class="code-annotation-target"><a href="#annotated-cell-3-2" aria-hidden="true" tabindex="-1"></a>                            <span class="at">col_select =</span> <span class="st">"phenotype_id"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>) <span class="sc">%&gt;%</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-3-3" class="code-annotation-target"><a href="#annotated-cell-3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="at">UniProt =</span> <span class="fu">str_remove</span>(phenotype_id, <span class="st">"_.*"</span>),</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-3-4" class="code-annotation-target"><a href="#annotated-cell-3-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">gene_id =</span> <span class="fu">str_remove</span>(<span class="fu">str_remove</span>(phenotype_id, <span class="st">"^[^_]*_"</span>), <span class="st">"</span><span class="sc">\\</span><span class="st">..*"</span>)) <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-3-5"><a href="#annotated-cell-3-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-3" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-3" data-code-lines="2" data-code-annotation="1">The pQTL file from 4.6 names each protein as <code>P09769_ENSG00000000938.13</code>: a ready-made lookup table from protein to gene. <code>col_select</code> reads only that column.</span>
+</dd>
+<dt data-target-cell="annotated-cell-3" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-3" data-code-lines="3" data-code-annotation="2">The <strong>UniProt</strong> ID: everything before the underscore.</span>
+</dd>
+<dt data-target-cell="annotated-cell-3" data-target-annotation="3">3</dt>
+<dd>
+<span data-code-cell="annotated-cell-3" data-code-lines="4" data-code-annotation="3">The <strong>Ensembl gene</strong> ID: everything after the underscore, without the version number (<code>.13</code>), which can differ between files.</span>
+</dd>
+</dl>
+<p><strong>What to look for:</strong> how many proteins we could pair with their gene’s RNA. Some drop out: their gene was filtered out of the RNA data (too little RNA in blood), or they had no pQTL entry.</p>
+</section>
+<section id="part-5" class="level2">
+<h2 class="anchored" data-anchor-id="part-5">Part 5. RNA vs protein, gene by gene</h2>
+<p><em>0:50 · 25 minutes · ✋ Try It Out</em></p>
+<p>Correlation, pair by pair:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-4"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-4-1"><a href="#annotated-cell-4-1" aria-hidden="true" tabindex="-1"></a>pairs <span class="ot">&lt;-</span> pairs <span class="sc">%&gt;%</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-4-2" class="code-annotation-target"><a href="#annotated-cell-4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">rho =</span> <span class="fu">map2_dbl</span>(rna_row, OlinkID,</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-4-3" class="code-annotation-target"><a href="#annotated-cell-4-3" aria-hidden="true" tabindex="-1"></a>                        <span class="sc">~</span> <span class="fu">cor</span>(logcpm[.x, ], npx[.y, ], <span class="at">method =</span> <span class="st">"spearman"</span>, <span class="at">use =</span> <span class="st">"pairwise.complete.obs"</span>)))</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-4" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-4" data-code-lines="2" data-code-annotation="1"><code>map2_dbl()</code> runs the next line once for each pair: <code>.x</code> is the gene’s row in the RNA matrix, <code>.y</code> the protein’s row in the protein matrix.</span>
+</dd>
+<dt data-target-cell="annotated-cell-4" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-4" data-code-lines="3" data-code-annotation="2">The Spearman correlation across our people, using everyone with both values.</span>
+</dd>
+</dl>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>✋ Try It Out · 10 minutes · Part 5, “Your turn”
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p>Look up the RNA–protein correlations for proteins from 4.6 (<em>HAVCR1</em>, <em>UMOD</em>, <em>FABP4</em>, <em>LPL</em>) and neutrophil genes from 4.5 (<em>LTF</em>, <em>MMP8</em>, <em>CRISP3</em>, <em>HP</em>). Which agree?</p>
-<p><strong>✅ Check:</strong> the kidney and fat proteins correlate little or are missing (blood cells barely make their RNA); neutrophil proteins have a better chance.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>✋ Try It Out 2 · 10 minutes · Part 7 (discussion)
+<span class="screen-reader-only">Note</span>Check your answer
 </div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>If you could design one more analysis with <em>All of Us</em> data to understand type 2 diabetes better, what would it be, and which layers (DNA, RNA, protein, health records) would it use?</p>
+<p>The kidney and fat proteins correlate little or are missing (blood cells barely make their RNA); neutrophil proteins have a better chance.</p>
 </div>
 </div>
+</div>
+</div>
+</div>
+<section id="what-we-found" class="level3">
+<h3 class="anchored" data-anchor-id="what-we-found">What we found</h3>
+<p><a href="images/4-7-histogram.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="images/4-7-histogram.png" class="img-fluid" alt="Histogram of Spearman correlations between RNA and protein for each gene-protein pair. The distribution peaks just above zero, with a long tail to the right reaching about 0.75."></a></p>
+<p><strong>💬 Discuss:</strong> why might proteins that aren’t made by blood cells (<em>MDGA1</em>, <em>PVALB</em>) still correlate with their RNA? (A genetic variant that raises both: an eQTL and a pQTL at once.)</p>
 </section>
-<section id="code-walk-through" class="level2">
-<h2 class="anchored" data-anchor-id="code-walk-through">Code walk-through</h2>
-<section id="matching-proteins-to-genes" class="level3">
-<h3 class="anchored" data-anchor-id="matching-proteins-to-genes">Matching proteins to genes</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-1"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-1-1"><a href="#annotated-cell-1-1" aria-hidden="true" tabindex="-1"></a>uniprot_to_gene <span class="ot">&lt;-</span> <span class="fu">read_tsv</span>(<span class="fu">file.path</span>(PROT_DIR, <span class="st">"pqtl"</span>, <span class="st">"cis_pqtl"</span>, <span class="st">"AoU_v9_COMB.cis_pqtl.txt.gz"</span>),</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-1-2" class="code-annotation-target"><a href="#annotated-cell-1-2" aria-hidden="true" tabindex="-1"></a>                            <span class="at">col_select =</span> <span class="st">"phenotype_id"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>) <span class="sc">%&gt;%</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-1-3" class="code-annotation-target"><a href="#annotated-cell-1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="at">UniProt =</span> <span class="fu">str_remove</span>(phenotype_id, <span class="st">"_.*"</span>),</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-1-4" class="code-annotation-target"><a href="#annotated-cell-1-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">gene_id =</span> <span class="fu">str_remove</span>(<span class="fu">str_remove</span>(phenotype_id, <span class="st">"^[^_]*_"</span>), <span class="st">"</span><span class="sc">\\</span><span class="st">..*"</span>)) <span class="sc">%&gt;%</span></span>
-<span id="annotated-cell-1-5"><a href="#annotated-cell-1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="part-6" class="level2">
+<h2 class="anchored" data-anchor-id="part-6">Part 6. Do the diabetes signals agree?</h2>
+<p><em>1:15 · 25 minutes · discuss</em></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-5"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><a class="code-annotation-anchor" data-target-cell="annotated-cell-5" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-5-1" class="code-annotation-target"><a href="#annotated-cell-5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(pairs<span class="sc">$</span>t_rna, pairs<span class="sc">$</span>t_prot, <span class="at">use =</span> <span class="st">"complete.obs"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <dl class="code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-1" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-5" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="2" data-code-annotation="1">The pQTL file from 4.6 names each protein as <code>P09769_ENSG00000000938.13</code>: a ready-made lookup table from protein to gene. <code>col_select</code> reads only that column.</span>
-</dd>
-<dt data-target-cell="annotated-cell-1" data-target-annotation="2">2</dt>
-<dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="3" data-code-annotation="2">The <strong>UniProt</strong> ID: everything before the underscore.</span>
-</dd>
-<dt data-target-cell="annotated-cell-1" data-target-annotation="3">3</dt>
-<dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="4" data-code-annotation="3">The <strong>Ensembl gene</strong> ID: everything after the underscore, without the version number (<code>.13</code>), which can differ between files.</span>
+<span data-code-cell="annotated-cell-5" data-code-lines="1" data-code-annotation="1">The correlation between each pair’s diabetes <strong>t-statistic</strong> in RNA (4.5) and in protein (4.6). The notebook also plots one against the other.</span>
 </dd>
 </dl>
-</section>
-<section id="correlation-pair-by-pair" class="level3">
-<h3 class="anchored" data-anchor-id="correlation-pair-by-pair">Correlation, pair by pair</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-2"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-2-1"><a href="#annotated-cell-2-1" aria-hidden="true" tabindex="-1"></a>pairs <span class="ot">&lt;-</span> pairs <span class="sc">%&gt;%</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-2-2" class="code-annotation-target"><a href="#annotated-cell-2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">rho =</span> <span class="fu">map2_dbl</span>(rna_row, OlinkID,</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-2-3" class="code-annotation-target"><a href="#annotated-cell-2-3" aria-hidden="true" tabindex="-1"></a>                        <span class="sc">~</span> <span class="fu">cor</span>(logcpm[.x, ], npx[.y, ], <span class="at">method =</span> <span class="st">"spearman"</span>, <span class="at">use =</span> <span class="st">"pairwise.complete.obs"</span>)))</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<dl class="code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-2" data-target-annotation="1">1</dt>
-<dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="2" data-code-annotation="1"><code>map2_dbl()</code> runs the next line once for each pair: <code>.x</code> is the gene’s row in the RNA matrix, <code>.y</code> the protein’s row in the protein matrix.</span>
-</dd>
-<dt data-target-cell="annotated-cell-2" data-target-annotation="2">2</dt>
-<dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="3" data-code-annotation="2">The Spearman correlation across our people, using everyone with both values.</span>
-</dd>
-</dl>
-</section>
-</section>
-<section id="what-we-found" class="level2">
-<h2 class="anchored" data-anchor-id="what-we-found">What we found</h2>
+<section id="what-we-found-1" class="level3">
+<h3 class="anchored" data-anchor-id="what-we-found-1">What we found</h3>
 <p>Results from our test run in October 2026 (CDR v9), 300 cases and 300 controls with both layers.</p>
 <table class="caption-top table">
 <colgroup>
@@ -1083,14 +1140,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p><strong>💬 Discuss:</strong></p>
-<ul>
-<li>Why might proteins that aren’t made by blood cells (<em>MDGA1</em>, <em>PVALB</em>) still correlate with their RNA? (A genetic variant that raises both: an eQTL and a pQTL at once.)</li>
-<li>Why might many proteins be higher in diabetes regardless of RNA? (One idea: lower <strong>kidney</strong> clearance, since the kidneys remove many proteins from the blood. Test it by adjusting for kidney function, eGFR.)</li>
-</ul>
+<p><a href="images/4-7-scatter.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="images/4-7-scatter.png" class="img-fluid" alt="Scatter plot of t-statistics for type 2 diabetes in RNA (x-axis) and protein (y-axis), one point per gene-protein pair. The cloud shows no clear diagonal trend and sits mostly above zero on the protein axis; pairs whose RNA and protein correlate above 0.3 are highlighted in blue, and SAT2 and SERPINF1 are labelled at the left."></a></p>
+<p><strong>💬 Discuss:</strong> why might many proteins be higher in diabetes regardless of RNA? (One idea: lower <strong>kidney</strong> clearance, since the kidneys remove many proteins from the blood. Test it by adjusting for kidney function, eGFR.)</p>
 </section>
-<section id="the-whole-series" class="level2">
-<h2 class="anchored" data-anchor-id="the-whole-series">The whole series</h2>
+</section>
+<section id="part-7" class="level2">
+<h2 class="anchored" data-anchor-id="part-7">Part 7. The whole series</h2>
+<p><em>1:40 · 15 minutes · discuss</em></p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -1146,37 +1202,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <p><strong>DNA</strong> tells us about lifelong risk and can help argue about <strong>cause</strong>. <strong>RNA and proteins</strong> show what’s happening <strong>now</strong>, including consequences and treatment. Each layer answers a different question; combining them carefully is how multi-omics studies get closer to how a disease works.</p>
-<section id="the-plots" class="level3">
-<h3 class="anchored" data-anchor-id="the-plots">The plots</h3>
-<p><a href="images/4-7-histogram.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="images/4-7-histogram.png" class="img-fluid" alt="Histogram of Spearman correlations between RNA and protein for each gene-protein pair. The distribution peaks just above zero, with a long tail to the right reaching about 0.75."></a></p>
-<p><a href="images/4-7-scatter.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="images/4-7-scatter.png" class="img-fluid" alt="Scatter plot of t-statistics for type 2 diabetes in RNA (x-axis) and protein (y-axis), one point per gene-protein pair. The cloud shows no clear diagonal trend and sits mostly above zero on the protein axis; pairs whose RNA and protein correlate above 0.3 are highlighted in blue, and SAT2 and SERPINF1 are labelled at the left."></a></p>
-</section>
-</section>
-<section id="instructor-notes" class="level2">
-<h2 class="anchored" data-anchor-id="instructor-notes">Instructor notes</h2>
+<p><strong>💬 Discuss</strong> (10 minutes): If you could design one more analysis with <em>All of Us</em> data to understand type 2 diabetes better, what would it be, and which layers (DNA, RNA, protein, health records) would it use?</p>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Instructor tip: timing and pitfalls
+<span class="screen-reader-only">Tip</span>Instructor tip
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
-<li>Loading takes about 10 minutes: a good time for the “why RNA and protein disagree” discussion.</li>
-<li>If students have little time, run Parts 2–4 before class and save the matrices.</li>
 <li>End with the series table: it’s the main takeaway of the whole omics series.</li>
 </ul>
 </div>
 </div>
 </div>
 </section>
-<section id="key-takeaways" class="level2">
-<h2 class="anchored" data-anchor-id="key-takeaways">Key takeaways</h2>
+<section id="after-class" class="level2">
+<h2 class="anchored" data-anchor-id="after-class">After class</h2>
+<p><strong>💬 Wrap-up:</strong> a protein is higher in diabetes, but its gene’s RNA in blood isn’t. Give two possible reasons.</p>
+<section id="key-takeaways" class="level3">
+<h3 class="anchored" data-anchor-id="key-takeaways">Key takeaways</h3>
 <ul>
 <li><strong>RNA and protein</strong> often disagree, especially in blood: many plasma proteins are made elsewhere</li>
 <li>Match layers with <strong>stable IDs</strong> (UniProt, Ensembl), not names</li>
@@ -1184,18 +1234,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Each omics layer answers a <strong>different question</strong></li>
 </ul>
 </section>
-<section id="further-reading" class="level2">
-<h2 class="anchored" data-anchor-id="further-reading">Further reading</h2>
+<section id="further-reading" class="level3">
+<h3 class="anchored" data-anchor-id="further-reading">Further reading</h3>
 <ul>
 <li><a href="https://allbyall.researchallofus.org">All by All browser</a></li>
 <li><a href="../../../pages/courses/omics/omics-for-beginners.html">Omics for Beginners</a>: the vocabulary of the series in one place</li>
 </ul>
 </section>
-<section id="next" class="level2">
-<h2 class="anchored" data-anchor-id="next">Next</h2>
+<section id="next" class="level3">
+<h3 class="anchored" data-anchor-id="next">Next</h3>
 <p>That’s the end of the omics series. Back to the <a href="../../../pages/courses/omics/index.html">series overview</a>, or the <a href="../../../pages/courses/index.html">Courses</a> page for the other series.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

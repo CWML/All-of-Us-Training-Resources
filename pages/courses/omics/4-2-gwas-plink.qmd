@@ -10,15 +10,25 @@ code-annotations: below
 [Omics series overview](index.qmd){.btn .btn-outline-secondary .btn-sm}
 [Omics for Beginners](omics-for-beginners.qmd){.btn .btn-outline-secondary .btn-sm}
 
-## Overview
-
 In 4.1 we saw that people with type 2 diabetes carry the **T** allele of rs7903146 a little more often. A **genome-wide association study (GWAS)** does that for **every** variant, one at a time, adjusted for age, sex, and genetic ancestry. To keep it fast and cheap, we test every variant in **one region** (around the gene *TCF7L2*) instead of the whole genome. The steps are the same.
 
-### Why this class matters
+| Time | Part | You do |
+|---|---|---|
+| 0:00 | [**1. Key concepts**: what a GWAS tests, covariates, multiple testing, LD, the plots](#part-1) | listen, ask |
+| 0:25 | [**2. Setup and samples**: load 4.1's sample, extract the region](#part-2) | run the cells |
+| 0:35 | [**3. Quality control**](#part-3) | run the cells; ✋ **Try It Out 1** (5 min) |
+| 0:50 | [**4. Run the GWAS**: phenotype and covariate files, `plink2 --glm`](#part-4) | run the cells |
+| 1:10 | **Break** (5 min) | |
+| 1:15 | [**5. Read the results**: top variants, rs7903146, the regional plot](#part-5) | ✋ **Try It Out 2** (5 min) |
+| 1:40 | [**6. Why adjust?** Adjusted vs unadjusted, the Q-Q plot; optional: a stricter phenotype](#part-6) | ✋ **Try It Out 3** (10 min) |
+| 1:55 | [**7. Scaling up; wrap-up**](#part-7) | discuss |
 
-GWAS is the main tool for finding genetic risk factors, and its results appear in thousands of papers. Knowing what goes into one (quality control, covariates, the significance threshold, linkage disequilibrium) is what lets you read those papers critically, and run your own.
+::: {.callout-note collapse="true"}
+## About this class: why it matters, goals, time and cost
 
-### By the end you'll be able to
+**Why this class matters.** GWAS is the main tool for finding genetic risk factors, and its results appear in thousands of papers. Knowing what goes into one (quality control, covariates, the significance threshold, linkage disequilibrium) is what lets you read those papers critically, and run your own.
+
+**By the end you'll be able to:**
 
 1. Explain what a GWAS tests, and why it adjusts for covariates such as ancestry
 2. Apply standard **quality-control** filters to variants, and say why each matters
@@ -26,40 +36,39 @@ GWAS is the main tool for finding genetic risk factors, and its results appear i
 4. Read GWAS results: odds ratios, p-values, and the genome-wide threshold
 5. Make and read a **regional plot** (coloured by linkage disequilibrium) and a **Q-Q plot**
 
-### Analysis at a glance
+**Analysis at a glance**
 
 | | |
 |---|---|
-| ❓ **Question** | Which variants in the *TCF7L2* region are linked to type 2 diabetes? |
-| 🧪 **The analysis** | **Logistic regression** once per variant: case/control ~ copies of the allele + age + sex + 10 ancestry PCs, after variant QC |
-| 🎯 **Why** | The outcome is yes/no; one test per variant because we don't know in advance which matters; adjusted so age, sex, or ancestry don't masquerade as genetic effects |
-| ✅ **What we conclude** | Which variants pass the thresholds, their odds ratios, and whether the known variant replicates |
-| ⚠️ **What it can't tell us** | Which variant is **causal** (neighbours in LD move together), or how it acts; small samples miss real effects |
-| 🔗 **Connections** | Builds on **4.1**; repeated in Hail in **4.3**; its top variant starts **4.4** |
+| **Question** | Which variants in the *TCF7L2* region are linked to type 2 diabetes? |
+| **The analysis** | **Logistic regression** once per variant: case/control ~ copies of the allele + age + sex + 10 ancestry PCs, after variant QC |
+| **Why** | The outcome is yes/no; one test per variant because we don't know in advance which matters; adjusted so age, sex, or ancestry don't masquerade as genetic effects |
+| **What we conclude** | Which variants pass the thresholds, their odds ratios, and whether the known variant replicates |
+| **What it can't tell us** | Which variant is **causal** (neighbours in LD move together), or how it acts; small samples miss real effects |
+| **Connections** | Builds on **4.1**; repeated in Hail in **4.3**; its top variant starts **4.4** |
 
-### Time and cost
+**Time and cost**
 
 | | |
 |---|---|
-| ⏱️ **Class time** | 120 minutes |
-| ⏱️ **Run time** | about 3 minutes; every PLINK step takes seconds |
-| 💰 **Cost** | about **$1** per student: no BigQuery query if 4.1's sample is saved, plus the app (about $0.27 an hour) |
-| 📋 **Before class** | run **4.1**, which saves the sample this class reuses |
+| **Class time** | 120 minutes |
+| **Run time** | about 3 minutes; every PLINK step takes seconds |
+| **Cost** | about **$1** per student: no BigQuery query if 4.1's sample is saved, plus the app (about $0.27 an hour) |
+| **Before class** | run **4.1**, which saves the sample this class reuses |
+:::
 
-## Class plan
+## Before you start
 
-| Time | Part | You do |
-|---|---|---|
-| 0:00 | **1. Key concepts**: what a GWAS tests, covariates, multiple testing, LD, the plots | listen, ask |
-| 0:25 | **2. Setup and samples**: load 4.1's sample, extract the region | run the cells |
-| 0:35 | **3. Quality control** | run the cells; ✋ **Try It Out 1** (5 min) |
-| 0:50 | **4. Run the GWAS**: phenotype and covariate files, `plink2 --glm` | run the cells |
-| 1:10 | ☕ **Break** (5 min) | |
-| 1:15 | **5. Read the results**: top variants, rs7903146, the regional plot | ✋ **Try It Out 2** (5 min) |
-| 1:40 | **6. Why adjust?** Adjusted vs unadjusted, the Q-Q plot; optional: a stricter phenotype | ✋ **Try It Out 3** (10 min) |
-| 1:55 | **7. Scaling up; wrap-up** | discuss |
+**First time?** [Get the course notebooks](../get-notebooks.qmd) into your app first (about 5 minutes, once).
 
-## Key concepts
+1. Start your app and pull the newest notebooks: see [Before each class](../get-notebooks.qmd#before-each-class).
+2. Open `notebooks/omics/4.2 gwas_plink.ipynb`, with the **R** kernel.
+3. Run the setup cell: it ends with *Setup done*.
+4. The samples cell should say **"Loaded the sample saved in 4.1"**. If it says "Built a new sample", 4.1's file wasn't found, and the notebook rebuilt it (one cohort query, under $1).
+
+## Part 1. Key concepts {#part-1}
+
+*0:00 · 25 minutes · listen, ask*
 
 ### One regression per variant
 
@@ -75,56 +84,42 @@ Testing about a million independent variants at p < 0.05 would give about 50,000
 
 Nearby variants are inherited together, so when one is truly linked to diabetes, its neighbours show a signal too. A GWAS finds **regions**; finding the causal variant (**fine-mapping**) is a separate step. The regional plot colours each variant by its **r²** with rs7903146.
 
-### Does the phenotype definition matter?
+## Part 2. Setup and samples {#part-2}
 
-Our cases need a type 2 diabetes code on **one** day, and our controls only need **no** diabetes code. Some may be in the wrong group, which shrinks real effects toward no effect. Part 6 ends with a **sensitivity analysis**: the same GWAS with **stricter** groups (cases with a code on 2 or more days; controls with at least a year of health records). If rs7903146's odds ratio holds, the finding doesn't depend on that choice. See also [Confounders in omics](omics-for-beginners.qmd#confounders-in-omics).
+*0:25 · 10 minutes · run the cells*
 
-### Quality control
+```r
+keep_file     <- file.path(GENO_DIR, "keep.txt")
+region_prefix <- file.path(GENO_DIR, "tcf7l2")
+write_lines(gwas_samples$person_id, keep_file)                              # <1>
+
+plink_output <- system(str_glue(
+  "plink2 --pfile {shQuote(file.path(pgen_dir, 'acaf_threshold.chr10'))} ",
+  "--keep {shQuote(keep_file)} ",
+  "--chr 10 --from-bp {REGION_START} --to-bp {REGION_END} ",              # <2>
+  "--make-pgen --out {shQuote(region_prefix)}"
+), intern = TRUE)
+```
+1. The IDs of the 2,500 cases and 2,500 controls saved in 4.1.
+2. Keep only the *TCF7L2* region of chromosome 10.
+
+**What to look for:** 2,500 cases and 2,500 controls, with cases **older** on average (that's why age and sex go in the model). Then `--keep: 5000 samples remaining` and about **14,000 variants** in the region, as in 4.1.
+
+::: {.callout-tip collapse="true"}
+## Instructor tip
+
+- If 4.1 wasn't run, the samples cell rebuilds the sample: allow 2 extra minutes.
+:::
+
+## Part 3. Quality control {#part-3}
+
+*0:35 · 15 minutes · run the cells; ✋ Try It Out 1*
 
 | Filter | Removes | Why |
 |---|---|---|
 | `--maf 0.01` | alleles carried by under 1% | too few carriers give unstable results |
 | `--geno 0.1` | variants missing in over 10% of people | hard-to-measure variants; missingness can differ by group |
 | `--hwe 1e-10` | genotype counts extremely far from Hardy-Weinberg equilibrium | usually genotyping errors (lenient, because our sample mixes ancestries) |
-
-## Follow along in the Workbench
-
-**First time?** [Get the course notebooks](../get-notebooks.qmd) into your app first (about 5 minutes, once).
-
-1. Start your app and pull the newest notebooks: see [Before each class](../get-notebooks.qmd#before-each-class).
-2. Open `notebooks/omics/4.2 gwas_plink.ipynb`, with the **R** kernel.
-3. Run the setup cell: it ends with *Setup done*.
-4. The samples cell should say **"Loaded the sample saved in 4.1"**. If it says "Built a new sample", 4.1's file wasn't found, and the notebook rebuilt it (one cohort query, under $1).
-
-## Try It Out
-
-::: {.callout-tip}
-## ✋ Try It Out 1 · 5 minutes · Part 3
-
-Run the QC cell. Which filter removed the **most** variants, and is rs7903146 still there?
-
-**✅ Check:** most variants are removed by the frequency filter (`--maf`); the `lead_variant` table has one row at position 112,998,590.
-:::
-
-::: {.callout-tip}
-## ✋ Try It Out 2 · 5 minutes · Part 5, "Your turn"
-
-How many variants pass the **region** threshold, and how many the **genome-wide** threshold?
-
-**✅ Check:** a small number pass the region threshold and at most one or two the genome-wide one. The answer is under **Show answer** in the notebook.
-:::
-
-::: {.callout-tip}
-## ✋ Try It Out 3 · 10 minutes · Part 6, "Your turn"
-
-Rerun the GWAS for people of **European** genetic ancestry only. Is rs7903146's odds ratio closer to the published 1.3–1.4? What happened to its p-value, and why?
-
-**✅ Check:** about 3,000 people in the model; a p-value **larger** than in the full sample (less power).
-:::
-
-## Code walk-through
-
-### Quality control
 
 ```r
 qc_output <- system(str_glue(
@@ -140,7 +135,25 @@ str_subset(read_lines(paste0(qc_prefix, ".log")), "removed|remaining")   # <4>
 3. Save the variants that pass as new PLINK 2 files.
 4. PLINK writes a `.log` file; `str_subset()` keeps only the lines saying how many variants each filter removed and how many remain.
 
-### The association test
+:::: {.callout-tip icon=false}
+## ✋ Try It Out 1 · 5 minutes · Part 3
+
+Run the QC cell. Which filter removed the **most** variants, and is rs7903146 still there?
+
+::: {.callout-note collapse="true"}
+## Check your answer
+
+Most variants are removed by the frequency filter (`--maf`); the `lead_variant` table has one row at position 112,998,590.
+:::
+::::
+
+**💬 Discuss:** why not just test every variant, rare ones included? (Think about what an odds ratio means when only 3 people carry the allele.)
+
+## Part 4. Run the GWAS {#part-4}
+
+*0:50 · 20 minutes · run the cells*
+
+The association test:
 
 ```r
 glm_output <- system(str_glue(
@@ -155,9 +168,87 @@ glm_output <- system(str_glue(
 2. The covariates (age, sex, PC1–PC10). Standardizing puts them on similar scales, which avoids a common *multicollinearity* error.
 3. `--glm` runs logistic regression for every variant. `hide-covar` reports only the variant's result; `firth-fallback` switches to Firth regression when the standard fit fails (e.g. a rare allele).
 
-## What we found
+**What to look for:** PLINK reports how many cases and controls it used (fewer than 2,500 each if some people were missing a covariate), and writes the results to a file ending in `.glm.logistic.hybrid` (*hybrid* = logistic, with Firth where needed). Our results are in the table in [Part 6](#part-6).
+
+## Part 5. Read the results {#part-5}
+
+*1:15 · 25 minutes · ✋ Try It Out 2*
+
+```r
+N_TESTS          <- nrow(results)
+REGION_THRESHOLD <- 0.05 / N_TESTS   # Bonferroni for this region          # <1>
+GENOME_THRESHOLD <- 5e-8             # genome-wide significance
+
+results %>%
+  arrange(P) %>%
+  head(10) %>%                                                              # <2>
+  transmute(POS, REF = str_trunc(REF, 12), A1 = str_trunc(A1, 12),
+            n_alt_alleles = str_count(ALT, ",") + 1,   # how many ALT alleles the variant has
+            OR = round(OR, 2), P = signif(P, 2))
+```
+1. Two thresholds: Bonferroni for the variants in this region, and genome-wide significance.
+2. The ten smallest p-values.
+
+:::: {.callout-tip icon=false}
+## ✋ Try It Out 2 · 5 minutes · Part 5, "Your turn"
+
+How many variants pass the **region** threshold, and how many the **genome-wide** threshold?
+
+::: {.callout-note collapse="true"}
+## Check your answer
+
+A small number pass the region threshold and at most one or two the genome-wide one. The answer is under **Show answer** in the notebook.
+:::
+::::
+
+### What we found
 
 Results from our test run in October 2026 (CDR v9), 2,500 cases and 2,500 controls.
+
+![](images/4-2-regional.png){fig-alt="Regional association plot of the TCF7L2 region on chromosome 10. Each dot is a variant, plotted by position and minus log10 p-value, coloured by linkage with rs7903146. A tall peak rises inside the TCF7L2 gene near 113.0 million; rs7903146, a red diamond, sits near minus log10 p of 5.5, below the dashed genome-wide line at 7.3, with one variant just above it."}
+
+**💬 Discuss:**
+
+- The top hit is a **repeat**, which is harder to sequence than single-letter variants. Why should a result like that be treated with caution? (Check that nearby SNPs show the same signal: here they did.)
+- rs7903146 isn't genome-wide significant with 5,000 people. The published finding came from tens of thousands: **power**.
+
+::: {.callout-tip collapse="true"}
+## Instructor tip
+
+- The regional plot needs the **LD** step (exporting everyone's genotypes in the region); on a small app it can take a minute.
+- Expect "is the top hit the cause?": no, a GWAS finds regions. Point to fine-mapping, and to the eQTL check in 4.5.
+- The plot is often called a **LocusZoom** plot, after the tool that popularised it.
+:::
+
+## Part 6. Why adjust? {#part-6}
+
+*1:40 · 15 minutes · ✋ Try It Out 3*
+
+**Does the phenotype definition matter?** Our cases need a type 2 diabetes code on **one** day, and our controls only need **no** diabetes code. Some may be in the wrong group, which shrinks real effects toward no effect. Part 6 ends with a **sensitivity analysis**: the same GWAS with **stricter** groups (cases with a code on 2 or more days; controls with at least a year of health records). If rs7903146's odds ratio holds, the finding doesn't depend on that choice. See also [Confounders in omics](omics-for-beginners.qmd#confounders-in-omics).
+
+```r
+unadj_output <- system(str_glue(
+  "plink2 --pfile {shQuote(qc_prefix)} ",
+  "--pheno {shQuote(pheno_file)} --pheno-name t2d ",
+  "--glm allow-no-covars firth-fallback ",                                  # <1>
+  "--out {shQuote(unadj_prefix)}"
+), intern = TRUE)
+```
+1. The same test with **no** covariates, to see what adjusting changes.
+
+:::: {.callout-tip icon=false}
+## ✋ Try It Out 3 · 10 minutes · Part 6, "Your turn"
+
+Rerun the GWAS for people of **European** genetic ancestry only. Is rs7903146's odds ratio closer to the published 1.3–1.4? What happened to its p-value, and why?
+
+::: {.callout-note collapse="true"}
+## Check your answer
+
+About 3,000 people in the model; a p-value **larger** than in the full sample (less power).
+:::
+::::
+
+### What we found
 
 | | |
 |---|---|
@@ -167,32 +258,34 @@ Results from our test run in October 2026 (CDR v9), 2,500 cases and 2,500 contro
 | Unadjusted vs adjusted (rs7903146) | OR 1.17 → **1.25**; p 5.6 × 10⁻⁴ → 3.3 × 10⁻⁶ |
 | Strict phenotype (rs7903146; November 2026) | kept 2,049 cases and 2,202 controls; OR **1.26**, p = 7.4 × 10⁻⁶: about the same |
 
+![](images/4-2-qq.png){fig-alt="Q-Q plot of observed against expected minus log10 p-values for the adjusted and unadjusted models, with a table of genomic inflation: adjusted 1.16, unadjusted 3.63. The unadjusted points rise above the diagonal almost from the start; the adjusted points follow the diagonal until the strongest variants at the end."}
+
 **💬 Discuss:**
 
-- The top hit is a **repeat**, which is harder to sequence than single-letter variants. Why should a result like that be treated with caution? (Check that nearby SNPs show the same signal: here they did.)
 - Adjusting **raised** the odds ratio. How? Cases include more people of African and Admixed American ancestry, and the T allele's frequency differs by ancestry: mixing groups pulled the unadjusted estimate toward 1. Adding a strong predictor (age) also sharpens the other estimates.
 - In the Q-Q plot, the **unadjusted** p-values were inflated across the board (confounding by ancestry); the **adjusted** ones followed the diagonal until the real signal at the end.
 - **The stricter phenotype** (cases with a code on 2 or more days; controls with at least a year of records) left out 749 people, and the odds ratio stayed at 1.26: the finding doesn't depend on how we defined diabetes. The p-value grew a little: fewer people, less power.
-- rs7903146 isn't genome-wide significant with 5,000 people. The published finding came from tens of thousands: **power**.
 
-### The plots
+## Part 7. Scaling up {#part-7}
 
-![](images/4-2-regional.png){fig-alt="Regional association plot of the TCF7L2 region on chromosome 10. Each dot is a variant, plotted by position and minus log10 p-value, coloured by linkage with rs7903146. A tall peak rises inside the TCF7L2 gene near 113.0 million; rs7903146, a red diamond, sits near minus log10 p of 5.5, below the dashed genome-wide line at 7.3, with one variant just above it."}
+*1:55 · 5 minutes · discuss*
 
-![](images/4-2-qq.png){fig-alt="Q-Q plot of observed against expected minus log10 p-values for the adjusted and unadjusted models, with a table of genomic inflation: adjusted 1.16, unadjusted 3.63. The unadjusted points rise above the diagonal almost from the start; the adjusted points follow the diagonal until the strongest variants at the end."}
+Everything we did works genome-wide: drop `--chr 10 --from-bp … --to-bp …`, and run the same steps **for each chromosome**. But the scale changes:
 
-## Instructor notes
+| | Today | Genome-wide, short-read genomes |
+|---|---|---|
+| Variants tested | thousands | tens of millions |
+| Data read | a few MB | the ACAF files for all 22 chromosomes: terabytes (chromosome 10 alone is 80 GB) |
+| Time | seconds | many hours, on a much bigger app or a cluster |
+| Cost | cents | can be tens to hundreds of dollars: estimate on a small piece first |
 
-::: {.callout-tip collapse="true"}
-## Instructor tip: timing and pitfalls
+**What to look for:** the notebook lists the options for a real genome-wide study: the genotyping arrays, **REGENIE** or **SAIGE**, **Hail** (4.3), and results that already exist in the **All by All** browser (4.4).
 
-- If 4.1 wasn't run, the samples cell rebuilds the sample: allow 2 extra minutes.
-- The regional plot needs the **LD** step (exporting everyone's genotypes in the region); on a small app it can take a minute.
-- Expect "is the top hit the cause?": no, a GWAS finds regions. Point to fine-mapping, and to the eQTL check in 4.5.
-- The plot is often called a **LocusZoom** plot, after the tool that popularised it.
-:::
+## After class {#after-class}
 
-## Key takeaways
+**💬 Wrap-up:** rs7903146 is the best-known type 2 diabetes variant, yet it wasn't genome-wide significant here. Why not, and what would you change to find it?
+
+### Key takeaways
 
 - A GWAS runs **one regression per variant**, adjusted for covariates
 - **QC first**: remove rare, poorly measured, and suspicious variants
@@ -201,11 +294,11 @@ Results from our test run in October 2026 (CDR v9), 2,500 cases and 2,500 contro
 - With millions of tests, the threshold is **p < 5 × 10⁻⁸**; small samples have little power
 - Nearby variants move together (**LD**): a GWAS finds regions
 
-## Further reading
+### Further reading
 
 - [PLINK 2: `--glm`](https://www.cog-genomics.org/plink/2.0/assoc#glm)
 - [All by All browser](https://allbyall.researchallofus.org): *All of Us*'s genome-wide results for thousands of phenotypes
 
-## Next
+### Next
 
 **[4.3 GWAS with Hail](4-3-gwas-hail.qmd)**: the same analysis in Python, and a check that two tools agree.

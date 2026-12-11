@@ -720,34 +720,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a>
-  <ul class="collapse">
-  <li><a href="#why-this-class-matters" id="toc-why-this-class-matters" class="nav-link" data-scroll-target="#why-this-class-matters">Why this class matters</a></li>
-  <li><a href="#by-the-end-youll-be-able-to" id="toc-by-the-end-youll-be-able-to" class="nav-link" data-scroll-target="#by-the-end-youll-be-able-to">By the end you’ll be able to</a></li>
-  <li><a href="#analysis-at-a-glance" id="toc-analysis-at-a-glance" class="nav-link" data-scroll-target="#analysis-at-a-glance">Analysis at a glance</a></li>
-  <li><a href="#time-and-cost" id="toc-time-and-cost" class="nav-link" data-scroll-target="#time-and-cost">Time and cost</a></li>
-  </ul></li>
-  <li><a href="#class-plan" id="toc-class-plan" class="nav-link" data-scroll-target="#class-plan">Class plan</a></li>
-  <li><a href="#key-concepts" id="toc-key-concepts" class="nav-link" data-scroll-target="#key-concepts">Key concepts</a>
+  <li><a href="#before-you-start" id="toc-before-you-start" class="nav-link active" data-scroll-target="#before-you-start">Before you start</a></li>
+  <li><a href="#part-1" id="toc-part-1" class="nav-link" data-scroll-target="#part-1">Part 1. Key concepts</a>
   <ul class="collapse">
   <li><a href="#phecodes" id="toc-phecodes" class="nav-link" data-scroll-target="#phecodes">Phecodes</a></li>
   <li><a href="#why-a-random-sample" id="toc-why-a-random-sample" class="nav-link" data-scroll-target="#why-a-random-sample">Why a random sample?</a></li>
   </ul></li>
-  <li><a href="#follow-along-in-the-workbench" id="toc-follow-along-in-the-workbench" class="nav-link" data-scroll-target="#follow-along-in-the-workbench">Follow along in the Workbench</a>
+  <li><a href="#part-2" id="toc-part-2" class="nav-link" data-scroll-target="#part-2">Part 2. All by All, in the browser</a>
   <ul class="collapse">
   <li><a href="#all-by-all-step-by-step" id="toc-all-by-all-step-by-step" class="nav-link" data-scroll-target="#all-by-all-step-by-step">All by All, step by step</a></li>
-  </ul></li>
-  <li><a href="#try-it-out" id="toc-try-it-out" class="nav-link" data-scroll-target="#try-it-out">Try It Out</a></li>
-  <li><a href="#code-walk-through" id="toc-code-walk-through" class="nav-link" data-scroll-target="#code-walk-through">Code walk-through</a>
-  <ul class="collapse">
-  <li><a href="#from-icd-codes-to-phecodes" id="toc-from-icd-codes-to-phecodes" class="nav-link" data-scroll-target="#from-icd-codes-to-phecodes">From ICD codes to phecodes</a></li>
-  <li><a href="#cases-controls-and-excluded" id="toc-cases-controls-and-excluded" class="nav-link" data-scroll-target="#cases-controls-and-excluded">Cases, controls, and excluded</a></li>
-  </ul></li>
   <li><a href="#what-we-found" id="toc-what-we-found" class="nav-link" data-scroll-target="#what-we-found">What we found</a></li>
-  <li><a href="#instructor-notes" id="toc-instructor-notes" class="nav-link" data-scroll-target="#instructor-notes">Instructor notes</a></li>
+  </ul></li>
+  <li><a href="#part-3" id="toc-part-3" class="nav-link" data-scroll-target="#part-3">Part 3. A random sample and its genotypes</a></li>
+  <li><a href="#part-4" id="toc-part-4" class="nav-link" data-scroll-target="#part-4">Part 4. Diagnosis codes and phecodes</a></li>
+  <li><a href="#part-5" id="toc-part-5" class="nav-link" data-scroll-target="#part-5">Part 5. Run the PheWAS</a></li>
+  <li><a href="#part-6" id="toc-part-6" class="nav-link" data-scroll-target="#part-6">Part 6. Read the results</a>
+  <ul class="collapse">
+  <li><a href="#what-we-found-1" id="toc-what-we-found-1" class="nav-link" data-scroll-target="#what-we-found-1">What we found</a></li>
+  </ul></li>
+  <li><a href="#after-class" id="toc-after-class" class="nav-link" data-scroll-target="#after-class">After class</a>
+  <ul class="collapse">
   <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways">Key takeaways</a></li>
   <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">Further reading</a></li>
   <li><a href="#next" id="toc-next" class="nav-link" data-scroll-target="#next">Next</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -781,94 +777,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <p><strong>Omics series, class 4 of 7</strong> · R · 120 minutes</p>
 <p><a href="https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/omics/4.4%20phewas.ipynb" class="btn btn-outline-primary btn-sm">Open the notebook on GitHub</a> <a href="../../../pages/courses/omics/index.html" class="btn btn-outline-secondary btn-sm">Omics series overview</a> <a href="../../../pages/courses/omics/omics-for-beginners.html" class="btn btn-outline-secondary btn-sm">Omics for Beginners</a></p>
-<section id="overview" class="level2">
-<h2 class="anchored" data-anchor-id="overview">Overview</h2>
 <p>A GWAS asks <em>which variants are linked to one disease?</em> A <strong>PheWAS</strong> flips it: <em>which diseases are linked to one variant?</em> We take <strong>rs7903146</strong> and test it against <strong>hundreds of diseases</strong> in the health records: first in <em>All of Us</em>’s free <strong>All by All</strong> browser, then ourselves, in R, on a random sample of 20,000 participants.</p>
-<section id="why-this-class-matters" class="level3">
-<h3 class="anchored" data-anchor-id="why-this-class-matters">Why this class matters</h3>
-<p>A PheWAS shows <strong>everything</strong> a variant is linked to: its main disease, that disease’s <strong>treatments</strong> and <strong>complications</strong>, and sometimes surprises. It also teaches two of the most important ideas in observational research, through real examples: <strong>selection bias</strong> (why the sample must be random) and <strong>collider bias</strong> (why adjusting can create a link that isn’t there).</p>
-</section>
-<section id="by-the-end-youll-be-able-to" class="level3">
-<h3 class="anchored" data-anchor-id="by-the-end-youll-be-able-to">By the end you’ll be able to</h3>
-<ol type="1">
-<li>Explain what a PheWAS tests, and how it differs from a GWAS</li>
-<li>Explain <strong>phecodes</strong>: how diagnosis codes become diseases, with case and control rules</li>
-<li>Read results in the <strong>All by All</strong> browser, including converting a beta to an odds ratio</li>
-<li>Build phecode phenotypes from the EHR, and run a PheWAS with <code>glm()</code></li>
-<li>Explain why a PheWAS needs a <strong>random</strong> sample, and why many hits are <strong>consequences</strong></li>
-</ol>
-</section>
-<section id="analysis-at-a-glance" class="level3">
-<h3 class="anchored" data-anchor-id="analysis-at-a-glance">Analysis at a glance</h3>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<tbody>
-<tr class="odd">
-<td>❓ <strong>Question</strong></td>
-<td>Which diseases are linked to rs7903146?</td>
-</tr>
-<tr class="even">
-<td>🧪 <strong>The analysis</strong></td>
-<td><strong>Logistic regression</strong> once per disease (phecode, with at least 100 cases), adjusted for age, sex, and 10 PCs, in a random sample of 20,000; Bonferroni correction</td>
-</tr>
-<tr class="odd">
-<td>🎯 <strong>Why</strong></td>
-<td>One variant can affect several traits, and a disease’s consequences show up too. A random sample, because one chosen by diabetes status creates false links</td>
-</tr>
-<tr class="even">
-<td>✅ <strong>What we conclude</strong></td>
-<td>Which diseases are linked, and whether they look like consequences of diabetes</td>
-</tr>
-<tr class="odd">
-<td>⚠️ <strong>What it can’t tell us</strong></td>
-<td>Direct effects vs consequences, without care: adjusting for diabetes can <strong>create</strong> associations</td>
-</tr>
-<tr class="even">
-<td>🔗 <strong>Connections</strong></td>
-<td>The variant comes from <strong>4.2</strong>; All by All checks our results in a much bigger sample; <strong>4.5</strong> asks whether it changes gene activity</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="time-and-cost" class="level3">
-<h3 class="anchored" data-anchor-id="time-and-cost">Time and cost</h3>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<tbody>
-<tr class="odd">
-<td>⏱️ <strong>Class time</strong></td>
-<td>120 minutes</td>
-</tr>
-<tr class="even">
-<td>⏱️ <strong>Run time</strong></td>
-<td>about 15 minutes. Slowest: the diagnosis-code query and download, and the PheWAS loop (about 5 minutes)</td>
-</tr>
-<tr class="odd">
-<td>💰 <strong>Cost</strong></td>
-<td>about <strong>$1 to $2</strong> per student: two BigQuery queries, plus the app</td>
-</tr>
-<tr class="even">
-<td>📋 <strong>Before class</strong></td>
-<td>nothing: this class works on its own</td>
-</tr>
-</tbody>
-</table>
-</section>
-</section>
-<section id="class-plan" class="level2">
-<h2 class="anchored" data-anchor-id="class-plan">Class plan</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Time</th>
@@ -879,44 +789,135 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td>0:00</td>
-<td><strong>1. Key concepts</strong>: PheWAS vs GWAS, phecodes, why a random sample</td>
+<td><a href="#part-1"><strong>1. Key concepts</strong>: PheWAS vs GWAS, phecodes, why a random sample</a></td>
 <td>listen, ask</td>
 </tr>
 <tr class="even">
 <td>0:20</td>
-<td><strong>2. All by All, in the browser</strong> (no code)</td>
+<td><a href="#part-2"><strong>2. All by All, in the browser</strong> (no code)</a></td>
 <td>✋ <strong>Try It Out 1</strong> (10 min)</td>
 </tr>
 <tr class="odd">
 <td>0:40</td>
-<td><strong>3. A random sample and its genotypes</strong>: start the queries</td>
+<td><a href="#part-3"><strong>3. A random sample and its genotypes</strong>: start the queries</a></td>
 <td>run the cells</td>
 </tr>
 <tr class="even">
 <td>0:55</td>
-<td><strong>4. Diagnosis codes and phecodes</strong></td>
+<td><a href="#part-4"><strong>4. Diagnosis codes and phecodes</strong></a></td>
 <td>run the cells</td>
 </tr>
 <tr class="odd">
 <td>1:15</td>
-<td><strong>5. Run the PheWAS</strong>: start the loop (about 5 min), then a break</td>
-<td>☕ <strong>Break</strong> while it runs</td>
+<td><a href="#part-5"><strong>5. Run the PheWAS</strong>: start the loop (about 5 min), then a break</a></td>
+<td><strong>Break</strong> while it runs</td>
 </tr>
 <tr class="even">
 <td>1:25</td>
-<td><strong>6. Read the results</strong>: top phecodes, the PheWAS plot, consequences, collider bias</td>
+<td><a href="#part-6"><strong>6. Read the results</strong>: top phecodes, the PheWAS plot, consequences, collider bias</a></td>
 <td>✋ <strong>Try It Out 2</strong> (5 min)</td>
 </tr>
 <tr class="odd">
 <td>1:55</td>
-<td><strong>Wrap-up</strong></td>
+<td><a href="#after-class"><strong>Wrap-up</strong></a></td>
 <td>discuss</td>
 </tr>
 </tbody>
 </table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>About this class: why it matters, goals, time and cost
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Why this class matters.</strong> A PheWAS shows <strong>everything</strong> a variant is linked to: its main disease, that disease’s <strong>treatments</strong> and <strong>complications</strong>, and sometimes surprises. It also teaches two of the most important ideas in observational research, through real examples: <strong>selection bias</strong> (why the sample must be random) and <strong>collider bias</strong> (why adjusting can create a link that isn’t there).</p>
+<p><strong>By the end you’ll be able to:</strong></p>
+<ol type="1">
+<li>Explain what a PheWAS tests, and how it differs from a GWAS</li>
+<li>Explain <strong>phecodes</strong>: how diagnosis codes become diseases, with case and control rules</li>
+<li>Read results in the <strong>All by All</strong> browser, including converting a beta to an odds ratio</li>
+<li>Build phecode phenotypes from the EHR, and run a PheWAS with <code>glm()</code></li>
+<li>Explain why a PheWAS needs a <strong>random</strong> sample, and why many hits are <strong>consequences</strong></li>
+</ol>
+<p><strong>Analysis at a glance</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Question</strong></td>
+<td>Which diseases are linked to rs7903146?</td>
+</tr>
+<tr class="even">
+<td><strong>The analysis</strong></td>
+<td><strong>Logistic regression</strong> once per disease (phecode, with at least 100 cases), adjusted for age, sex, and 10 PCs, in a random sample of 20,000; Bonferroni correction</td>
+</tr>
+<tr class="odd">
+<td><strong>Why</strong></td>
+<td>One variant can affect several traits, and a disease’s consequences show up too. A random sample, because one chosen by diabetes status creates false links</td>
+</tr>
+<tr class="even">
+<td><strong>What we conclude</strong></td>
+<td>Which diseases are linked, and whether they look like consequences of diabetes</td>
+</tr>
+<tr class="odd">
+<td><strong>What it can’t tell us</strong></td>
+<td>Direct effects vs consequences, without care: adjusting for diabetes can <strong>create</strong> associations</td>
+</tr>
+<tr class="even">
+<td><strong>Connections</strong></td>
+<td>The variant comes from <strong>4.2</strong>; All by All checks our results in a much bigger sample; <strong>4.5</strong> asks whether it changes gene activity</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Time and cost</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Class time</strong></td>
+<td>120 minutes</td>
+</tr>
+<tr class="even">
+<td><strong>Run time</strong></td>
+<td>about 15 minutes. Slowest: the diagnosis-code query and download, and the PheWAS loop (about 5 minutes)</td>
+</tr>
+<tr class="odd">
+<td><strong>Cost</strong></td>
+<td>about <strong>$1 to $2</strong> per student: two BigQuery queries, plus the app</td>
+</tr>
+<tr class="even">
+<td><strong>Before class</strong></td>
+<td>nothing: this class works on its own</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<section id="before-you-start" class="level2">
+<h2 class="anchored" data-anchor-id="before-you-start">Before you start</h2>
+<p><strong>First time?</strong> <a href="../../../pages/courses/get-notebooks.html">Get the course notebooks</a> into your app first (about 5 minutes, once).</p>
+<ol type="1">
+<li>Start your app and pull the newest notebooks: see <a href="../../../pages/courses/get-notebooks.html#before-each-class">Before each class</a>.</li>
+<li>Open <code>notebooks/omics/4.4 phewas.ipynb</code>, with the <strong>R</strong> kernel.</li>
+<li>For Part 2, open <a href="https://allbyall.researchallofus.org">allbyall.researchallofus.org</a> in a <strong>new browser tab</strong>. It’s public: no login needed.</li>
+</ol>
 </section>
-<section id="key-concepts" class="level2">
-<h2 class="anchored" data-anchor-id="key-concepts">Key concepts</h2>
+<section id="part-1" class="level2">
+<h2 class="anchored" data-anchor-id="part-1">Part 1. Key concepts</h2>
+<p><em>0:00 · 20 minutes · listen, ask</em></p>
 <section id="phecodes" class="level3">
 <h3 class="anchored" data-anchor-id="phecodes">Phecodes</h3>
 <p>Diagnoses are recorded as <strong>ICD codes</strong>: tens of thousands, very specific, in two systems (ICD-9-CM and ICD-10-CM). <strong>Phecodes</strong> group them into about <strong>1,800 research diseases</strong>. For example, ICD-10 <code>E11.9</code> and <code>E11.65</code> and ICD-9 <code>250.00</code> all map to phecode <strong>250.2, Type 2 diabetes</strong>.</p>
@@ -956,14 +957,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The case-control sample from 4.1–4.3 is <strong>half</strong> diabetes cases. In it, anything that goes with diabetes (blood pressure, kidney disease, obesity, diabetes medicines) also goes with the T allele, just because of how the sample was chosen: <strong>selection bias</strong>. So this class takes a <strong>random</strong> 20,000, with diabetes at its natural rate (about 1 in 5).</p>
 </section>
 </section>
-<section id="follow-along-in-the-workbench" class="level2">
-<h2 class="anchored" data-anchor-id="follow-along-in-the-workbench">Follow along in the Workbench</h2>
-<p><strong>First time?</strong> <a href="../../../pages/courses/get-notebooks.html">Get the course notebooks</a> into your app first (about 5 minutes, once).</p>
-<ol type="1">
-<li>Start your app and pull the newest notebooks: see <a href="../../../pages/courses/get-notebooks.html#before-each-class">Before each class</a>.</li>
-<li>Open <code>notebooks/omics/4.4 phewas.ipynb</code>, with the <strong>R</strong> kernel.</li>
-<li>For Part 2, open <a href="https://allbyall.researchallofus.org">allbyall.researchallofus.org</a> in a <strong>new browser tab</strong>. It’s public: no login needed.</li>
-</ol>
+<section id="part-2" class="level2">
+<h2 class="anchored" data-anchor-id="part-2">Part 2. All by All, in the browser</h2>
+<p><em>0:20 · 20 minutes · ✋ Try It Out 1</em></p>
 <section id="all-by-all-step-by-step" class="level3">
 <h3 class="anchored" data-anchor-id="all-by-all-step-by-step">All by All, step by step</h3>
 <p>The browser’s results come from <strong>CDR v8</strong> (about 400,000 samples), an earlier release than the CDR v9 data in our Workbench. That’s why its numbers differ a little from ours.</p>
@@ -975,14 +971,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><a href="images/aba-variant.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="images/aba-variant.png" class="img-fluid" alt="All by All variant page for chr10-112998590-C-T: 56 single-variant associations. A PheWAS plot shows minus log10 p-values by phenotype category, almost all above the red significance line, and betas below, mostly positive. The table sorted by p-value lists Diabetes mellitus, Type 2 diabetes, Type 2 diabetes from the survey, Blood glucose, Hemoglobin A1c, Biguanides, and insulin and other diabetes drugs."></a></p>
 <p><strong>4.</strong> For the gene, search <strong><code>TCF7L2</code></strong>. Its page shows <strong>burden tests</strong> (rare variants that break the gene, tested together) and a regional plot.</p>
 <p><a href="images/aba-gene.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="images/aba-gene.png" class="img-fluid" alt="All by All gene page for TCF7L2 with the phenotype alkaline phosphatase. A table of gene burden tests shows p-values between 0.13 and 0.83, none significant, and a regional plot of single variants below the dotted significance line, above a map of the TCF7L2 gene."></a></p>
-</section>
-</section>
-<section id="try-it-out" class="level2">
-<h2 class="anchored" data-anchor-id="try-it-out">Try It Out</h2>
-<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
-<i class="callout-icon"></i>
+<i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
 <span class="screen-reader-only">Tip</span>✋ Try It Out 1 · 10 minutes · Part 2 (in the browser)
@@ -994,13 +986,196 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Find <strong>waist circumference</strong>. Is its beta positive or negative? What does that mean?</li>
 <li>Search for the gene <strong><code>TCF7L2</code></strong>. Are any of the <strong>burden</strong> tests (rare variants that break the gene) significant?</li>
 </ol>
-<p><strong>✅ Check:</strong> beta ≈ 0.22, so OR ≈ 1.24; waist circumference has a <strong>negative</strong> beta; no burden test is significant.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Beta ≈ 0.22, so OR ≈ 1.24; waist circumference has a <strong>negative</strong> beta; no burden test is significant.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="what-we-found" class="level3">
+<h3 class="anchored" data-anchor-id="what-we-found">What we found</h3>
+<p>Results from our test run in October 2026 (CDR v9).</p>
+<p><strong>In All by All</strong> (CDR v8, about 400,000 participants): type 2 diabetes p = 2 × 10⁻¹⁵², beta 0.22 (<strong>OR ≈ 1.24</strong>); also blood glucose, HbA1c, diabetes medicines (metformin, insulins, sulfonylureas); and waist circumference with a <strong>negative</strong> beta (−0.015, p = 4 × 10⁻⁸). The <em>TCF7L2</em> rare-variant burden tests: nothing significant.</p>
+</section>
+</section>
+<section id="part-3" class="level2">
+<h2 class="anchored" data-anchor-id="part-3">Part 3. A random sample and its genotypes</h2>
+<p><em>0:40 · 15 minutes · run the cells</em></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-1"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-1-1"><a href="#annotated-cell-1-1" aria-hidden="true" tabindex="-1"></a>N_PEOPLE <span class="ot">&lt;-</span> <span class="dv">20000</span></span>
+<span id="annotated-cell-1-2"><a href="#annotated-cell-1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-1-3"><a href="#annotated-cell-1-3" aria-hidden="true" tabindex="-1"></a>people <span class="ot">&lt;-</span> <span class="fu">genomic_people</span>()</span>
+<span id="annotated-cell-1-4"><a href="#annotated-cell-1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(people)   <span class="co"># everyone eligible</span></span>
+<span id="annotated-cell-1-5"><a href="#annotated-cell-1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-1-6"><a href="#annotated-cell-1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-1-7" class="code-annotation-target"><a href="#annotated-cell-1-7" aria-hidden="true" tabindex="-1"></a>phewas_samples <span class="ot">&lt;-</span> people <span class="sc">%&gt;%</span> <span class="fu">slice_sample</span>(<span class="at">n =</span> N_PEOPLE)</span>
+<span id="annotated-cell-1-8"><a href="#annotated-cell-1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-1-9"><a href="#annotated-cell-1-9" aria-hidden="true" tabindex="-1"></a>phewas_samples <span class="sc">%&gt;%</span> <span class="fu">count</span>(cohort) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">percent =</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n), <span class="dv">1</span>))</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-1" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-1" data-code-lines="7" data-code-annotation="1">A <strong>random</strong> 20,000: diabetes status doesn’t affect who is picked. The notebook then extracts their rs7903146 genotypes with PLINK, as in 4.1.</span>
+</dd>
+</dl>
+<p><strong>What to look for:</strong> over 300,000 people eligible. In our random 20,000, about <strong>1 in 5</strong> has type 2 diabetes, not 50% as in the GWAS sample. The genotype column name ends in <code>_T</code>, and the T allele frequency is close to <em>All of Us</em> overall (<code>AF=0.276</code>, 4.1).</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Instructor tip
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li>Start the <strong>diagnosis-code query</strong> and the <strong>PheWAS loop</strong> at natural pauses: together they take 10 minutes or more.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="part-4" class="level2">
+<h2 class="anchored" data-anchor-id="part-4">Part 4. Diagnosis codes and phecodes</h2>
+<p><em>0:55 · 20 minutes · run the cells</em></p>
+<p>From ICD codes to phecodes:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-2"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-2-1"><a href="#annotated-cell-2-1" aria-hidden="true" tabindex="-1"></a>person_phecodes <span class="ot">&lt;-</span> icd <span class="sc">%&gt;%</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-2-2" class="code-annotation-target"><a href="#annotated-cell-2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(phecode_map, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"vocabulary_id"</span>, <span class="st">"code"</span>), <span class="at">relationship =</span> <span class="st">"many-to-many"</span>) <span class="sc">%&gt;%</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-2-3" class="code-annotation-target"><a href="#annotated-cell-2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(phecode_rollup_map, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"phecode"</span> <span class="ot">=</span> <span class="st">"code"</span>), <span class="at">relationship =</span> <span class="st">"many-to-many"</span>) <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-2-4"><a href="#annotated-cell-2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(person_id, <span class="at">phecode =</span> phecode_unrolled) <span class="sc">%&gt;%</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-2-5" class="code-annotation-target"><a href="#annotated-cell-2-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n_days =</span> <span class="fu">sum</span>(n_days), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-2" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-2" data-code-lines="2" data-code-annotation="1">Look up each person’s ICD codes in the phecode map. Codes with no phecode drop out; a few codes map to more than one phecode.</span>
+</dd>
+<dt data-target-cell="annotated-cell-2" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-2" data-code-lines="3" data-code-annotation="2">Add each phecode’s <strong>parents</strong> (e.g.&nbsp;250.2 also counts for 250).</span>
+</dd>
+<dt data-target-cell="annotated-cell-2" data-target-annotation="3">3</dt>
+<dd>
+<span data-code-cell="annotated-cell-2" data-code-lines="5" data-code-annotation="3">One row per person per phecode, with the number of days it was coded.</span>
+</dd>
+</dl>
+<p>Cases, controls, and excluded:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-3"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-3-1"><a href="#annotated-cell-3-1" aria-hidden="true" tabindex="-1"></a>phecode_status <span class="ot">&lt;-</span> <span class="cf">function</span>(pc) {</span>
+<span id="annotated-cell-3-2"><a href="#annotated-cell-3-2" aria-hidden="true" tabindex="-1"></a>  cases <span class="ot">&lt;-</span> person_phecodes <span class="sc">%&gt;%</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-3-3" class="code-annotation-target"><a href="#annotated-cell-3-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(phecode <span class="sc">==</span> pc, n_days <span class="sc">&gt;=</span> <span class="dv">2</span>) <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-3-4"><a href="#annotated-cell-3-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pull</span>(person_id)</span>
+<span id="annotated-cell-3-5"><a href="#annotated-cell-3-5" aria-hidden="true" tabindex="-1"></a></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-3-6" class="code-annotation-target"><a href="#annotated-cell-3-6" aria-hidden="true" tabindex="-1"></a>  related  <span class="ot">&lt;-</span> phecode_exclude <span class="sc">%&gt;%</span> <span class="fu">filter</span>(code <span class="sc">==</span> pc) <span class="sc">%&gt;%</span> <span class="fu">pull</span>(exclusion_criteria)</span>
+<span id="annotated-cell-3-7"><a href="#annotated-cell-3-7" aria-hidden="true" tabindex="-1"></a>  excluded <span class="ot">&lt;-</span> person_phecodes <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-3-8"><a href="#annotated-cell-3-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(phecode <span class="sc">%in%</span> <span class="fu">c</span>(pc, related)) <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-3-9"><a href="#annotated-cell-3-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pull</span>(person_id)</span>
+<span id="annotated-cell-3-10"><a href="#annotated-cell-3-10" aria-hidden="true" tabindex="-1"></a></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-3-11" class="code-annotation-target"><a href="#annotated-cell-3-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">case_when</span>(phewas_samples<span class="sc">$</span>person_id <span class="sc">%in%</span> cases    <span class="sc">~</span> <span class="dv">1</span>,</span>
+<span id="annotated-cell-3-12"><a href="#annotated-cell-3-12" aria-hidden="true" tabindex="-1"></a>            phewas_samples<span class="sc">$</span>person_id <span class="sc">%in%</span> excluded <span class="sc">~</span> <span class="cn">NA_real_</span>,</span>
+<span id="annotated-cell-3-13"><a href="#annotated-cell-3-13" aria-hidden="true" tabindex="-1"></a>            <span class="cn">TRUE</span>                                   <span class="sc">~</span> <span class="dv">0</span>)</span>
+<span id="annotated-cell-3-14"><a href="#annotated-cell-3-14" aria-hidden="true" tabindex="-1"></a>}</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-3" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-3" data-code-lines="3" data-code-annotation="1"><strong>Cases:</strong> at least 2 days with a code for this phecode.</span>
+</dd>
+<dt data-target-cell="annotated-cell-3" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-3" data-code-lines="6" data-code-annotation="2"><strong>Related</strong> phecodes, from the PheWAS project’s exclusion table.</span>
+</dd>
+<dt data-target-cell="annotated-cell-3" data-target-annotation="3">3</dt>
+<dd>
+<span data-code-cell="annotated-cell-3" data-code-lines="11" data-code-annotation="3">For everyone in the sample: 1 = case, <code>NA</code> = excluded (one code day, or a related phecode), 0 = control. <code>case_when()</code> uses the first rule that matches, so cases come first.</span>
+</dd>
+</dl>
+<p><strong>What to look for:</strong> two definitions of type 2 diabetes side by side, the cohort query and phecode 250.2. Most people agree; many cases are <code>NA</code> for the phecode (a code on only <strong>one</strong> day, or a code for another kind of diabetes). <strong>Different definitions give different cohorts</strong>: always report which one you used.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Instructor tip
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li>PheTK (a Python PheWAS tool) <strong>breaks Hail</strong> if installed into the shared app; the PheWAS R package doesn’t install (a dependency fails to build). The notebook loads only the PheWAS project’s <strong>lookup tables</strong>.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="part-5" class="level2">
+<h2 class="anchored" data-anchor-id="part-5">Part 5. Run the PheWAS</h2>
+<p><em>1:15 · 10 minutes · start the loop, then a break while it runs</em></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-4"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-4-1"><a href="#annotated-cell-4-1" aria-hidden="true" tabindex="-1"></a>test_phecode <span class="ot">&lt;-</span> <span class="cf">function</span>(pc, <span class="at">extra_covariates =</span> <span class="fu">character</span>()) {</span>
+<span id="annotated-cell-4-2"><a href="#annotated-cell-4-2" aria-hidden="true" tabindex="-1"></a>  data <span class="ot">&lt;-</span> phewas_samples <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-4-3"><a href="#annotated-cell-4-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">status =</span> <span class="fu">phecode_status</span>(pc)) <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-4-4"><a href="#annotated-cell-4-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(status), <span class="sc">!</span><span class="fu">is.na</span>(dosage), <span class="sc">!</span><span class="fu">is.na</span>(PC1))</span>
+<span id="annotated-cell-4-5"><a href="#annotated-cell-4-5" aria-hidden="true" tabindex="-1"></a></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-4-6" class="code-annotation-target"><a href="#annotated-cell-4-6" aria-hidden="true" tabindex="-1"></a>  covariates <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"age"</span>, <span class="st">"sex_male"</span>, PCS, extra_covariates)</span>
+<span id="annotated-cell-4-7"><a href="#annotated-cell-4-7" aria-hidden="true" tabindex="-1"></a>  …</span>
+<span id="annotated-cell-4-8"><a href="#annotated-cell-4-8" aria-hidden="true" tabindex="-1"></a>  n_cases <span class="ot">&lt;-</span> <span class="fu">sum</span>(data<span class="sc">$</span>status <span class="sc">==</span> <span class="dv">1</span>)</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-4-9" class="code-annotation-target"><a href="#annotated-cell-4-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (n_cases <span class="sc">&lt;</span> MIN_CASES) <span class="fu">return</span>(<span class="cn">NULL</span>)</span>
+<span id="annotated-cell-4-10"><a href="#annotated-cell-4-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-4-11"><a href="#annotated-cell-4-11" aria-hidden="true" tabindex="-1"></a>  fit <span class="ot">&lt;-</span> <span class="fu">suppressWarnings</span>(<span class="fu">glm</span>(<span class="fu">reformulate</span>(<span class="fu">c</span>(<span class="st">"dosage"</span>, covariates), <span class="at">response =</span> <span class="st">"status"</span>),</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-4-12" class="code-annotation-target"><a href="#annotated-cell-4-12" aria-hidden="true" tabindex="-1"></a>                              <span class="at">family =</span> binomial, <span class="at">data =</span> data))</span>
+<span id="annotated-cell-4-13"><a href="#annotated-cell-4-13" aria-hidden="true" tabindex="-1"></a>  …</span>
+<span id="annotated-cell-4-14"><a href="#annotated-cell-4-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="annotated-cell-4-15"><a href="#annotated-cell-4-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-4-16"><a href="#annotated-cell-4-16" aria-hidden="true" tabindex="-1"></a>results <span class="ot">&lt;-</span> <span class="fu">map</span>(phecodes_to_test, test_phecode, <span class="at">.progress =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span> <span class="fu">list_rbind</span>()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-4" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-4" data-code-lines="6" data-code-annotation="1">Age, sex, and 10 principal components (<code>PCS</code>), plus any extra covariates. Sex-specific phecodes are tested in one sex only (lines left out here).</span>
+</dd>
+<dt data-target-cell="annotated-cell-4" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-4" data-code-lines="9" data-code-annotation="2">Only phecodes with at least <strong>100 cases</strong>: with fewer, an odds ratio is very uncertain, and counts could be small enough to identify people.</span>
+</dd>
+<dt data-target-cell="annotated-cell-4" data-target-annotation="3">3</dt>
+<dd>
+<span data-code-cell="annotated-cell-4" data-code-lines="12" data-code-annotation="3">One logistic regression per phecode, as in a GWAS, but one variant against many diseases.</span>
+</dd>
+</dl>
+<p><strong>What to look for:</strong> how long it took, and how many phecodes were tested. In our test run: just under 5 minutes, and 992 phecodes.</p>
+</section>
+<section id="part-6" class="level2">
+<h2 class="anchored" data-anchor-id="part-6">Part 6. Read the results</h2>
+<p><em>1:25 · 30 minutes · ✋ Try It Out 2</em></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-5"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><a class="code-annotation-anchor" data-target-cell="annotated-cell-5" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-5-1" class="code-annotation-target"><a href="#annotated-cell-5-1" aria-hidden="true" tabindex="-1"></a>BONFERRONI <span class="ot">&lt;-</span> <span class="fl">0.05</span> <span class="sc">/</span> <span class="fu">nrow</span>(results)</span>
+<span id="annotated-cell-5-2"><a href="#annotated-cell-5-2" aria-hidden="true" tabindex="-1"></a></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-5" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-5-3" class="code-annotation-target"><a href="#annotated-cell-5-3" aria-hidden="true" tabindex="-1"></a>adjusted <span class="ot">&lt;-</span> <span class="fu">map</span>(top_other, test_phecode, <span class="at">extra_covariates =</span> <span class="st">"has_t2d"</span>) <span class="sc">%&gt;%</span> <span class="fu">list_rbind</span>()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-5" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-5" data-code-lines="1" data-code-annotation="1">The <strong>Bonferroni</strong> threshold: 0.05 divided by the number of phecodes tested.</span>
+</dd>
+<dt data-target-cell="annotated-cell-5" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-5" data-code-lines="3" data-code-annotation="2">The 5 non-diabetes phecodes with the smallest p-values, tested again <strong>adjusted for type 2 diabetes</strong>: direct effects, or consequences of diabetes?</span>
+</dd>
+</dl>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
 <span class="screen-reader-only">Tip</span>✋ Try It Out 2 · 5 minutes · Part 6, “Your turn”
@@ -1008,70 +1183,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-body-container callout-body">
 <p>Test rs7903146 against <strong>phecode 278.1, Obesity</strong>. Is the T allele linked to obesity? Does adding <code>extra_covariates = "has_t2d"</code> change the answer, and should you trust the adjusted version?</p>
-<p><strong>✅ Check:</strong> an OR <strong>below 1</strong>; adjusting for diabetes pushes it further below 1, which is <strong>collider bias</strong>, so prefer the unadjusted result.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>An OR <strong>below 1</strong>; adjusting for diabetes pushes it further below 1, which is <strong>collider bias</strong>, so prefer the unadjusted result.</p>
 </div>
 </div>
-</section>
-<section id="code-walk-through" class="level2">
-<h2 class="anchored" data-anchor-id="code-walk-through">Code walk-through</h2>
-<section id="from-icd-codes-to-phecodes" class="level3">
-<h3 class="anchored" data-anchor-id="from-icd-codes-to-phecodes">From ICD codes to phecodes</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-1"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-1-1"><a href="#annotated-cell-1-1" aria-hidden="true" tabindex="-1"></a>person_phecodes <span class="ot">&lt;-</span> icd <span class="sc">%&gt;%</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-1-2" class="code-annotation-target"><a href="#annotated-cell-1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(phecode_map, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"vocabulary_id"</span>, <span class="st">"code"</span>), <span class="at">relationship =</span> <span class="st">"many-to-many"</span>) <span class="sc">%&gt;%</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-1-3" class="code-annotation-target"><a href="#annotated-cell-1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(phecode_rollup_map, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"phecode"</span> <span class="ot">=</span> <span class="st">"code"</span>), <span class="at">relationship =</span> <span class="st">"many-to-many"</span>) <span class="sc">%&gt;%</span></span>
-<span id="annotated-cell-1-4"><a href="#annotated-cell-1-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(person_id, <span class="at">phecode =</span> phecode_unrolled) <span class="sc">%&gt;%</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-1-5" class="code-annotation-target"><a href="#annotated-cell-1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n_days =</span> <span class="fu">sum</span>(n_days), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<dl class="code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-1" data-target-annotation="1">1</dt>
-<dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="2" data-code-annotation="1">Look up each person’s ICD codes in the phecode map. Codes with no phecode drop out; a few codes map to more than one phecode.</span>
-</dd>
-<dt data-target-cell="annotated-cell-1" data-target-annotation="2">2</dt>
-<dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="3" data-code-annotation="2">Add each phecode’s <strong>parents</strong> (e.g.&nbsp;250.2 also counts for 250).</span>
-</dd>
-<dt data-target-cell="annotated-cell-1" data-target-annotation="3">3</dt>
-<dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="5" data-code-annotation="3">One row per person per phecode, with the number of days it was coded.</span>
-</dd>
-</dl>
-</section>
-<section id="cases-controls-and-excluded" class="level3">
-<h3 class="anchored" data-anchor-id="cases-controls-and-excluded">Cases, controls, and excluded</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-2"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-2-1"><a href="#annotated-cell-2-1" aria-hidden="true" tabindex="-1"></a>phecode_status <span class="ot">&lt;-</span> <span class="cf">function</span>(pc) {</span>
-<span id="annotated-cell-2-2"><a href="#annotated-cell-2-2" aria-hidden="true" tabindex="-1"></a>  cases <span class="ot">&lt;-</span> person_phecodes <span class="sc">%&gt;%</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-2-3" class="code-annotation-target"><a href="#annotated-cell-2-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(phecode <span class="sc">==</span> pc, n_days <span class="sc">&gt;=</span> <span class="dv">2</span>) <span class="sc">%&gt;%</span></span>
-<span id="annotated-cell-2-4"><a href="#annotated-cell-2-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pull</span>(person_id)</span>
-<span id="annotated-cell-2-5"><a href="#annotated-cell-2-5" aria-hidden="true" tabindex="-1"></a></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-2-6" class="code-annotation-target"><a href="#annotated-cell-2-6" aria-hidden="true" tabindex="-1"></a>  related  <span class="ot">&lt;-</span> phecode_exclude <span class="sc">%&gt;%</span> <span class="fu">filter</span>(code <span class="sc">==</span> pc) <span class="sc">%&gt;%</span> <span class="fu">pull</span>(exclusion_criteria)</span>
-<span id="annotated-cell-2-7"><a href="#annotated-cell-2-7" aria-hidden="true" tabindex="-1"></a>  excluded <span class="ot">&lt;-</span> person_phecodes <span class="sc">%&gt;%</span></span>
-<span id="annotated-cell-2-8"><a href="#annotated-cell-2-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(phecode <span class="sc">%in%</span> <span class="fu">c</span>(pc, related)) <span class="sc">%&gt;%</span></span>
-<span id="annotated-cell-2-9"><a href="#annotated-cell-2-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pull</span>(person_id)</span>
-<span id="annotated-cell-2-10"><a href="#annotated-cell-2-10" aria-hidden="true" tabindex="-1"></a></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-2-11" class="code-annotation-target"><a href="#annotated-cell-2-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">case_when</span>(phewas_samples<span class="sc">$</span>person_id <span class="sc">%in%</span> cases    <span class="sc">~</span> <span class="dv">1</span>,</span>
-<span id="annotated-cell-2-12"><a href="#annotated-cell-2-12" aria-hidden="true" tabindex="-1"></a>            phewas_samples<span class="sc">$</span>person_id <span class="sc">%in%</span> excluded <span class="sc">~</span> <span class="cn">NA_real_</span>,</span>
-<span id="annotated-cell-2-13"><a href="#annotated-cell-2-13" aria-hidden="true" tabindex="-1"></a>            <span class="cn">TRUE</span>                                   <span class="sc">~</span> <span class="dv">0</span>)</span>
-<span id="annotated-cell-2-14"><a href="#annotated-cell-2-14" aria-hidden="true" tabindex="-1"></a>}</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<dl class="code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-2" data-target-annotation="1">1</dt>
-<dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="3" data-code-annotation="1"><strong>Cases:</strong> at least 2 days with a code for this phecode.</span>
-</dd>
-<dt data-target-cell="annotated-cell-2" data-target-annotation="2">2</dt>
-<dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="6" data-code-annotation="2"><strong>Related</strong> phecodes, from the PheWAS project’s exclusion table.</span>
-</dd>
-<dt data-target-cell="annotated-cell-2" data-target-annotation="3">3</dt>
-<dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="11" data-code-annotation="3">For everyone in the sample: 1 = case, <code>NA</code> = excluded (one code day, or a related phecode), 0 = control. <code>case_when()</code> uses the first rule that matches, so cases come first.</span>
-</dd>
-</dl>
-</section>
-</section>
-<section id="what-we-found" class="level2">
-<h2 class="anchored" data-anchor-id="what-we-found">What we found</h2>
-<p>Results from our test run in October 2026 (CDR v9).</p>
-<p><strong>In All by All</strong> (CDR v8, about 400,000 participants): type 2 diabetes p = 2 × 10⁻¹⁵², beta 0.22 (<strong>OR ≈ 1.24</strong>); also blood glucose, HbA1c, diabetes medicines (metformin, insulins, sulfonylureas); and waist circumference with a <strong>negative</strong> beta (−0.015, p = 4 × 10⁻⁸). The <em>TCF7L2</em> rare-variant burden tests: nothing significant.</p>
+</div>
+</div>
+</div>
+<section id="what-we-found-1" class="level3">
+<h3 class="anchored" data-anchor-id="what-we-found-1">What we found</h3>
 <p><strong>Our PheWAS</strong> (20,000 random participants; 18.7% with type 2 diabetes):</p>
 <table class="caption-top table">
 <colgroup>
@@ -1112,32 +1243,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Morbid obesity got <strong>more</strong> significant after adjusting for diabetes. Both the T allele and obesity <strong>cause</strong> diabetes, so diabetes is a <strong>collider</strong>; comparing people within diabetes groups creates a negative link between them. The unadjusted 0.90 is the cleaner estimate, and it agrees with All by All’s smaller waist.</li>
 </ul>
 <pre><code>T allele ──→ type 2 diabetes ←── obesity</code></pre>
-</section>
-<section id="instructor-notes" class="level2">
-<h2 class="anchored" data-anchor-id="instructor-notes">Instructor notes</h2>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Instructor tip: timing and pitfalls
+<span class="screen-reader-only">Tip</span>Instructor tip
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
-<li>Start the <strong>diagnosis-code query</strong> and the <strong>PheWAS loop</strong> at natural pauses: together they take 10 minutes or more.</li>
-<li>PheTK (a Python PheWAS tool) <strong>breaks Hail</strong> if installed into the shared app; the PheWAS R package doesn’t install (a dependency fails to build). The notebook loads only the PheWAS project’s <strong>lookup tables</strong>.</li>
 <li>The collider example is the most memorable part of the class: draw the arrows on the board.</li>
 </ul>
 </div>
 </div>
 </div>
 </section>
-<section id="key-takeaways" class="level2">
-<h2 class="anchored" data-anchor-id="key-takeaways">Key takeaways</h2>
+</section>
+<section id="after-class" class="level2">
+<h2 class="anchored" data-anchor-id="after-class">After class</h2>
+<p><strong>💬 Wrap-up:</strong> why did this class use a <strong>random</strong> sample instead of the case-control sample from 4.2, and why can adjusting for diabetes make a result <strong>less</strong> trustworthy?</p>
+<section id="key-takeaways" class="level3">
+<h3 class="anchored" data-anchor-id="key-takeaways">Key takeaways</h3>
 <ul>
 <li>A <strong>PheWAS</strong> tests one variant against many phenotypes, with the same regression as a GWAS</li>
 <li><strong>Phecodes</strong> turn thousands of ICD codes into about 1,800 research diseases</li>
@@ -1146,18 +1276,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>All by All</strong> has free, ready-made results: look there first</li>
 </ul>
 </section>
-<section id="further-reading" class="level2">
-<h2 class="anchored" data-anchor-id="further-reading">Further reading</h2>
+<section id="further-reading" class="level3">
+<h3 class="anchored" data-anchor-id="further-reading">Further reading</h3>
 <ul>
 <li><a href="https://allbyall.researchallofus.org">All by All browser</a></li>
 <li><a href="https://phewascatalog.org/">PheWAS resources (phecodes), Vanderbilt</a></li>
 </ul>
 </section>
-<section id="next" class="level2">
-<h2 class="anchored" data-anchor-id="next">Next</h2>
+<section id="next" class="level3">
+<h3 class="anchored" data-anchor-id="next">Next</h3>
 <p><strong><a href="../../../pages/courses/omics/4-5-rnaseq.html">4.5 RNA-seq</a></strong>: from DNA to gene activity. Does rs7903146 change how much <em>TCF7L2</em> is made in blood?</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
