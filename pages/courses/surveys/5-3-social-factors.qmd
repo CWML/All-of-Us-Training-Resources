@@ -9,15 +9,24 @@ code-annotations: below
 [Open the notebook on GitHub](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/notebooks/surveys/5.3%20social_factors.ipynb){.btn .btn-outline-primary .btn-sm}
 [Survey series overview](index.qmd){.btn .btn-outline-secondary .btn-sm}
 
-## Overview
-
 How much people earn, how much schooling they had, whether they have health insurance, and whether they can afford enough food all shape their health. These are **social determinants of health**, and type 2 diabetes is one of the conditions most closely tied to them. In this class we code four social factors from the surveys, compare cases and controls, and answer the question 5.2 left open: is the link between alcohol and diabetes explained by **confounding**?
 
-### Why this class matters
+| Time | Part | You do |
+|---|---|---|
+| 0:00 | [**1. Key concepts**: social determinants, confounding, mediators, careful words](#part-1) | listen, ask |
+| 0:15 | [**2. Setup**: find the questions by code and by text](#part-2) | run the cells |
+| 0:25 | [**3. Income, education, insurance**](#part-3) | run the cells |
+| 0:45 | [**4. Food insecurity**](#part-4) | run the cells |
+| 0:55 | [**5. Describe and model**; a forest plot](#part-5) | ✋ **Try It Out** (5 min) |
+| 1:10 | [**6. Confounding: alcohol, again**](#part-6) | predict, then run |
+| 1:25 | [**Wrap-up**](#after-class) | discuss |
 
-Social factors are among the strongest risk factors for type 2 diabetes, and the most common **confounders** of other links. This class shows confounding happening, on real data: an odds ratio that changes when a confounder is added. It's also where careful **language** matters most.
+::: {.callout-note collapse="true"}
+## About this class: why it matters, goals, time and cost
 
-### By the end you'll be able to
+**Why this class matters.** Social factors are among the strongest risk factors for type 2 diabetes, and the most common **confounders** of other links. This class shows confounding happening, on real data: an odds ratio that changes when a confounder is added. It's also where careful **language** matters most.
+
+**By the end you'll be able to:**
 
 1. Turn ordered answers (income, education) into groups, and keep *Prefer not to answer* as a category
 2. Find and code questions from the **Social Determinants of Health** survey
@@ -25,39 +34,37 @@ Social factors are among the strongest risk factors for type 2 diabetes, and the
 4. Show **confounding**: how an odds ratio changes when a confounder is added, on the **same people**
 5. Tell a **confounder** from a step on the path (a **mediator**), and describe social factors as associations
 
-### Analysis at a glance
+**Analysis at a glance**
 
 | | |
 |---|---|
-| ❓ **Question** | Are income, education, health insurance, and food insecurity linked to type 2 diabetes? Does adjusting for them explain the alcohol result from 5.2? |
-| 🧪 **The analysis** | Percents by group; **logistic regression** adjusted for age and sex; the 5.2 alcohol model **with and without** income and education, on the same people |
-| 🎯 **Why** | Social factors are strong risk factors, and common confounders of other links |
-| ✅ **What we conclude** | How strongly each factor is linked to type 2 diabetes, and how much of the alcohol and smoking links they explain |
-| ⚠️ **What it can't tell us** | Cause. Diabetes can also lower income; and these factors reflect circumstances (where people live, discrimination, access to care), not individual choices |
-| 🔗 **Connections** | Uses files from **5.1** and **5.2**; models from **3.2**; "who gets diagnosed" from **3.4** |
+| **Question** | Are income, education, health insurance, and food insecurity linked to type 2 diabetes? Does adjusting for them explain the alcohol result from 5.2? |
+| **The analysis** | Percents by group; **logistic regression** adjusted for age and sex; the 5.2 alcohol model **with and without** income and education, on the same people |
+| **Why** | Social factors are strong risk factors, and common confounders of other links |
+| **What we conclude** | How strongly each factor is linked to type 2 diabetes, and how much of the alcohol and smoking links they explain |
+| **What it can't tell us** | Cause. Diabetes can also lower income; and these factors reflect circumstances (where people live, discrimination, access to care), not individual choices |
+| **Connections** | Uses files from **5.1** and **5.2**; models from **3.2**; "who gets diagnosed" from **3.4** |
 
-### Time and cost
+**Time and cost**
 
 | | |
 |---|---|
-| ⏱️ **Class time** | 90 minutes |
-| ⏱️ **Run time** | about 3 minutes |
-| 💰 **Cost** | about **$1.50** per student: two queries on `ds_survey`, plus the app |
-| 📋 **Before class** | run **5.1** and **5.2**: this class uses their files |
+| **Class time** | 90 minutes |
+| **Run time** | about 3 minutes |
+| **Cost** | about **$1.50** per student: two queries on `ds_survey`, plus the app |
+| **Before class** | run **5.1** and **5.2**: this class uses their files |
+:::
 
-## Class plan
+## Before you start
 
-| Time | Part | You do |
-|---|---|---|
-| 0:00 | **1. Key concepts**: social determinants, confounding, mediators, careful words | listen, ask |
-| 0:15 | **2. Setup**: find the questions by code and by text | run the cells |
-| 0:25 | **3. Income, education, insurance** | run the cells |
-| 0:45 | **4. Food insecurity** | run the cells |
-| 0:55 | **5. Describe and model**; a forest plot | ✋ **Try It Out** (5 min) |
-| 1:10 | **6. Confounding: alcohol, again** | predict, then run |
-| 1:25 | **Wrap-up** | discuss |
+**First time?** [Get the course notebooks](../get-notebooks.qmd) into your app first (about 5 minutes, once).
 
-## Key concepts
+1. Start your app and pull the newest notebooks: see [Before each class](../get-notebooks.qmd#before-each-class).
+2. Open `notebooks/surveys/5.3 social_factors.ipynb`, with the **R** kernel.
+
+## Part 1. Key concepts {#part-1}
+
+*0:00 · 15 minutes · listen, ask*
 
 | Factor | Survey | Question (short) |
 |---|---|---|
@@ -79,26 +86,40 @@ To see confounding fairly, compare models on the **same people**: `glm()` drops 
 
 Write "people with lower incomes had higher odds of type 2 diabetes", not "low income causes diabetes". Social factors reflect circumstances and structures, and diabetes can itself lower income.
 
-## Follow along in the Workbench
+::: {.callout-tip collapse="true"}
+## Instructor tip
 
-**First time?** [Get the course notebooks](../get-notebooks.qmd) into your app first (about 5 minutes, once).
-
-1. Start your app and pull the newest notebooks: see [Before each class](../get-notebooks.qmd#before-each-class).
-2. Open `notebooks/surveys/5.3 social_factors.ipynb`, with the **R** kernel.
-
-## Try It Out
-
-::: {.callout-tip}
-## ✋ Try It Out · 5 minutes · Part 5, "Your turn"
-
-In the question dictionary, find a **Healthcare Access & Utilization** question about **delaying** or **not getting** care because of **cost**. How many people answered it?
-
-**✅ Check:** several questions about delaying care, or skipping care or medicines, because of cost. It's a later survey: about half our sample took it.
+- **Language matters most here.** Model "people with lower incomes had higher odds", never "the poor get diabetes".
 :::
 
-## Code walk-through
+## Part 2. Setup {#part-2}
 
-### Income: nine ranges to four groups, plus *Prefer not to answer*
+*0:15 · 10 minutes · run the cells*
+
+The Basics questions are found by **concept code**, as in 5.2. The food questions are found by **text**:
+
+```r
+food_questions <- questions %>%
+  filter(survey == "Social Determinants of Health",
+         str_detect(question, regex("worried.*food.*run out|food.*(didn.t|did not) last", ignore_case = TRUE))) %>%   # <1>
+  mutate(name = if_else(str_detect(question, regex("run out", ignore_case = TRUE)), "food_worry", "food_didnt_last"))  # <2>
+```
+1. The two **Hunger Vital Sign** questions: worried food would run out; food didn't last.
+2. A short name for each. Both questions say "worried", so *run out* tells them apart.
+
+**What to look for:** two food questions (one each for `food_worry` and `food_didnt_last`), and `QUESTIONS` with five named IDs. If a food question is missing, look at its wording in the dictionary.
+
+::: {.callout-tip collapse="true"}
+## Instructor tip
+
+- **Both food questions say "worried"**: a pattern meant to pick one matches both. The notebook uses *run out* to tell them apart: a good reminder to check every match.
+:::
+
+## Part 3. Income, education, insurance {#part-3}
+
+*0:25 · 20 minutes · run the cells*
+
+Income: nine ranges to four groups, plus *Prefer not to answer*.
 
 ```r
 income = case_when(
@@ -114,7 +135,82 @@ income = factor(income, levels = c("100k or more", …))                        
 2. Keep *Prefer not to answer* as its own group: it's common, and more common in cases.
 3. The first level is the model's **reference**: every odds ratio compares a group with the highest incomes.
 
-### Confounding, on the same people
+**What to look for:** in our test run, *Prefer not to answer* was about 15% of the sample: one of the largest groups. Education becomes four groups (small ones, like *Never Attended*, go into *Less than high school*); most people have health insurance (about 95%). Our results are in the table in [Part 5](#part-5).
+
+## Part 4. Food insecurity {#part-4}
+
+*0:45 · 10 minutes · run the cells*
+
+```r
+food <- answers %>%
+  filter(str_starts(name, "food")) %>%
+  mutate(insecure = case_when(str_detect(answer, regex("often|sometimes", ignore_case = TRUE)) ~ TRUE,
+                              str_detect(answer, regex("never", ignore_case = TRUE))           ~ FALSE,
+                              TRUE                                                             ~ NA)) %>%
+  group_by(person_id) %>%
+  summarise(food_insecure = case_when(any(insecure, na.rm = TRUE) ~ TRUE,      # often/sometimes to either
+                                      all(insecure %in% FALSE)    ~ FALSE,     # never true to both
+                                      TRUE                        ~ NA))
+```
+
+**What to look for:** most people answered *Never true*; in our test run, about 19% of those who answered were food insecure. **Denominator:** only people who took the Social Determinants of Health survey have a value, about half our sample. People who didn't take it are **unknown**, not "food secure".
+
+## Part 5. Describe and model {#part-5}
+
+*0:55 · 15 minutes · ✋ Try It Out*
+
+```r
+m_social <- glm(t2d ~ age10 + sex_at_birth + income + education + insured,
+                family = binomial, data = model_data)                     # <1>
+m_food   <- glm(t2d ~ age10 + sex_at_birth + income + food_insecure,
+                family = binomial, data = model_data)                     # <2>
+```
+1. Income, education, and insurance, each adjusted for age, sex, and the others.
+2. Food insecurity in its own model, adjusted for income: it has a smaller denominator (only people who took the Social Determinants of Health survey).
+
+:::: {.callout-tip icon=false}
+## ✋ Try It Out · 5 minutes · Part 5, "Your turn"
+
+In the question dictionary, find a **Healthcare Access & Utilization** question about **delaying** or **not getting** care because of **cost**. How many people answered it?
+
+::: {.callout-note collapse="true"}
+## Check your answer
+
+Several questions about delaying care, or skipping care or medicines, because of cost. It's a later survey: about half our sample took it.
+:::
+::::
+
+### What we found
+
+Results from our test run in November 2026 (CDR v9), 5,000 cases and 5,000 controls.
+
+| | Cases | Controls |
+|---|---|---|
+| Household income under $25k | 29.8% | 20.8% |
+| Household income $100k or more | 16.4% | 29.2% |
+| Income: prefer not to answer | 17.6% | 13.0% |
+| College degree | 34.8% | 53.3% |
+| Health insurance | 95.0% | 94.7% |
+| Food insecure (of those who answered) | 24.4% | 15.3% |
+
+![](images/5-3-forest.png){fig-alt="Forest plot of odds ratios for type 2 diabetes, adjusted for age, sex, and each other, on a log scale with a dashed line at 1. Income groups rise from about 1.3 for 50 to 100 thousand dollars to about 2.2 for under 25 thousand, compared with 100 thousand or more; prefer not to answer is about 1.9. All three education groups without a college degree are about 1.8 to 2.2. Food insecurity is about 1.9. No health insurance is below 1, about 0.78."}
+
+- **Income** showed a clear **gradient**: OR 1.27, 1.81, and **2.15** as income fell, compared with $100k or more. *Prefer not to answer* (OR 1.86) looked like the lower-income groups.
+- **Education:** no college degree went with about **twice** the odds, even adjusted for income.
+- **Food insecurity:** OR **1.93**, after adjusting for income.
+- **No health insurance:** OR **0.78**, **lower** odds. Not protection: diabetes is diagnosed in health care, and people without insurance see doctors less, so their diabetes is less often **found and recorded**.
+
+::: {.callout-tip collapse="true"}
+## Instructor tip
+
+- **The insurance puzzle** (lower odds without insurance): ask why before explaining under-diagnosis. It connects to "who gets tested" in 3.4.
+:::
+
+## Part 6. Confounding: alcohol, again {#part-6}
+
+*1:10 · 15 minutes · predict, then run*
+
+Confounding, on the same people:
 
 ```r
 confounding_data <- model_data %>%
@@ -130,31 +226,7 @@ m_adjusted <- glm(t2d ~ age10 + sex_at_birth + smoking_status + alcohol_use + in
 2. The model from 5.2.
 3. The same model, plus income and education. Any change in the alcohol odds ratios comes from the adjustment, not from different people.
 
-## What we found
-
-Results from our test run in November 2026 (CDR v9), 5,000 cases and 5,000 controls.
-
-### Cases and controls
-
-| | Cases | Controls |
-|---|---|---|
-| Household income under $25k | 29.8% | 20.8% |
-| Household income $100k or more | 16.4% | 29.2% |
-| Income: prefer not to answer | 17.6% | 13.0% |
-| College degree | 34.8% | 53.3% |
-| Health insurance | 95.0% | 94.7% |
-| Food insecure (of those who answered) | 24.4% | 15.3% |
-
-### Odds ratios
-
-![](images/5-3-forest.png){fig-alt="Forest plot of odds ratios for type 2 diabetes, adjusted for age, sex, and each other, on a log scale with a dashed line at 1. Income groups rise from about 1.3 for 50 to 100 thousand dollars to about 2.2 for under 25 thousand, compared with 100 thousand or more; prefer not to answer is about 1.9. All three education groups without a college degree are about 1.8 to 2.2. Food insecurity is about 1.9. No health insurance is below 1, about 0.78."}
-
-- **Income** showed a clear **gradient**: OR 1.27, 1.81, and **2.15** as income fell, compared with $100k or more. *Prefer not to answer* (OR 1.86) looked like the lower-income groups.
-- **Education:** no college degree went with about **twice** the odds, even adjusted for income.
-- **Food insecurity:** OR **1.93**, after adjusting for income.
-- **No health insurance:** OR **0.78**, **lower** odds. Not protection: diabetes is diagnosed in health care, and people without insurance see doctors less, so their diabetes is less often **found and recorded**.
-
-### Confounding: the 5.2 results, adjusted for income and education
+### What we found
 
 | Same people | As in 5.2 | + income and education |
 |---|---|---|
@@ -168,18 +240,17 @@ Results from our test run in November 2026 (CDR v9), 5,000 cases and 5,000 contr
 
 **💬 Discuss:** should we also adjust for **BMI**? (It could be a confounder, or on the path: it depends on the question, and on what comes first.)
 
-## Instructor notes
-
 ::: {.callout-tip collapse="true"}
 ## Instructor tip
 
-- **Language matters most here.** Model "people with lower incomes had higher odds", never "the poor get diabetes".
 - **Before Part 6,** ask students to predict how far the alcohol odds ratio will move. Then show the smoking row: most don't expect it to change too.
-- **The insurance puzzle** (lower odds without insurance): ask why before explaining under-diagnosis. It connects to "who gets tested" in 3.4.
-- **Both food questions say "worried"**: a pattern meant to pick one matches both. The notebook uses *run out* to tell them apart: a good reminder to check every match.
 :::
 
-## Key takeaways
+## After class {#after-class}
+
+**💬 Wrap-up:** people without health insurance had **lower** odds of type 2 diabetes. How would you explain that to someone who reads it as "insurance causes diabetes"?
+
+### Key takeaways
 
 - Combine ordered answers into **groups**; keep **Prefer not to answer** as its own group when it's common
 - Look for **gradients** across income and education
@@ -188,6 +259,6 @@ Results from our test run in November 2026 (CDR v9), 5,000 cases and 5,000 contr
 - A "protective" result can be a sign of **who gets diagnosed**
 - Social factors are **associations**, reflecting circumstances, not choices or biology
 
-## Next
+### Next
 
 That's the end of the survey series. The **wearables series** (coming soon) adds Fitbit data: steps, sleep, and heart rate.

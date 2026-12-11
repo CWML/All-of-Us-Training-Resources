@@ -1198,7 +1198,7 @@
     "href": "pages/courses/surveys/5-2-family-history-lifestyle.html",
     "title": "5.2 Family History and Lifestyle",
     "section": "",
-    "text": "Survey series, class 2 of 3 · R + SQL · 90 minutes\nOpen the notebook on GitHub Survey series overview",
+    "text": "Survey series, class 2 of 3 · R + SQL · 90 minutes\nOpen the notebook on GitHub Survey series overview\nType 2 diabetes runs in families, and is linked to habits like smoking and drinking. Health records rarely capture these, but the All of Us surveys do. In this class we turn family history of diabetes, smoking, and alcohol into variables, and ask how they relate to type 2 diabetes. Along the way we meet the biggest trap in survey analysis: answers given after a diagnosis.",
     "crumbs": [
       "Surveys",
       "5.2 Family history"
@@ -3947,7 +3947,7 @@
     "href": "pages/courses/surveys/5-1-survey-basics.html",
     "title": "5.1 Survey Basics",
     "section": "",
-    "text": "Survey series, class 1 of 3 · R + SQL · 90 minutes\nOpen the notebook on GitHub Survey series overview",
+    "text": "Survey series, class 1 of 3 · R + SQL · 90 minutes\nOpen the notebook on GitHub Survey series overview\nMost All of Us participants answer surveys about their background, health, habits, family, and life circumstances. Survey answers tell us things health records rarely do (smoking, income, family history), but they have their own structure and their own traps. In this class we learn how the survey data is organised, how to find the questions we need, and how to turn raw answers into a clean table with one row per person.",
     "crumbs": [
       "Surveys",
       "5.1 Survey basics"
@@ -4068,7 +4068,7 @@
     "href": "pages/courses/surveys/5-3-social-factors.html",
     "title": "5.3 Social Factors",
     "section": "",
-    "text": "Survey series, class 3 of 3 · R + SQL · 90 minutes\nOpen the notebook on GitHub Survey series overview",
+    "text": "Survey series, class 3 of 3 · R + SQL · 90 minutes\nOpen the notebook on GitHub Survey series overview\nHow much people earn, how much schooling they had, whether they have health insurance, and whether they can afford enough food all shape their health. These are social determinants of health, and type 2 diabetes is one of the conditions most closely tied to them. In this class we code four social factors from the surveys, compare cases and controls, and answer the question 5.2 left open: is the link between alcohol and diabetes explained by confounding?",
     "crumbs": [
       "Surveys",
       "5.3 Social factors"
@@ -6070,6 +6070,281 @@
     "crumbs": [
       "Wearables",
       "6.3 Sleep and heart rate"
+    ]
+  },
+  {
+    "objectID": "pages/courses/surveys/5-1-survey-basics.html#before-you-start",
+    "href": "pages/courses/surveys/5-1-survey-basics.html#before-you-start",
+    "title": "5.1 Survey Basics",
+    "section": "Before you start",
+    "text": "Before you start\nFirst time? Get the course notebooks into your app first (about 5 minutes, once).\n\nStart your app and pull the newest notebooks: see Before each class.\nOpen notebooks/surveys/5.1 survey_basics.ipynb, with the R kernel.",
+    "crumbs": [
+      "Surveys",
+      "5.1 Survey basics"
+    ]
+  },
+  {
+    "objectID": "pages/courses/surveys/5-1-survey-basics.html#part-1",
+    "href": "pages/courses/surveys/5-1-survey-basics.html#part-1",
+    "title": "5.1 Survey Basics",
+    "section": "Part 1. Key concepts",
+    "text": "Part 1. Key concepts\n0:00 · 15 minutes · listen, ask\n\nHow the surveys work\nParticipants answer surveys online (or with staff), one module at a time. The Basics, Overall Health, and Lifestyle are answered when people join, so almost everyone has them. The others are offered later and are optional, so fewer people answer them.\n\n\n\n\n\n\n\n\nWord\nMeans\nExample\n\n\n\n\nSurvey (module)\none questionnaire\nLifestyle\n\n\nQuestion\none item, with a concept ID and a concept code\n1585857, Smoking_100CigsLifetime\n\n\nAnswer\nthe option chosen, also with a concept ID\nYes\n\n\nSelect all that apply\nseveral answers allowed: one row per answer\nrace: White and Asian\n\n\nSkip logic\nfollow-up questions shown only after certain answers\n“How often do you smoke now?” only after Yes to 100 cigarettes\n\n\n\nThe answers are in the ds_survey table (questions and answers as text, plus their concept IDs). The standard OMOP observation table holds the same answers as concept IDs.\n\n\nNon-answers\n\n\n\n\n\n\n\n\nCode\nMeans\nUsually treat as\n\n\n\n\nPMI: Skip\nsaw the question, and skipped it\nmissing\n\n\nPMI: Prefer Not To Answer\nchose “prefer not to answer”\nmissing, or its own category\n\n\nPMI: Dont Know, PMI: Not Sure\nchose “don’t know” or “not sure”\nmissing, or its own category\n\n\nPMI: None\nchose “none of these”\noften a real answer\n\n\nPMI: Other\nchose “other”\na real answer\n\n\nPMI: Does Not Apply To Me\nchose “does not apply”\na real answer\n\n\nno row at all\nnot asked (skip logic), or never took the survey\ndepends on why: check\n\n\n\nPMI is the program’s former name, the Precision Medicine Initiative.\n\n\nWhere to read the questions\n\nSurvey Explorer: every survey’s questions, answer options, and branching, plus the Survey Data Codebooks\nData Browser: how many participants gave each answer\nIn the Workbench: the question dictionary built in Part 4\n\n\n\nCommon ways to analyse survey answers\n\n\n\n\n\n\n\n\n\nAnswer type\nExample\nSummarise with\nModel with\n\n\n\n\nYes / no\nsmoked 100 cigarettes\nn (%)\nlogistic regression\n\n\nOrdered (a scale)\ngeneral health: Excellent … Poor\nn (%) per level\nordinal logistic regression (MASS::polr()), or collapse to yes/no\n\n\nCategories, no order\nmarital status\nn (%) per level\nmultinomial regression, or one category vs the rest\n\n\nSelect all that apply\nrace; who in your family\none yes/no column per option\none model per option\n\n\nSeveral questions on one topic\nthe two food questions in 5.3\na score, using the published scoring rule if there is one\nlinear regression on the score\n\n\nNumbers and counts\ndrinks per day\nmean (SD) or median (IQR)\nlinear, or Poisson for counts\n\n\n\nMissing answers: dropping them (a complete-case analysis) changes who is compared if some groups skip more. Alternatives: keep Prefer not to answer as its own category, or multiple imputation (the mice package).\n\n\nNo survey weights\nNational surveys like NHANES and BRFSS choose people at random and give each a survey weight (how many people in the US population they stand for), so their percents estimate the whole country. All of Us participants volunteer, and the program deliberately oversamples groups that research has often left out. There are no survey weights, so:\n\n\n\n\n\n\n\n\nCan we say it?\n\n\n\n\n“In our sample, 41% of cases rated their health fair or poor”\n✅ it describes our sample\n\n\n“41% of Americans with diabetes rate their health fair or poor”\n❌ our sample isn’t a random sample of the country\n\n\nHow common diabetes is, from our sample\n❌ our sample is half cases by design\n\n\n“People with diabetes had higher odds of fair or poor health”\n⚠️ with care: comparisons within a cohort transfer better than percents, but selection can still bias them\n\n\n\nFor population numbers: report sample estimates and say who the sample is; build approximate weights from Census totals (e.g. raking with survey::rake()); or compare with NHANES or BRFSS.\n\n\n\n\n\n\nTipInstructor tip\n\n\n\n\n\n\nPMI comes up every time: it’s the program’s former name, the Precision Medicine Initiative.",
+    "crumbs": [
+      "Surveys",
+      "5.1 Survey basics"
+    ]
+  },
+  {
+    "objectID": "pages/courses/surveys/5-1-survey-basics.html#part-2",
+    "href": "pages/courses/surveys/5-1-survey-basics.html#part-2",
+    "title": "5.1 Survey Basics",
+    "section": "Part 2. Setup",
+    "text": "Part 2. Setup\n0:15 · 5 minutes · run the cells\nPart 2 loads the sample from 1.1, then lists the columns of ds_survey:\nrun_query(str_glue(\"\n  SELECT column_name, data_type\n  FROM `{CURRENT_DATASET}`.INFORMATION_SCHEMA.COLUMNS\n  WHERE table_name = 'ds_survey'\n  ORDER BY ordinal_position\"))\nWhat to look for: 5,000 cases and 5,000 controls; then the columns: person_id, survey_datetime, survey, the question and the answer (each as an ID and as text), and the survey version (some surveys were reworded over the years). ids_sql is the list of IDs for the queries: don’t print it.",
+    "crumbs": [
+      "Surveys",
+      "5.1 Survey basics"
+    ]
+  },
+  {
+    "objectID": "pages/courses/surveys/5-1-survey-basics.html#part-3",
+    "href": "pages/courses/surveys/5-1-survey-basics.html#part-3",
+    "title": "5.1 Survey Basics",
+    "section": "Part 3. The ten surveys, and who answered them",
+    "text": "Part 3. The ten surveys, and who answered them\n0:20 · 15 minutes · run the cells, discuss\nsurvey_coverage &lt;- sample_surveys %&gt;%\n  count(survey, cohort) %&gt;%\n1  hide_small_counts() %&gt;%                        # hide first, so no percent reveals a small count\n  mutate(percent = round(100 * n / 5000, 1)) %&gt;%\n  pivot_wider(names_from = cohort, values_from = c(n, percent)) %&gt;%\n  arrange(desc(percent_case))\n\n1\n\nsample_surveys has one row per person per survey answered. Small counts are hidden before the percents are calculated.\n\n\n\nWhat we found\nResults from our test run in October 2026 (CDR v9).\n\n\n\n\n\n\n\n\n\n\nSurvey\nPeople who answered (all of All of Us)\nQuestions\nOur sample: cases\nOur sample: controls\n\n\n\n\nThe Basics\n746,993\n34\n100%\n100%\n\n\nOverall Health\n680,103\n24\n99.0%\n98.6%\n\n\nLifestyle\n674,065\n31\n98.8%\n98.4%\n\n\nHealthcare Access & Utilization\n368,572\n57\n53.0%\n58.6%\n\n\nPersonal and Family Health History\n354,743\n606\n48.9%\n56.6%\n\n\nSocial Determinants of Health\n314,521\n81\n41.5%\n49.9%\n\n\nCOVID-19 Vaccine Survey\n167,718\n72\n25.4%\n26.7%\n\n\nBehavioral Health and Personality\n139,637\n60\n18.7%\n24.7%\n\n\nEmotional Health History and Well-Being\n137,946\n103\n18.4%\n23.9%\n\n\nCOVID-19 Participant Experience (COPE)\n103,323\n192\n15.5%\n18.1%\n\n\n\n\nCases answered every later survey less often than controls. Any comparison that uses a later survey includes only part of each group, and a different part.\nPeople who answered Social Determinants of Health were a little older (mean age 60 vs 58), more often female (62% vs 57%), and less often cases (45% vs 54%) than those who didn’t.\nWhen: the enrollment surveys span 2017 to 2024; Social Determinants of Health started in 2021, the two newest surveys in 2023.\n\n💬 Discuss: why might someone not answer a later survey? (They joined after it was offered, they stopped using the app, they lack internet access, they were too ill, …) Which of these could be linked to diabetes?\n\n\n\n\n\n\nTipInstructor tip\n\n\n\n\n\n\nWho answers later surveys is the best moment of the class: ask students to guess which group answers more before showing the table.\nIf time is short, skip the “Who answers a later survey?” cell and the income exercise.",
+    "crumbs": [
+      "Surveys",
+      "5.1 Survey basics"
+    ]
+  },
+  {
+    "objectID": "pages/courses/surveys/5-1-survey-basics.html#part-4",
+    "href": "pages/courses/surveys/5-1-survey-basics.html#part-4",
+    "title": "5.1 Survey Basics",
+    "section": "Part 4. Finding questions",
+    "text": "Part 4. Finding questions\n0:35 · 15 minutes · ✋ Try It Out 1\nA question dictionary:\nquestions &lt;- run_query(str_glue(\"\n  WITH q AS (\n    SELECT survey, question_concept_id,\n1           ANY_VALUE(question)       AS question,\n           COUNT(DISTINCT person_id) AS n_people\n    FROM `{CURRENT_DATASET}.ds_survey`\n    GROUP BY survey, question_concept_id\n  )\n  SELECT q.*, c.concept_code\n  FROM q\n2  LEFT JOIN `{CURRENT_DATASET}.concept` AS c ON c.concept_id = q.question_concept_id\n\"))\n3save_data(questions, \"survey_questions.csv\")\n\n4find_questions &lt;- function(pattern) {\n  questions %&gt;%\n    filter(str_detect(question, regex(pattern, ignore_case = TRUE))) %&gt;%\n    arrange(desc(n_people))\n}\nfind_questions(\"smok\")\n\n1\n\nOne row per question. ANY_VALUE() picks one text per ID: the same ID can be worded slightly differently in different survey versions.\n\n2\n\nThe concept code (e.g. Smoking_100CigsLifetime) from the concept table: the name used in the codebooks.\n\n3\n\nSaved to your bucket, so you query once and search for free.\n\n4\n\nSearch the dictionary by a word or pattern, ignoring upper and lower case.\n\n\n\n\n\n\n\n\nTip✋ Try It Out 1 · 5 minutes · Part 4, “Your turn”\n\n\n\nFind the questions about food (e.g. worrying that food would run out). Which survey are they in, and how many people answered them?\n\n\n\n\n\n\nNoteCheck your answer\n\n\n\n\n\nQuestions from Social Determinants of Health, answered by far fewer people than The Basics.\n\n\n\n\n\n\nWhat we found\n\n1,260 survey questions in CDR v9. Personal and Family Health History alone has 606: each condition is its own question.\nSkip logic shows in the counts: about 674,000 people answered Smoking: 100 Cigs Lifetime, but only about 261,000 the follow-up questions, the people who said Yes.\nIncluding yourself, who in your family has had type 2 diabetes? (select all that apply) was answered by about 199,000 people. 5.2 uses it.",
+    "crumbs": [
+      "Surveys",
+      "5.1 Survey basics"
+    ]
+  },
+  {
+    "objectID": "pages/courses/surveys/5-1-survey-basics.html#part-5",
+    "href": "pages/courses/surveys/5-1-survey-basics.html#part-5",
+    "title": "5.1 Survey Basics",
+    "section": "Part 5. Answers: non-answers, several answers, skip logic",
+    "text": "Part 5. Answers: non-answers, several answers, skip logic\n0:50 · 20 minutes · run the cells, discuss\nSkip logic: one smoking variable from two questions.\nsmoking &lt;- smoking %&gt;%\n1  mutate(smoking_status = case_when(\n2    str_detect(smoked_100, regex(\"^no$\", ignore_case = TRUE))                    ~ \"Never\",\n    str_detect(smoke_frequency, regex(\"every day|some days\", ignore_case = TRUE)) ~ \"Current\",\n    str_detect(smoked_100, regex(\"^yes$\", ignore_case = TRUE)) &\n3      str_detect(smoke_frequency, regex(\"not at all\", ignore_case = TRUE))        ~ \"Former\",\n    TRUE                                                                          ~ NA_character_))\n\n1\n\ncase_when() checks each rule in order, and uses the first that’s true.\n\n2\n\nNo to 100 cigarettes: never asked the follow-up, so a never smoker, not “missing”.\n\n3\n\nFormer needs Yes first: someone who skipped the first question and answered Not At All could be a former smoker or someone who never smoked.\n\n\n\nWhat we found\n\nNon-answers were 1–2% for most questions. Income was the exception: about 14% Prefer Not To Answer and 7% Skip, and more often in cases (24%) than in controls (18%).\nRace is one combined race and ethnicity question, with several answers allowed: about 7% of our sample chose more than one.\nSmoking: everyone who said No to 100 cigarettes had no follow-up answer (never asked), but many who skipped the first question did get the follow-up. Combined: about 56% never, 26% former, and 14% current smokers.\n\n💬 Discuss: is someone who prefers not to give their income like the people who answered? (Often not: refusing can be more common at the top and the bottom of the income scale, so dropping them can bias results. One option is to keep Prefer not to answer as its own category.)\n\n\n\n\n\n\nTipInstructor tip\n\n\n\n\n\n\nStudents often ask why the survey race differs from the race column in the cohort file: the program maps the same question to the person table with its own rules for several answers and non-answers.\nPMI: Dont Know has no apostrophe: a filter on \"Don't Know\" silently matches nothing.",
+    "crumbs": [
+      "Surveys",
+      "5.1 Survey basics"
+    ]
+  },
+  {
+    "objectID": "pages/courses/surveys/5-1-survey-basics.html#part-6",
+    "href": "pages/courses/surveys/5-1-survey-basics.html#part-6",
+    "title": "5.1 Survey Basics",
+    "section": "Part 6. One row per person",
+    "text": "Part 6. One row per person\n1:10 · 10 minutes · ✋ Try It Out 2\nThe notebook builds one row per person (survey_basics.csv), compares cases and controls, then models self-rated general health, an ordered answer, two ways:\n1m_binary  &lt;- glm(fair_or_poor ~ t2d + age10 + sex_at_birth, family = binomial, data = health_model_data)\n2m_ordinal &lt;- MASS::polr(general_health ~ t2d + age10 + sex_at_birth, data = health_model_data, Hess = TRUE)\n\n1\n\nLogistic regression: Fair or Poor vs the rest.\n\n2\n\nOrdinal logistic regression: keeps all five levels, from Excellent to Poor.\n\n\n\n\n\n\n\n\nTip✋ Try It Out 2 · 5 minutes · Part 6, “Your turn”\n\n\n\nMake an income variable, keeping Prefer Not To Answer as its own category. Who prefers not to give their income, cases or controls?\n\n\n\n\n\n\nNoteCheck your answer\n\n\n\n\n\nOne row per income category and group; Prefer not to answer is one of the largest categories.\n\n\n\n\n\n\nWhat we found\n\nSelf-rated general health\n\n\n\nGeneral health\nCases\nControls\n\n\n\n\nExcellent\n3.2%\n12.8%\n\n\nVery good\n18.2%\n33.8%\n\n\nGood\n37.4%\n33.2%\n\n\nFair\n32.1%\n16.2%\n\n\nPoor\n9.1%\n4.0%\n\n\n\n\n\n\nModelling an ordered answer\n\n\n\n\n\n\n\n\nAdjusted for age and sex\nLogistic: fair or poor\nOrdinal: a worse category\n\n\n\n\nType 2 diabetes\n3.22 (2.92 to 3.54)\n3.49 (3.23 to 3.77)\n\n\nAge, per 10 years\n0.86 (0.84 to 0.89)\n0.87 (0.85 to 0.89)\n\n\nMale (vs female)\n0.82 (0.75 to 0.90)\n0.81 (0.75 to 0.88)\n\n\n\n\nDiabetes: about 3.5 times the odds of rating health one category worse. The two models agree; the ordinal model uses all five levels, so its interval is narrower.\nAge: older people rated their health slightly better once diabetes and sex were accounted for: people tend to rate their health compared with others their age.\n\n💬 Discuss: cases are also older (3.1), and age affects self-rated health too. How would you compare like with like? (A model adjusted for age: the notebook fits a logistic model for fair or poor and an ordinal model that keeps all five levels.) And who do these percents describe? Our sample, not all Americans: there are no survey weights.",
+    "crumbs": [
+      "Surveys",
+      "5.1 Survey basics"
+    ]
+  },
+  {
+    "objectID": "pages/courses/surveys/5-1-survey-basics.html#after-class",
+    "href": "pages/courses/surveys/5-1-survey-basics.html#after-class",
+    "title": "5.1 Survey Basics",
+    "section": "After class",
+    "text": "After class\n💬 Wrap-up: someone in our sample has no answer to “How often do you smoke now?”. What are the possible reasons, and how do you tell them apart?\n\nKey takeaways\n\nAll of Us has ten surveys; later ones were answered by fewer, and different, people\nFind questions in a dictionary (or the Survey Explorer), then query by concept ID\nNon-answers start with PMI:; some (None, Other, Does Not Apply To Me) are real answers\nA missing answer can mean “never asked”: use the skip logic\nSelect-all questions give several rows per person: reshape before joining\nAnswers have dates: check whether they came before or after a diagnosis\n\n\n\nNext\n5.2 Family history and lifestyle: family history of diabetes, smoking, and alcohol, in cases and controls.",
+    "crumbs": [
+      "Surveys",
+      "5.1 Survey basics"
+    ]
+  },
+  {
+    "objectID": "pages/courses/surveys/5-2-family-history-lifestyle.html#before-you-start",
+    "href": "pages/courses/surveys/5-2-family-history-lifestyle.html#before-you-start",
+    "title": "5.2 Family History and Lifestyle",
+    "section": "Before you start",
+    "text": "Before you start\nFirst time? Get the course notebooks into your app first (about 5 minutes, once).\n\nStart your app and pull the newest notebooks: see Before each class.\nOpen notebooks/surveys/5.2 family_history_lifestyle.ipynb, with the R kernel.",
+    "crumbs": [
+      "Surveys",
+      "5.2 Family history"
+    ]
+  },
+  {
+    "objectID": "pages/courses/surveys/5-2-family-history-lifestyle.html#part-1",
+    "href": "pages/courses/surveys/5-2-family-history-lifestyle.html#part-1",
+    "title": "5.2 Family History and Lifestyle",
+    "section": "Part 1. Key concepts",
+    "text": "Part 1. Key concepts\n0:00 · 15 minutes · listen, ask\n\nFamily history, and its denominator\nIncluding yourself, who in your family has had type 2 diabetes? Select all that apply. The answers name family members (Mother, Sibling, …) and Self, so one question gives family history and self-reported diabetes.\nThe question is in Personal and Family Health History, which only about half our sample took. So who counts as “no family history”?\n\n\n\n\n\n\n\n\nTook the survey?\nAnswer to this question\nFamily history\n\n\n\n\nno\nnone\nunknown (NA)\n\n\nyes\nnone\nno relative reported\n\n\nyes\na relative\nyes\n\n\nyes\nonly PMI: Skip\nunclear: unknown, or “no one”? (tested in Part 7)\n\n\n\n\n\nReverse causation and confounding\n\n\n\n\n\n\n\n\n\nMeans\nExample\n\n\n\n\nReverse causation\nthe outcome changes the “risk factor”\npeople quit smoking after a diabetes diagnosis\n\n\nSick quitter\npeople stop a habit because they’re ill\nnon-drinkers who stopped for health reasons\n\n\nConfounding\na third factor is linked to both\nincome is linked to drinking and to diabetes\n\n\nSensitivity analysis\nrerun with a different, defensible choice\nonly cases who answered before diagnosis",
+    "crumbs": [
+      "Surveys",
+      "5.2 Family history"
+    ]
+  },
+  {
+    "objectID": "pages/courses/surveys/5-2-family-history-lifestyle.html#part-2",
+    "href": "pages/courses/surveys/5-2-family-history-lifestyle.html#part-2",
+    "title": "5.2 Family History and Lifestyle",
+    "section": "Part 2. Setup",
+    "text": "Part 2. Setup\n0:15 · 5 minutes · run the cells\nCODES &lt;- c(alcohol_ever    = \"Alcohol_AlcoholParticipant\",\n1           drink_frequency = \"Alcohol_DrinkFrequencyPastYear\")\n\nalcohol_questions &lt;- questions %&gt;%\n2  filter(concept_code %in% CODES) %&gt;%\n  mutate(name = names(CODES)[match(concept_code, CODES)])\n\n1\n\nThe alcohol questions, by their concept code: the names used in the Survey Explorer codebooks.\n\n2\n\nquestions is the question dictionary from 5.1.\n\n\nWhat to look for: two rows, one per code. If a row is missing, the code is spelled differently: find it in the dictionary and fix CODES.",
+    "crumbs": [
+      "Surveys",
+      "5.2 Family history"
+    ]
+  },
+  {
+    "objectID": "pages/courses/surveys/5-2-family-history-lifestyle.html#part-3",
+    "href": "pages/courses/surveys/5-2-family-history-lifestyle.html#part-3",
+    "title": "5.2 Family History and Lifestyle",
+    "section": "Part 3. When did people answer?",
+    "text": "Part 3. When did people answer?\n0:20 · 10 minutes · run the cells, discuss\npeople %&gt;%\n  filter(cohort == \"case\") %&gt;%\n  summarise(cases_with_lifestyle       = sum(!is.na(lifestyle_date)),\n1            pct_answered_after_dx      = round(100 * mean(lifestyle_date &gt; first_t2d_date, na.rm = TRUE), 1),\n            median_years_after_dx      = round(median(as.numeric(lifestyle_date - first_t2d_date) / 365.25, na.rm = TRUE), 1))\n\n1\n\nThe percent of cases who answered the Lifestyle survey after their first type 2 diabetes date.\n\n\n\nWhat we found\nResults from our test run in October 2026 (CDR v9), 5,000 cases and 5,000 controls.\n\n77% of cases answered the Lifestyle survey after their diabetes was first recorded, a median of 2.6 years after.\n\nFor most cases, “do you smoke now?” describes life with diabetes, not before it. Part 7 tests how much that matters.",
+    "crumbs": [
+      "Surveys",
+      "5.2 Family history"
+    ]
+  },
+  {
+    "objectID": "pages/courses/surveys/5-2-family-history-lifestyle.html#part-4",
+    "href": "pages/courses/surveys/5-2-family-history-lifestyle.html#part-4",
+    "title": "5.2 Family History and Lifestyle",
+    "section": "Part 4. Family history",
+    "text": "Part 4. Family history\n0:30 · 20 minutes · ✋ Try It Out 1\nOne column per relative:\nfamily &lt;- family %&gt;%\n  mutate(member   = if_else(str_starts(answer, \"PMI:\"), answer,\n1                            str_trim(str_extract(answer, \"[^?:-]+$\"))),\n         relative = case_when(\n           str_starts(answer, \"PMI:\")                                     ~ \"non-answer\",\n           str_detect(member, regex(\"^self$\", ignore_case = TRUE))        ~ \"self\",\n2           str_detect(member, regex(\"grand\", ignore_case = TRUE))         ~ \"grandparent\",\n           str_detect(member, regex(\"mother|father\", ignore_case = TRUE)) ~ \"parent\",\n           …))\n\nfamily_wide &lt;- family %&gt;%\n  filter(relative != \"non-answer\") %&gt;%\n3  distinct(person_id, relative) %&gt;%\n  mutate(value = TRUE) %&gt;%\n4  pivot_wider(names_from = relative, values_from = value, values_fill = FALSE)\n\n1\n\nKeep only the family member, the text after the last ?, -, or :. The question says “Including yourself”, so searching the whole answer for self matches every row.\n\n2\n\nOrder matters: Grandmother contains mother, so grandparents are checked first.\n\n3\n\nOne row per person per group: Mother and Father make one parent.\n\n4\n\nOne TRUE/FALSE column per group (2.2).\n\n\n\n\n\n\n\n\nTip✋ Try It Out 1 · 5 minutes · Part 4, “Your turn”\n\n\n\nIs a mother with type 2 diabetes reported more often than a father?\n\n\n\n\n\n\nNoteCheck your answer\n\n\n\n\n\nMothers were reported a little more often in our test run. People often know more about their mother’s health: reporting shapes survey data.\n\n\n\n\n\n\nWhat we found\n\nFamily history (a parent or sibling): 45% of cases and 26% of controls who took the survey.\nSelf-report vs records: only 59% of cases reported Self, and about 2% of controls did. Neither source is perfect.\nPMI: Skip was one of the most common answers to the select-all family question: about 1 in 5 people who took the survey had only a skip, more often controls.\n\n\n\n\n\n\n\nTipInstructor tip\n\n\n\n\n\n\nThe “self” bug is worth showing: searching the whole answer for self matches every row, because the question says “Including yourself”. Always check how answers were grouped.\nFamily history and genes: link back to 4.2. Family history captures many genes and a shared household.\nWhy not count everyone without an answer as “no family history”? Half the sample never took the survey: they’re unknown, not “no”.",
+    "crumbs": [
+      "Surveys",
+      "5.2 Family history"
+    ]
+  },
+  {
+    "objectID": "pages/courses/surveys/5-2-family-history-lifestyle.html#part-5",
+    "href": "pages/courses/surveys/5-2-family-history-lifestyle.html#part-5",
+    "title": "5.2 Family History and Lifestyle",
+    "section": "Part 5. Alcohol",
+    "text": "Part 5. Alcohol\n0:50 · 10 minutes · run the cells\nalcohol &lt;- alcohol %&gt;%\n  mutate(alcohol_use = case_when(\n1    str_detect(alcohol_ever, regex(\"^no$\", ignore_case = TRUE))         ~ \"Never drank\",\n    str_detect(alcohol_ever, regex(\"^yes$\", ignore_case = TRUE)) &\n      str_detect(drink_frequency, regex(\"never\", ignore_case = TRUE))   ~ \"None in past year\",\n    str_detect(drink_frequency, regex(\"monthly\", ignore_case = TRUE))   ~ \"Monthly or less\",\n2    str_detect(drink_frequency, regex(\"month\", ignore_case = TRUE))     ~ \"2-4 times a month\",\n    str_detect(drink_frequency, regex(\"week\", ignore_case = TRUE))      ~ \"2+ times a week\",\n    TRUE                                                                ~ NA_character_),\n    alcohol_use = factor(alcohol_use, levels = c(\"Never drank\", \"None in past year\", \"Monthly or less\",\n                                                 \"2-4 times a month\", \"2+ times a week\")))\n\n1\n\nSkip logic, as with smoking in 5.1: No to ever drinking means the frequency question was never asked.\n\n2\n\nOrder matters: “monthly” is checked before “month”.\n\n\nWhat to look for: each frequency answer and the group it went into. Check that none landed in the wrong group (e.g. a week answer in month), and that only non-answers are NA.",
+    "crumbs": [
+      "Surveys",
+      "5.2 Family history"
+    ]
+  },
+  {
+    "objectID": "pages/courses/surveys/5-2-family-history-lifestyle.html#part-6",
+    "href": "pages/courses/surveys/5-2-family-history-lifestyle.html#part-6",
+    "title": "5.2 Family History and Lifestyle",
+    "section": "Part 6. Describe and model",
+    "text": "Part 6. Describe and model\n1:00 · 15 minutes · ✋ Try It Out 2\nm_lifestyle &lt;- glm(t2d ~ age10 + sex_at_birth + smoking_status + alcohol_use,\n1                   family = binomial, data = model_data)\nm_family    &lt;- glm(t2d ~ age10 + sex_at_birth + family_history,\n2                   family = binomial, data = model_data)\n\n1\n\nSmoking and alcohol, adjusted for age and sex (3.2).\n\n2\n\nFamily history, in its own model: it has a different denominator (only people who took the survey).\n\n\n\n\n\n\n\n\nTip✋ Try It Out 2 · 5 minutes · Part 6, “Your turn”\n\n\n\nDoes the family history odds ratio change if you also adjust for smoking and alcohol?\n\n\n\n\n\n\nNoteCheck your answer\n\n\n\n\n\nCompare the two odds ratios. If they’re close, family history isn’t explained by smoking or drinking.\n\n\n\n\n\n\nWhat we found\n\nThe odds ratios are in the table in Part 7 (the “All cases” column).\n\n\n\n\n\n\nTipInstructor tip\n\n\n\n\n\n\nThe alcohol result always prompts “so drinking prevents diabetes?” Ask students for explanations before Part 7: reverse causation, sick quitters, confounding by income and health. Part 7 rules out the first as the main one; 5.3 looks at income.",
+    "crumbs": [
+      "Surveys",
+      "5.2 Family history"
+    ]
+  },
+  {
+    "objectID": "pages/courses/surveys/5-2-family-history-lifestyle.html#part-7",
+    "href": "pages/courses/surveys/5-2-family-history-lifestyle.html#part-7",
+    "title": "5.2 Family History and Lifestyle",
+    "section": "Part 7. Sensitivity analyses",
+    "text": "Part 7. Sensitivity analyses\n1:15 · 10 minutes · discuss\nOnly cases who answered before diagnosis:\nbefore_data &lt;- model_data %&gt;%\n1  filter(cohort == \"control\" | lifestyle_date &lt; first_t2d_date)\n\nm_before &lt;- glm(t2d ~ age10 + sex_at_birth + smoking_status + alcohol_use,\n2                family = binomial, data = before_data)\n\n1\n\nAll controls, and only the cases whose Lifestyle answers came before their first type 2 diabetes date: their answers can’t reflect the diagnosis.\n\n2\n\nThe same model as before, so the odds ratios can be compared side by side.\n\n\n\nWhat we found\n\n\n\n\n\n\n\n\nAdjusted for age and sex\nAll cases\nCases who answered before diagnosis\n\n\n\n\nFamily history (parent or sibling)\n2.47 (2.16 to 2.83)\n\n\n\nFormer smoker (vs never)\n1.24 (1.12 to 1.38)\n1.25 (1.06 to 1.48)\n\n\nCurrent smoker (vs never)\n1.32 (1.16 to 1.50)\n1.71 (1.41 to 2.06)\n\n\nAlcohol: none in past year (vs never drank)\n0.87 (0.73 to 1.03)\n0.76 (0.58 to 0.98)\n\n\nAlcohol: monthly or less\n0.74 (0.64 to 0.87)\n0.70 (0.55 to 0.88)\n\n\nAlcohol: 2–4 times a month\n0.48 (0.41 to 0.57)\n0.59 (0.46 to 0.77)\n\n\nAlcohol: 2+ times a week\n0.26 (0.22 to 0.30)\n0.31 (0.24 to 0.41)\n\n\n\n\nFamily history had the strongest link: about two and a half times the odds. Counting a skipped answer as “no family history” instead of unknown raised it to 2.95 (2.59 to 3.36), because controls skipped more often. The link is strong either way, but its size depends on the coding choice: report both.\nCurrent smoking rose from 1.32 to 1.71 with cases who answered before diagnosis, as reverse causation predicts: some smokers quit after diagnosis, which hides part of the link in later answers.\nAlcohol: the more often people drank, the lower their odds, and this barely changed with answers given before diagnosis. So it isn’t mainly people cutting down after diagnosis. It still doesn’t show that alcohol prevents diabetes: confounding by income, education, and health is a likely explanation, which 5.3 examines.\n\n💬 Discuss: cases who answered before their diagnosis were diagnosed after joining All of Us. How might they differ from cases diagnosed long ago?",
+    "crumbs": [
+      "Surveys",
+      "5.2 Family history"
+    ]
+  },
+  {
+    "objectID": "pages/courses/surveys/5-2-family-history-lifestyle.html#after-class",
+    "href": "pages/courses/surveys/5-2-family-history-lifestyle.html#after-class",
+    "title": "5.2 Family History and Lifestyle",
+    "section": "After class",
+    "text": "After class\n💬 Wrap-up: current smoking’s odds ratio rose when we used only answers given before diagnosis. Why, and why didn’t the same check explain the alcohol result?\n\nKey takeaways\n\nA select-all question becomes one column per relative, after checking how each answer was grouped\nChoose the denominator carefully: no answer can mean “no”, “never asked”, or “skipped”\nSelf-reported diabetes and the records mostly agree: a useful check of any case definition\nMost answers came after diagnosis: test for reverse causation, and think about confounding\nSensitivity analyses show which conclusions hold up\n\n\n\nNext\n5.3 Social factors: income, education, food security, and health care access, and type 2 diabetes.",
+    "crumbs": [
+      "Surveys",
+      "5.2 Family history"
+    ]
+  },
+  {
+    "objectID": "pages/courses/surveys/5-3-social-factors.html#before-you-start",
+    "href": "pages/courses/surveys/5-3-social-factors.html#before-you-start",
+    "title": "5.3 Social Factors",
+    "section": "Before you start",
+    "text": "Before you start\nFirst time? Get the course notebooks into your app first (about 5 minutes, once).\n\nStart your app and pull the newest notebooks: see Before each class.\nOpen notebooks/surveys/5.3 social_factors.ipynb, with the R kernel.",
+    "crumbs": [
+      "Surveys",
+      "5.3 Social factors"
+    ]
+  },
+  {
+    "objectID": "pages/courses/surveys/5-3-social-factors.html#part-1",
+    "href": "pages/courses/surveys/5-3-social-factors.html#part-1",
+    "title": "5.3 Social Factors",
+    "section": "Part 1. Key concepts",
+    "text": "Part 1. Key concepts\n0:00 · 15 minutes · listen, ask\n\n\n\n\n\n\n\n\nFactor\nSurvey\nQuestion (short)\n\n\n\n\nIncome\nThe Basics\nannual household income, in ranges\n\n\nEducation\nThe Basics\nhighest grade or degree completed\n\n\nHealth insurance\nThe Basics\ndo you have health insurance?\n\n\nFood insecurity\nSocial Determinants of Health\nworried food would run out; food didn’t last (the Hunger Vital Sign)\n\n\n\n\nConfounder or mediator?\n\n\n\n\n\n\n\n\n\n\nComes…\nAdjust for it?\nExample\n\n\n\n\nConfounder\nbefore both the factor and the outcome\nyes\nincome, for the alcohol–diabetes link\n\n\nMediator\nbetween the factor and the outcome\nnot if you want the total effect\nBMI, for the income–diabetes link\n\n\n\nTo see confounding fairly, compare models on the same people: glm() drops anyone missing a variable, so a model with more variables can quietly use fewer people.\n\n\nCareful words\nWrite “people with lower incomes had higher odds of type 2 diabetes”, not “low income causes diabetes”. Social factors reflect circumstances and structures, and diabetes can itself lower income.\n\n\n\n\n\n\nTipInstructor tip\n\n\n\n\n\n\nLanguage matters most here. Model “people with lower incomes had higher odds”, never “the poor get diabetes”.",
+    "crumbs": [
+      "Surveys",
+      "5.3 Social factors"
+    ]
+  },
+  {
+    "objectID": "pages/courses/surveys/5-3-social-factors.html#part-2",
+    "href": "pages/courses/surveys/5-3-social-factors.html#part-2",
+    "title": "5.3 Social Factors",
+    "section": "Part 2. Setup",
+    "text": "Part 2. Setup\n0:15 · 10 minutes · run the cells\nThe Basics questions are found by concept code, as in 5.2. The food questions are found by text:\nfood_questions &lt;- questions %&gt;%\n  filter(survey == \"Social Determinants of Health\",\n1         str_detect(question, regex(\"worried.*food.*run out|food.*(didn.t|did not) last\", ignore_case = TRUE))) %&gt;%\n2  mutate(name = if_else(str_detect(question, regex(\"run out\", ignore_case = TRUE)), \"food_worry\", \"food_didnt_last\"))\n\n1\n\nThe two Hunger Vital Sign questions: worried food would run out; food didn’t last.\n\n2\n\nA short name for each. Both questions say “worried”, so run out tells them apart.\n\n\nWhat to look for: two food questions (one each for food_worry and food_didnt_last), and QUESTIONS with five named IDs. If a food question is missing, look at its wording in the dictionary.\n\n\n\n\n\n\nTipInstructor tip\n\n\n\n\n\n\nBoth food questions say “worried”: a pattern meant to pick one matches both. The notebook uses run out to tell them apart: a good reminder to check every match.",
+    "crumbs": [
+      "Surveys",
+      "5.3 Social factors"
+    ]
+  },
+  {
+    "objectID": "pages/courses/surveys/5-3-social-factors.html#part-3",
+    "href": "pages/courses/surveys/5-3-social-factors.html#part-3",
+    "title": "5.3 Social Factors",
+    "section": "Part 3. Income, education, insurance",
+    "text": "Part 3. Income, education, insurance\n0:25 · 20 minutes · run the cells\nIncome: nine ranges to four groups, plus Prefer not to answer.\nincome = case_when(\n1  answer %in% c(\"less 10k\", \"10k 25k\")                 ~ \"Under 25k\",\n  answer %in% c(\"25k 35k\", \"35k 50k\")                  ~ \"25k to 50k\",\n  answer %in% c(\"50k 75k\", \"75k 100k\")                 ~ \"50k to 100k\",\n  answer %in% c(\"100k 150k\", \"150k 200k\", \"more 200k\") ~ \"100k or more\",\n2  answer == \"PMI: Prefer Not To Answer\"                ~ \"Prefer not to answer\",\n  TRUE                                                 ~ NA_character_),\n3income = factor(income, levels = c(\"100k or more\", …))\n\n1\n\nCombine neighbouring ranges: nine small groups give unstable odds ratios.\n\n2\n\nKeep Prefer not to answer as its own group: it’s common, and more common in cases.\n\n3\n\nThe first level is the model’s reference: every odds ratio compares a group with the highest incomes.\n\n\nWhat to look for: in our test run, Prefer not to answer was about 15% of the sample: one of the largest groups. Education becomes four groups (small ones, like Never Attended, go into Less than high school); most people have health insurance (about 95%). Our results are in the table in Part 5.",
+    "crumbs": [
+      "Surveys",
+      "5.3 Social factors"
+    ]
+  },
+  {
+    "objectID": "pages/courses/surveys/5-3-social-factors.html#part-4",
+    "href": "pages/courses/surveys/5-3-social-factors.html#part-4",
+    "title": "5.3 Social Factors",
+    "section": "Part 4. Food insecurity",
+    "text": "Part 4. Food insecurity\n0:45 · 10 minutes · run the cells\nfood &lt;- answers %&gt;%\n  filter(str_starts(name, \"food\")) %&gt;%\n  mutate(insecure = case_when(str_detect(answer, regex(\"often|sometimes\", ignore_case = TRUE)) ~ TRUE,\n                              str_detect(answer, regex(\"never\", ignore_case = TRUE))           ~ FALSE,\n                              TRUE                                                             ~ NA)) %&gt;%\n  group_by(person_id) %&gt;%\n  summarise(food_insecure = case_when(any(insecure, na.rm = TRUE) ~ TRUE,      # often/sometimes to either\n                                      all(insecure %in% FALSE)    ~ FALSE,     # never true to both\n                                      TRUE                        ~ NA))\nWhat to look for: most people answered Never true; in our test run, about 19% of those who answered were food insecure. Denominator: only people who took the Social Determinants of Health survey have a value, about half our sample. People who didn’t take it are unknown, not “food secure”.",
+    "crumbs": [
+      "Surveys",
+      "5.3 Social factors"
+    ]
+  },
+  {
+    "objectID": "pages/courses/surveys/5-3-social-factors.html#part-5",
+    "href": "pages/courses/surveys/5-3-social-factors.html#part-5",
+    "title": "5.3 Social Factors",
+    "section": "Part 5. Describe and model",
+    "text": "Part 5. Describe and model\n0:55 · 15 minutes · ✋ Try It Out\nm_social &lt;- glm(t2d ~ age10 + sex_at_birth + income + education + insured,\n1                family = binomial, data = model_data)\nm_food   &lt;- glm(t2d ~ age10 + sex_at_birth + income + food_insecure,\n2                family = binomial, data = model_data)\n\n1\n\nIncome, education, and insurance, each adjusted for age, sex, and the others.\n\n2\n\nFood insecurity in its own model, adjusted for income: it has a smaller denominator (only people who took the Social Determinants of Health survey).\n\n\n\n\n\n\n\n\nTip✋ Try It Out · 5 minutes · Part 5, “Your turn”\n\n\n\nIn the question dictionary, find a Healthcare Access & Utilization question about delaying or not getting care because of cost. How many people answered it?\n\n\n\n\n\n\nNoteCheck your answer\n\n\n\n\n\nSeveral questions about delaying care, or skipping care or medicines, because of cost. It’s a later survey: about half our sample took it.\n\n\n\n\n\n\nWhat we found\nResults from our test run in November 2026 (CDR v9), 5,000 cases and 5,000 controls.\n\n\n\n\nCases\nControls\n\n\n\n\nHousehold income under $25k\n29.8%\n20.8%\n\n\nHousehold income $100k or more\n16.4%\n29.2%\n\n\nIncome: prefer not to answer\n17.6%\n13.0%\n\n\nCollege degree\n34.8%\n53.3%\n\n\nHealth insurance\n95.0%\n94.7%\n\n\nFood insecure (of those who answered)\n24.4%\n15.3%\n\n\n\n\n\nIncome showed a clear gradient: OR 1.27, 1.81, and 2.15 as income fell, compared with $100k or more. Prefer not to answer (OR 1.86) looked like the lower-income groups.\nEducation: no college degree went with about twice the odds, even adjusted for income.\nFood insecurity: OR 1.93, after adjusting for income.\nNo health insurance: OR 0.78, lower odds. Not protection: diabetes is diagnosed in health care, and people without insurance see doctors less, so their diabetes is less often found and recorded.\n\n\n\n\n\n\n\nTipInstructor tip\n\n\n\n\n\n\nThe insurance puzzle (lower odds without insurance): ask why before explaining under-diagnosis. It connects to “who gets tested” in 3.4.",
+    "crumbs": [
+      "Surveys",
+      "5.3 Social factors"
+    ]
+  },
+  {
+    "objectID": "pages/courses/surveys/5-3-social-factors.html#part-6",
+    "href": "pages/courses/surveys/5-3-social-factors.html#part-6",
+    "title": "5.3 Social Factors",
+    "section": "Part 6. Confounding: alcohol, again",
+    "text": "Part 6. Confounding: alcohol, again\n1:10 · 15 minutes · predict, then run\nConfounding, on the same people:\nconfounding_data &lt;- model_data %&gt;%\n  left_join(lifestyle, by = \"person_id\") %&gt;%\n1  drop_na(t2d, age10, sex_at_birth, smoking_status, alcohol_use, income, education)\n\nm_5_2      &lt;- glm(t2d ~ age10 + sex_at_birth + smoking_status + alcohol_use,\n2                  family = binomial, data = confounding_data)\nm_adjusted &lt;- glm(t2d ~ age10 + sex_at_birth + smoking_status + alcohol_use + income + education,\n3                  family = binomial, data = confounding_data)\n\n1\n\nKeep only people with every variable, so both models use exactly the same rows.\n\n2\n\nThe model from 5.2.\n\n3\n\nThe same model, plus income and education. Any change in the alcohol odds ratios comes from the adjustment, not from different people.\n\n\n\nWhat we found\n\n\n\n\n\n\n\n\nSame people\nAs in 5.2\n+ income and education\n\n\n\n\nAlcohol monthly or less (vs never drank)\n0.79 (0.67 to 0.93)\n0.97 (0.82 to 1.15)\n\n\nAlcohol 2–4 times a month\n0.51 (0.43 to 0.61)\n0.71 (0.59 to 0.86)\n\n\nAlcohol 2+ times a week\n0.27 (0.23 to 0.33)\n0.40 (0.33 to 0.49)\n\n\nCurrent smoker (vs never)\n1.38 (1.21 to 1.58)\n0.91 (0.79 to 1.05)\n\n\n\n\nAlcohol: every odds ratio moved toward 1. Income and education explained a large part of the alcohol link; regular drinking still had lower odds, which other unmeasured factors may explain.\nSmoking: current smoking went from higher odds to no clear difference. Much of its apparent link was confounding by income and education.\n\n💬 Discuss: should we also adjust for BMI? (It could be a confounder, or on the path: it depends on the question, and on what comes first.)\n\n\n\n\n\n\nTipInstructor tip\n\n\n\n\n\n\nBefore Part 6, ask students to predict how far the alcohol odds ratio will move. Then show the smoking row: most don’t expect it to change too.",
+    "crumbs": [
+      "Surveys",
+      "5.3 Social factors"
+    ]
+  },
+  {
+    "objectID": "pages/courses/surveys/5-3-social-factors.html#after-class",
+    "href": "pages/courses/surveys/5-3-social-factors.html#after-class",
+    "title": "5.3 Social Factors",
+    "section": "After class",
+    "text": "After class\n💬 Wrap-up: people without health insurance had lower odds of type 2 diabetes. How would you explain that to someone who reads it as “insurance causes diabetes”?\n\nKey takeaways\n\nCombine ordered answers into groups; keep Prefer not to answer as its own group when it’s common\nLook for gradients across income and education\nShow confounding by fitting models with and without a variable, on the same people\nAsk whether a variable is a confounder or a mediator before adjusting for it\nA “protective” result can be a sign of who gets diagnosed\nSocial factors are associations, reflecting circumstances, not choices or biology\n\n\n\nNext\nThat’s the end of the survey series. The wearables series (coming soon) adds Fitbit data: steps, sleep, and heart rate.",
+    "crumbs": [
+      "Surveys",
+      "5.3 Social factors"
     ]
   }
 ]
