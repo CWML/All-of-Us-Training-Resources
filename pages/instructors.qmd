@@ -24,15 +24,72 @@ The classes add up to about 13 hours. In a 2-hour session, teach the key parts l
 
 ### Session 1: building the cohort (1.1, with the Data Explorer and 1.2)
 
-**Before the session**, each participant needs (send this a week ahead):
+**Before the session**, each participant needs (send this a week ahead, and **2 to 3 weeks ahead** to anyone who doesn't have access yet: accounts, trainings, and Yale billing pods take time):
 
-1. A **Controlled Tier** workspace with a bucket, and the **AoU Jupyter** app created (see [Workbench Basics](get-started/about.qmd)).
-2. The course notebooks cloned into the app (see [Get the course notebooks](courses/get-notebooks.qmd)), and **0.0 setup** run once.
-3. The app **started 10 minutes before** the session: it takes a few minutes to start.
+1. An *All of Us* account with **Controlled Tier** access (see [Getting Access](get-started/access.qmd)).
+2. **Their own** **Controlled Tier** workspace with a bucket, and the **AoU Jupyter** app created (see [Workbench Basics](get-started/about.qmd) and [Setting Up a Workspace](workspace/setup.qmd)). The [No workspace yet?](courses/get-notebooks.qmd#before-you-start) box lists the five steps in order.
+3. The course notebooks cloned into the app (see [Get the course notebooks](courses/get-notebooks.qmd)), and **0.0 setup** run once.
+4. The app **started 10 minutes before** the session: it takes a few minutes to start.
+
+::: {.callout-note collapse="true"}
+## Email to participants: a template
+
+Used for core session 1 in December 2026. Fill in the parts in [brackets].
+
+> **Subject:** All of Us Workbench training, [DAY, DATE], [TIME]: account and setup required before class
+>
+> Hello everyone,
+>
+> Thank you for joining our All of Us Researcher Workbench training on [DAY, DATE], from [TIME], in [ROOM].
+>
+> In this first session, we'll build a study group of people with and without type 2 diabetes from All of Us health records. You'll run the code yourself in the Workbench, so please do the setup below before class (it takes about 30 minutes).
+>
+> **Required: an All of Us account with Controlled Tier access, and your own workspace**
+>
+> - An All of Us Researcher Workbench account, with **Controlled Tier access** (the Controlled Tier training): [Getting Access](https://cwml.github.io/All-of-Us-Training-Resources/pages/get-started/access.html)
+> - **Your own** Controlled Tier workspace with a bucket: [Setting Up a Workspace](https://cwml.github.io/All-of-Us-Training-Resources/pages/workspace/setup.html)
+>
+> Getting an account and completing the trainings can take some time, so please start today if you don't have access yet.
+>
+> **Before the class**
+>
+> Please read and follow this page from top to bottom: [Get the course notebooks](https://cwml.github.io/All-of-Us-Training-Resources/pages/courses/get-notebooks.html). It walks you through:
+>
+> - Signing in to the Researcher Workbench at workbench.verily.com and opening your Controlled Tier workspace. If you're new to the Workbench, start here: [Workbench Basics](https://cwml.github.io/All-of-Us-Training-Resources/pages/get-started/about.html).
+> - Creating an AoU Jupyter app, where you'll run the code (if you don't have one yet).
+> - Copying the course notebooks into your app.
+> - Running the notebook 0.0 setup, which connects the notebooks to your bucket.
+>
+> **On the day**
+>
+> - Bring your laptop and charger, and make sure you can sign in to the Workbench on it.
+> - As soon as you arrive, start your app. A stopped app takes about a minute to start.
+> - If something still isn't working, come anyway and we can troubleshoot your issue.
+>
+> **After class:** stop your app so it stops costing money. Running the class's code costs about \$3 in data queries, plus about \$0.27 an hour while the app runs.
+>
+> The course website, with the class plan and more: <https://cwml.github.io/All-of-Us-Training-Resources/>
+
+For later sessions, send a short reminder with the same **Required** section, the class's page, and the [Before each class](courses/get-notebooks.qmd#before-each-class) update step.
+:::
+
+::: {.callout-tip collapse="true"}
+## Instructor tip: someone arrives without a workspace
+
+As a stopgap, the workspace Owner can **share** their workspace (**Share**, top right) with **Writer** access. The participant still needs their own Workbench account with Controlled Tier access: you can't share with someone who isn't registered.
+
+- **The workspace's pod pays** for everything they run in it: their app, queries, and bucket (confirmed by the *All of Us* support bot, December 2026). They pay nothing.
+- **Each person makes their own bucket** (Resources → + New resource → New Cloud Storage bucket) and enters it in 0.0 setup. The notebooks save files under fixed names, so two people sharing one bucket overwrite each other's files.
+- **Apps are private:** each person creates their own app. The Owner can see others' apps in the list but can't open them.
+- **Writers can delete resources,** including your bucket. Readers can't, but they can't create an app either, so they can't follow along.
+- **Afterwards:** remove them in **Share**. Their apps stop ("abandoned") but their disks are still charged, so **delete** their apps and buckets.
+
+Ask anyone who keeps attending to set up their own workspace before the next session.
+:::
 
 | Time | Part | How |
 |---|---|---|
-| 0:00 | **Welcome**: is everyone's app running? | helpers fix setup problems in a breakout room |
+| 0:00 | **Welcome**: is everyone's app running? | helpers fix setup problems in a breakout room; teaching alone, in person: people who aren't set up follow on the projector, and you help them at the break |
 | 0:05 | **Key concepts**: the CDR, OMOP tables, concept IDs, the hierarchy, our cohort ([1.1](courses/core/1-1-build-cohorts.qmd) Part 1) | slides or the 1.1 page |
 | 0:20 | **The Data Explorer**: build the cases, show the SQL it writes (the [Data Explorer page](courses/core/data-explorer-cohort.qmd), steps 1 and 2) | instructor demonstrates; participants watch |
 | 0:35 | **1.1 Parts 2 and 3**: setup; start the cohort query, then read the SQL while it runs | everyone runs; ✋ Try It Out 1 |
