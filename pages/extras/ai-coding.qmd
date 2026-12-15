@@ -173,8 +173,32 @@ The AI's most common mistakes in *All of Us* code are **made-up names**: a conce
 | **OMOP Common Data Model** | how the tables fit together (`person`, `condition_occurrence`, `concept_ancestor`, …) | the [CDM documentation](https://ohdsi.github.io/CommonDataModel/) and the [CDM wiki](https://github.com/OHDSI/CommonDataModel/wiki): save the pages for your CDM version |
 | **Concepts** | real concept IDs and names | look them up in [Athena](https://athena.ohdsi.org/search-terms/start) or the [Data Browser](https://databrowser.researchallofus.org/), and paste the ones you use into a small `reference/concepts.md`. Don't download Athena's vocabulary files into a project: they're very large, and some vocabularies (e.g. CPT4) have licence terms |
 | **Example code** | working *All of Us* code to learn from | this course's [notebooks](https://github.com/CWML/All-of-Us-Training-Resources) (public, outputs cleared); *All of Us* tutorial notebooks: see below |
+| **Talks and webinars** | what's new in a release, how a dataset was built, what the experts recommend | the *All of Us* talks on YouTube: copy the video's **transcript** (under the video: **…more → Show transcript**) into a text file, e.g. `reference/talks/2026-07-24 CDR v9 release.md`, with the title, date, and link at the top. An AI can read a transcript, but it can't watch a video |
 
 Then add to `AGENTS.md`: *"Public reference documents are in `reference/`. Check table names, column names, and concept IDs there before using them, and say if something isn't there."*
+
+A reference folder might look like this:
+
+```
+reference/
+├── README.md                                   what each file is, and where it came from
+├── cdr_v9_data_dictionary_condition_occurrence.csv
+├── cdr_v9_data_dictionary_measurement.csv …    one CSV per tab you need
+├── genomic_multiomics_data_organization.pdf
+├── concepts.md                                 the concept IDs you use, with their names
+└── talks/
+    └── 2026-07-24 CDR v9 release.md            a talk's transcript
+```
+
+**Formats:** plain text is easiest for an AI to read and search: **CSV** for tables, **Markdown** (`.md`) for notes and transcripts. Most coding agents can read PDFs too. Write down **where each file came from and when** (a line in `reference/README.md`): the documents change with each CDR version, and the AI can only be as current as its references.
+
+**See the difference.** Ask an AI *"What's the OMOP concept ID for type 2 diabetes?"* with no references, and it may answer **201820** from memory: that's diabetes of **all** types (Exercise 4, mistake 2). With the dictionary and `concepts.md` in `reference/`, and the `AGENTS.md` line above, it looks the ID up and gives **201826**, or says it can't find it. It's the same AI: the difference is what it can check.
+
+::: {.callout-tip collapse="true"}
+## Instructor tip
+
+**Demonstrate the difference live (5 minutes).** In a folder with **no** `reference/` and no `AGENTS.md`, ask a coding agent for the concept ID of type 2 diabetes, and for the column holding a measurement's unit. Then open the course repository, with its `AGENTS.md` and a `reference/` folder holding the data dictionary and `concepts.md`, and ask the same questions. Ask it to **say which file** it found each answer in. Answers vary from run to run: if the first try gets the ID right, ask for something rarer (e.g. a specific lab test), or show Exercise 4's answers instead. Prepare the reference folder before class: downloading the dictionary takes a few minutes.
+:::
 
 ::: {.callout-warning}
 ## *All of Us* tutorial notebooks: never download them from the Workbench
