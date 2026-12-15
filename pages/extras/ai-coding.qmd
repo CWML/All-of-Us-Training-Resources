@@ -172,7 +172,7 @@ The AI's most common mistakes in *All of Us* code are **made-up names**: a conce
 | **How the genomic and multi-omics data are organized** | every genomic, RNA, and protein file: folders, formats, and columns | the PDF from the [User Support Hub article](https://support.researchallofus.org/hc/en-us/articles/49999549117588-How-the-All-of-Us-Genomic-and-multi-omics-data-are-organized); see also [Where the omics data lives](../courses/omics/omics-data-map.qmd) |
 | **OMOP Common Data Model** | how the tables fit together (`person`, `condition_occurrence`, `concept_ancestor`, …) | the [CDM documentation](https://ohdsi.github.io/CommonDataModel/) and the [CDM wiki](https://github.com/OHDSI/CommonDataModel/wiki): save the pages for your CDM version |
 | **Concepts** | real concept IDs and names | look them up in [Athena](https://athena.ohdsi.org/search-terms/start) or the [Data Browser](https://databrowser.researchallofus.org/), and paste the ones you use into a small `reference/concepts.md`. Don't download Athena's vocabulary files into a project: they're very large, and some vocabularies (e.g. CPT4) have licence terms |
-| **Example code** | working *All of Us* code to learn from | this course's [notebooks](https://github.com/CWML/All-of-Us-Training-Resources) (public, outputs cleared); *All of Us* tutorial notebooks: see below |
+| **Example code** | working *All of Us* code to learn from | this course's [notebooks](https://github.com/CWML/All-of-Us-Training-Resources) (public, outputs cleared), and the code of the *All of Us* tutorial notebooks, in [`notebooks/aou_tutorials/`](https://github.com/CWML/All-of-Us-Training-Resources/tree/main/notebooks/aou_tutorials): already in your fork or clone. Copy or link that folder into `reference/` |
 | **Talks and webinars** | what's new in a release, how a dataset was built, what the experts recommend | the *All of Us* talks on YouTube: copy the video's **transcript** (under the video: **…more → Show transcript**) into a text file, e.g. `reference/talks/2026-07-24 CDR v9 release.md`, with the title, date, and link at the top. An AI can read a transcript, but it can't watch a video |
 
 Then add to `AGENTS.md`: *"Public reference documents are in `reference/`. Check table names, column names, and concept IDs there before using them, and say if something isn't there."*
@@ -210,8 +210,9 @@ The tutorial and featured workspace notebooks are excellent examples, but:
 
 Instead:
 
-1. **Look for a public copy first.** Some *All of Us* example notebooks are published outside the Workbench. A public copy never touches the perimeter.
-2. **Otherwise, use the GitHub route:** in the Workbench, copy the notebook into your repo folder, **clear its outputs there**, then commit and push it. The pre-commit check confirms no outputs leave the Workbench, and the notebook reaches your computer with `git pull`, like your own code.
+1. **Use our cleaned copy.** The code of the *Getting Started with Controlled Tier Data* tutorial workspace (v9: the Workbench basics, Data 101, genomic, multi-omics, and workflow tutorials) is in this course's repository, in [`notebooks/aou_tutorials/`](https://github.com/CWML/All-of-Us-Training-Resources/tree/main/notebooks/aou_tutorials). We cleared the outputs, removed figures made from *All of Us* data, and replaced workspace and user names, with the *All of Us* Research Program's OK (December 2026). It reaches your computer with the course repository: nothing is downloaded from the Workbench. It was copied on October 8, 2026, so the Workbench versions may be newer.
+2. **Look for a public copy** of any other example notebook. A public copy never touches the perimeter.
+3. **Otherwise, use the GitHub route:** in the Workbench, copy the notebook into your repo folder, **clear its outputs there**, then commit and push it. The pre-commit check confirms no outputs leave the Workbench, and the notebook reaches your computer with `git pull`, like your own code. Before pushing, also **read the text and comments**: clearing outputs doesn't remove results typed into the text, and figures pasted into it.
 :::
 
 ### One-time setup
@@ -536,7 +537,7 @@ The function works on both the fake and the real data; the real result never lef
 - The AI sees **code, never data**: work with it on **your own computer**, which has no *All of Us* data
 - Give every project a **predictable folder structure** and a **`.gitignore`** from day one
 - Keep **public reference documents** (data dictionary, OMOP docs, concepts) in `reference/`, so the AI checks names instead of guessing
-- Never **download** tutorial notebooks from the Workbench: use a public copy, or clear them and push through GitHub
+- Never **download** tutorial notebooks from the Workbench: use our cleaned copy (`notebooks/aou_tutorials/`), a public copy, or clear them and push through GitHub
 - **Claude Code in Positron** and **Yale's Clarity** both fit the round trip: Claude Code edits your project on your computer; Clarity answers questions about code you paste. Neither ever sees *All of Us* data
 - **GitHub** carries the code both ways; the **Workbench** runs it and keeps the results
 - Don't use AI coding agents (including the pre-installed ones) in a workspace with *All of Us* data

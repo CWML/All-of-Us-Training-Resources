@@ -16,6 +16,7 @@ notebooks/
 ├── surveys/               5.1 – 5.3 (coming soon)
 ├── wearables/             6.1 – 6.3 (coming soon)
 ├── workflows/             a skills class: run one analysis on many files with dsub
+├── aou_tutorials/         code from the All of Us tutorial workspace (outputs cleared), for reading and for AI assistants
 └── archive/               earlier versions
 ```
 

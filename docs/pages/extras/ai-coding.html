@@ -1071,7 +1071,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="odd">
 <td><strong>Example code</strong></td>
 <td>working <em>All of Us</em> code to learn from</td>
-<td>this course’s <a href="https://github.com/CWML/All-of-Us-Training-Resources">notebooks</a> (public, outputs cleared); <em>All of Us</em> tutorial notebooks: see below</td>
+<td>this course’s <a href="https://github.com/CWML/All-of-Us-Training-Resources">notebooks</a> (public, outputs cleared), and the code of the <em>All of Us</em> tutorial notebooks, in <a href="https://github.com/CWML/All-of-Us-Training-Resources/tree/main/notebooks/aou_tutorials"><code>notebooks/aou_tutorials/</code></a>: already in your fork or clone. Copy or link that folder into <code>reference/</code></td>
 </tr>
 <tr class="even">
 <td><strong>Talks and webinars</strong></td>
@@ -1125,8 +1125,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <p>Instead:</p>
 <ol type="1">
-<li><strong>Look for a public copy first.</strong> Some <em>All of Us</em> example notebooks are published outside the Workbench. A public copy never touches the perimeter.</li>
-<li><strong>Otherwise, use the GitHub route:</strong> in the Workbench, copy the notebook into your repo folder, <strong>clear its outputs there</strong>, then commit and push it. The pre-commit check confirms no outputs leave the Workbench, and the notebook reaches your computer with <code>git pull</code>, like your own code.</li>
+<li><strong>Use our cleaned copy.</strong> The code of the <em>Getting Started with Controlled Tier Data</em> tutorial workspace (v9: the Workbench basics, Data 101, genomic, multi-omics, and workflow tutorials) is in this course’s repository, in <a href="https://github.com/CWML/All-of-Us-Training-Resources/tree/main/notebooks/aou_tutorials"><code>notebooks/aou_tutorials/</code></a>. We cleared the outputs, removed figures made from <em>All of Us</em> data, and replaced workspace and user names, with the <em>All of Us</em> Research Program’s OK (December 2026). It reaches your computer with the course repository: nothing is downloaded from the Workbench. It was copied on October 8, 2026, so the Workbench versions may be newer.</li>
+<li><strong>Look for a public copy</strong> of any other example notebook. A public copy never touches the perimeter.</li>
+<li><strong>Otherwise, use the GitHub route:</strong> in the Workbench, copy the notebook into your repo folder, <strong>clear its outputs there</strong>, then commit and push it. The pre-commit check confirms no outputs leave the Workbench, and the notebook reaches your computer with <code>git pull</code>, like your own code. Before pushing, also <strong>read the text and comments</strong>: clearing outputs doesn’t remove results typed into the text, and figures pasted into it.</li>
 </ol>
 </div>
 </div>
@@ -1647,7 +1648,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>The AI sees <strong>code, never data</strong>: work with it on <strong>your own computer</strong>, which has no <em>All of Us</em> data</li>
 <li>Give every project a <strong>predictable folder structure</strong> and a <strong><code>.gitignore</code></strong> from day one</li>
 <li>Keep <strong>public reference documents</strong> (data dictionary, OMOP docs, concepts) in <code>reference/</code>, so the AI checks names instead of guessing</li>
-<li>Never <strong>download</strong> tutorial notebooks from the Workbench: use a public copy, or clear them and push through GitHub</li>
+<li>Never <strong>download</strong> tutorial notebooks from the Workbench: use our cleaned copy (<code>notebooks/aou_tutorials/</code>), a public copy, or clear them and push through GitHub</li>
 <li><strong>Claude Code in Positron</strong> and <strong>Yale’s Clarity</strong> both fit the round trip: Claude Code edits your project on your computer; Clarity answers questions about code you paste. Neither ever sees <em>All of Us</em> data</li>
 <li><strong>GitHub</strong> carries the code both ways; the <strong>Workbench</strong> runs it and keeps the results</li>
 <li>Don’t use AI coding agents (including the pre-installed ones) in a workspace with <em>All of Us</em> data</li>
