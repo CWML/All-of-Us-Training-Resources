@@ -61,7 +61,7 @@ The setup takes about **30 to 45 minutes**, mostly installing. Do it **before** 
 | ☐ | **R**, and the course packages | [Setup page, step 1](ai-setups.qmd#claude-code-in-positron), then `install.packages(c("tidyverse", "lubridate", "broom", "survival"))` (Python is optional: not needed for this class) | `Rscript -e 'library(tidyverse)'` runs without an error |
 | ☐ | **An editor**: Positron (recommended), VS Code, or RStudio | [Setup page, step 3](ai-setups.qmd#claude-code-in-positron) | It opens, and shows your R version |
 | ☐ | **An AI tool** | **Claude Code** (needs a Claude subscription or API access: [setup page, step 5](ai-setups.qmd#claude-code-in-positron)), or **Yale's Clarity** (free for Yale users: [setup page](ai-setups.qmd#yales-clarity-platform)), or another chat tool | Ask it *"What is a left join in R?"* |
-| ☐ | **Your own copy (fork) of the course repository**, on your computer | On [the course repository](https://github.com/CWML/All-of-Us-Training-Resources), click **Fork**. Then clone **your fork** ([setup page, step 4](ai-setups.qmd#claude-code-in-positron)) and add the pre-commit check ([One-time setup](#one-time-setup), step 3). In your fork's **Actions** tab, click the button to **enable workflows**, so the GitHub safety check runs there too | `git remote -v` shows **your** GitHub username |
+| ☐ | **Your own copy (fork) of the course repository**, on your computer | On [the course repository](https://github.com/CWML/All-of-Us-Training-Resources), click **Fork**, and **keep the suggested name**, `All-of-Us-Training-Resources` (the class commands use it). Then clone **your fork** ([setup page, step 4](ai-setups.qmd#claude-code-in-positron)) and add the pre-commit check ([One-time setup](#one-time-setup), step 3). In your fork's **Actions** tab, click the button to **enable workflows**, so the GitHub safety check runs there too | `git remote -v` shows **your** GitHub username |
 | ☐ | **In the Workbench:** an app connected to GitHub, with your fork cloned | [GitHub Guide](github-guide.qmd), Steps 1 and 2, with **your fork's** address | `git remote -v` in the app's terminal shows your username |
 | ☐ | **In the Workbench:** `0.0 setup` run in your fork's `notebooks/` folder | Step 2 saves your bucket name in `my_settings.R` | `source("aou_setup.R")` ends with *Setup done* |
 
@@ -81,11 +81,11 @@ The setup takes about **30 to 45 minutes**, mostly installing. Do it **before** 
 **On your computer** (once):
 
 1. **Install Git** ([git-scm.com](https://git-scm.com/downloads)), and sign in to GitHub. Turn on **two-factor authentication** (GitHub requires it for contributors).
-2. **Clone the same repo**: `git clone https://github.com/OWNER/REPO.git`. Cloning code is safe: the repo has no data. For this class, clone **your fork** of the course repository (see [Before class](#before-class)).
+2. **Clone the same repo**: `git clone https://github.com/OWNER/REPO.git`. Cloning code is safe: the repo has no data. For this class, clone **your fork** of the course repository: `https://github.com/YOUR-USERNAME/All-of-Us-Training-Resources.git` (see [Before class](#before-class)).
 3. **Add the pre-commit check**, so nothing with outputs, data files, large files, or credentials can be committed, from your computer **or** from the Workbench. Run this once in each copy of the repo (on your computer, and in each Workbench app):
 
 ```sh
-cd REPO
+cd REPO                                                                              # e.g. All-of-Us-Training-Resources
 mkdir -p tools                                                                       # <1>
 [ -f tools/check_notebooks.py ] || curl -fsSL -o tools/check_notebooks.py \
   https://raw.githubusercontent.com/CWML/All-of-Us-Training-Resources/main/tools/check_notebooks.py
@@ -304,6 +304,8 @@ The AI's most common mistakes in *All of Us* code are **made-up names**: a conce
 
 Then add to `AGENTS.md`: *"Public reference documents are in `reference/`. Check table names, column names, and concept IDs there before using them, and say if something isn't there."*
 
+The deny rules that keep Claude Code away from data files ([setup, step 6](ai-setups.qmd#claude-code-in-positron)) leave `reference/` readable **on purpose**, so the AI can read the data dictionary's CSV files.
+
 A reference folder might look like this:
 
 ```
@@ -413,7 +415,7 @@ Run the test again: *Never* now shows its real share, and the hidden rows show `
 **Then:** save it in `notebooks/helpers.R`, restart and clear, commit (the check runs), push, and in the Workbench:
 
 ```r
-source("~/repos/REPO/notebooks/helpers.R")                                      # <1>
+source("~/All-of-Us-Training-Resources/notebooks/helpers.R")                    # <1>
 survey_basics <- load_data("survey_basics.csv", col_types = cols(person_id = "c"))   # <2>
 count_by_group(survey_basics, "smoking_status")                                  # <3>
 ```
@@ -507,7 +509,7 @@ See [Exercise 5](ai-coding-exercises.qmd#exercise-5-spot-the-mistakes) on the ex
 #### 1. On your computer: ask, review, test
 
 ```sh
-cd REPO
+cd All-of-Us-Training-Resources    # your fork, on your computer
 git pull                          # start from the newest code
 git checkout -b fix-smoking-code  # a branch for this change
 ```
@@ -541,11 +543,13 @@ git push -u origin fix-smoking-code
 In your app's terminal:
 
 ```sh
-cd ~/REPO
+cd ~/All-of-Us-Training-Resources   # your fork, in the Workbench
 git fetch
 git checkout fix-smoking-code     # your bucket name is in my_settings.R, which Git ignores
 git pull
 ```
+
+**Which copy?** In the Workbench you may have two copies of the course: **your fork**, in your home folder (`~/All-of-Us-Training-Resources`, cloned with the [GitHub Guide](github-guide.qmd#a1.-clone-the-repo-and-create-a-branch)), and the **read-only course copy** in `~/repos/All-of-Us-Training-Resources` (from [Get the course notebooks](../courses/get-notebooks.qmd)). In this class, work in **your fork**: it's the one you can push to. `git remote -v` shows your username in the fork.
 
 Open the notebook and run it. **The results stay here.** Read them in the Workbench. New to this? The GitHub Guide walks through it slowly, with real output: [Try someone else's branch in the Workbench](test-a-branch.qmd#try-someone-elses-branch-in-the-workbench-step-by-step).
 

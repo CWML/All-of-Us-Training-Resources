@@ -1137,10 +1137,47 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="b1.-create-an-empty-repo-on-github" class="level3">
 <h3 class="anchored" data-anchor-id="b1.-create-an-empty-repo-on-github">B1. Create an empty repo on GitHub</h3>
 <ol type="1">
-<li>On GitHub, click <strong>+</strong> (top right) → <strong>New repository</strong>.</li>
-<li>Choose a name and set it to <strong>Public</strong> or <strong>Private</strong>.</li>
-<li><strong>Don’t</strong> add a README, .gitignore, or license. Leave it empty to avoid conflicts on the first push.</li>
-<li>Click <strong>Create repository</strong> and copy the <strong>SSH</strong> URL.</li>
+<li><p>On GitHub, click <strong>+</strong> (top right) → <strong>New repository</strong>.</p></li>
+<li><p>Choose a name and set it to <strong>Public</strong> or <strong>Private</strong>. A simple pattern for names:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Rule</th>
+<th>Example</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Start with <code>aou-</code>, then the topic</td>
+<td><code>aou-t2d-kidney</code>, <code>aou-sleep-hr</code></td>
+<td>Easy to find, and clearly <em>All of Us</em> work</td>
+</tr>
+<tr class="even">
+<td>Lowercase, words joined by <code>-</code></td>
+<td><code>aou-t2d-kidney</code></td>
+<td>No spaces, so commands don’t break</td>
+</tr>
+<tr class="odd">
+<td>Short, and about the <strong>topic</strong> only</td>
+<td>not <code>aou-smith-ckd-results-n312</code></td>
+<td>A public repo’s name is public: no names, results, or counts in it</td>
+</tr>
+<tr class="even">
+<td><strong>Private</strong> while you’re learning</td>
+<td></td>
+<td>Code only either way, but private is safer until you’re sure the safety nets work</td>
+</tr>
+</tbody>
+</table>
+<p>(For the course, don’t make a new repo: <strong>fork</strong> the course repository and keep its name.)</p></li>
+<li><p><strong>Don’t</strong> add a README, .gitignore, or license. Leave it empty to avoid conflicts on the first push.</p></li>
+<li><p>Click <strong>Create repository</strong> and copy the <strong>SSH</strong> URL.</p></li>
 </ol>
 </section>
 <section id="b2.-set-up-the-repo-in-your-home-directory" class="level3">

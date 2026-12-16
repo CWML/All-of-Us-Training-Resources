@@ -324,7 +324,16 @@ git pull
 ### B1. Create an empty repo on GitHub
 
 1. On GitHub, click **+** (top right) → **New repository**.
-2. Choose a name and set it to **Public** or **Private**.
+2. Choose a name and set it to **Public** or **Private**. A simple pattern for names:
+
+   | Rule | Example | Why |
+   |---|---|---|
+   | Start with `aou-`, then the topic | `aou-t2d-kidney`, `aou-sleep-hr` | Easy to find, and clearly *All of Us* work |
+   | Lowercase, words joined by `-` | `aou-t2d-kidney` | No spaces, so commands don't break |
+   | Short, and about the **topic** only | not `aou-smith-ckd-results-n312` | A public repo's name is public: no names, results, or counts in it |
+   | **Private** while you're learning | | Code only either way, but private is safer until you're sure the safety nets work |
+
+   (For the course, don't make a new repo: **fork** the course repository and keep its name.)
 3. **Don't** add a README, .gitignore, or license. Leave it empty to avoid conflicts on the first push.
 4. Click **Create repository** and copy the **SSH** URL.
 
