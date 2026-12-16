@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./data/**)",
+      "Read(./notebooks/**/*.csv)",
+      "Read(./notebooks/**/*.tsv)",
+      "Read(**/*.parquet)",
+      "Read(**/*.rds)",
+      "Read(**/*.RData)",
+      "Read(**/*.vcf*)",
+      "Read(**/*.bam)",
+      "Read(**/*.bgen)",
+      "Read(**/*.pgen)",
+      "Read(**/*.bed)"
+    ]
+  }
+}

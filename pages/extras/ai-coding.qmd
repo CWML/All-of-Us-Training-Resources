@@ -14,18 +14,18 @@ AI assistants (Claude, ChatGPT, Gemini, GitHub Copilot) are very good at writing
 
 This class shows a workflow that gets the benefits without the risk: **the AI works on code on your own computer, GitHub carries the code, and the Workbench runs it.** It's the workflow we used to build every notebook in this course. This class uses **R**; a Python version will follow.
 
-**We build a project together, from an empty folder.** Everyone types along: we create a new practice repository, give the AI its rules, fill a reference folder with real documentation, ask the AI for new code, check it, and run it in the Workbench. You leave with a project set up the way your own research projects should be.
+**We build a project together, from an empty folder.** Everyone follows along on their own computer: we create a new practice repository, have Claude Code build the project's files and folders from one prompt, read and test what it made, fill a reference folder with real documentation, ask the AI for new code, check it, and run it in the Workbench. You leave with a project set up the way your own research projects should be.
 
 | Time | Part | You do |
 |---|---|---|
-| 0:00 | [**1. Open your project**](#part-1): a new practice repository, Positron's terminal, and Claude Code | type along |
+| 0:00 | [**1. Open your project**](#part-1): a new practice repository, Positron's terminal, and the Claude Code panel | follow along |
 | 0:15 | [**2. The one rule, and the workflow**](#part-2) | listen; ✋ **Try It Out 1** (5 min) |
-| 0:30 | [**3. Give the AI the rules**](#part-3): `.gitignore`, the course files, `CLAUDE.md`, and the deny rules | type along; ✋ **Try It Out 2** (5 min) |
+| 0:30 | [**3. Give the AI the rules**](#part-3): one prompt, and Claude Code builds the project (`.gitignore`, the course files, `CLAUDE.md`, the deny rules); then read and test it | follow along; ✋ **Try It Out 2** (5 min) |
 | 0:50 | ☕ Break (5 min) | |
-| 0:55 | [**4. Give the AI the documents**](#part-4): a reference folder, the data dictionary, and the concepts you use | type along; see the difference |
+| 0:55 | [**4. Give the AI the documents**](#part-4): a reference folder, the data dictionary, and the concepts you use | follow along; see the difference |
 | 1:10 | [**5. Generate code together**](#part-5): describe a cohort in plain words, and let the AI write the R | ✋ **Try It Out 3** (15 min) |
 | 1:30 | [**6. Check everything the AI writes**](#part-6) | ✋ **Try It Out 4** (10 min) |
-| 1:40 | [**7. The round trip**](#part-7): push, then pull and run in the Workbench | type along |
+| 1:40 | [**7. The round trip**](#part-7): push, then pull and run in the Workbench | follow along |
 | 1:55 | [**Wrap-up**: using AI responsibly](#after-class) | discuss |
 
 ::: {.callout-note collapse="true"}
@@ -41,14 +41,14 @@ This class shows a workflow that gets the benefits without the risk: **the AI wo
 4. Ask an AI for new code in plain words, then review, test, and check everything it writes
 5. Carry a change from your computer to the Workbench, and run it there
 
-**How the class works.** The instructor types each step on the projector, and everyone does the same on their own computer. Each Part ends with your project one step further along. Fall behind? Each step's commands are on this page: copy them, and catch up at the break.
+**How the class works.** The instructor does each step on the projector, and everyone does the same on their own computer. You type in two places: plain-word requests in the **Claude Code panel**, and a few copy-and-paste commands in **Positron's terminal**; each step on this page says which. Each Part ends with your project one step further along. Fall behind? Every prompt and command is on this page: copy them, and catch up at the break.
 
 **Time and cost**
 
 | | |
 |---|---|
 | **Class time** | about 2 hours, with a 5-minute break |
-| **Setup** | 30 to 45 minutes, **before** class (below): installs only. The project itself is built in class |
+| **Setup** | 30 to 45 minutes, **before** class (below): installs only. The project itself is built in class, by Claude Code, from one prompt |
 | **Cost** | app time (about \$0.27 an hour), plus one or two queries, each under \$1 (Part 7) |
 | **After class** | Exercises 5, 6, and 7 (explain, fix, and a longer round trip), and the worked example: see [After class](#after-class) |
 :::
@@ -63,12 +63,12 @@ The setup takes about **30 to 45 minutes**, mostly installing. Do it **before** 
 | ☐ | **Git** | [Setup page, step 2](ai-setups.qmd#claude-code-in-positron) | `git --version` prints a version |
 | ☐ | **R**, and the course packages | [Setup page, step 1](ai-setups.qmd#claude-code-in-positron), then `install.packages(c("tidyverse", "lubridate", "broom", "survival"))` (Python is optional: not needed for this class) | `Rscript -e 'library(tidyverse)'` runs without an error |
 | ☐ | **Positron** (recommended), VS Code, or RStudio: all three have a terminal | [Setup page, step 3](ai-setups.qmd#claude-code-in-positron) | It opens, and shows your R version |
-| ☐ | **Claude Code**, in Positron's terminal | [Setup page, step 5](ai-setups.qmd#claude-code-in-positron): needs a Claude subscription or API access. No subscription? **Yale's Clarity** (free for Yale users: [setup page](ai-setups.qmd#yales-clarity-platform)) or another chat tool works for every step: you paste instead | In Positron's terminal, `claude --version` prints a version |
+| ☐ | **Claude Code**, the extension in Positron | [Setup page, step 5](ai-setups.qmd#claude-code-in-positron): needs a Claude subscription or API access. No subscription? **Yale's Clarity** (free for Yale users: [setup page](ai-setups.qmd#yales-clarity-platform)) or another chat tool works for every step: you paste instead | Click the orange spark icon (top right of the editor): the Claude Code panel opens, signed in, and answers *"What is a left join in R?"* |
 | ☐ | **In the Workbench:** your own workspace, with an app | [Set up a workspace](../workspace/setup.qmd), and [Get the course notebooks](../courses/get-notebooks.qmd) | The app opens |
 | ☐ | **In the Workbench:** `0.0 setup` run, in the course copy | [Get the course notebooks, step 4](../courses/get-notebooks.qmd#step-4-run-0.0-setup-one-time-only): it saves your bucket name in `my_settings.R`. We copy that file into the practice project in Part 7 | `source("aou_setup.R")` ends with *Setup done* |
 | ☐ | **In the Workbench:** the app connected to GitHub | [GitHub Guide, Step 2](github-guide.qmd#step-2-connect-workbench-to-github-one-time-setup): add the app's SSH key to GitHub | `ssh -T git@github.com` in the app's terminal says *Hi YOUR-USERNAME!* |
 
-**You don't need a fork of the course repository for this class.** In class we create a **new, private practice repository** together, and copy in the few course files it needs. (Earlier versions of this class used a fork: see [Want the whole course on your computer?](#one-time-setup) below.)
+**You don't need a fork of the course repository for this class.** In class we create a **new, private practice repository** together, and Claude Code downloads the few course files it needs. (Earlier versions of this class used a fork: see [Want the whole course on your computer?](#one-time-setup) below.)
 
 **No Claude subscription?** Every step works with a chat tool such as Clarity: where we ask Claude Code, you paste the question (and the files it needs) into the chat, and copy the answer into Positron.
 
@@ -83,7 +83,11 @@ Not needed for the class: Part 1 makes a new repository instead. But a **fork** 
 
 **Why a fork?** It's your own copy of the course, with everything already in place: the notebooks, `.gitignore`, `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`, the safety check, and `aou_setup.R`. You can push to it, break it, and fix it without affecting anyone else. **A fork of a public repository is public**: the safety nets keep data and outputs out, as in any repository.
 
-**Make the fork:** on [the course repository](https://github.com/CWML/All-of-Us-Training-Resources), click **Fork**, and **keep the suggested name**, `All-of-Us-Training-Resources` (the commands on these pages use it). In your fork's **Actions** tab, click the button to **enable workflows**, so the GitHub safety check runs there too.
+**Make the fork:**
+
+1. Open [the course repository](https://github.com/CWML/All-of-Us-Training-Resources) on GitHub, and click **Fork** (top right).
+2. **Keep the suggested name**, `All-of-Us-Training-Resources` (the commands on these pages use it), and click **Create fork**.
+3. In your fork, open the **Actions** tab, and click the button to **enable workflows**, so the GitHub safety check runs there too.
 
 **In the Workbench** (once per app), follow the [GitHub Guide](github-guide.qmd), Steps 1 and 2: connect the app to GitHub, then clone your fork.
 
@@ -91,7 +95,9 @@ Not needed for the class: Part 1 makes a new repository instead. But a **fork** 
 
 1. **Install Git** ([git-scm.com](https://git-scm.com/downloads)), and sign in to GitHub. Turn on **two-factor authentication** (GitHub requires it for contributors).
 2. **Clone the same repo**: `git clone https://github.com/OWNER/REPO.git`. Cloning code is safe: the repo has no data. For your fork: `https://github.com/YOUR-USERNAME/All-of-Us-Training-Resources.git`. `git remote -v` then shows **your** username.
-3. **Add the pre-commit check**, so nothing with outputs, data files, large files, or credentials can be committed, from your computer **or** from the Workbench. Run this once in each copy of the repo (on your computer, and in each Workbench app):
+3. **Add the pre-commit check**, so nothing with outputs, data files, large files, or credentials can be committed, from your computer **or** from the Workbench. Run this once in each copy of the repo (on your computer, and in each Workbench app).
+
+**Type in: Positron's terminal** (on your computer), **or the Workbench terminal** (in each app), in the repository's folder.
 
 ```sh
 cd REPO                                                                              # e.g. All-of-Us-Training-Resources
@@ -111,9 +117,9 @@ Now every commit is checked. A commit with outputs stops with *✗ notebook with
 
 ## Part 1. Open your project {#part-1}
 
-*0:00 · 15 minutes · type along*
+*0:00 · 15 minutes · follow along*
 
-Every project starts the same way: a repository on GitHub, a copy on your computer, and a terminal open in it. We make one together, then start the AI inside it.
+Every project starts the same way: a repository on GitHub, and a copy on your computer, open in Positron. We make one together, then open the terminal (for commands) and Claude Code (for everything else).
 
 **First, start your Workbench app** (in your browser, at [workbench.verily.com](https://workbench.verily.com/login)): it takes a few minutes to start, and we use it in Part 7. Then leave it, and come back to your computer.
 
@@ -125,7 +131,7 @@ Every project starts the same way: a repository on GitHub, a copy on your comput
 4. Tick **Add a README file**. Leave *.gitignore* and *license* as **None**: we write our own `.gitignore` in Part 3.
 5. Click **Create repository**. On the new page, click the green **Code** button and **copy** the HTTPS address: `https://github.com/YOUR-USERNAME/aou-ai-practice.git`.
 
-**Why a new, private repository?** It's yours: you can't break anything for anyone else, and you'll set up every file yourself, so you'll know how to set up the next one. Private, because a project's code can describe a research question before you're ready to share it.
+**Why a new, private repository?** It's yours: you can't break anything for anyone else, and you'll see every file go in, and read each one, so you'll know how to set up the next one (the same prompt works). Private, because a project's code can describe a research question before you're ready to share it.
 
 ### Step 2. Clone it in Positron
 
@@ -135,25 +141,37 @@ Every project starts the same way: a repository on GitHub, a copy on your comput
 
 These are the same steps as [setup, step 4](ai-setups.qmd#claude-code-in-positron), with screenshots.
 
-### Step 3. Open the terminal, and start Claude Code
+### Step 3. Open the terminal and the Claude Code panel
 
-1. **Terminal → New Terminal.** A terminal opens at the bottom, already **in your project folder**. On **Windows**, use the **⌄** next to the **+** in the terminal panel to choose **Git Bash**: the commands on this page are written for it.
-2. Check where you are, then start Claude Code:
+Positron has **two places to type**, and this class uses both. Keep them apart:
+
+| | Where it is | What you type there | What it looks like |
+|---|---|---|---|
+| **Positron's terminal** | the bottom of the Positron window: **Terminal → New Terminal** | **commands** we give you to copy: `git status`, `git commit`, … | a line ending in `$`, waiting for a command |
+| **The Claude Code panel** | the **orange spark** icon, at the top right of the editor | **questions and requests in plain words**: *"What files are in this project?"* | a chat box |
+
+In Part 7 we add a third: **the Workbench terminal**, in your Workbench app, in the browser. Every block of commands on this page starts with a line saying **where to type it**: *Type in: Positron's terminal* or *Type in: the Workbench terminal*.
+
+**1. Positron's terminal.** **Terminal → New Terminal.** A terminal opens at the bottom of the window, already **in your project folder**. On **Windows**, use the **⌄** next to the **+** in the terminal panel to choose **Git Bash**: the commands on this page are written for it.
+
+**Type in: Positron's terminal** (on your computer, in the `aou-ai-practice` folder).
 
 ```sh
 pwd            # <1>
 git status     # <2>
-claude         # <3>
 ```
 1. *Print working directory*: shows the folder the terminal is in. It should end in `aou-ai-practice`.
-2. Git's view of the folder: *On branch main … nothing to commit*. (It says *not a git repository*? You're in the wrong folder: `cd` into `aou-ai-practice`.)
-3. Starts Claude Code **in this folder**. It can read the files here, and nowhere else unless you allow it. The first time, it asks whether you **trust** this folder: say yes, it's your own project.
+2. Git's view of the folder: *On branch main … nothing to commit*. (It says *not a git repository*? You're in the wrong folder: in Positron, **File → Open Folder**, and choose `aou-ai-practice`; then open a new terminal.)
+
+**2. The Claude Code panel.** Click the **orange spark** icon at the top right of the editor (you signed in during setup). Claude Code works in the folder Positron has open: your project. It can read the files here, and nowhere else unless you allow it.
 
 Ask it a first question: *"What files are in this project, and what do you know about it?"* It finds the README, and knows almost nothing else. That's the point of Parts 3 and 4.
 
-**Two terminals, side by side.** Keep Claude Code running in this terminal, and open a **second** one (the **+** in the terminal panel) for the `git` and `curl` commands: you'll switch between them. Or ask Claude Code to run a command for you: it asks first.
+**When Claude Code wants to do something** (edit a file, or run a command), the panel shows exactly what, and asks you to allow it. Read it, then click to allow. The **mode** button under the prompt box sets how often it asks ([setup, step 6](ai-setups.qmd#claude-code-in-positron)): while you're learning, choose a mode that asks before editing files.
 
 **Read the output:** `pwd` ends in `aou-ai-practice`, and Claude Code describes a project with one README file. Stuck? Check the [checklist](#before-class) row by row, and raise your hand at the first one that doesn't work. If something can't be fixed now, pair with a neighbour, and fix it at the break.
+
+**Prefer Claude Code in the terminal?** It's the same Claude Code, with the same files and rules: see [setup, step 5](ai-setups.qmd#claude-code-in-positron). In class we use the panel, so the terminal is only for commands.
 
 ### Which kind of AI tool?
 
@@ -199,7 +217,7 @@ So:
 
 Since April 2026, Workbench apps come with **Claude Code** and **Gemini CLI** pre-installed ([Verily](https://support.workbench.verily.com/docs/guides/cloud_apps/ai_tools/)). They're **coding agents**: they open files and run commands on their own, and send what they read to Anthropic's or Google's servers. In a workspace with *All of Us* data, one `head data.csv` or one notebook with outputs would send participant data out of the Workbench: exactly the "outgoing API" the FAQ rules out.
 
-👉 **Don't use them in a workspace with *All of Us* data.** They're fine in a separate practice workspace with only synthetic data (see [Practice with synthetic data](extras.qmd#try-it-practice-with-synthetic-data), on the Practice and tips page). That's why, in this class, Claude Code runs in **Positron's terminal on your computer**, and the Workbench terminal is used only to pull and run code.
+👉 **Don't use them in a workspace with *All of Us* data.** They're fine in a separate practice workspace with only synthetic data (see [Practice with synthetic data](extras.qmd#try-it-practice-with-synthetic-data), on the Practice and tips page). That's why, in this class, Claude Code runs in **Positron, on your computer**, and the Workbench terminal is used only to pull and run code.
 
 ### The workflow: your computer ⇄ GitHub ⇄ the Workbench
 
@@ -235,59 +253,84 @@ See [Exercise 1](ai-coding-exercises.qmd#exercise-1-safe-to-share) on the exerci
 
 ## Part 3. Give the AI the rules {#part-3}
 
-*0:30 · 20 minutes · type along; ✋ Try It Out 2*
+*0:30 · 20 minutes · follow along; ✋ Try It Out 2*
 
-The AI is only as good as what it knows about **your** project, and only as safe as what it can reach. In this Part we add, in this order: a `.gitignore` (what Git must never add), the course's helper files, the **rules** (`CLAUDE.md`), and a **lock** (`.claude/settings.json`). Part 4 adds the **documents**.
+The AI is only as good as what it knows about **your** project, and only as safe as what it can reach. In this Part, we look at the project we want, ask Claude Code to **build it from one prompt**, then **read** what it made and **test** it. Part 4 adds the documents.
 
 []{#set-up-your-project-folders-.gitignore-and-a-reference-folder}
 
-### The project we're building
+### What we're building
 
-An AI assistant works much better on a **tidy, predictable** project: it finds the right file, follows your conventions, and guesses less. A clear structure also makes it obvious what belongs in Git and what never does. By the end of class, your practice project looks like this:
+An AI assistant works much better on a **tidy, predictable** project: it finds the right file, follows your conventions, and guesses less. Right now, your project has one file, `README.md`. In a few minutes it will look like this:
 
 ```
 aou-ai-practice/
-├── README.md                    made by GitHub in Part 1
-├── .gitignore                   what Git must never add: commit it FIRST (step 1)
-├── CLAUDE.md                    the rules, for Claude Code (step 3)
+├── README.md                  made by GitHub in Part 1
+├── .gitignore                 what Git must never add
+├── CLAUDE.md                  the rules, for Claude Code
 ├── .claude/
-│   └── settings.json            the deny rules: files Claude Code may never read (step 4)
+│   └── settings.json          the lock: files Claude Code may never read
 ├── .github/workflows/
-│   └── check-notebooks.yml      the safety check GitHub runs on every push (step 2)
+│   └── check-notebooks.yml    a safety check GitHub runs on every push
 ├── tools/
-│   └── check_notebooks.py       the checker the pre-commit check runs (step 2)
+│   └── check_notebooks.py     the safety check that runs before every commit
 ├── notebooks/
-│   ├── aou_setup.R              the course's settings and helper functions (step 2)
+│   ├── aou_setup.R            the course's settings and helper functions
 │   ├── sql/
-│   │   └── t2d_cohort.sql       the course's cohort query (step 2)
-│   └── practice/
-│       ├── ckd_counts.R         written by the AI in Part 5
-│       └── test_ckd_counts.R    its test on made-up data
-└── reference/                   PUBLIC documents, for the AI to read (Part 4)   ← ignored by Git
+│   │   └── t2d_cohort.sql     the course's cohort query
+│   └── practice/              empty for now: the AI's code goes here in Part 5
+└── reference/                 empty for now: public documents, in Part 4   ← ignored by Git
 ```
 
-This is the same layout as this course's repository: settings and helpers in one setup file, code in topic folders, shared SQL in its own folder. Your own projects can follow it; a general version, for any project:
+| Kind | Files | Why |
+|---|---|---|
+| **Safety nets** | `.gitignore`, `tools/check_notebooks.py`, `.github/workflows/…` | Keep data files and notebook outputs out of Git, from the first commit |
+| **The rules** | `CLAUDE.md` | Claude Code reads it at the start of every session, so you don't repeat the rules in every prompt |
+| **The lock** | `.claude/settings.json` | Claude Code can't read data files, whatever it's asked |
+| **The course's code** | `notebooks/aou_setup.R`, `notebooks/sql/t2d_cohort.sql` | Helpers that already hide small counts and price queries: the AI uses them instead of writing its own |
+| **Empty folders** | `notebooks/practice/`, `reference/` | Where the AI's code (Part 5) and the documents (Part 4) go |
 
+It's the same layout as this course's repository: settings and helpers in one setup file, code in topic folders, shared SQL in its own folder.
+
+### Step 1. Ask Claude Code to build it
+
+**Type in: the Claude Code panel.** Copy this prompt into the panel's prompt box, and press Enter:
+
+```text
+Set up this project for the All of Us class. Use the course's files: don't write
+your own versions, and don't change their contents.
+
+Download each file with curl from
+https://raw.githubusercontent.com/CWML/All-of-Us-Training-Resources/main/
+and save it here, making folders as needed:
+- templates/aou-ai-practice/gitignore-template     -> .gitignore
+- templates/aou-ai-practice/CLAUDE-template.md     -> CLAUDE.md
+- templates/aou-ai-practice/settings-template.json -> .claude/settings.json
+- notebooks/aou_setup.R                            -> notebooks/aou_setup.R
+- notebooks/sql/t2d_cohort.sql                     -> notebooks/sql/t2d_cohort.sql
+- tools/check_notebooks.py                         -> tools/check_notebooks.py
+- .github/workflows/check-notebooks.yml            -> .github/workflows/check-notebooks.yml
+
+Then:
+1. Make two empty folders: notebooks/practice and reference.
+2. Install the pre-commit check: write .git/hooks/pre-commit with these two lines,
+   and make it executable (chmod +x):
+   #!/bin/sh
+   git diff --cached --name-only -z --diff-filter=ACM | xargs -0 python3 tools/check_notebooks.py
+3. Show me the folder tree, including hidden files but not .git, and run git status.
+4. In one line each, tell me what each file is for. Don't commit anything.
 ```
-my-aou-project/
-├── README.md              what the project is, and the order to run things in
-├── .gitignore             what Git must never add: commit it FIRST
-├── AGENTS.md              instructions for AI assistants (or CLAUDE.md, or .github/copilot-instructions.md)
-├── notebooks/             your notebooks, outputs always cleared
-│   ├── setup.R            settings (bucket, dataset) and shared helper functions
-│   └── 01_cohort.ipynb …
-├── sql/                   queries kept as .sql files, so they can be read and reused
-├── tools/
-│   └── check_notebooks.py the pre-commit check (below)
-├── reference/             PUBLIC All of Us and OMOP documents, for the AI to read   ← ignored by Git
-└── data/                  never used on your computer: in the Workbench, data lives in your bucket   ← ignored by Git
-```
 
-The course repository's files are working examples to copy: [`.gitignore`](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/.gitignore), [`AGENTS.md`](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/AGENTS.md), and [`reference/README.md`](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/reference/README.md).
+**What happens:** Claude Code plans the steps, then shows each command (`mkdir`, `curl`, `chmod`) in the panel **before** it runs it, and asks you to allow it. **Read each one before you say yes**: it's the habit that matters most with a coding agent. (In **Auto** mode it may run some steps without asking: you'll read every file in Step 2 either way.) Writing `.claude/settings.json` and the hook may ask an extra time: those files control Claude Code and Git, so it checks.
 
-### Step 1. The `.gitignore`: your first safety net
+**Why download, and not "write me a `.gitignore`"?** An AI writes a slightly different file each time, and may miss a rule. These are the course's tested files, and everyone in the room gets the same ones. The AI does the typing; the content comes from a source you trust.
 
-A `.gitignore` lists what Git must **never** add. Create it **before** anything else is committed, so nothing slips in on day one. In your second terminal (not the one running Claude Code), paste:
+**Read the output:** a folder tree like the one above, and `git status` listing `.gitignore`, `.claude/`, `.github/`, `CLAUDE.md`, `notebooks/`, and `tools/` as new (*untracked*). `reference/` isn't listed: `.gitignore` already hides it. If a file is missing, ask Claude Code *"Which steps failed, and why?"*
+
+::: {.callout-note collapse="true"}
+## Prefer to type the commands yourself, or no Claude Code? The same steps, by hand
+
+**Type in: Positron's terminal** (on your computer, in the `aou-ai-practice` folder). Not in the Workbench, and not in the Claude Code panel: these are commands, not questions. First the `.gitignore`, committed on its own: in your own projects, always commit it **before** anything else, so nothing slips in on day one.
 
 ```sh
 cat > .gitignore << 'END'
@@ -328,17 +371,9 @@ git commit -m "Add .gitignore"
 | `/reference/` | Never add the reference folder (Part 4): the documents are public, but they're not yours to republish |
 | `my_settings.R` | Your bucket name, made by `0.0 setup` in the Workbench (Part 7): personal, so it stays out of Git |
 | `Untitled*.ipynb` | Scratch notebooks: in Part 7 we run the code in one, and this keeps it (and its outputs) out of Git |
-| `git add`, `git commit` | Saves the file in Git, as the project's first rule |
+| `git add`, `git commit` | Saves the file in Git, as the project's first rule. (With the prompt, it's committed with the rest, in Step 4: nothing else is in the folder yet) |
 
-Three things worth knowing:
-
-- **Check a rule works:** `git check-ignore -v reference/data_dictionary.csv` prints the rule that ignores the file. Nothing printed means it **isn't** ignored.
-- **Anchor folder names with `/`** (`/Notes/`, not `Notes/`). Without it, the rule matches a folder with that name **anywhere**. On a Mac, where names ignore upper and lower case, `Notes/` also matched a `notes/` folder deep inside this course's slide files.
-- **A `.gitignore` doesn't remove files Git already tracks.** If a file was committed before the rule existed, remove it from Git (keeping it on disk) with `git rm --cached <file>`, and commit. If it contained data, see [If something slips through](github-guide.qmd#if-something-slips-through).
-
-### Step 2. Copy in the course's helper files, and the safety checks
-
-Your code will use the course's helper functions (`run_if_cheap()`, `hide_small_counts()`, `load_cohort_sample()`) and its cohort query. Rather than rewrite them, download them from the course repository on GitHub, into the same folders as in the course:
+Then the course's helper files and the safety checks. **Type in: Positron's terminal** (on your computer, in the `aou-ai-practice` folder).
 
 ```sh
 COURSE=https://raw.githubusercontent.com/CWML/All-of-Us-Training-Resources/main   # <1>
@@ -358,13 +393,66 @@ chmod +x .git/hooks/pre-commit
 
 **Read the output:** nothing, if it worked (`curl -s` is silent). Check with `ls notebooks notebooks/sql`: you should see `aou_setup.R`, `practice`, `sql`, and `t2d_cohort.sql`. An error like *curl: (22) … 404*? A typo in the address: copy the line again.
 
-The file in `.github/workflows/` tells GitHub to run the same checker on every push: a second safety net, in case the pre-commit check is skipped. On a private repository it uses a little of your free GitHub Actions minutes (a few seconds a push).
+Then make `CLAUDE.md`, in Positron:
 
-### Step 3. The instructions file: `CLAUDE.md`
+1. In the **Explorer** (the file list on the left), click the **top** of the list (the `AOU-AI-PRACTICE` heading), so the new file goes in the top folder.
+2. Point at the heading: small icons appear. Click **New File** (the page icon).
+3. Type the name `CLAUDE.md` (capital letters, as shown) and press Enter. The empty file opens.
+4. Paste its text, from *What `CLAUDE.md` should contain* in Step 2.
+5. **Save**: Cmd+S (macOS) or Ctrl+S (Windows).
+
+Then the lock, `.claude/settings.json`:
+
+1. Click the top of the Explorer again, then **New Folder** (the folder icon). Name it `.claude` (with the dot) and press Enter.
+2. Click the new `.claude` folder, so it's selected.
+3. Click **New File**, name it `settings.json`, and press Enter.
+4. Paste its text, from *What `.claude/settings.json` should contain* in Step 2.
+5. **Save** (Cmd/Ctrl+S).
+
+A name starting with a dot is **hidden** in the Mac Finder, which is why we make it in Positron.
+
+Finally, the empty folder for Part 4. **Type in: Positron's terminal** (on your computer, in the `aou-ai-practice` folder).
+
+```sh
+mkdir -p reference
+```
+
+**Using a chat tool such as Clarity?** Do these steps by hand, and paste `CLAUDE.md`'s text at the start of each new chat: a chat tool doesn't read files.
+:::
+
+### Step 2. Read what it made
+
+Never accept files you haven't read, even ones you asked for. Open each one in Positron's Explorer (the `.claude` folder is visible there).
+
+#### `.gitignore`: your first safety net
+
+A `.gitignore` lists what Git must **never** add: data files, the reference folder, your bucket name, and clutter. Check that it has `*.csv`, `/reference/`, and `my_settings.R`.
+
+| Line | What it does |
+|---|---|
+| `*.csv`, `*.rds`, … | Never add files of these kinds, wherever they are: they hold data |
+| `/reference/` | Never add the reference folder (Part 4): the documents are public, but they're not yours to republish |
+| `my_settings.R` | Your bucket name, made by `0.0 setup` in the Workbench (Part 7): personal, so it stays out of Git |
+| `Untitled*.ipynb` | Scratch notebooks: in Part 7 we run the code in one, and this keeps it (and its outputs) out of Git |
+
+Three things worth knowing:
+
+- **Check a rule works:** `git check-ignore -v reference/data_dictionary.csv` prints the rule that ignores the file. Nothing printed means it **isn't** ignored.
+- **Anchor folder names with `/`** (`/Notes/`, not `Notes/`). Without it, the rule matches a folder with that name **anywhere**. On a Mac, where names ignore upper and lower case, `Notes/` also matched a `notes/` folder deep inside this course's slide files.
+- **A `.gitignore` doesn't remove files Git already tracks.** If a file was committed before the rule existed, remove it from Git (keeping it on disk) with `git rm --cached <file>`, and commit. If it contained data, see [If something slips through](github-guide.qmd#if-something-slips-through).
+
+**The two checks.** `tools/check_notebooks.py` runs before every commit (the pre-commit check, from the hook Claude Code wrote): it stops any commit with notebook outputs, data files, large files, or credentials. It needs **Python 3** (macOS has it with Git; on Windows, it's the optional Python install); no Python, and Git shows an error at each commit: delete `.git/hooks/pre-commit`, and rely on the GitHub check. The file in `.github/workflows/` tells GitHub to run the same checker on every push: a second safety net, in case the pre-commit check is skipped. On a private repository it uses a little of your free GitHub Actions minutes (a few seconds a push).
+
+[]{#step-3.-the-instructions-file-claude.md}
+
+#### `CLAUDE.md`: the rules
 
 **Give the AI the context once.** An AI starts every session knowing nothing about your project. Most tools read a project instructions file: `CLAUDE.md` for Claude Code, `.github/copilot-instructions.md` for Copilot, `AGENTS.md` for several others. Put the rules and the setting in it, so you don't repeat them in every prompt (and forget some).
 
-**Make it:** in Positron's Explorer, click **New File** (the page icon at the top of the file list), name it `CLAUDE.md` (capital letters, as shown, in the **top** folder, next to `README.md`), paste the text below, and **save** (Cmd/Ctrl+S).
+Read it: it says what the project is, where the data is, which helpers to use, and the rules. It's the [template on the setup page](ai-setups.qmd#claude-code-in-positron), filled in for this project. For your own projects, copy the template and change the parts in `<angle brackets>`.
+
+::: {.callout-note collapse="true"}
+## What `CLAUDE.md` should contain
 
 ```markdown
 # Instructions for AI assistants
@@ -398,6 +486,8 @@ The file in `.github/workflows/` tells GitHub to run the same checker on every p
 - Never invent concept IDs, table names, or column names. Public reference documents
   are in reference/ (the data dictionary, concepts.md): check there first, say which
   file you used, and say when something isn't there.
+- Example All of Us code (the tutorial notebooks, outputs cleared) is in
+  reference/aou_tutorials/: follow its patterns, but use our helpers in aou_setup.R.
 - BigQuery charges by data read: select only the columns needed, run queries through
   run_if_cheap(), and warn me about any query on a large table.
 
@@ -405,8 +495,7 @@ The file in `.github/workflows/` tells GitHub to run the same checker on every p
 - I'm learning: explain what each step does, and why, in plain language.
 - Keep changes small, and tell me what you changed.
 ```
-
-It's the [template on the setup page](ai-setups.qmd#claude-code-in-positron), filled in for this project. For your own projects, copy the template and change the parts in `<angle brackets>`.
+:::
 
 **Why each rule is there:** each one prevents a mistake an AI really makes. You'll find most of them in [Exercise 5](ai-coding-exercises.qmd#exercise-5-spot-the-mistakes), in Part 6.
 
@@ -425,11 +514,16 @@ It's the [template on the setup page](ai-setups.qmd#claude-code-in-positron), fi
 
 **Instructions aren't a lock.** The AI follows these rules most of the time, but not always: you still check its work (Part 6). The lock is next.
 
-### Step 4. The lock: `.claude/settings.json`
+[]{#step-4.-the-lock-.claudesettings.json}
+
+#### `.claude/settings.json`: the lock
 
 The **deny rules** list files Claude Code is **never** allowed to read. Unlike `CLAUDE.md`, they're not advice: Claude Code enforces them, whatever it's asked. Your computer shouldn't hold any *All of Us* data anyway; these make sure Claude Code couldn't read a stray data file even if one appeared.
 
-**Make it:** in the Explorer, click **New Folder**, and name it `.claude` (with the dot). Select that folder, click **New File**, name it `settings.json`, paste the text below, and **save**. A name starting with a dot is **hidden** in the Mac Finder, which is why we make it in Positron.
+What they block: anything in a `data/` folder, CSV and TSV files in `notebooks/`, and formats that only ever hold data (R data files, genotypes, sequence reads), anywhere. They **don't** block CSV files in `reference/`, on purpose: the data dictionary we save there in Part 4 is a CSV, and the AI needs to read it. (In Claude Code a deny rule always wins, so a rule like `Read(**/*.csv)` would block the dictionary too.)
+
+::: {.callout-note collapse="true"}
+## What `.claude/settings.json` should contain
 
 ```json
 {
@@ -450,10 +544,11 @@ The **deny rules** list files Claude Code is **never** allowed to read. Unlike `
   }
 }
 ```
+:::
 
-What they block: anything in a `data/` folder, CSV and TSV files in `notebooks/`, and formats that only ever hold data (R data files, genotypes, sequence reads), anywhere. They **don't** block CSV files in `reference/`, on purpose: the data dictionary we save there in Part 4 is a CSV, and the AI needs to read it. (In Claude Code a deny rule always wins, so a rule like `Read(**/*.csv)` would block the dictionary too.)
+### Step 3. Restart Claude Code, and test the rules
 
-**Restart Claude Code**, so it reads the new files: in its terminal, type `/exit` (or press Ctrl+C twice), then `claude` again.
+Claude Code reads `CLAUDE.md` and `.claude/settings.json` when a session **starts**, so it doesn't know them yet. Close the Claude Code panel's tab, and click the orange spark icon again to start a **new session**. (If it still doesn't know the rules, quit and reopen Positron.)
 
 :::: {.callout-tip icon=false}
 ## ✋ Try It Out 2 · 5 minutes · Does the AI know the rules, and does the lock work?
@@ -472,33 +567,63 @@ Same idea in a chat tool such as Clarity: there's no lock, so the only protectio
 :::
 ::::
 
-**Save the setup in Git**, and send it to GitHub:
+### Step 4. Save the setup in Git
+
+Save the setup, and send it to GitHub. **Type in: Positron's terminal** (on your computer, in the `aou-ai-practice` folder).
 
 ```sh
 git status                                       # <1>
-git add CLAUDE.md .claude/settings.json notebooks tools .github
+git add .gitignore CLAUDE.md .claude/settings.json notebooks tools .github
 git commit -m "Set up the project: rules, deny rules, course helpers, checks"   # <2>
 git push                                         # <3>
 ```
-1. Lists the new files. You should see `CLAUDE.md`, `.claude/`, `notebooks/`, `tools/`, and `.github/`, and **no** `data/` folder.
-2. The pre-commit check runs here: *✓* for each file.
+1. Lists the new files. You should see `.gitignore`, `CLAUDE.md`, `.claude/`, `notebooks/`, `tools/`, and `.github/`, and **no** `data/` or `reference/` folder.
+2. The pre-commit check runs here: *✓ Checked 7 file(s)*.
 3. Sends the commit to GitHub. Refresh your repository's page on GitHub: the files are there.
+
+Or ask in the Claude Code panel: *"Commit these files with a short message, and push."* It shows the commands first.
+
+::: {.callout-note collapse="true"}
+## For your own projects: a general layout, and examples to copy
+
+The same prompt works for a new project of your own: change the `CLAUDE.md` template's *About this project*, and keep the rest. A general layout, for any project:
+
+```
+my-aou-project/
+├── README.md              what the project is, and the order to run things in
+├── .gitignore             what Git must never add: commit it FIRST
+├── AGENTS.md              instructions for AI assistants (or CLAUDE.md, or .github/copilot-instructions.md)
+├── notebooks/             your notebooks, outputs always cleared
+│   ├── setup.R            settings (bucket, dataset) and shared helper functions
+│   └── 01_cohort.ipynb …
+├── sql/                   queries kept as .sql files, so they can be read and reused
+├── tools/
+│   └── check_notebooks.py the pre-commit check (below)
+├── reference/             PUBLIC All of Us and OMOP documents, for the AI to read   ← ignored by Git
+└── data/                  never used on your computer: in the Workbench, data lives in your bucket   ← ignored by Git
+```
+
+The course repository's files are working examples to copy: [`.gitignore`](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/.gitignore), [`AGENTS.md`](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/AGENTS.md), and [`reference/README.md`](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/reference/README.md).
+:::
 
 ## Part 4. Give the AI the documents {#part-4}
 
-*0:55 · 15 minutes · type along; see the difference*
+*0:55 · 15 minutes · follow along; see the difference*
 
 The AI's most common mistakes in *All of Us* code are **made-up names**: a concept ID from memory, a column that doesn't exist, the wrong table. The fix is to give it the **real documentation**, in a `reference/` folder on your computer. `CLAUDE.md` already tells it to look there.
 
 **First, a "before" test.** Ask Claude Code: *"What's the OMOP concept ID for type 2 diabetes? Say where the answer comes from."* Note its answer: with no references, it answers from memory, or says it can't check. We ask again at the end of this Part.
 
-### Step 1. Make the folder
+### Step 1. Check the folder is private
+
+Claude Code made `reference/` in Part 3. Check that Git will never add it. **Type in: Positron's terminal** (on your computer, in the `aou-ai-practice` folder).
 
 ```sh
-mkdir -p reference
-git check-ignore -v reference/    # <1>
+mkdir -p reference                # <1>
+git check-ignore -v reference/    # <2>
 ```
-1. Should print `.gitignore:…:/reference/`: Git will never add this folder. These documents are public, but they're not ours to republish.
+1. Makes the folder, if it isn't there yet. If it is, this does nothing.
+2. Should print `.gitignore:…:/reference/`: Git will never add this folder. These documents are public, but they're not ours to republish.
 
 ### Step 2. The data dictionary: every table and column
 
@@ -515,7 +640,8 @@ Concept IDs aren't in the dictionary. Look them up in [Athena](https://athena.oh
 
 1. Search **type 2 diabetes**. On the left, filter **Standard concept: Standard** and **Domain: Condition**.
 2. Find **Type 2 diabetes mellitus**, SNOMED: its ID is **201826**. (Note **201820**, *Diabetes mellitus*: that's diabetes of **all** types.)
-3. In `reference/`, make a new file `concepts.md`, and write down what you found, and where:
+3. In Positron's Explorer, click the `reference` folder, then **New File**. Name it `concepts.md` and press Enter.
+4. Paste this, change `<today's date>`, and **save** (Cmd/Ctrl+S):
 
 ```markdown
 # Concepts used in this project
@@ -534,15 +660,22 @@ Don't download Athena's vocabulary files into a project: they're very large, and
 
 1. On GitHub, open the course's cleaned copy of the *All of Us* tutorial code: [`notebooks/aou_tutorials/`](https://github.com/CWML/All-of-Us-Training-Resources/tree/main/notebooks/aou_tutorials). Read its README: what it is, and the permission to republish it.
 2. Click into **02_How to Get Started with Controlled Tier Data**, and open **02_Data 101 - Fundamentals - R.ipynb**.
-3. At the top right of the file, click **Download raw file** (the ⤓ icon). Make a folder `reference/examples/`, and move the file into it.
+3. At the top right of the file, click **Download raw file** (the ⤓ icon). It goes to your **Downloads** folder.
+4. In Positron's Explorer, click the `reference` folder, then **New Folder**. Name it `aou_tutorials` (the same name as in the course repository, so you know where it came from) and press Enter.
+5. Move the downloaded file into `reference/aou_tutorials/`: drag it onto that folder in Positron's Explorer, or use Finder or File Explorer.
+
+`CLAUDE.md` already tells Claude Code to look there for example code.
 
 Now the AI has working *All of Us* R code to learn from. Never download tutorial notebooks from the Workbench instead: see the warning below.
 
 **See the difference.** Ask Claude Code the same question again: *"What's the OMOP concept ID for type 2 diabetes? Say where the answer comes from."* Now it should answer **201826**, and name `reference/concepts.md`. Without references, an AI may answer **201820** from memory (that's [Exercise 5](ai-coding-exercises.qmd#exercise-5-spot-the-mistakes)'s mistake 2), or a different number. It's the same AI: the difference is what it can check. Then ask it a column question: *"Which column of measurement holds the unit? Check the data dictionary."*
 
-### More documents for your own projects
+[]{#more-documents-for-your-own-projects}
 
-A reference folder might grow to look like this:
+::: {.callout-note}
+## Note: more documents, for your own projects
+
+Not needed in class. As your own project grows, add other public documents to `reference/`. A reference folder might grow to look like this:
 
 ```
 reference/
@@ -551,8 +684,8 @@ reference/
 ├── cdr_v9_dictionary_genomics_file_paths.csv   another tab, if you need it
 ├── genomic_multiomics_data_organization.pdf
 ├── concepts.md                                 the concept IDs you use, with their names
-├── examples/
-│   └── 02_Data 101 - Fundamentals - R.ipynb    tutorial code, from GitHub
+├── aou_tutorials/
+│   └── 02_Data 101 - Fundamentals - R.ipynb    All of Us tutorial code, from the course's GitHub
 └── talks/
     └── 2026-07-24 CDR v9 release.md            a talk's transcript
 ```
@@ -563,12 +696,13 @@ reference/
 | **How the genomic and multi-omics data are organized** | every genomic, RNA, and protein file: folders, formats, and columns | the PDF from the [User Support Hub article](https://support.researchallofus.org/hc/en-us/articles/49999549117588-How-the-All-of-Us-Genomic-and-multi-omics-data-are-organized); see also [Where the omics data lives](../courses/omics/omics-data-map.qmd) |
 | **OMOP Common Data Model** | how the tables fit together (`person`, `condition_occurrence`, `concept_ancestor`, …) | the [CDM documentation](https://ohdsi.github.io/CommonDataModel/) and the [CDM wiki](https://github.com/OHDSI/CommonDataModel/wiki): save the pages for your CDM version |
 | **Concepts** | real concept IDs and names | look them up in [Athena](https://athena.ohdsi.org/search-terms/start) or the [Data Browser](https://databrowser.researchallofus.org/), and paste the ones you use into a small `reference/concepts.md` (step 3) |
-| **Example code** | working *All of Us* code to learn from | this course's [notebooks](https://github.com/CWML/All-of-Us-Training-Resources) (public, outputs cleared), and the code of the *All of Us* tutorial notebooks, in [`notebooks/aou_tutorials/`](https://github.com/CWML/All-of-Us-Training-Resources/tree/main/notebooks/aou_tutorials) (step 4). With a fork or clone of the course, copy or link that whole folder into `reference/` |
+| **Example code** | working *All of Us* code to learn from | this course's [notebooks](https://github.com/CWML/All-of-Us-Training-Resources) (public, outputs cleared), and the code of the *All of Us* tutorial notebooks, in [`notebooks/aou_tutorials/`](https://github.com/CWML/All-of-Us-Training-Resources/tree/main/notebooks/aou_tutorials) (step 4). With a fork or clone of the course, copy or link that whole folder into `reference/aou_tutorials/` |
 | **Talks and webinars** | what's new in a release, how a dataset was built, what the experts recommend | the *All of Us* talks on YouTube: copy the video's **transcript** (under the video: **…more → Show transcript**) into a text file, e.g. `reference/talks/2026-07-24 CDR v9 release.md`, with the title, date, and link at the top. An AI can read a transcript, but it can't watch a video |
 
 **Formats:** plain text is easiest for an AI to read and search: **CSV** for tables, **Markdown** (`.md`) for notes and transcripts. Most coding agents can read PDFs too. Write down **where each file came from and when** (a line in `reference/README.md`): the documents change with each CDR version, and the AI can only be as current as its references.
 
 The deny rules leave `reference/` readable **on purpose**, so the AI can read the dictionary's CSV files.
+:::
 
 ::: {.callout-tip collapse="true"}
 ## Instructor tip
@@ -597,7 +731,7 @@ Instead:
 
 This is what most people want an AI for: describe what you want in plain words, and get the code. With the rules and the documents in place, we ask for new code, then check it.
 
-**Start a branch first**, in your second terminal, so `main` stays as it is until the code works:
+**Start a branch first**, so `main` stays as it is until the code works. **Type in: Positron's terminal** (on your computer, in the `aou-ai-practice` folder).
 
 ```sh
 git checkout -b ckd-counts     # <1>
@@ -609,7 +743,7 @@ git checkout -b ckd-counts     # <1>
 
 **The question:** *how many people in our cohort sample have **chronic kidney disease** (CKD), among the cases and among the controls?*
 
-1. Paste this prompt into Claude Code:
+1. Paste this prompt into the **Claude Code panel**:
 
    > *Using the All of Us CDR v9 OMOP tables in BigQuery and the helper functions in `notebooks/aou_setup.R`, write R code that counts how many people in `cohort_sample` have chronic kidney disease, in each cohort. `cohort_sample` has the columns `person_id` and `cohort` (case or control). Include every more specific kind of CKD. Hide small counts. Save it as `notebooks/practice/ckd_counts.R`. Then make a small made-up `cohort_sample` and a made-up list of people with CKD, in `notebooks/practice/test_ckd_counts.R`, so I can test the counting part on my computer.*
 
@@ -672,7 +806,7 @@ See [Exercise 5](ai-coding-exercises.qmd#exercise-5-spot-the-mistakes) on the ex
 
 ## Part 7. The round trip {#part-7}
 
-*1:40 · 15 minutes · type along*
+*1:40 · 15 minutes · follow along*
 
 The code passed its test on made-up data. Now it goes to GitHub, and from there into the Workbench, where the real data is.
 
@@ -680,7 +814,7 @@ The code passed its test on made-up data. Now it goes to GitHub, and from there 
 
 ### Step 1. On your computer: commit and push
 
-In your second terminal:
+**Type in: Positron's terminal** (on your computer, in the `aou-ai-practice` folder).
 
 ```sh
 git status                                          # <1>
@@ -694,7 +828,9 @@ git push -u origin ckd-counts                       # <3>
 
 ### Step 2. In the Workbench: clone, and add your settings
 
-Go to your Workbench app (started in Part 1). In JupyterLab, **File → New → Terminal**, and type:
+Go to your Workbench app (started in Part 1), in your browser. In JupyterLab, **File → New → Terminal**.
+
+**Type in: the Workbench terminal** (in your Workbench app, not on your computer).
 
 ```sh
 cd ~                                                                    # <1>
@@ -733,7 +869,10 @@ source("ckd_counts.R", echo = TRUE)     # <1>
 
 ### When it works: merge (after class)
 
-Open a **pull request** on GitHub: your repository's page shows a yellow banner, *ckd-counts had recent pushes*, with **Compare & pull request**. Read the **Files changed** tab one last time, wait for the green ✓ from the safety check, and merge. Then `git checkout main` and `git pull`, on your computer and in the Workbench.
+1. Open your repository's page on GitHub. A yellow banner says *ckd-counts had recent pushes*: click **Compare & pull request**, then **Create pull request**.
+2. Open the **Files changed** tab, and read the changes one last time.
+3. Wait for the green ✓ from the safety check (below), then click **Merge pull request** and **Confirm merge**.
+4. Bring the merged code back, in Positron's terminal **and** the Workbench terminal: `git checkout main`, then `git pull`.
 
 Near the bottom of the pull request's **Conversation** tab, GitHub shows the checks. The safety check runs twice (once for the push, once for the pull request): **wait until every check is green** before you click **Merge pull request**. A red ✗ means it found outputs, data files, or a credential: click **Details** to see which file.
 
@@ -778,7 +917,7 @@ In the Workbench, step 1 runs queries again and costs money: skip it for slow or
 
 **The same round trip, in your fork of the course repository** (for changes to the course notebooks, and [Exercise 7](ai-coding-exercises.qmd#exercise-6-the-full-round-trip)):
 
-On your computer:
+**Type in: Positron's terminal** (on your computer, in your fork's folder).
 
 ```sh
 cd All-of-Us-Training-Resources    # your fork, on your computer
@@ -790,6 +929,8 @@ git checkout -b fix-smoking-code  # a branch for this change
 - **Read every change** it makes: `git diff` shows them line by line. Don't accept code you don't understand: ask the AI to explain it.
 - **Test on made-up data.** Ask the AI for a small fake data frame with the same columns, and run the code on it. This catches most bugs before you spend any Workbench time (see the [worked example](#a-worked-example)).
 
+**Type in: Positron's terminal** (on your computer, in your fork's folder).
+
 ```sh
 jupyter nbconvert --clear-output --inplace notebooks/*.ipynb   # clear outputs (if not done in the menu)
 git add notebooks
@@ -797,7 +938,7 @@ git commit -m "5.2: add alcohol frequency to the model"         # the pre-commit
 git push -u origin fix-smoking-code
 ```
 
-In the Workbench, in your app's terminal:
+**Type in: the Workbench terminal** (in your app: in JupyterLab, **File → New → Terminal**).
 
 ```sh
 cd ~/All-of-Us-Training-Resources   # your fork, in the Workbench
@@ -826,7 +967,7 @@ Open the notebook and run it. **The results stay here.** New to this? The GitHub
 ### Key takeaways
 
 - The AI sees **code, never data**: work with it on **your own computer**, which has no *All of Us* data
-- Start every project the same way: a **private repository**, a **`.gitignore`** committed first, and a **predictable folder structure**
+- Start every project the same way: a **private repository**, a **`.gitignore`**, and a **predictable folder structure**. An AI can build them from one prompt and **tested templates**; you read every file it makes
 - Give the AI the **rules** (`CLAUDE.md` or `AGENTS.md`) and a **lock** on data files (`.claude/settings.json`); the rules are advice, the lock is enforced
 - Keep **public reference documents** (data dictionary, concepts, example code) in `reference/`, so the AI checks names instead of guessing
 - Never **download** tutorial notebooks from the Workbench: use our cleaned copy (`notebooks/aou_tutorials/`), a public copy, or clear them and push through GitHub
