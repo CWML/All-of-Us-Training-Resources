@@ -118,16 +118,17 @@ For the class [Running workflows](extras/workflows-dsub.qmd).
 
 ## Skills: Tips for Coding with AI (R) {#coding-with-ai-and-github}
 
-For the class [Skills: Tips for Coding with AI (R)](extras/ai-coding.qmd). Setup (installs only) is **before** class. In class, everyone builds a new private practice project with you, step by step: open it, the one rule, the rules (`CLAUDE.md` and the deny rules), the documents (`reference/`), generating code, checking it, and the round trip.
+For the class [Skills: Tips for Coding with AI (R)](extras/ai-coding.qmd). Setup (installs only) is **before** class. In class, everyone builds a new private practice project with you, step by step: open it, the one rule, one prompt that has Claude Code build the project (`.gitignore`, `CLAUDE.md`, the deny rules, the course helpers), reading and testing it, the documents (`reference/`), generating code, checking it, and the round trip.
 
 - **Start with the rule and the diagram.** Students' first question is "can I use ChatGPT?": the answer is "yes, for code, outside the Workbench".
 - **Show a real AI mistake** from the table, and how a one-line check caught it. It's the most persuasive part of the class.
 - **The pre-installed Claude Code and Gemini CLI** come up every time. The All of Us FAQ's "no outgoing API" rule is the answer for workspaces with All of Us data.
-- **Type everything on the projector**, slowly, in a large terminal font, and say each command out loud before running it. Keep a **finished copy** of the practice project open in a second window: if a download is slow or someone falls behind, they can watch yours and catch up at the break.
+- **Do everything on the projector**, slowly, in a large font, and say each prompt or command out loud, and **where** it goes (the Claude Code panel or the terminal), before running it. Keep a **finished copy** of the practice project open in a second window: if a download is slow or someone falls behind, they can watch yours and catch up at the break.
 - **Ask participants to start their Workbench app at the very beginning** (Part 1): it takes a few minutes, and Part 7 needs it.
-- **Windows users** need **Git Bash** in Positron's terminal (the ⌄ next to **+**): the hand-typed version of Part 3 (`cat`, `curl`, `printf`) doesn't work in PowerShell. Claude Code finds Git Bash itself.
+- **Two places to type, kept apart:** Claude Code in its **panel** (plain-word requests), and Positron's **terminal** for commands only. Most participants are new to the terminal: point at which one you're typing in, every time. Each command block on the page says where it goes.
+- **Windows users** need **Git Bash** in Positron's terminal (the ⌄ next to **+**): the hand-typed version of Part 3 (`cat`, `curl`, `printf`) doesn't work in PowerShell.
 - **Part 3's setup prompt** makes Claude Code download the course's tested files (`templates/aou-ai-practice/`), so everyone's project is the same. Read each permission request out loud before approving it: that's the habit to teach. If you change the `.gitignore`, `CLAUDE.md`, or deny rules shown on the class page, change the templates too
-- **Check the setup before class.** Send the [Before class](extras/ai-coding.qmd#before-class) checklist a week ahead. In class, the most common problems are Claude Code not starting in the terminal (`claude --version`), and a Workbench app not yet connected to GitHub (Part 7 clones a **private** repository over SSH): pair those students with a neighbour, and fix their setup during the break.
+- **Check the setup before class.** Send the [Before class](extras/ai-coding.qmd#before-class) checklist a week ahead. In class, the most common problems are the Claude Code panel not signed in (no subscription or API access), and a Workbench app not yet connected to GitHub (Part 7 clones a **private** repository over SSH): pair those students with a neighbour, and fix their setup during the break.
 - **Exercises 2 and 5** (in class) work with any AI tool, and give different answers each time. Compare answers across the room: the differences are a lesson in themselves.
 - Source for the policy: All of Us User Support Hub, "Frequently Asked Questions" (support.researchallofus.org/hc/en-us/articles/52861503885460).
 
