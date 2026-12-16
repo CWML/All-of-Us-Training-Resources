@@ -1,30 +1,30 @@
 ---
-title: "Skills: Tips for Coding with AI"
+title: "Skills: Tips for Coding with AI (R)"
 description: "Use an AI assistant to write and fix All of Us code safely: the AI works on code on your computer, GitHub carries the code, and the Workbench runs it"
 code-annotations: below
 ---
 
-**Skills class** · about 2 hours, with a break · no *All of Us* data leaves the Workbench
+**Skills class** · R · about 2 hours, with a break · no *All of Us* data leaves the Workbench
 
 [Exercises and prompt cards](ai-coding-exercises.qmd){.btn .btn-outline-primary .btn-sm}
 [Set up your computer](ai-setups.qmd){.btn .btn-outline-secondary .btn-sm}
-[Skills: Tips for Coding with AI, overview](skills-ai.qmd){.btn .btn-outline-secondary .btn-sm}
+[Skills: Tips for Coding with AI (R), overview](skills-ai.qmd){.btn .btn-outline-secondary .btn-sm}
 
 AI assistants (Claude, ChatGPT, Gemini, GitHub Copilot) are very good at writing, explaining, and fixing code. They can make *All of Us* research much faster, especially for people new to R, Python, or SQL. But *All of Us* data **can't leave the Workbench**, and that includes sending it to an AI service.
 
-This class shows a workflow that gets the benefits without the risk: **the AI works on code on your own computer, GitHub carries the code, and the Workbench runs it.** It's the workflow we used to build every notebook in this course.
+This class shows a workflow that gets the benefits without the risk: **the AI works on code on your own computer, GitHub carries the code, and the Workbench runs it.** It's the workflow we used to build every notebook in this course. This class uses **R**; a Python version will follow.
 
-**Hands-on:** five exercises and copy-ready prompts are on [Coding with AI: Exercises and Prompt Cards](ai-coding-exercises.qmd).
+**Hands-on:** six exercises and copy-ready prompts are on [Coding with AI: Exercises and Prompt Cards](ai-coding-exercises.qmd).
 
 | Time | Part | You do |
 |---|---|---|
 | 0:00 | [**1. Check your setup**](#part-1) (installed before class) | fix any problems |
 | 0:10 | [**2. The one rule, and the workflow**](#part-2) | listen; ✋ **Try It Out 1** (5 min) |
-| 0:30 | [**3. Add resources**: your project, the instructions file, and a reference folder](#part-3) | follow along; see the difference |
-| 0:45 | ☕ Break (5 min) | |
-| 0:50 | [**4. Work with the AI**: the worked example, then Exercises 2 and 3](#part-4) | watch; ✋ **Try It Out 2 and 3** (15 min) |
-| 1:15 | [**5. Check everything the AI writes**](#part-5) | ✋ **Try It Out 4** (10 min) |
-| 1:30 | [**6. The full round trip**](#part-6) | ✋ **Try It Out 5** (25 min) |
+| 0:25 | [**3. Add resources**: your project, the instructions file, and a reference folder](#part-3) | follow along; see the difference |
+| 0:40 | ☕ Break (5 min) | |
+| 0:45 | [**4. Work with the AI**: the worked example, then ask for new code, explain, and fix](#part-4) | watch; ✋ **Try It Out 2, 3, and 4** (25 min) |
+| 1:15 | [**5. Check everything the AI writes**](#part-5) | ✋ **Try It Out 5** (10 min) |
+| 1:30 | [**6. The full round trip**](#part-6) | ✋ **Try It Out 6** (25 min) |
 | 1:55 | [**Wrap-up**: using AI responsibly](#after-class) | discuss |
 
 ::: {.callout-note collapse="true"}
@@ -44,9 +44,9 @@ This class shows a workflow that gets the benefits without the risk: **the AI wo
 
 | | |
 |---|---|
-| **Class time** | about 2 hours, with a 5-minute break. Short on time? Do Exercise 5 as homework: about 90 minutes |
+| **Class time** | about 2 hours, with a 5-minute break. Short on time? Do Exercise 6 as homework: about 90 minutes |
 | **Setup** | 30 to 45 minutes, **before** class (below) |
-| **Cost** | app time (about \$0.27 an hour), plus at most one query under \$1 in Exercise 5 |
+| **Cost** | app time (about \$0.27 an hour), plus a query or two, each under \$1 (Exercises 2 and 6) |
 | **Before class** | the setup checklist below; `0.0 setup` in the Workbench |
 :::
 
@@ -58,7 +58,7 @@ The setup takes about **30 to 45 minutes**, mostly installing. Do it **before** 
 |---|---|---|---|
 | ☐ | **A GitHub account**, with two-factor authentication on | [github.com/signup](https://github.com/signup); then **Settings → Password and authentication** | GitHub shows *Two-factor authentication: Enabled* |
 | ☐ | **Git** | [Setup page, step 2](ai-setups.qmd#claude-code-in-positron) | `git --version` prints a version |
-| ☐ | **R**, and the course packages | [Setup page, step 1](ai-setups.qmd#claude-code-in-positron), then `install.packages(c("tidyverse", "lubridate", "broom", "survival"))` | `Rscript -e 'library(tidyverse)'` runs without an error |
+| ☐ | **R**, and the course packages | [Setup page, step 1](ai-setups.qmd#claude-code-in-positron), then `install.packages(c("tidyverse", "lubridate", "broom", "survival"))` (Python is optional: not needed for this class) | `Rscript -e 'library(tidyverse)'` runs without an error |
 | ☐ | **An editor**: Positron (recommended), VS Code, or RStudio | [Setup page, step 3](ai-setups.qmd#claude-code-in-positron) | It opens, and shows your R version |
 | ☐ | **An AI tool** | **Claude Code** (needs a Claude subscription or API access: [setup page, step 5](ai-setups.qmd#claude-code-in-positron)), or **Yale's Clarity** (free for Yale users: [setup page](ai-setups.qmd#yales-clarity-platform)), or another chat tool | Ask it *"What is a left join in R?"* |
 | ☐ | **Your own copy (fork) of the course repository**, on your computer | On [the course repository](https://github.com/CWML/All-of-Us-Training-Resources), click **Fork**. Then clone **your fork** ([setup page, step 4](ai-setups.qmd#claude-code-in-positron)) and add the pre-commit check ([One-time setup](#one-time-setup), step 3). In your fork's **Actions** tab, click the button to **enable workflows**, so the GitHub safety check runs there too | `git remote -v` shows **your** GitHub username |
@@ -104,7 +104,7 @@ Now every commit is checked. A commit with outputs stops with *✗ notebook with
 
 *0:00 · 10 minutes · fix any problems*
 
-Everyone installs **before** class. In class, we take 10 minutes to check it works: go down the **Check it worked** column of the [checklist](#before-class), and raise your hand at the first one that doesn't. If something can't be fixed now, pair with a neighbour for Exercises 2 to 4, and fix it at the break.
+Everyone installs **before** class. In class, we take 10 minutes to check it works: go down the **Check it worked** column of the [checklist](#before-class), and raise your hand at the first one that doesn't. If something can't be fixed now, pair with a neighbour for Exercises 2 to 5, and fix it at the break.
 
 ### Which kind of AI tool?
 
@@ -134,7 +134,7 @@ We use each one in [Part 6](#part-6).
 
 ## Part 2. The one rule, and the workflow {#part-2}
 
-*0:10 · 20 minutes · listen; ✋ Try It Out 1*
+*0:10 · 15 minutes · listen; ✋ Try It Out 1*
 
 ### The one rule: the AI sees code, never data
 
@@ -202,7 +202,7 @@ See [Exercise 1](ai-coding-exercises.qmd#exercise-1-safe-to-share) on the exerci
 
 ## Part 3. Add resources {#part-3}
 
-*0:30 · 15 minutes · follow along; see the difference*
+*0:25 · 15 minutes · follow along; see the difference*
 
 The AI is only as good as what it knows about **your** project. Give it three things: a tidy project, the **rules** (an instructions file), and the **real documents** (a reference folder).
 
@@ -252,8 +252,10 @@ cat > .gitignore << 'END'
 # Private notes
 /Notes/
 
-# Clutter that Jupyter and your computer create
+# Clutter that Jupyter, Python, and your computer create
 .ipynb_checkpoints/
+__pycache__/
+.venv/
 Untitled*.ipynb
 .DS_Store
 END
@@ -317,12 +319,12 @@ reference/
 
 **Formats:** plain text is easiest for an AI to read and search: **CSV** for tables, **Markdown** (`.md`) for notes and transcripts. Most coding agents can read PDFs too. Write down **where each file came from and when** (a line in `reference/README.md`): the documents change with each CDR version, and the AI can only be as current as its references.
 
-**See the difference.** Ask an AI *"What's the OMOP concept ID for type 2 diabetes?"* with no references, and it may answer **201820** from memory: that's diabetes of **all** types (Exercise 4, mistake 2). With the dictionary and `concepts.md` in `reference/`, and the `AGENTS.md` line above, it looks the ID up and gives **201826**, or says it can't find it. It's the same AI: the difference is what it can check.
+**See the difference.** Ask an AI *"What's the OMOP concept ID for type 2 diabetes?"* with no references, and it may answer **201820** from memory: that's diabetes of **all** types (Exercise 5, mistake 2). With the dictionary and `concepts.md` in `reference/`, and the `AGENTS.md` line above, it looks the ID up and gives **201826**, or says it can't find it. It's the same AI: the difference is what it can check.
 
 ::: {.callout-tip collapse="true"}
 ## Instructor tip
 
-**Demonstrate the difference live (5 minutes).** In a folder with **no** `reference/` and no `AGENTS.md`, ask a coding agent for the concept ID of type 2 diabetes, and for the column holding a measurement's unit. Then open the course repository, with its `AGENTS.md` and a `reference/` folder holding the data dictionary and `concepts.md`, and ask the same questions. Ask it to **say which file** it found each answer in. Answers vary from run to run: if the first try gets the ID right, ask for something rarer (e.g. a specific lab test), or show Exercise 4's answers instead. Prepare the reference folder before class: downloading the dictionary takes a few minutes.
+**Demonstrate the difference live (5 minutes).** In a folder with **no** `reference/` and no `AGENTS.md`, ask a coding agent for the concept ID of type 2 diabetes, and for the column holding a measurement's unit. Then open the course repository, with its `AGENTS.md` and a `reference/` folder holding the data dictionary and `concepts.md`, and ask the same questions. Ask it to **say which file** it found each answer in. Answers vary from run to run: if the first try gets the ID right, ask for something rarer (e.g. a specific lab test), or show Exercise 5's answers instead. Prepare the reference folder before class: downloading the dictionary takes a few minutes.
 :::
 
 ::: {.callout-warning}
@@ -342,7 +344,7 @@ Instead:
 
 ## Part 4. Work with the AI {#part-4}
 
-*0:50 · 25 minutes · watch; ✋ Try It Out 2 and 3*
+*0:45 · 30 minutes · watch; ✋ Try It Out 2, 3, and 4*
 
 ### The worked example
 
@@ -419,6 +421,18 @@ count_by_group(survey_basics, "smoking_status")                                 
 2. The **real** data, read from your bucket: it never leaves the Workbench.
 3. Run it, and read the result **in the Workbench**. If you want to share it, it's an aggregate table that passes the small-count rule, but remember that sharing results publicly needs the **reporting form**.
 
+:::: {.callout-tip icon=false}
+## ✋ Try It Out 2 · 10 minutes · Ask for new code
+
+Describe a simple cohort in plain words: *how many people in our cohort sample have chronic kidney disease, among the cases and the controls?* Let the AI write the code, then check it, row by row, against a short list: the concept ID, every kind of CKD, the cost, people not rows, small counts hidden, and a test on made-up data. The exercise is on its own page: [**Exercise 2: Ask for new code**](ai-coding-exercises.qmd#exercise-2-ask-for-new-code).
+
+::: {.callout-note collapse="true"}
+## Check your answer
+
+The concept ID is **46271022** (*Chronic kidney disease*, checked in 1.2); the query uses `concept_ancestor`, selects only `person_id`, runs through `run_if_cheap()`, counts each person once, and the table ends with `hide_small_counts()`. Full answer, and the made-up test, under *Show one answer* on the [exercises page](ai-coding-exercises.qmd#exercise-2-ask-for-new-code). In the Workbench, 1.2 found CKD in 28% of cases and 7% of controls.
+:::
+::::
+
 ### Writing prompts for *All of Us* code
 
 Ready-to-copy prompts, each with what to check in the answer, are on the [prompt cards](ai-coding-exercises.qmd#prompt-cards).
@@ -433,32 +447,32 @@ Ready-to-copy prompts, each with what to check in the answer, are on the [prompt
 | Ask it to say when unsure | *"If you're not sure of a concept ID or column name, say so."* |
 
 :::: {.callout-tip icon=false}
-## ✋ Try It Out 2 · 5 minutes · Explain this code
+## ✋ Try It Out 3 · 5 minutes · Explain this code
 
-An AI explains the cohort query's first step; you check it against the comments. The exercise is on its own page: [**Exercise 2: Explain this code**](ai-coding-exercises.qmd#exercise-2-explain-this-code).
+An AI explains the cohort query's first step; you check it against the comments. The exercise is on its own page: [**Exercise 3: Explain this code**](ai-coding-exercises.qmd#exercise-3-explain-this-code).
 
 ::: {.callout-note collapse="true"}
 ## Check your answer
 
-See [Exercise 2](ai-coding-exercises.qmd#exercise-2-explain-this-code) on the exercises page.
+See [Exercise 3](ai-coding-exercises.qmd#exercise-3-explain-this-code) on the exercises page.
 :::
 ::::
 
 :::: {.callout-tip icon=false}
-## ✋ Try It Out 3 · 10 minutes · Fix this error
+## ✋ Try It Out 4 · 10 minutes · Fix this error
 
-A real join error from the course, on made-up data. The exercise is on its own page: [**Exercise 3: Fix this error**](ai-coding-exercises.qmd#exercise-3-fix-this-error).
+A real join error from the course, on made-up data. The exercise is on its own page: [**Exercise 4: Fix this error**](ai-coding-exercises.qmd#exercise-4-fix-this-error).
 
 ::: {.callout-note collapse="true"}
 ## Check your answer
 
-See [Exercise 3](ai-coding-exercises.qmd#exercise-3-fix-this-error) on the exercises page.
+See [Exercise 4](ai-coding-exercises.qmd#exercise-4-fix-this-error) on the exercises page.
 :::
 ::::
 
 ## Part 5. Check everything the AI writes {#part-5}
 
-*1:15 · 15 minutes · ✋ Try It Out 4*
+*1:15 · 15 minutes · ✋ Try It Out 5*
 
 AI assistants are fluent and confident, and sometimes **wrong**. While building this course, an AI made each of these mistakes; each was caught by a check, not by trusting the answer:
 
@@ -473,20 +487,20 @@ AI assistants are fluent and confident, and sometimes **wrong**. While building 
 The pattern: **the AI suggests, the data decides.** Use the checks from the course: print what IDs mean, count before and after every recode, check the number of rows after every join (**2.3**), price queries before running them (**6.1**), and compare results with what's known.
 
 :::: {.callout-tip icon=false}
-## ✋ Try It Out 4 · 10 minutes · Spot the mistakes
+## ✋ Try It Out 5 · 10 minutes · Spot the mistakes
 
-An AI's answer that looks right and breaks at least seven rules. The exercise is on its own page: [**Exercise 4: Spot the mistakes**](ai-coding-exercises.qmd#exercise-4-spot-the-mistakes).
+An AI's answer that looks right and breaks at least seven rules. The exercise is on its own page: [**Exercise 5: Spot the mistakes**](ai-coding-exercises.qmd#exercise-5-spot-the-mistakes).
 
 ::: {.callout-note collapse="true"}
 ## Check your answer
 
-See [Exercise 4](ai-coding-exercises.qmd#exercise-4-spot-the-mistakes) on the exercises page.
+See [Exercise 5](ai-coding-exercises.qmd#exercise-5-spot-the-mistakes) on the exercises page.
 :::
 ::::
 
 ## Part 6. The full round trip {#part-6}
 
-*1:30 · 25 minutes · ✋ Try It Out 5*
+*1:30 · 25 minutes · ✋ Try It Out 6*
 
 ### The round trip, step by step
 
@@ -561,9 +575,9 @@ You can also edit notebooks in the Workbench. Before pushing from there: **clear
 ⚠️ Two people (or you and an AI, in two places) editing the **same notebook** at once leads to merge conflicts that are hard to fix in notebooks. Pull before you start, and push when you stop.
 
 :::: {.callout-tip icon=false}
-## ✋ Try It Out 5 · 25 minutes · The full round trip
+## ✋ Try It Out 6 · 25 minutes · The full round trip
 
-Improve `count_by_group()` on your computer, push it, and run it on real data in the Workbench. The exercise is on its own page: [**Exercise 5: The full round trip**](ai-coding-exercises.qmd#exercise-5-the-full-round-trip).
+Improve `count_by_group()` on your computer, push it, and run it on real data in the Workbench. The exercise is on its own page: [**Exercise 6: The full round trip**](ai-coding-exercises.qmd#exercise-6-the-full-round-trip).
 
 ::: {.callout-note collapse="true"}
 ## Check your answer

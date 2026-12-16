@@ -116,16 +116,16 @@ For the class [Running workflows](extras/workflows-dsub.qmd).
 - dsub's printed messages include the workspace project ID, the bucket address, and your service account: **clear outputs** before committing, and share the notebook through GitHub, never by downloading it.
 - Students may look for their jobs on the **Workflows** tab: dsub jobs aren't there (it shows Cromwell and Nextflow). Use `dstat`.
 
-## Skills: Tips for Coding with AI {#coding-with-ai-and-github}
+## Skills: Tips for Coding with AI (R) {#coding-with-ai-and-github}
 
-For the class [Skills: Tips for Coding with AI](extras/ai-coding.qmd). In order: setup **before** class, then the one rule and the workflow, then adding resources, then the exercises.
+For the class [Skills: Tips for Coding with AI (R)](extras/ai-coding.qmd). In order: setup **before** class, then the one rule and the workflow, then adding resources, then the exercises.
 
 - **Start with the rule and the diagram.** Students' first question is "can I use ChatGPT?": the answer is "yes, for code, outside the Workbench".
 - **Show a real AI mistake** from the table, and how a one-line check caught it. It's the most persuasive part of the class.
 - **The pre-installed Claude Code and Gemini CLI** come up every time. The All of Us FAQ's "no outgoing API" rule is the answer for workspaces with All of Us data.
 - **Live demo:** steps 1 to 4 of the round trip take about 10 minutes with a prepared branch.
-- **Check the setup before class.** Send the [Before class](extras/ai-coding.qmd#before-class) checklist a week ahead. In class, the most common problems are a missing fork in the Workbench and a Workbench app not yet connected to GitHub: pair those students with a neighbour for exercises 2 to 4, and fix their setup during the break.
-- **Exercises 2 to 4** work with any AI tool, and give different answers each time. Compare answers across the room: the differences are a lesson in themselves.
+- **Check the setup before class.** Send the [Before class](extras/ai-coding.qmd#before-class) checklist a week ahead. In class, the most common problems are a missing fork in the Workbench and a Workbench app not yet connected to GitHub: pair those students with a neighbour for exercises 2 to 5, and fix their setup during the break.
+- **Exercises 2 to 5** work with any AI tool, and give different answers each time. Compare answers across the room: the differences are a lesson in themselves.
 - Source for the policy: All of Us User Support Hub, "Frequently Asked Questions" (support.researchallofus.org/hc/en-us/articles/52861503885460).
 
 <!-- section-nav -->

@@ -3,7 +3,7 @@ title: "AI Coding Setups on Your Computer"
 description: "Two tested setups for coding with AI on your own computer: Claude Code in Positron, and Yale's Clarity platform"
 ---
 
-Part of [Skills: Tips for Coding with AI](skills-ai.qmd): do this **before** [the class](ai-coding.qmd).
+Part of [Skills: Tips for Coding with AI (R)](skills-ai.qmd): do this **before** [the class](ai-coding.qmd).
 
 ## Two popular setups
 
@@ -25,7 +25,21 @@ Positron runs R code, but doesn't include R itself.
    - **Windows:** **Download R for Windows → base → Download R-4.x.x for Windows**. Run the installer, accepting the defaults.
 2. Check it worked: open a terminal (macOS **Terminal**; Windows **Command Prompt**) and type `R --version`. It prints the version number.
 
-Optional: also install [Python](https://www.python.org/downloads/) if you'll work on the Python notebooks.
+::: {.callout-note collapse="true"}
+## Optional: Python (not needed for this class)
+
+This class uses **R**. Install Python only if you'll also work on the Python notebooks (4.3, the *All of Us* tutorial code), or for the Python version of this class, coming later.
+
+1. Go to [python.org/downloads](https://www.python.org/downloads/) and download the latest **Python 3** for your system.
+   - **macOS:** open the `.pkg` and follow the installer.
+   - **Windows:** run the installer, and on its first screen **tick "Add python.exe to PATH"** before clicking **Install Now**. Without it, the terminal can't find Python.
+2. Check it worked: in a terminal, type `python3 --version` (on Windows: `py --version`). It prints the version number, e.g. *Python 3.12.8*.
+
+| | Check | What you should see |
+|---|---|---|
+| R | `R --version` | *R version 4.x.x …* |
+| Python | `python3 --version` (Windows: `py --version`) | *Python 3.x.x* |
+:::
 :::
 
 ::: {.callout-note collapse="false"}
@@ -65,6 +79,28 @@ install.packages(c("tidyverse", "lubridate", "broom", "survival"))
 ```
 
 These are for testing code on made-up data on your computer. (`bigrquery` isn't needed locally: queries only run in the Workbench.)
+
+5. *Optional, only if you installed Python:* install the Python packages the course uses, in Positron's **Terminal** (**Terminal → New Terminal**):
+
+```sh
+python3 -m pip install pandas numpy matplotlib ipykernel    # Windows: py -m pip install …
+```
+
+`pandas`, `numpy`, and `matplotlib` are for testing Python code on made-up data; `ipykernel` lets Positron run Python notebooks. (Hail isn't needed locally: it only runs in the Workbench.) To use Python in Positron, choose it in the same **interpreter** picker as R.
+
+::: {.callout-tip collapse="true"}
+## An error saying "externally-managed-environment"?
+
+Your Python came from another installer (often Homebrew on a Mac), which protects its own packages. Either install Python from python.org as above, or make a **virtual environment** (a private Python for one project) in your repo folder:
+
+```sh
+python3 -m venv .venv                 # make it, once
+source .venv/bin/activate             # use it (Windows: .venv\Scripts\activate)
+pip install pandas numpy matplotlib ipykernel
+```
+
+Then pick the `.venv` Python in Positron's interpreter picker. Add `.venv/` to your `.gitignore`: it's large, and specific to your computer.
+:::
 :::
 
 ::: {.callout-note collapse="false"}
