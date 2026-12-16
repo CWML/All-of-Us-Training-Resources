@@ -2,6 +2,7 @@
 title: "Skills: Tips for Coding with AI (R)"
 description: "Use an AI assistant to write and fix All of Us code safely: the AI works on code on your computer, GitHub carries the code, and the Workbench runs it"
 code-annotations: below
+code-copy: true
 ---
 
 **Skills class** · R · about 2 hours, with a break · hands-on: we do every step together · no *All of Us* data leaves the Workbench
@@ -279,7 +280,8 @@ aou-ai-practice/
 │   ├── sql/
 │   │   └── t2d_cohort.sql     the course's cohort query
 │   └── practice/              empty for now: the AI's code goes here in Part 5
-└── reference/                 empty for now: public documents, in Part 4   ← ignored by Git
+└── reference/                 public documents, for the AI to read (Part 4)   ← ignored by Git
+    └── README.md              what each document is, and where it came from
 ```
 
 | Kind | Files | Why |
@@ -288,15 +290,20 @@ aou-ai-practice/
 | **The rules** | `CLAUDE.md` | Claude Code reads it at the start of every session, so you don't repeat the rules in every prompt |
 | **The lock** | `.claude/settings.json` | Claude Code can't read data files, whatever it's asked |
 | **The course's code** | `notebooks/aou_setup.R`, `notebooks/sql/t2d_cohort.sql` | Helpers that already hide small counts and price queries: the AI uses them instead of writing its own |
-| **Empty folders** | `notebooks/practice/`, `reference/` | Where the AI's code (Part 5) and the documents (Part 4) go |
+| **Folders for later** | `notebooks/practice/` (empty), `reference/` (with a README) | Where the AI's code (Part 5) and the documents (Part 4) go. The README lists where each document came from |
 
 It's the same layout as this course's repository: settings and helpers in one setup file, code in topic folders, shared SQL in its own folder.
 
 ### Step 1. Ask Claude Code to build it
 
-**Type in: the Claude Code panel.** Copy this prompt into the panel's prompt box, and press Enter:
+**Type in: the Claude Code panel.**
 
-```text
+::: {.callout-note icon=false}
+## The setup prompt
+
+Click the **copy** icon at the top right of the box, paste into the Claude Code panel's prompt box, and press Enter.
+
+```md
 Set up this project for the All of Us class. Use the course's files: don't write
 your own versions, and don't change their contents.
 
@@ -310,9 +317,11 @@ and save it here, making folders as needed:
 - notebooks/sql/t2d_cohort.sql                     -> notebooks/sql/t2d_cohort.sql
 - tools/check_notebooks.py                         -> tools/check_notebooks.py
 - .github/workflows/check-notebooks.yml            -> .github/workflows/check-notebooks.yml
+- templates/aou-ai-practice/reference-README-template.md -> reference/README.md
 
 Then:
-1. Make two empty folders: notebooks/practice and reference.
+1. Make the folder notebooks/practice (mkdir -p notebooks/practice). Check with ls
+   that both notebooks/practice and reference exist.
 2. Install the pre-commit check: write .git/hooks/pre-commit with these two lines,
    and make it executable (chmod +x):
    #!/bin/sh
@@ -320,12 +329,13 @@ Then:
 3. Show me the folder tree, including hidden files but not .git, and run git status.
 4. In one line each, tell me what each file is for. Don't commit anything.
 ```
+:::
 
 **What happens:** Claude Code plans the steps, then shows each command (`mkdir`, `curl`, `chmod`) in the panel **before** it runs it, and asks you to allow it. **Read each one before you say yes**: it's the habit that matters most with a coding agent. (In **Auto** mode it may run some steps without asking: you'll read every file in Step 2 either way.) Writing `.claude/settings.json` and the hook may ask an extra time: those files control Claude Code and Git, so it checks.
 
 **Why download, and not "write me a `.gitignore`"?** An AI writes a slightly different file each time, and may miss a rule. These are the course's tested files, and everyone in the room gets the same ones. The AI does the typing; the content comes from a source you trust.
 
-**Read the output:** a folder tree like the one above, and `git status` listing `.gitignore`, `.claude/`, `.github/`, `CLAUDE.md`, `notebooks/`, and `tools/` as new (*untracked*). `reference/` isn't listed: `.gitignore` already hides it. If a file is missing, ask Claude Code *"Which steps failed, and why?"*
+**Read the output:** a folder tree like the one above, and `git status` listing `.gitignore`, `.claude/`, `.github/`, `CLAUDE.md`, `notebooks/`, and `tools/` as new (*untracked*). `reference/` isn't listed: `.gitignore` already hides it, but you'll see it in Positron's Explorer (in grey: ignored), with its `README.md`. `notebooks/practice/` is there too, but Git doesn't list empty folders. If a file or folder is missing, ask Claude Code *"Which steps failed, and why?"*, or make it yourself (Part 4, Step 1 also makes `reference/`).
 
 ::: {.callout-note collapse="true"}
 ## Prefer to type the commands yourself, or no Claude Code? The same steps, by hand
@@ -411,7 +421,7 @@ Then the lock, `.claude/settings.json`:
 
 A name starting with a dot is **hidden** in the Mac Finder, which is why we make it in Positron.
 
-Finally, the empty folder for Part 4. **Type in: Positron's terminal** (on your computer, in the `aou-ai-practice` folder).
+Finally, the folder for Part 4 (Part 4, Step 1 makes it too). **Type in: Positron's terminal** (on your computer, in the `aou-ai-practice` folder).
 
 ```sh
 mkdir -p reference
