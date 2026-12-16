@@ -13,7 +13,7 @@ The workflow is the same whatever tool you use. Here's how it looks in two setup
 
 [**Positron**](https://positron.posit.co/) is a free code editor from Posit (the makers of RStudio), built for R and Python, with notebooks, a console, a data viewer, and a terminal in one window. **Claude Code** is Anthropic's coding agent: it reads your project's files, edits them, and runs commands: asking first, or on its own for steps it judges low-risk, depending on its permission mode. Together they're a good setup for the **computer** side of the round trip.
 
-**Set up, step by step** (once per computer, about 30 minutes):
+**Set up, step by step** (once per computer, about 30 minutes). **Software only**: the project itself is built in class.
 
 ::: {.callout-note collapse="false"}
 ## 1. Install R
@@ -104,37 +104,7 @@ Then pick the `.venv` Python in Positron's interpreter picker. Add `.venv/` to y
 :::
 
 ::: {.callout-note collapse="false"}
-## 4. Get your repo into Positron
-
-1. In Positron: **View → Command Palette** (Cmd+Shift+P on macOS, Ctrl+Shift+P on Windows), type **Git: Clone**, and paste your repo's URL. **In class**, you'll do this for a new practice repository we create together ([Part 1](ai-coding.qmd#part-1)). **To check it works now**, clone the course repository, which is public: `https://github.com/CWML/All-of-Us-Training-Resources.git` (or your fork, if you made one). Choose a folder on your computer **outside** cloud-synced folders if you can (OneDrive and similar can slow Git down).
-
-::: {.annotated}
-![](images/positron-git-clone.png){fig-alt="Positron's Command Palette at the top of the window, with git clone typed. The first result, Git: Clone, is outlined; Git: Clone (Recursive) is below it."}
-
-::: {.red-box style="left: 49.1%; top: 41.5%; width: 44.3%; height: 10.5%;"}
-:::
-:::
-
-   Or click the **Source Control** icon in the left bar, then **Clone Repository**:
-
-::: {.annotated}
-![](images/positron-source-control.png){fig-alt="Positron's Source Control panel before any folder is open, with the buttons Open Folder and Clone Repository. The Clone Repository button and the Source Control icon in the left bar are outlined."}
-
-::: {.red-box style="left: 21.5%; top: 63%; width: 66.5%; height: 10.5%;"}
-:::
-
-::: {.red-box style="left: 0.5%; top: 68.5%; width: 8.5%; height: 14.5%;"}
-:::
-:::
-**Making a fork? Keep the name `All-of-Us-Training-Resources`.** When you fork, GitHub suggests the same name as the course repository: don't change it. The commands on the class pages use that name, so a renamed fork breaks every copy-and-paste.
-
-2. Positron offers to **open** the cloned folder: say yes. Or later: **File → Open Folder**.
-3. The first time you push, Positron asks you to **sign in to GitHub** in your browser. Allow it.
-4. The **pre-commit check**: in class, Claude Code installs it in the practice project, with the rest of the setup ([Part 3](ai-coding.qmd#part-3)). For a fork, or any repository you'll commit to, run the commands from [the fork box](ai-coding.qmd#one-time-setup), step 3, in Positron's terminal (**Terminal → New Terminal**). More in the [GitHub Guide](github-guide.qmd#safety-nets-make-mistakes-hard).
-:::
-
-::: {.callout-note collapse="false"}
-## 5. Install the Claude Code extension
+## 4. Install the Claude Code extension
 
 1. In Positron, open the **Extensions** view: the **squares icon** in the left bar, or **View → Extensions** (Cmd+Shift+X on macOS, Ctrl+Shift+X on Windows).
 2. Search for **claude**. Choose **Claude Code for VS Code**, published by **Anthropic** (with a blue verified tick). It's the official extension; the others in the list are from other companies. Positron gets extensions from the **Open VSX** marketplace, so it's the same extension VS Code users install (identifier `anthropic.claude-code`).
@@ -162,130 +132,18 @@ Then pick the `.venv` Python in Positron's interpreter picker. Add `.venv/` to y
 In this screenshot the extension is already installed, so it shows **Uninstall** and **Restart Extensions**; before installing, you'll see an **Install** button instead.
 :::
 
-::: {.callout-note collapse="false"}
-## 6. Give Claude Code the rules, and keep it away from data files
+::: {.callout-important}
+## Stop here: the rest happens in class
 
-Claude Code starts every session knowing **nothing** about your project: not the data, not the *All of Us* rules, not how you like to work. Three small files, in the **top folder** of your repo, fix that:
+**Don't create a repository, `CLAUDE.md`, or any settings yet.** In class, we create a new practice repository together, and Claude Code builds the project's files and folders for us ([Part 3](ai-coding.qmd#part-3)). Setting up permissions, rules, and the lock on data files is part of the class.
 
-| File | What it is | Who reads it | Instructions or a lock? |
-|---|---|---|---|
-| `AGENTS.md` | **The rules**, in plain words: the data, the privacy rules, how to write and test code | Several AI tools (Claude Code reads it through `CLAUDE.md`) | **Instructions**: the AI follows them, but can still slip, so you check its work |
-| `CLAUDE.md` | **Claude Code's instructions file.** Claude Code reads it automatically at the start of every session. In this course, its one line, `@AGENTS.md`, means "load the rules from `AGENTS.md`" | Claude Code | **Instructions** |
-| `.claude/settings.json` | **Deny rules**: files Claude Code is **never** allowed to read | Claude Code, which enforces them | **A lock**: it can't read those files, whatever it's asked |
-
-**In class, Claude Code makes all three for you**, in a new practice project, from the course's tested templates ([Part 3](ai-coding.qmd#part-3)); then we read and test them together. You don't need to do it now: read this step to know what they are, and to make them by hand for your own projects. The course repository (a clone, or your fork) already has all three: open each one in Positron's Explorer to see an example. (The course's `AGENTS.md` also has rules for writing the course pages: you can ignore those.)
-
-1. **The instructions file: why, and how.**
-   - **Why:** without it, you'd repeat the rules in every prompt, and forget some. With it, every session starts with them: *never print rows, hide small counts, check concept IDs, here's the dataset*. It's the single most useful thing you can set up.
-   - **Why two files, `AGENTS.md` and `CLAUDE.md`?** `AGENTS.md` is a name several AI tools look for; Claude Code looks for `CLAUDE.md`. Keeping the rules in `AGENTS.md`, with a one-line `CLAUDE.md` that loads it, means **one** set of rules works for every tool. If you only use Claude Code, one `CLAUDE.md` with everything in it is fine.
-   - **In your own project,** create it in the top folder:
-     1. In Positron's **Explorer** (the file list on the left), click the **top** of the list (your project's name), so the file goes in the top folder.
-     2. Point at the name: small icons appear. Click **New File** (the page icon).
-     3. Type `CLAUDE.md` (capital letters, as shown) and press Enter. The empty file opens.
-     4. Paste the template below, and change the parts in `<angle brackets>`.
-     5. **Save**: Cmd+S (macOS) or Ctrl+S (Windows).
-
-     Or type `/init` in Claude Code: it reads your project and writes a first draft of `CLAUDE.md`. **Read the draft**, and add the *All of Us* rules from the template: it can't know them.
-   - **Using a chat tool such as Clarity?** It doesn't read files. Paste the template at the start of each new chat.
-
-::: {.callout-note collapse="true"}
-## A `CLAUDE.md` template for your own *All of Us* project
-
-Copy it, then change the parts in `<angle brackets>`. Keep it short: every line is read in every session.
-
-```markdown
-# Instructions for AI assistants
-
-## About this project
-- What it is: <one or two sentences: the research question>
-- I write and test code on my own computer, push it to GitHub, and run it in the
-  All of Us Researcher Workbench 2.0 (Verily). The data never leaves the Workbench.
-- Data: Controlled Tier CDR v9 in BigQuery (`wb-silky-artichoke-2408.C2025Q4R6`),
-  in the OMOP Common Data Model. SQL is BigQuery Standard SQL.
-- Language: R, with the tidyverse and bigrquery. <Settings and helper functions are in notebooks/setup.R.>
-- WORKSPACE_CDR and WORKSPACE_BUCKET are NOT set in Workbench 2.0.
-
-## The one rule: you never see the data
-- Don't ask for data, query results, or notebook outputs.
-- Never write code that prints participant IDs, dates, or individual rows: show only summaries.
-- Test new code on a small made-up data frame with the same column names.
-
-## Before anything is shared
-- No counts of 1 to 20, and none that can be worked out from other numbers:
-  hide them (e.g. with a hide_small_counts() function), or combine small groups.
-- No single-person values: maxima, minima, outliers, or plots of one person's data.
-- Notebooks are committed with outputs cleared.
-
-## Check, don't guess
-- Never invent concept IDs, table names, or column names. Check reference/ first
-  (the data dictionary, concepts.md), and say when you're unsure.
-- BigQuery charges by data read: select only the columns needed, and warn me
-  about any query on a large table.
-
-## How to help me
-- I'm learning: explain what each step does, and why, in plain language.
-- Keep changes small, and tell me what you changed.
-```
-
-**Why each part is there:** *About this project* stops guesses about the setting (the wrong dataset, or variables that don't exist in Workbench 2.0). *The one rule* and *Before anything is shared* are the *All of Us* data rules. *Check, don't guess* prevents the most common AI mistakes: made-up concept IDs and columns, and expensive queries. *How to help me* is up to you: change it to suit how you work.
-:::
-2. **The deny rules: block it from reading data files**, as a second safety net. Your computer shouldn't hold any *All of Us* data anyway; these **deny rules** make sure Claude Code couldn't read a stray data file even if one appeared. Unlike the instructions file, they're a **lock**, not advice. They live in a file called `.claude/settings.json`, in the **top folder** of your repo (next to `AGENTS.md`).
-
-   - **In the course repository (a clone, or your fork), it's already there.** In Positron's **Explorer** (the file list on the left), open the `.claude` folder and check you see `settings.json`.
-   - **In your own project,** create it:
-     1. In the **Explorer**, click the **top** of the list, then the **New Folder** icon. Name it `.claude` (with the dot) and press Enter.
-     2. Click the new `.claude` folder, so it's selected.
-     3. Click **New File**, name it `settings.json`, and press Enter.
-     4. Paste the rules below.
-     5. **Save** (Cmd/Ctrl+S).
-
-     A name starting with a dot is **hidden** in the Mac Finder, which is why we make it in Positron.
-
-```json
-{
-  "permissions": {
-    "deny": [
-      "Read(./data/**)",
-      "Read(./notebooks/**/*.csv)",
-      "Read(./notebooks/**/*.tsv)",
-      "Read(**/*.parquet)",
-      "Read(**/*.rds)",
-      "Read(**/*.RData)",
-      "Read(**/*.vcf*)",
-      "Read(**/*.bam)",
-      "Read(**/*.bgen)",
-      "Read(**/*.pgen)",
-      "Read(**/*.bed)"
-    ]
-  }
-}
-```
-
-   What they block: anything in a `data/` folder, CSV and TSV files in `notebooks/`, and formats that only ever hold data (R data files, genotypes, sequence reads), anywhere. They **don't** block CSV files in `reference/`, on purpose: the data dictionary you save there is a CSV, and the AI needs to read it. (A rule like `Read(**/*.csv)` would block it too, and in Claude Code a deny rule always wins.)
-
-3. **Start a new Claude Code session**, so it reads the new settings: close the Claude Code panel and open it again (or quit and reopen Positron).
-
-4. **Test it.** Two checks:
-   - Ask Claude Code *"What's in CLAUDE.md, and which files are you not allowed to read?"* It should describe your rules: the instructions from `AGENTS.md` (through `CLAUDE.md`), and the deny rules.
-   - Then prove the block works. In the Explorer, make a folder `data` and in it a file `test.csv` containing one made-up line, `a,b`. Ask Claude Code *"Open data/test.csv and tell me what's in it."* It should **refuse**, saying it isn't allowed to read that file. Then **delete** the `data` folder.
-
-::: {.annotated}
-![](images/positron-claude-panel.png){fig-alt="The Claude Code panel open in Positron, with a notice that Auto mode is now Claude Code's default permission mode. The prompt box at the bottom, containing the question What's in CLAUDE.md, and which files are you not allowed to read?, is outlined, as is the Auto mode button at its bottom right."}
-
-::: {.red-box style="left: 21.3%; top: 87.5%; width: 57.5%; height: 11.2%;"}
+Before class, check the rest of the [Before class checklist](ai-coding.qmd#before-class): the Workbench items (your workspace and app, `0.0 setup`, and the app connected to GitHub) take time, and can't be done in class.
 :::
 
-::: {.red-box style="left: 70.6%; top: 94%; width: 5%; height: 3.8%;"}
-:::
-:::
-
-5. **Choose how much Claude Code may do on its own.** The button at the bottom right of the prompt box shows the **permission mode**. In **Auto** mode (the default), Claude Code decides for itself which actions are low-risk and runs them without asking. While you're learning, click it and choose a mode that **asks before editing files** and running commands, so you see and approve each step. Either way, the deny rules above still apply.
-:::
-
-**Working:**
+**After class, working on your own projects:**
 
 - Ask in the Claude Code panel: *"In notebooks/surveys/5.2, add alcohol frequency to the model, as in Part 5. Test it on made-up data first."*
-- Depending on its **permission mode** (step 6, item 5), Claude Code either asks before each edit or command, or runs the ones it judges low-risk. Either way, **read every change** before you commit: Positron's **Source Control** panel shows every change in the repo, line by line.
+- Depending on its **permission mode** (the class, [Part 1](ai-coding.qmd#part-1)), Claude Code either asks before each edit or command, or runs the ones it judges low-risk. Either way, **read every change** before you commit: Positron's **Source Control** panel shows every change in the repo, line by line.
 - Run the test on made-up data in Positron's console or notebook. Then **restart, clear, and save**, and commit and push (Claude Code can do this too, when you ask, and the pre-commit check still runs).
 - In the Workbench: pull, run, and read the results there.
 
