@@ -1,0 +1,31 @@
+---
+title: "Skills: Tips for Coding with AI"
+description: "A skills class on using AI assistants to write and fix All of Us code safely: set up your computer, the one rule, giving the AI the right resources, checking its work, and the round trip to the Workbench"
+---
+
+AI assistants (Claude, ChatGPT, Gemini, GitHub Copilot) can write, explain, and fix code, and make *All of Us* research much faster. But *All of Us* data **can't leave the Workbench**, and that includes sending it to an AI service. This skills class teaches a safe way to work: **the AI works on code on your own computer, GitHub carries the code, and the Workbench runs it.**
+
+It's for anyone who writes code for *All of Us*, in any series.
+
+## The class, in teaching order
+
+| Step | What | Page |
+|---|---|---|
+| **Before class** | Set up your computer: Git, a GitHub account, R, an editor (Positron), an AI tool, your fork of the course repository, and the Workbench connected to GitHub. 30 to 45 minutes | [Set up your computer](ai-setups.qmd), and the checklist in [Before you start](ai-coding.qmd#before-class) |
+| **In class** (about 2 hours) | 1. Check your setup · 2. The one rule, and the workflow · 3. Add resources (instructions file, data dictionary, genomic data article, tutorial code, talk transcripts) · 4. Work with the AI · 5. Check everything it writes · 6. The full round trip | [The class](ai-coding.qmd) |
+| **Hands-on** | Five exercises, with answers, and copy-ready prompts | [Exercises and prompt cards](ai-coding-exercises.qmd) |
+| **GitHub** | The class uses only a handful of Git commands, listed in [Part 1](ai-coding.qmd#part-1). For everything else, see the GitHub skill | [Skills: GitHub](skills-github.qmd) |
+
+## What you need
+
+- An *All of Us* account with **Controlled Tier** access, and your own workspace with a bucket (see [Get the course notebooks](../courses/get-notebooks.qmd))
+- A **GitHub account**, and your own computer where you can install software
+- An AI tool: **Claude Code** (needs a Claude subscription or API access) or **Yale's Clarity** (free for Yale users), or another chat tool
+
+## What it costs
+
+App time in the Workbench (about \$0.27 an hour), plus at most one query under \$1 in Exercise 5. An AI tool may have its own cost.
+
+## Keep All of Us data in the Workbench
+
+The AI sees **code, never data**. Don't paste, upload, or screenshot participant-level data, query results, or notebook outputs into any AI tool, and don't use AI coding agents in a workspace with *All of Us* data. The class explains why, and how.

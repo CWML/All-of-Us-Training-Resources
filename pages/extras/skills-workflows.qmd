@@ -1,0 +1,30 @@
+---
+title: "Skills: Using Workflows"
+description: "When one app isn't enough: what workflows are, then run a GWAS on all 22 chromosomes at once with dsub, and where Cromwell, Nextflow, and the Workflows tab fit"
+---
+
+Some analyses are too big for one app: the same steps on 22 chromosomes, or on thousands of files. A **workflow** runs them as separate jobs, side by side, on machines that start when needed and stop when done. This skill starts with the ideas, in plain language, then runs a real one.
+
+**Is it for you?** Only if a job is too big for one app. Take it after [4.2 A GWAS with PLINK](../courses/omics/4-2-gwas-plink.qmd).
+
+## The class, in teaching order
+
+| Step | What | Page |
+|---|---|---|
+| **Before class** | What workflows are, why researchers use them, when not to, and the ideas behind dsub, Cromwell, and Nextflow (reading) | [Workflows for Beginners](workflows-for-beginners.qmd) |
+| **In class** (110 minutes) | Run a GWAS on all 22 chromosomes at once with dsub, the settings *All of Us* needs, troubleshooting | [Running Workflows](workflows-dsub.qmd) |
+| **Going further** | What we tested with Cromwell (WDL) and Nextflow, in an app and on the Workflows tab | [Cromwell and Nextflow](cromwell-nextflow.qmd) |
+| **Reference** | The workspace's Workflows tab, batch jobs, and dsub | [Workflows tab](../workspace/workflows.qmd) |
+
+## What you need
+
+- An *All of Us* account with **Controlled Tier** access, and your own workspace with a bucket and an app (see [Get the course notebooks](../courses/get-notebooks.qmd))
+- **4.2 A GWAS with PLINK**, run first: the class builds on it
+
+## What it costs
+
+About **\$1** per student: under \$1 for the 23 small job machines (a few minutes each), plus the app. Workflow jobs start their own machines, which cost money while they run. Details are in the time and cost box on the [Running Workflows](workflows-dsub.qmd) page.
+
+## Keep All of Us data in the Workbench
+
+Workflow jobs run inside the Workbench, and their results stay in your bucket. Job logs can include your workspace's project ID and bucket address: clear outputs before committing a notebook, and share it through GitHub, never by downloading it.

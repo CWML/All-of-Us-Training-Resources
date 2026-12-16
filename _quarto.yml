@@ -44,7 +44,7 @@ website:
           - text: "Wearables series"
             href: pages/courses/wearables/index.qmd
           - text: "Skills classes"
-            href: pages/extras/ai-coding.qmd
+            href: pages/courses/index.qmd#skills-classes-and-guides
       - text: "Help & Links"
         href: pages/resources.qmd
     right:
@@ -178,24 +178,33 @@ website:
               href: pages/courses/wearables/6-3-sleep-and-heart-rate.qmd
         - section: "Skills classes"
           contents:
-            - text: "AI and GitHub"
-              href: pages/extras/ai-coding.qmd
-            - text: "AI setups on your computer"
-              href: pages/extras/ai-setups.qmd
-            - text: "AI exercises"
-              href: pages/extras/ai-coding-exercises.qmd
-            - text: "GitHub guide"
-              href: pages/extras/github-guide.qmd
-            - text: "Test a branch"
-              href: pages/extras/test-a-branch.qmd
-            - text: "Workflows for beginners"
-              href: pages/extras/workflows-for-beginners.qmd
-            - text: "Running workflows"
-              href: pages/extras/workflows-dsub.qmd
-            - text: "Cromwell and Nextflow"
-              href: pages/extras/cromwell-nextflow.qmd
-            - text: "Workflows tab"
-              href: pages/workspace/workflows.qmd
+            - section: "Skills: Coding with AI"
+              href: pages/extras/skills-ai.qmd
+              contents:
+                - text: "Set up your computer"
+                  href: pages/extras/ai-setups.qmd
+                - text: "The class"
+                  href: pages/extras/ai-coding.qmd
+                - text: "Exercises and prompt cards"
+                  href: pages/extras/ai-coding-exercises.qmd
+            - section: "Skills: GitHub"
+              href: pages/extras/skills-github.qmd
+              contents:
+                - text: "GitHub guide"
+                  href: pages/extras/github-guide.qmd
+                - text: "Test a branch"
+                  href: pages/extras/test-a-branch.qmd
+            - section: "Skills: Using workflows"
+              href: pages/extras/skills-workflows.qmd
+              contents:
+                - text: "Workflows for beginners"
+                  href: pages/extras/workflows-for-beginners.qmd
+                - text: "Running workflows"
+                  href: pages/extras/workflows-dsub.qmd
+                - text: "Cromwell and Nextflow"
+                  href: pages/extras/cromwell-nextflow.qmd
+                - text: "Workflows tab"
+                  href: pages/workspace/workflows.qmd
     - id: help
       title: "Help & Links"
       style: docked
