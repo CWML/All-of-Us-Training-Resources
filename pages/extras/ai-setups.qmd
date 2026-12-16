@@ -106,7 +106,7 @@ Then pick the `.venv` Python in Positron's interpreter picker. Add `.venv/` to y
 ::: {.callout-note collapse="false"}
 ## 4. Get your repo into Positron
 
-1. In Positron: **View → Command Palette** (Cmd+Shift+P on macOS, Ctrl+Shift+P on Windows), type **Git: Clone**, and paste your repo's URL. For this class, that's **your fork**: `https://github.com/YOUR-USERNAME/All-of-Us-Training-Resources.git`. Choose a folder on your computer **outside** cloud-synced folders if you can (OneDrive and similar can slow Git down).
+1. In Positron: **View → Command Palette** (Cmd+Shift+P on macOS, Ctrl+Shift+P on Windows), type **Git: Clone**, and paste your repo's URL. **In class**, you'll do this for a new practice repository we create together ([Part 1](ai-coding.qmd#part-1)). **To check it works now**, clone the course repository, which is public: `https://github.com/CWML/All-of-Us-Training-Resources.git` (or your fork, if you made one). Choose a folder on your computer **outside** cloud-synced folders if you can (OneDrive and similar can slow Git down).
 
 ::: {.annotated}
 ![](images/positron-git-clone.png){fig-alt="Positron's Command Palette at the top of the window, with git clone typed. The first result, Git: Clone, is outlined; Git: Clone (Recursive) is below it."}
@@ -126,11 +126,11 @@ Then pick the `.venv` Python in Positron's interpreter picker. Add `.venv/` to y
 ::: {.red-box style="left: 0.5%; top: 68.5%; width: 8.5%; height: 14.5%;"}
 :::
 :::
-**Keep the name `All-of-Us-Training-Resources`.** When you fork, GitHub suggests the same name as the course repository: don't change it. The commands on the class pages use that name, so a renamed fork breaks every copy-and-paste.
+**Making a fork? Keep the name `All-of-Us-Training-Resources`.** When you fork, GitHub suggests the same name as the course repository: don't change it. The commands on the class pages use that name, so a renamed fork breaks every copy-and-paste.
 
 2. Positron offers to **open** the cloned folder: say yes. Or later: **File → Open Folder**.
 3. The first time you push, Positron asks you to **sign in to GitHub** in your browser. Allow it.
-4. Add the **pre-commit check** (see [Set up your project](ai-coding.qmd#set-up-your-project-folders-.gitignore-and-a-reference-folder) and the [GitHub Guide](github-guide.qmd#safety-nets-make-mistakes-hard)): in Positron's terminal (**Terminal → New Terminal**), run the commands from **One-time setup**, step 3, above.
+4. The **pre-commit check**: in class, we add it to the practice project together ([Part 3, step 2](ai-coding.qmd#part-3)). For a fork, or any repository you'll commit to, run the commands from [the fork box](ai-coding.qmd#one-time-setup), step 3, in Positron's terminal (**Terminal → New Terminal**). More in the [GitHub Guide](github-guide.qmd#safety-nets-make-mistakes-hard).
 :::
 
 ::: {.callout-note collapse="false"}
@@ -140,7 +140,13 @@ Then pick the `.venv` Python in Positron's interpreter picker. Add `.venv/` to y
 2. Search for **claude**. Choose **Claude Code for VS Code**, published by **Anthropic** (with a blue verified tick). It's the official extension; the others in the list are from other companies. Positron gets extensions from the **Open VSX** marketplace, so it's the same extension VS Code users install (identifier `anthropic.claude-code`).
 3. Click **Install**. If Positron shows **Restart Extensions** (or *Restart Required*), click it.
 4. A **Claude** icon (an orange spark) appears at the top right of the editor. Click it, and **sign in** with your Anthropic account: Claude Code needs a Claude subscription or API access (check whether your institution provides one).
-5. Prefer the terminal? The extension page also describes the terminal version: run `claude` in Positron's terminal. It works the same way, with the same `CLAUDE.md` and settings.
+5. **Install the terminal version too: the class uses it.** In class, we run Claude Code in Positron's **terminal**, so everyone sees the same thing. It works the same way as the panel, with the same `CLAUDE.md` and settings. Open a terminal (**Terminal → New Terminal**) and paste the line for your system, from [Claude Code's setup page](https://code.claude.com/docs/en/setup):
+   - **macOS:** `curl -fsSL https://claude.ai/install.sh | bash`
+   - **Windows** (in PowerShell, the default terminal): `irm https://claude.ai/install.ps1 | iex`
+
+   Close the terminal, open a new one, and type `claude --version`: it prints a version number. Then type `claude`, and sign in when it asks (the same account as the extension). Type `/exit` to leave. *Command not found?* Follow the message the installer printed (it may ask you to add a folder to your PATH), or see the setup page's troubleshooting.
+
+   **On Windows,** the class's other commands (`cat`, `curl`, `printf`) need **Git Bash**, which comes with Git: in Positron's terminal panel, click the **⌄** next to **+** and choose **Git Bash**. Claude Code runs there too.
 
 ::: {.annotated}
 ![](images/positron-claude-extension.png){fig-alt="Positron's Extensions view, searched for claude. The first result, Claude Code for VS Code, published by Anthropic with a verified tick, is outlined; other AI extensions from other publishers are listed below it. The Extensions icon in the left bar is also outlined. On the right, the extension's page shows it is from open-vsx.org, with Restart Extensions, Disable, and Uninstall buttons, because it is already installed."}
@@ -166,7 +172,7 @@ Claude Code starts every session knowing **nothing** about your project: not the
 | `CLAUDE.md` | **Claude Code's instructions file.** Claude Code reads it automatically at the start of every session. In this course, its one line, `@AGENTS.md`, means "load the rules from `AGENTS.md`" | Claude Code | **Instructions** |
 | `.claude/settings.json` | **Deny rules**: files Claude Code is **never** allowed to read | Claude Code, which enforces them | **A lock**: it can't read those files, whatever it's asked |
 
-**In your fork of the course repository, all three are already there.** Open each one in Positron's Explorer and read it. (The course's `AGENTS.md` also has rules for writing the course pages: you can ignore those.)
+**In class, we create all three together**, in a new practice project ([Part 3](ai-coding.qmd#part-3)): you don't need to do it now. Read this step to know what they are. The course repository (a clone, or your fork) already has all three: open each one in Positron's Explorer to see an example. (The course's `AGENTS.md` also has rules for writing the course pages: you can ignore those.)
 
 1. **The instructions file: why, and how.**
    - **Why:** without it, you'd repeat the rules in every prompt, and forget some. With it, every session starts with them: *never print rows, hide small counts, check concept IDs, here's the dataset*. It's the single most useful thing you can set up.
@@ -217,7 +223,7 @@ Copy it, then change the parts in `<angle brackets>`. Keep it short: every line 
 :::
 2. **The deny rules: block it from reading data files**, as a second safety net. Your computer shouldn't hold any *All of Us* data anyway; these **deny rules** make sure Claude Code couldn't read a stray data file even if one appeared. Unlike the instructions file, they're a **lock**, not advice. They live in a file called `.claude/settings.json`, in the **top folder** of your repo (next to `AGENTS.md`).
 
-   - **In your fork of the course repository, it's already there.** In Positron's **Explorer** (the file list on the left), open the `.claude` folder and check you see `settings.json`.
+   - **In the course repository (a clone, or your fork), it's already there.** In Positron's **Explorer** (the file list on the left), open the `.claude` folder and check you see `settings.json`.
    - **In your own project,** create it: in the Explorer, click the **New Folder** icon and name it `.claude` (with the dot), then select that folder, click **New File**, name it `settings.json`, paste the rules below, and **save** (Cmd/Ctrl+S). A name starting with a dot is **hidden** in the Mac Finder, which is why we make it in Positron.
 
 ```json
