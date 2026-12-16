@@ -2081,14 +2081,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>See the difference.</strong> Ask Claude Code the same question again: <em>“What’s the OMOP concept ID for type 2 diabetes? Say where the answer comes from.”</em> Now it should answer <strong>201826</strong>, and name <code>reference/concepts.md</code>. Without references, an AI may answer <strong>201820</strong> from memory (that’s <a href="../../pages/extras/ai-coding-exercises.html#exercise-5-spot-the-mistakes">Exercise 5</a>’s mistake 2), or a different number. It’s the same AI: the difference is what it can check. Then ask it a column question: <em>“Which column of measurement holds the unit? Check the data dictionary.”</em></p>
 <p><span id="more-documents-for-your-own-projects"></span></p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Note: more documents, for your own projects
+<span class="screen-reader-only">Note</span>After class: more documents for your own projects (not needed in class)
 </div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Not needed in class. As your own project grows, add other public documents to <code>reference/</code>. A reference folder might grow to look like this:</p>
 <pre><code>reference/
@@ -2144,6 +2146,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <p><strong>Formats:</strong> plain text is easiest for an AI to read and search: <strong>CSV</strong> for tables, <strong>Markdown</strong> (<code>.md</code>) for notes and transcripts. Most coding agents can read PDFs too. Write down <strong>where each file came from and when</strong> (a line in <code>reference/README.md</code>): the documents change with each CDR version, and the AI can only be as current as its references.</p>
 <p>The deny rules leave <code>reference/</code> readable <strong>on purpose</strong>, so the AI can read the dictionary’s CSV files.</p>
+</div>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
