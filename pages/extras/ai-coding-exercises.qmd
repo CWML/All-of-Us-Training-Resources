@@ -3,20 +3,20 @@ title: "Coding with AI: Exercises and Prompt Cards"
 description: "Hands-on exercises for the Tips for Coding with AI class: what you may share with an AI, asking for new code, explaining and fixing code, spotting an AI's mistakes, the full round trip, and copy-ready prompts"
 ---
 
-**Exercises for [Skills: Tips for Coding with AI (R)](ai-coding.qmd)** · about 65 minutes in class · use any AI tool: Claude Code, Clarity, ChatGPT, Copilot…
+**Exercises for [Skills: Tips for Coding with AI (R)](ai-coding.qmd)** · exercises 1, 2, and 5 in class; 3, 4, and 6 after class · use any AI tool: Claude Code, Clarity, ChatGPT, Copilot…
 
 Each exercise has a **prompt to copy**, what to **do**, and an answer to open **after** you've tried. The code in them was tested on made-up data; none of it uses *All of Us* data.
 
-| Exercise | Minutes | You practise |
-|---|---|---|
-| [1. Safe to share?](#exercise-1-safe-to-share) | 5 | the one rule: what an AI may and may never see |
-| [2. Ask for new code](#exercise-2-ask-for-new-code) | 10 | describing what you want in plain words, then **checking** the code the AI writes |
-| [3. Explain this code](#exercise-3-explain-this-code) | 5 | using an AI to **read** code, and checking its explanation |
-| [4. Fix this error](#exercise-4-fix-this-error) | 10 | describing a problem without data; testing the fix |
-| [5. Spot the mistakes](#exercise-5-spot-the-mistakes) | 10 | reviewing AI code against the *All of Us* rules |
-| [6. The full round trip](#exercise-6-the-full-round-trip) | 25 | computer → GitHub → Workbench, with a real improvement |
+| Exercise | Minutes | When | You practise |
+|---|---|---|---|
+| [1. Safe to share?](#exercise-1-safe-to-share) | 5 | class, Part 2 (Try It Out 1) | the one rule: what an AI may and may never see |
+| [2. Ask for new code](#exercise-2-ask-for-new-code) | 15 | class, Part 5 (Try It Out 3) | describing what you want in plain words, then **checking** the code the AI writes |
+| [3. Explain this code](#exercise-3-explain-this-code) | 5 | after class (Try It Out 5) | using an AI to **read** code, and checking its explanation |
+| [4. Fix this error](#exercise-4-fix-this-error) | 10 | after class (Try It Out 6) | describing a problem without data; testing the fix |
+| [5. Spot the mistakes](#exercise-5-spot-the-mistakes) | 10 | class, Part 6 (Try It Out 4) | reviewing AI code against the *All of Us* rules |
+| [6. The full round trip](#exercise-6-the-full-round-trip) | 25 | after class (Try It Out 7) | computer → GitHub → Workbench, with a real improvement |
 
-Before class, finish the [**Before class** checklist](ai-coding.qmd#before-class): exercises 2 to 5 need only an AI tool, but exercise 6 needs everything on it.
+Before class, finish the [**Before class** checklist](ai-coding.qmd#before-class). Exercises 1 to 5 need only an AI tool; in class, we do exercise 2 in the practice project we build together, and run it in the Workbench. Exercise 6 needs a repository you can push to: your practice project, or a fork of the course repository.
 
 ## Exercise 1: Safe to share?
 
@@ -61,9 +61,9 @@ Before class, finish the [**Before class** checklist](ai-coding.qmd#before-class
 
 **The task:** a simple cohort question. *How many people in our cohort sample have **chronic kidney disease** (CKD), among the cases and among the controls?*
 
-**Paste this prompt** into your AI tool. With Claude Code in your fork, it can read `notebooks/aou_setup.R` and `AGENTS.md` itself; with a chat tool, also paste the list of helper functions from the top of `aou_setup.R`.
+**Paste this prompt** into your AI tool. With Claude Code in the class's practice project (or a fork of the course repository), it can read `notebooks/aou_setup.R` and `CLAUDE.md` itself; with a chat tool, also paste the list of helper functions from the top of `aou_setup.R`.
 
-> *Using the All of Us CDR v9 OMOP tables in BigQuery and the helper functions in `notebooks/aou_setup.R`, write R code that counts how many people in `cohort_sample` have chronic kidney disease, in each cohort. `cohort_sample` has the columns `person_id` and `cohort` (case or control). Include every more specific kind of CKD. Hide small counts. Then make a small made-up `cohort_sample` and a made-up list of people with CKD, so I can test the counting part on my computer.*
+> *Using the All of Us CDR v9 OMOP tables in BigQuery and the helper functions in `notebooks/aou_setup.R`, write R code that counts how many people in `cohort_sample` have chronic kidney disease, in each cohort. `cohort_sample` has the columns `person_id` and `cohort` (case or control). Include every more specific kind of CKD. Hide small counts. Save it as `notebooks/practice/ckd_counts.R`. Then make a small made-up `cohort_sample` and a made-up list of people with CKD, in `notebooks/practice/test_ckd_counts.R`, so I can test the counting part on my computer.*
 
 Notice that the prompt **doesn't give a concept ID**, on purpose. Does the AI look one up, say it's unsure, or write one from memory?
 
@@ -80,7 +80,7 @@ Notice that the prompt **doesn't give a concept ID**, on purpose. Does the AI lo
 | **No rows printed** | No `head()`, and nothing that prints IDs |
 | **The test** | The made-up test runs on your computer, and gives the counts you expect |
 
-**Optional, in the Workbench:** run it on the real data. Class 1.2 found CKD in **28%** of cases and **7%** of controls. Is the AI's code close?
+**In the Workbench** (class, Part 7): run it on the real data. Class 1.2 found CKD in **28%** of cases and **7%** of controls. Is the AI's code close?
 
 <details>
 <summary><b>Show one answer</b></summary>
@@ -274,7 +274,7 @@ t2d %>%
 
 **The task:** the worked example's `count_by_group()` hides counts of 1 to 20. But, as the class page warns, if a cohort has **exactly one** hidden count, it can be worked out by subtraction from the cohort's total. Fix that.
 
-**On your computer**, in your fork:
+**On your computer**, in a repository you can push to: your fork of the course repository, or the class's practice project (then use `notebooks/practice/helpers.R`, and in the Workbench, `cd ~/aou-ai-practice` and a notebook in `notebooks/practice/`):
 
 1. Start a branch: `git checkout -b count-by-group`.
 2. **Paste this prompt** (with Claude Code, it can create the file itself; with a chat tool, paste the function from the worked example too):

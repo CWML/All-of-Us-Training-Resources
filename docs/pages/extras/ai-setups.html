@@ -967,7 +967,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="callout-6" class="callout-6-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <ol type="1">
-<li>In Positron: <strong>View → Command Palette</strong> (Cmd+Shift+P on macOS, Ctrl+Shift+P on Windows), type <strong>Git: Clone</strong>, and paste your repo’s URL. For this class, that’s <strong>your fork</strong>: <code>https://github.com/YOUR-USERNAME/All-of-Us-Training-Resources.git</code>. Choose a folder on your computer <strong>outside</strong> cloud-synced folders if you can (OneDrive and similar can slow Git down).</li>
+<li>In Positron: <strong>View → Command Palette</strong> (Cmd+Shift+P on macOS, Ctrl+Shift+P on Windows), type <strong>Git: Clone</strong>, and paste your repo’s URL. <strong>In class</strong>, you’ll do this for a new practice repository we create together (<a href="../../pages/extras/ai-coding.html#part-1">Part 1</a>). <strong>To check it works now</strong>, clone the course repository, which is public: <code>https://github.com/CWML/All-of-Us-Training-Resources.git</code> (or your fork, if you made one). Choose a folder on your computer <strong>outside</strong> cloud-synced folders if you can (OneDrive and similar can slow Git down).</li>
 </ol>
 <div class="annotated">
 <p><a href="images/positron-git-clone.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="images/positron-git-clone.png" class="img-fluid" alt="Positron's Command Palette at the top of the window, with git clone typed. The first result, Git: Clone, is outlined; Git: Clone (Recursive) is below it."></a></p>
@@ -985,11 +985,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </div>
 </div>
-<p><strong>Keep the name <code>All-of-Us-Training-Resources</code>.</strong> When you fork, GitHub suggests the same name as the course repository: don’t change it. The commands on the class pages use that name, so a renamed fork breaks every copy-and-paste.</p>
+<p><strong>Making a fork? Keep the name <code>All-of-Us-Training-Resources</code>.</strong> When you fork, GitHub suggests the same name as the course repository: don’t change it. The commands on the class pages use that name, so a renamed fork breaks every copy-and-paste.</p>
 <ol start="2" type="1">
 <li>Positron offers to <strong>open</strong> the cloned folder: say yes. Or later: <strong>File → Open Folder</strong>.</li>
 <li>The first time you push, Positron asks you to <strong>sign in to GitHub</strong> in your browser. Allow it.</li>
-<li>Add the <strong>pre-commit check</strong> (see <a href="../../pages/extras/ai-coding.html#set-up-your-project-folders-.gitignore-and-a-reference-folder">Set up your project</a> and the <a href="../../pages/extras/github-guide.html#safety-nets-make-mistakes-hard">GitHub Guide</a>): in Positron’s terminal (<strong>Terminal → New Terminal</strong>), run the commands from <strong>One-time setup</strong>, step 3, above.</li>
+<li>The <strong>pre-commit check</strong>: in class, we add it to the practice project together (<a href="../../pages/extras/ai-coding.html#part-3">Part 3, step 2</a>). For a fork, or any repository you’ll commit to, run the commands from <a href="../../pages/extras/ai-coding.html#one-time-setup">the fork box</a>, step 3, in Positron’s terminal (<strong>Terminal → New Terminal</strong>). More in the <a href="../../pages/extras/github-guide.html#safety-nets-make-mistakes-hard">GitHub Guide</a>.</li>
 </ol>
 </div>
 </div>
@@ -1007,11 +1007,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="callout-7" class="callout-7-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <ol type="1">
-<li>In Positron, open the <strong>Extensions</strong> view: the <strong>squares icon</strong> in the left bar, or <strong>View → Extensions</strong> (Cmd+Shift+X on macOS, Ctrl+Shift+X on Windows).</li>
-<li>Search for <strong>claude</strong>. Choose <strong>Claude Code for VS Code</strong>, published by <strong>Anthropic</strong> (with a blue verified tick). It’s the official extension; the others in the list are from other companies. Positron gets extensions from the <strong>Open VSX</strong> marketplace, so it’s the same extension VS Code users install (identifier <code>anthropic.claude-code</code>).</li>
-<li>Click <strong>Install</strong>. If Positron shows <strong>Restart Extensions</strong> (or <em>Restart Required</em>), click it.</li>
-<li>A <strong>Claude</strong> icon (an orange spark) appears at the top right of the editor. Click it, and <strong>sign in</strong> with your Anthropic account: Claude Code needs a Claude subscription or API access (check whether your institution provides one).</li>
-<li>Prefer the terminal? The extension page also describes the terminal version: run <code>claude</code> in Positron’s terminal. It works the same way, with the same <code>CLAUDE.md</code> and settings.</li>
+<li><p>In Positron, open the <strong>Extensions</strong> view: the <strong>squares icon</strong> in the left bar, or <strong>View → Extensions</strong> (Cmd+Shift+X on macOS, Ctrl+Shift+X on Windows).</p></li>
+<li><p>Search for <strong>claude</strong>. Choose <strong>Claude Code for VS Code</strong>, published by <strong>Anthropic</strong> (with a blue verified tick). It’s the official extension; the others in the list are from other companies. Positron gets extensions from the <strong>Open VSX</strong> marketplace, so it’s the same extension VS Code users install (identifier <code>anthropic.claude-code</code>).</p></li>
+<li><p>Click <strong>Install</strong>. If Positron shows <strong>Restart Extensions</strong> (or <em>Restart Required</em>), click it.</p></li>
+<li><p>A <strong>Claude</strong> icon (an orange spark) appears at the top right of the editor. Click it, and <strong>sign in</strong> with your Anthropic account: Claude Code needs a Claude subscription or API access (check whether your institution provides one).</p></li>
+<li><p><strong>Install the terminal version too: the class uses it.</strong> In class, we run Claude Code in Positron’s <strong>terminal</strong>, so everyone sees the same thing. It works the same way as the panel, with the same <code>CLAUDE.md</code> and settings. Open a terminal (<strong>Terminal → New Terminal</strong>) and paste the line for your system, from <a href="https://code.claude.com/docs/en/setup">Claude Code’s setup page</a>:</p>
+<ul>
+<li><strong>macOS:</strong> <code>curl -fsSL https://claude.ai/install.sh | bash</code></li>
+<li><strong>Windows</strong> (in PowerShell, the default terminal): <code>irm https://claude.ai/install.ps1 | iex</code></li>
+</ul>
+<p>Close the terminal, open a new one, and type <code>claude --version</code>: it prints a version number. Then type <code>claude</code>, and sign in when it asks (the same account as the extension). Type <code>/exit</code> to leave. <em>Command not found?</em> Follow the message the installer printed (it may ask you to add a folder to your PATH), or see the setup page’s troubleshooting.</p>
+<p><strong>On Windows,</strong> the class’s other commands (<code>cat</code>, <code>curl</code>, <code>printf</code>) need <strong>Git Bash</strong>, which comes with Git: in Positron’s terminal panel, click the <strong>⌄</strong> next to <strong>+</strong> and choose <strong>Git Bash</strong>. Claude Code runs there too.</p></li>
 </ol>
 <div class="annotated">
 <p><a href="images/positron-claude-extension.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="images/positron-claude-extension.png" class="img-fluid" alt="Positron's Extensions view, searched for claude. The first result, Claude Code for VS Code, published by Anthropic with a verified tick, is outlined; other AI extensions from other publishers are listed below it. The Extensions icon in the left bar is also outlined. On the right, the extension's page shows it is from open-vsx.org, with Restart Extensions, Disable, and Uninstall buttons, because it is already installed."></a></p>
@@ -1075,7 +1081,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p><strong>In your fork of the course repository, all three are already there.</strong> Open each one in Positron’s Explorer and read it. (The course’s <code>AGENTS.md</code> also has rules for writing the course pages: you can ignore those.)</p>
+<p><strong>In class, we create all three together</strong>, in a new practice project (<a href="../../pages/extras/ai-coding.html#part-3">Part 3</a>): you don’t need to do it now. Read this step to know what they are. The course repository (a clone, or your fork) already has all three: open each one in Positron’s Explorer to see an example. (The course’s <code>AGENTS.md</code> also has rules for writing the course pages: you can ignore those.)</p>
 <ol type="1">
 <li><strong>The instructions file: why, and how.</strong>
 <ul>
@@ -1136,7 +1142,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ol start="2" type="1">
 <li><p><strong>The deny rules: block it from reading data files</strong>, as a second safety net. Your computer shouldn’t hold any <em>All of Us</em> data anyway; these <strong>deny rules</strong> make sure Claude Code couldn’t read a stray data file even if one appeared. Unlike the instructions file, they’re a <strong>lock</strong>, not advice. They live in a file called <code>.claude/settings.json</code>, in the <strong>top folder</strong> of your repo (next to <code>AGENTS.md</code>).</p>
 <ul>
-<li><strong>In your fork of the course repository, it’s already there.</strong> In Positron’s <strong>Explorer</strong> (the file list on the left), open the <code>.claude</code> folder and check you see <code>settings.json</code>.</li>
+<li><strong>In the course repository (a clone, or your fork), it’s already there.</strong> In Positron’s <strong>Explorer</strong> (the file list on the left), open the <code>.claude</code> folder and check you see <code>settings.json</code>.</li>
 <li><strong>In your own project,</strong> create it: in the Explorer, click the <strong>New Folder</strong> icon and name it <code>.claude</code> (with the dot), then select that folder, click <strong>New File</strong>, name it <code>settings.json</code>, paste the rules below, and <strong>save</strong> (Cmd/Ctrl+S). A name starting with a dot is <strong>hidden</strong> in the Mac Finder, which is why we make it in Positron.</li>
 </ul></li>
 </ol>

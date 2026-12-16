@@ -6,7 +6,7 @@ This folder is for **public** *All of Us* and OMOP documentation, kept on your o
 
 | File to save here | Source |
 |---|---|
-| `cdr_v9_data_dictionary_*.csv` | the CDR v9 data dictionary Google Sheet, linked from the [Data Dictionaries](https://support.researchallofus.org/hc/en-us/articles/360033200232-Data-Dictionaries) article: **File → Download → CSV** for each tab you need |
+| `cdr_v9_data_dictionary_*.csv` | the CDR v9 data dictionary Google Sheet, linked from the [Data Dictionaries](https://support.researchallofus.org/hc/en-us/articles/360033200232-Data-Dictionaries) article: **File → Download → CSV** for each tab you need (start with **OMOP-Compatible Tables**: every OMOP table and column) |
 | `genomic_multiomics_data_organization.pdf` | [How the All of Us Genomic and multi-omics data are organized](https://support.researchallofus.org/hc/en-us/articles/49999549117588-How-the-All-of-Us-Genomic-and-multi-omics-data-are-organized) |
 | `omop_cdm_*.md` or `.html` | the [OMOP CDM documentation](https://ohdsi.github.io/CommonDataModel/) and [wiki](https://github.com/OHDSI/CommonDataModel/wiki), for CDM v5.x |
 | `talks/<date> <title>.md` | transcripts of *All of Us* talks on YouTube: under the video, **…more → Show transcript**, copy it into a text file with the title, date, and link at the top |

@@ -788,13 +788,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><strong>Exercises for <a href="../../pages/extras/ai-coding.html">Skills: Tips for Coding with AI (R)</a></strong> · about 65 minutes in class · use any AI tool: Claude Code, Clarity, ChatGPT, Copilot…</p>
+<p><strong>Exercises for <a href="../../pages/extras/ai-coding.html">Skills: Tips for Coding with AI (R)</a></strong> · exercises 1, 2, and 5 in class; 3, 4, and 6 after class · use any AI tool: Claude Code, Clarity, ChatGPT, Copilot…</p>
 <p>Each exercise has a <strong>prompt to copy</strong>, what to <strong>do</strong>, and an answer to open <strong>after</strong> you’ve tried. The code in them was tested on made-up data; none of it uses <em>All of Us</em> data.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
 <th>Exercise</th>
 <th>Minutes</th>
+<th>When</th>
 <th>You practise</th>
 </tr>
 </thead>
@@ -802,36 +803,42 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="odd">
 <td><a href="#exercise-1-safe-to-share">1. Safe to share?</a></td>
 <td>5</td>
+<td>class, Part 2 (Try It Out 1)</td>
 <td>the one rule: what an AI may and may never see</td>
 </tr>
 <tr class="even">
 <td><a href="#exercise-2-ask-for-new-code">2. Ask for new code</a></td>
-<td>10</td>
+<td>15</td>
+<td>class, Part 5 (Try It Out 3)</td>
 <td>describing what you want in plain words, then <strong>checking</strong> the code the AI writes</td>
 </tr>
 <tr class="odd">
 <td><a href="#exercise-3-explain-this-code">3. Explain this code</a></td>
 <td>5</td>
+<td>after class (Try It Out 5)</td>
 <td>using an AI to <strong>read</strong> code, and checking its explanation</td>
 </tr>
 <tr class="even">
 <td><a href="#exercise-4-fix-this-error">4. Fix this error</a></td>
 <td>10</td>
+<td>after class (Try It Out 6)</td>
 <td>describing a problem without data; testing the fix</td>
 </tr>
 <tr class="odd">
 <td><a href="#exercise-5-spot-the-mistakes">5. Spot the mistakes</a></td>
 <td>10</td>
+<td>class, Part 6 (Try It Out 4)</td>
 <td>reviewing AI code against the <em>All of Us</em> rules</td>
 </tr>
 <tr class="even">
 <td><a href="#exercise-6-the-full-round-trip">6. The full round trip</a></td>
 <td>25</td>
+<td>after class (Try It Out 7)</td>
 <td>computer → GitHub → Workbench, with a real improvement</td>
 </tr>
 </tbody>
 </table>
-<p>Before class, finish the <a href="../../pages/extras/ai-coding.html#before-class"><strong>Before class</strong> checklist</a>: exercises 2 to 5 need only an AI tool, but exercise 6 needs everything on it.</p>
+<p>Before class, finish the <a href="../../pages/extras/ai-coding.html#before-class"><strong>Before class</strong> checklist</a>. Exercises 1 to 5 need only an AI tool; in class, we do exercise 2 in the practice project we build together, and run it in the Workbench. Exercise 6 needs a repository you can push to: your practice project, or a fork of the course repository.</p>
 <section id="exercise-1-safe-to-share" class="level2">
 <h2 class="anchored" data-anchor-id="exercise-1-safe-to-share">Exercise 1: Safe to share?</h2>
 <p><strong>No AI needed.</strong> For each item, decide: may you paste it into an AI tool (outside the Workbench)?</p>
@@ -966,9 +973,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="exercise-2-ask-for-new-code">Exercise 2: Ask for new code</h2>
 <p><strong>Why:</strong> this is what most people want an AI for: describe what you want in plain words, and get the code. The AI is fast at it. Your job is to <strong>check</strong> what it wrote before you run it on real data.</p>
 <p><strong>The task:</strong> a simple cohort question. <em>How many people in our cohort sample have <strong>chronic kidney disease</strong> (CKD), among the cases and among the controls?</em></p>
-<p><strong>Paste this prompt</strong> into your AI tool. With Claude Code in your fork, it can read <code>notebooks/aou_setup.R</code> and <code>AGENTS.md</code> itself; with a chat tool, also paste the list of helper functions from the top of <code>aou_setup.R</code>.</p>
+<p><strong>Paste this prompt</strong> into your AI tool. With Claude Code in the class’s practice project (or a fork of the course repository), it can read <code>notebooks/aou_setup.R</code> and <code>CLAUDE.md</code> itself; with a chat tool, also paste the list of helper functions from the top of <code>aou_setup.R</code>.</p>
 <blockquote class="blockquote">
-<p><em>Using the All of Us CDR v9 OMOP tables in BigQuery and the helper functions in <code>notebooks/aou_setup.R</code>, write R code that counts how many people in <code>cohort_sample</code> have chronic kidney disease, in each cohort. <code>cohort_sample</code> has the columns <code>person_id</code> and <code>cohort</code> (case or control). Include every more specific kind of CKD. Hide small counts. Then make a small made-up <code>cohort_sample</code> and a made-up list of people with CKD, so I can test the counting part on my computer.</em></p>
+<p><em>Using the All of Us CDR v9 OMOP tables in BigQuery and the helper functions in <code>notebooks/aou_setup.R</code>, write R code that counts how many people in <code>cohort_sample</code> have chronic kidney disease, in each cohort. <code>cohort_sample</code> has the columns <code>person_id</code> and <code>cohort</code> (case or control). Include every more specific kind of CKD. Hide small counts. Save it as <code>notebooks/practice/ckd_counts.R</code>. Then make a small made-up <code>cohort_sample</code> and a made-up list of people with CKD, in <code>notebooks/practice/test_ckd_counts.R</code>, so I can test the counting part on my computer.</em></p>
 </blockquote>
 <p>Notice that the prompt <strong>doesn’t give a concept ID</strong>, on purpose. Does the AI look one up, say it’s unsure, or write one from memory?</p>
 <p><strong>Then check</strong> the answer, one row at a time:</p>
@@ -1014,7 +1021,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p><strong>Optional, in the Workbench:</strong> run it on the real data. Class 1.2 found CKD in <strong>28%</strong> of cases and <strong>7%</strong> of controls. Is the AI’s code close?</p>
+<p><strong>In the Workbench</strong> (class, Part 7): run it on the real data. Class 1.2 found CKD in <strong>28%</strong> of cases and <strong>7%</strong> of controls. Is the AI’s code close?</p>
 <details>
 <summary>
 <b>Show one answer</b>
@@ -1235,7 +1242,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="exercise-6-the-full-round-trip">Exercise 6: The full round trip</h2>
 <p><strong>Why:</strong> this is the whole class in one task: the AI improves code on your computer, GitHub carries it, and the Workbench runs it on real data that never leaves.</p>
 <p><strong>The task:</strong> the worked example’s <code>count_by_group()</code> hides counts of 1 to 20. But, as the class page warns, if a cohort has <strong>exactly one</strong> hidden count, it can be worked out by subtraction from the cohort’s total. Fix that.</p>
-<p><strong>On your computer</strong>, in your fork:</p>
+<p><strong>On your computer</strong>, in a repository you can push to: your fork of the course repository, or the class’s practice project (then use <code>notebooks/practice/helpers.R</code>, and in the Workbench, <code>cd ~/aou-ai-practice</code> and a notebook in <code>notebooks/practice/</code>):</p>
 <ol type="1">
 <li><p>Start a branch: <code>git checkout -b count-by-group</code>.</p></li>
 <li><p><strong>Paste this prompt</strong> (with Claude Code, it can create the file itself; with a chat tool, paste the function from the worked example too):</p>
