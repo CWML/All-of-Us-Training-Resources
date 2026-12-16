@@ -1,17 +1,17 @@
 ---
-title: "Skills: Tips for Coding with AI"
+title: "Skills: Tips for Coding with AI (R)"
 description: "A skills class on using AI assistants to write and fix All of Us code safely: set up your computer, the one rule, giving the AI the right resources, checking its work, and the round trip to the Workbench"
 ---
 
-AI assistants (Claude, ChatGPT, Gemini, GitHub Copilot) can write, explain, and fix code, and make *All of Us* research much faster. But *All of Us* data **can't leave the Workbench**, and that includes sending it to an AI service. This skills class teaches a safe way to work: **the AI works on code on your own computer, GitHub carries the code, and the Workbench runs it.**
+AI assistants (Claude, ChatGPT, Gemini, GitHub Copilot) can write, explain, and fix code, and make *All of Us* research much faster. But *All of Us* data **can't leave the Workbench**, and that includes sending it to an AI service. This skills class, in **R**, teaches a safe way to work: **the AI works on code on your own computer, GitHub carries the code, and the Workbench runs it.**
 
-It's for anyone who writes code for *All of Us*, in any series.
+It's for anyone who writes R code for *All of Us*, in any series. A **Python** version will follow.
 
 ## The class, in teaching order
 
 | Step | What | Page |
 |---|---|---|
-| **Before class** | Set up your computer: Git, a GitHub account, R, an editor (Positron), an AI tool, your fork of the course repository, and the Workbench connected to GitHub. 30 to 45 minutes | [Set up your computer](ai-setups.qmd), and the checklist in [Before you start](ai-coding.qmd#before-class) |
+| **Before class** | Set up your computer: Git, a GitHub account, R (Python optional), an editor (Positron), an AI tool, your fork of the course repository, and the Workbench connected to GitHub. 30 to 45 minutes | [Set up your computer](ai-setups.qmd), and the checklist in [Before you start](ai-coding.qmd#before-class) |
 | **In class** (about 2 hours) | 1. Check your setup · 2. The one rule, and the workflow · 3. Add resources (instructions file, data dictionary, genomic data article, tutorial code, talk transcripts) · 4. Work with the AI · 5. Check everything it writes · 6. The full round trip | [The class](ai-coding.qmd) |
 | **Hands-on** | Five exercises, with answers, and copy-ready prompts | [Exercises and prompt cards](ai-coding-exercises.qmd) |
 | **GitHub** | The class uses only a handful of Git commands, listed in [Part 1](ai-coding.qmd#part-1). For everything else, see the GitHub skill | [Skills: GitHub](skills-github.qmd) |

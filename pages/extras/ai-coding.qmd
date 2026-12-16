@@ -1,18 +1,18 @@
 ---
-title: "Skills: Tips for Coding with AI"
+title: "Skills: Tips for Coding with AI (R)"
 description: "Use an AI assistant to write and fix All of Us code safely: the AI works on code on your computer, GitHub carries the code, and the Workbench runs it"
 code-annotations: below
 ---
 
-**Skills class** · about 2 hours, with a break · no *All of Us* data leaves the Workbench
+**Skills class** · R · about 2 hours, with a break · no *All of Us* data leaves the Workbench
 
 [Exercises and prompt cards](ai-coding-exercises.qmd){.btn .btn-outline-primary .btn-sm}
 [Set up your computer](ai-setups.qmd){.btn .btn-outline-secondary .btn-sm}
-[Skills: Tips for Coding with AI, overview](skills-ai.qmd){.btn .btn-outline-secondary .btn-sm}
+[Skills: Tips for Coding with AI (R), overview](skills-ai.qmd){.btn .btn-outline-secondary .btn-sm}
 
 AI assistants (Claude, ChatGPT, Gemini, GitHub Copilot) are very good at writing, explaining, and fixing code. They can make *All of Us* research much faster, especially for people new to R, Python, or SQL. But *All of Us* data **can't leave the Workbench**, and that includes sending it to an AI service.
 
-This class shows a workflow that gets the benefits without the risk: **the AI works on code on your own computer, GitHub carries the code, and the Workbench runs it.** It's the workflow we used to build every notebook in this course.
+This class shows a workflow that gets the benefits without the risk: **the AI works on code on your own computer, GitHub carries the code, and the Workbench runs it.** It's the workflow we used to build every notebook in this course. This class uses **R**; a Python version will follow.
 
 **Hands-on:** five exercises and copy-ready prompts are on [Coding with AI: Exercises and Prompt Cards](ai-coding-exercises.qmd).
 
@@ -58,7 +58,7 @@ The setup takes about **30 to 45 minutes**, mostly installing. Do it **before** 
 |---|---|---|---|
 | ☐ | **A GitHub account**, with two-factor authentication on | [github.com/signup](https://github.com/signup); then **Settings → Password and authentication** | GitHub shows *Two-factor authentication: Enabled* |
 | ☐ | **Git** | [Setup page, step 2](ai-setups.qmd#claude-code-in-positron) | `git --version` prints a version |
-| ☐ | **R**, and the course packages | [Setup page, step 1](ai-setups.qmd#claude-code-in-positron), then `install.packages(c("tidyverse", "lubridate", "broom", "survival"))` | `Rscript -e 'library(tidyverse)'` runs without an error |
+| ☐ | **R**, and the course packages | [Setup page, step 1](ai-setups.qmd#claude-code-in-positron), then `install.packages(c("tidyverse", "lubridate", "broom", "survival"))` (Python is optional: not needed for this class) | `Rscript -e 'library(tidyverse)'` runs without an error |
 | ☐ | **An editor**: Positron (recommended), VS Code, or RStudio | [Setup page, step 3](ai-setups.qmd#claude-code-in-positron) | It opens, and shows your R version |
 | ☐ | **An AI tool** | **Claude Code** (needs a Claude subscription or API access: [setup page, step 5](ai-setups.qmd#claude-code-in-positron)), or **Yale's Clarity** (free for Yale users: [setup page](ai-setups.qmd#yales-clarity-platform)), or another chat tool | Ask it *"What is a left join in R?"* |
 | ☐ | **Your own copy (fork) of the course repository**, on your computer | On [the course repository](https://github.com/CWML/All-of-Us-Training-Resources), click **Fork**. Then clone **your fork** ([setup page, step 4](ai-setups.qmd#claude-code-in-positron)) and add the pre-commit check ([One-time setup](#one-time-setup), step 3). In your fork's **Actions** tab, click the button to **enable workflows**, so the GitHub safety check runs there too | `git remote -v` shows **your** GitHub username |
@@ -252,8 +252,10 @@ cat > .gitignore << 'END'
 # Private notes
 /Notes/
 
-# Clutter that Jupyter and your computer create
+# Clutter that Jupyter, Python, and your computer create
 .ipynb_checkpoints/
+__pycache__/
+.venv/
 Untitled*.ipynb
 .DS_Store
 END
