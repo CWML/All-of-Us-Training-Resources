@@ -1,0 +1,32 @@
+---
+title: "Skills: GitHub"
+description: "Move notebooks and scripts between the Workbench and GitHub safely: connect an app to GitHub, push and pull, safety nets that keep data and outputs out, and test a branch before it's merged"
+---
+
+GitHub keeps **one true copy** of your code, records every change, and lets you move code between the Workbench, your computer, and your colleagues, without moving any data. This skill is at your own pace: a step-by-step guide, and a walkthrough for testing someone else's changes.
+
+**Only need the course notebooks?** You don't need any of this: [Get the course notebooks](../courses/get-notebooks.qmd) takes three commands, with no GitHub account.
+
+## The guides, in order
+
+| Step | What you learn | Page |
+|---|---|---|
+| **1. Data protection first** | What counts as data (including the less obvious leaks), and the safety nets: a `.gitignore`, a pre-commit check, a check on GitHub | [GitHub Guide](github-guide.qmd#read-this-first-data-protection) |
+| **2. Connect the Workbench to GitHub** | Start an app, open a terminal, test the connection, add your SSH key, set your Git identity (one time) | [GitHub Guide, Steps 1 and 2](github-guide.qmd#step-1-start-an-app-and-open-a-terminal) |
+| **3. Push your work** | Path A: add your work to an existing repository. Path B: create a new one | [GitHub Guide, Paths A and B](github-guide.qmd#path-a-add-your-work-to-an-existing-repo) |
+| **4. Keep in sync, and share** | The everyday workflow, sharing with colleagues, troubleshooting, and what to do if something slips through | [GitHub Guide](github-guide.qmd#ongoing-workflow-keeping-in-sync) |
+| **5. Test a branch** | Run a colleague's, an instructor's, or your own branch in the Workbench before it's merged | [Test a Branch in the Workbench](test-a-branch.qmd) |
+
+## Where it's used
+
+- **[Skills: Tips for Coding with AI](skills-ai.qmd):** GitHub carries code between your computer, where the AI works, and the Workbench, where the data stays. That class uses only a few commands, and links here for the rest.
+- **[Skills: Using Workflows](skills-workflows.qmd):** workflow files and scripts live in a repository too.
+
+## What you need
+
+- An *All of Us* workspace and an app (see [Get the course notebooks](../courses/get-notebooks.qmd))
+- A **GitHub account**, with two-factor authentication on
+
+## Keep All of Us data in the Workbench
+
+A repository is outside the Workbench: anyone with access to it can see what's in it. Push **code only**, with outputs cleared, and never data files, query results, or counts of 1 to 20. The safety nets in the guide make mistakes hard.
