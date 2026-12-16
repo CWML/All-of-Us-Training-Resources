@@ -270,9 +270,13 @@ Three things worth knowing:
 - **A `.gitignore` doesn't remove files Git already tracks.** If a file was committed before the rule existed, remove it from Git (keeping it on disk) with `git rm --cached <file>`, and commit. If it contained data, see [If something slips through](github-guide.qmd#if-something-slips-through).
 
 
-#### The instructions file: the rules, once
+#### The instructions file (`AGENTS.md` and `CLAUDE.md`): the rules, once
 
-**Give the AI the context once.** Most tools read a project instructions file (e.g. `CLAUDE.md` for Claude Code, `.github/copilot-instructions.md` for Copilot, `AGENTS.md` for several others). Put the rules and the setting in it, so you don't repeat them in every prompt:
+You set this up before class ([setup, step 6](ai-setups.qmd#claude-code-in-positron)), and it's already in your fork. Here's what it does, and why each rule is there.
+
+**Give the AI the context once.** An AI starts every session knowing nothing about your project. Most tools read a project instructions file (e.g. `CLAUDE.md` for Claude Code, `.github/copilot-instructions.md` for Copilot, `AGENTS.md` for several others). Put the rules and the setting in it, so you don't repeat them in every prompt. In the course repository, the rules are in **`AGENTS.md`**, and **`CLAUDE.md`** has one line, `@AGENTS.md`, which tells Claude Code to load them: one set of rules for every tool.
+
+A short version of the rules (your fork's `AGENTS.md` is longer, and the setup page has a [template for your own projects](ai-setups.qmd#claude-code-in-positron)):
 
 ```markdown
 # Instructions for AI assistants
@@ -288,6 +292,20 @@ This repo holds code for the All of Us Researcher Workbench 2.0 (Verily).
 - Look up concept IDs; never invent them. Public reference documents are in reference/: check table names, column names, and concept IDs there first. Say when you're unsure.
 - Test new code on a small made-up data frame with the same columns.
 ```
+
+**Why each rule is there:** each one prevents a mistake an AI really makes. You'll find most of them in [Exercise 5](ai-coding-exercises.qmd#exercise-5-spot-the-mistakes).
+
+| Rule | Without it, the AI may… | Exercise 5 |
+|---|---|---|
+| The dataset, and *"WORKSPACE_CDR … NOT set"* | use the old Workbench's variables, and the query fails | mistake 1 |
+| *"You will never see the data"* | ask you to paste a result or a few rows | |
+| *"Never print … individual rows"* | end with `head()`, which prints IDs, dates, and values | mistake 5 |
+| *"Small counts … must be hidden"* | show groups of 1 to 20 people | mistake 8 |
+| *"Select only the columns needed"* | write `SELECT *` on a huge table, and you pay for every column | mistake 4 |
+| *"Never invent [concept IDs]"*, *"check … reference/"* | write an ID or a column from memory | mistakes 2 and 6 |
+| *"Test … on a small made-up data frame"* | hand you code that's never been run | |
+
+**Instructions aren't a lock.** The AI follows these rules most of the time, but not always: you still check its work (Part 5). The **deny rules** in `.claude/settings.json` are different: Claude Code **can't** read those files, whatever it's asked. And the last rule points to the reference folder, next.
 
 #### A reference folder: public context for the AI
 

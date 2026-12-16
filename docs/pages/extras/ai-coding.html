@@ -1295,9 +1295,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>A <code>.gitignore</code> doesn’t remove files Git already tracks.</strong> If a file was committed before the rule existed, remove it from Git (keeping it on disk) with <code>git rm --cached &lt;file&gt;</code>, and commit. If it contained data, see <a href="../../pages/extras/github-guide.html#if-something-slips-through">If something slips through</a>.</li>
 </ul>
 </section>
-<section id="the-instructions-file-the-rules-once" class="level4">
-<h4 class="anchored" data-anchor-id="the-instructions-file-the-rules-once">The instructions file: the rules, once</h4>
-<p><strong>Give the AI the context once.</strong> Most tools read a project instructions file (e.g.&nbsp;<code>CLAUDE.md</code> for Claude Code, <code>.github/copilot-instructions.md</code> for Copilot, <code>AGENTS.md</code> for several others). Put the rules and the setting in it, so you don’t repeat them in every prompt:</p>
+<section id="the-instructions-file-agents.md-and-claude.md-the-rules-once" class="level4">
+<h4 class="anchored" data-anchor-id="the-instructions-file-agents.md-and-claude.md-the-rules-once">The instructions file (<code>AGENTS.md</code> and <code>CLAUDE.md</code>): the rules, once</h4>
+<p>You set this up before class (<a href="../../pages/extras/ai-setups.html#claude-code-in-positron">setup, step 6</a>), and it’s already in your fork. Here’s what it does, and why each rule is there.</p>
+<p><strong>Give the AI the context once.</strong> An AI starts every session knowing nothing about your project. Most tools read a project instructions file (e.g.&nbsp;<code>CLAUDE.md</code> for Claude Code, <code>.github/copilot-instructions.md</code> for Copilot, <code>AGENTS.md</code> for several others). Put the rules and the setting in it, so you don’t repeat them in every prompt. In the course repository, the rules are in <strong><code>AGENTS.md</code></strong>, and <strong><code>CLAUDE.md</code></strong> has one line, <code>@AGENTS.md</code>, which tells Claude Code to load them: one set of rules for every tool.</p>
+<p>A short version of the rules (your fork’s <code>AGENTS.md</code> is longer, and the setup page has a <a href="../../pages/extras/ai-setups.html#claude-code-in-positron">template for your own projects</a>):</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Instructions for AI assistants</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>This repo holds code for the All of Us Researcher Workbench 2.0 (Verily).</span>
@@ -1310,6 +1312,59 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>BigQuery charges by data read: select only the columns needed, and warn me about any query on a large table.</span>
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Look up concept IDs; never invent them. Public reference documents are in reference/: check table names, column names, and concept IDs there first. Say when you're unsure.</span>
 <span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Test new code on a small made-up data frame with the same columns.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Why each rule is there:</strong> each one prevents a mistake an AI really makes. You’ll find most of them in <a href="../../pages/extras/ai-coding-exercises.html#exercise-5-spot-the-mistakes">Exercise 5</a>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Rule</th>
+<th>Without it, the AI may…</th>
+<th>Exercise 5</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The dataset, and <em>“WORKSPACE_CDR … NOT set”</em></td>
+<td>use the old Workbench’s variables, and the query fails</td>
+<td>mistake 1</td>
+</tr>
+<tr class="even">
+<td><em>“You will never see the data”</em></td>
+<td>ask you to paste a result or a few rows</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><em>“Never print … individual rows”</em></td>
+<td>end with <code>head()</code>, which prints IDs, dates, and values</td>
+<td>mistake 5</td>
+</tr>
+<tr class="even">
+<td><em>“Small counts … must be hidden”</em></td>
+<td>show groups of 1 to 20 people</td>
+<td>mistake 8</td>
+</tr>
+<tr class="odd">
+<td><em>“Select only the columns needed”</em></td>
+<td>write <code>SELECT *</code> on a huge table, and you pay for every column</td>
+<td>mistake 4</td>
+</tr>
+<tr class="even">
+<td><em>“Never invent [concept IDs]”</em>, <em>“check … reference/”</em></td>
+<td>write an ID or a column from memory</td>
+<td>mistakes 2 and 6</td>
+</tr>
+<tr class="odd">
+<td><em>“Test … on a small made-up data frame”</em></td>
+<td>hand you code that’s never been run</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Instructions aren’t a lock.</strong> The AI follows these rules most of the time, but not always: you still check its work (Part 5). The <strong>deny rules</strong> in <code>.claude/settings.json</code> are different: Claude Code <strong>can’t</strong> read those files, whatever it’s asked. And the last rule points to the reference folder, next.</p>
 </section>
 <section id="a-reference-folder-public-context-for-the-ai" class="level4">
 <h4 class="anchored" data-anchor-id="a-reference-folder-public-context-for-the-ai">A reference folder: public context for the AI</h4>

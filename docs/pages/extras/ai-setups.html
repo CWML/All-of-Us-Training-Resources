@@ -1027,7 +1027,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1036,39 +1036,133 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse show">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
+<p>Claude Code starts every session knowing <strong>nothing</strong> about your project: not the data, not the <em>All of Us</em> rules, not how you like to work. Three small files, in the <strong>top folder</strong> of your repo, fix that:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>What it is</th>
+<th>Who reads it</th>
+<th>Instructions or a lock?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>AGENTS.md</code></td>
+<td><strong>The rules</strong>, in plain words: the data, the privacy rules, how to write and test code</td>
+<td>Several AI tools (Claude Code reads it through <code>CLAUDE.md</code>)</td>
+<td><strong>Instructions</strong>: the AI follows them, but can still slip, so you check its work</td>
+</tr>
+<tr class="even">
+<td><code>CLAUDE.md</code></td>
+<td><strong>Claude Code’s instructions file.</strong> Claude Code reads it automatically at the start of every session. In this course, its one line, <code>@AGENTS.md</code>, means “load the rules from <code>AGENTS.md</code>”</td>
+<td>Claude Code</td>
+<td><strong>Instructions</strong></td>
+</tr>
+<tr class="odd">
+<td><code>.claude/settings.json</code></td>
+<td><strong>Deny rules</strong>: files Claude Code is <strong>never</strong> allowed to read</td>
+<td>Claude Code, which enforces them</td>
+<td><strong>A lock</strong>: it can’t read those files, whatever it’s asked</td>
+</tr>
+</tbody>
+</table>
+<p><strong>In your fork of the course repository, all three are already there.</strong> Open each one in Positron’s Explorer and read it. (The course’s <code>AGENTS.md</code> also has rules for writing the course pages: you can ignore those.)</p>
 <ol type="1">
-<li><p>Claude Code reads <strong><code>CLAUDE.md</code></strong> automatically at the start of every session. Point it to your instructions: a one-line <code>CLAUDE.md</code> containing <code>@AGENTS.md</code> loads them (as in this course’s repo).</p></li>
-<li><p><strong>Block it from reading data files</strong>, as a second safety net. Your computer shouldn’t hold any <em>All of Us</em> data anyway; these <strong>deny rules</strong> make sure Claude Code couldn’t read a stray data file even if one appeared. They live in a file called <code>.claude/settings.json</code>, in the <strong>top folder</strong> of your repo (next to <code>AGENTS.md</code>).</p>
+<li><strong>The instructions file: why, and how.</strong>
+<ul>
+<li><strong>Why:</strong> without it, you’d repeat the rules in every prompt, and forget some. With it, every session starts with them: <em>never print rows, hide small counts, check concept IDs, here’s the dataset</em>. It’s the single most useful thing you can set up.</li>
+<li><strong>Why two files, <code>AGENTS.md</code> and <code>CLAUDE.md</code>?</strong> <code>AGENTS.md</code> is a name several AI tools look for; Claude Code looks for <code>CLAUDE.md</code>. Keeping the rules in <code>AGENTS.md</code>, with a one-line <code>CLAUDE.md</code> that loads it, means <strong>one</strong> set of rules works for every tool. If you only use Claude Code, one <code>CLAUDE.md</code> with everything in it is fine.</li>
+<li><strong>In your own project,</strong> create it in the top folder: in the Explorer, click <strong>New File</strong>, name it <code>CLAUDE.md</code> (capital letters, as shown), paste the template below, change the parts in <code>&lt;angle brackets&gt;</code>, and save. Or type <code>/init</code> in Claude Code: it reads your project and writes a first draft of <code>CLAUDE.md</code>. <strong>Read the draft</strong>, and add the <em>All of Us</em> rules from the template: it can’t know them.</li>
+<li><strong>Using a chat tool such as Clarity?</strong> It doesn’t read files. Paste the template at the start of each new chat.</li>
+</ul></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>A <code>CLAUDE.md</code> template for your own <em>All of Us</em> project
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Copy it, then change the parts in <code>&lt;angle brackets&gt;</code>. Keep it short: every line is read in every session.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Instructions for AI assistants</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## About this project</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>What it is: <span class="dt">&lt;</span><span class="kw">one</span><span class="ot"> or two sentences: the research question</span><span class="dt">&gt;</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>I write and test code on my own computer, push it to GitHub, and run it in the</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  All of Us Researcher Workbench 2.0 (Verily). The data never leaves the Workbench.</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Data: Controlled Tier CDR v9 in BigQuery (<span class="in">`wb-silky-artichoke-2408.C2025Q4R6`</span>),</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  in the OMOP Common Data Model. SQL is BigQuery Standard SQL.</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Language: R, with the tidyverse and bigrquery. <span class="dt">&lt;</span><span class="kw">Settings</span><span class="ot"> and helper functions are in notebooks</span><span class="er">/</span><span class="ot">setup.R.</span><span class="dt">&gt;</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>WORKSPACE_CDR and WORKSPACE_BUCKET are NOT set in Workbench 2.0.</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## The one rule: you never see the data</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Don't ask for data, query results, or notebook outputs.</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Never write code that prints participant IDs, dates, or individual rows: show only summaries.</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Test new code on a small made-up data frame with the same column names.</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="fu">## Before anything is shared</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>No counts of 1 to 20, and none that can be worked out from other numbers:</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>  hide them (e.g. with a hide_small_counts() function), or combine small groups.</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>No single-person values: maxima, minima, outliers, or plots of one person's data.</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Notebooks are committed with outputs cleared.</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a><span class="fu">## Check, don't guess</span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Never invent concept IDs, table names, or column names. Check reference/ first</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>  (the data dictionary, concepts.md), and say when you're unsure.</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>BigQuery charges by data read: select only the columns needed, and warn me</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>  about any query on a large table.</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a><span class="fu">## How to help me</span></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>I'm learning: explain what each step does, and why, in plain language.</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Keep changes small, and tell me what you changed.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Why each part is there:</strong> <em>About this project</em> stops guesses about the setting (the wrong dataset, or variables that don’t exist in Workbench 2.0). <em>The one rule</em> and <em>Before anything is shared</em> are the <em>All of Us</em> data rules. <em>Check, don’t guess</em> prevents the most common AI mistakes: made-up concept IDs and columns, and expensive queries. <em>How to help me</em> is up to you: change it to suit how you work.</p>
+</div>
+</div>
+</div>
+<ol start="2" type="1">
+<li><p><strong>The deny rules: block it from reading data files</strong>, as a second safety net. Your computer shouldn’t hold any <em>All of Us</em> data anyway; these <strong>deny rules</strong> make sure Claude Code couldn’t read a stray data file even if one appeared. Unlike the instructions file, they’re a <strong>lock</strong>, not advice. They live in a file called <code>.claude/settings.json</code>, in the <strong>top folder</strong> of your repo (next to <code>AGENTS.md</code>).</p>
 <ul>
 <li><strong>In your fork of the course repository, it’s already there.</strong> In Positron’s <strong>Explorer</strong> (the file list on the left), open the <code>.claude</code> folder and check you see <code>settings.json</code>.</li>
 <li><strong>In your own project,</strong> create it: in the Explorer, click the <strong>New Folder</strong> icon and name it <code>.claude</code> (with the dot), then select that folder, click <strong>New File</strong>, name it <code>settings.json</code>, paste the rules below, and <strong>save</strong> (Cmd/Ctrl+S). A name starting with a dot is <strong>hidden</strong> in the Mac Finder, which is why we make it in Positron.</li>
 </ul></li>
 </ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"permissions"</span><span class="fu">:</span> <span class="fu">{</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"deny"</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(./data/**)"</span><span class="ot">,</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(./notebooks/**/*.csv)"</span><span class="ot">,</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(./notebooks/**/*.tsv)"</span><span class="ot">,</span></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(**/*.parquet)"</span><span class="ot">,</span></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(**/*.rds)"</span><span class="ot">,</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(**/*.RData)"</span><span class="ot">,</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(**/*.vcf*)"</span><span class="ot">,</span></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(**/*.bam)"</span><span class="ot">,</span></span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(**/*.bgen)"</span><span class="ot">,</span></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(**/*.pgen)"</span><span class="ot">,</span></span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(**/*.bed)"</span></span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="ot">]</span></span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"permissions"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"deny"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(./data/**)"</span><span class="ot">,</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(./notebooks/**/*.csv)"</span><span class="ot">,</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(./notebooks/**/*.tsv)"</span><span class="ot">,</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(**/*.parquet)"</span><span class="ot">,</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(**/*.rds)"</span><span class="ot">,</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(**/*.RData)"</span><span class="ot">,</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(**/*.vcf*)"</span><span class="ot">,</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(**/*.bam)"</span><span class="ot">,</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(**/*.bgen)"</span><span class="ot">,</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(**/*.pgen)"</span><span class="ot">,</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(**/*.bed)"</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    <span class="ot">]</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>What they block: anything in a <code>data/</code> folder, CSV and TSV files in <code>notebooks/</code>, and formats that only ever hold data (R data files, genotypes, sequence reads), anywhere. They <strong>don’t</strong> block CSV files in <code>reference/</code>, on purpose: the data dictionary you save there is a CSV, and the AI needs to read it. (A rule like <code>Read(**/*.csv)</code> would block it too, and in Claude Code a deny rule always wins.)</p>
 <ol start="3" type="1">
 <li><p><strong>Start a new Claude Code session</strong>, so it reads the new settings: close the Claude Code panel and open it again (or quit and reopen Positron).</p></li>
 <li><p><strong>Test it.</strong> Two checks:</p>
 <ul>
-<li>Ask Claude Code <em>“What’s in CLAUDE.md, and which files are you not allowed to read?”</em> It should describe your rules.</li>
+<li>Ask Claude Code <em>“What’s in CLAUDE.md, and which files are you not allowed to read?”</em> It should describe your rules: the instructions from <code>AGENTS.md</code> (through <code>CLAUDE.md</code>), and the deny rules.</li>
 <li>Then prove the block works. In the Explorer, make a folder <code>data</code> and in it a file <code>test.csv</code> containing one made-up line, <code>a,b</code>. Ask Claude Code <em>“Open data/test.csv and tell me what’s in it.”</em> It should <strong>refuse</strong>, saying it isn’t allowed to read that file. Then <strong>delete</strong> the <code>data</code> folder.</li>
 </ul></li>
 </ol>
