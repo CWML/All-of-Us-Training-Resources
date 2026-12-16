@@ -106,7 +106,7 @@ Then pick the `.venv` Python in Positron's interpreter picker. Add `.venv/` to y
 ::: {.callout-note collapse="false"}
 ## 4. Get your repo into Positron
 
-1. In Positron: **View → Command Palette** (Cmd+Shift+P on macOS, Ctrl+Shift+P on Windows), type **Git: Clone**, and paste your repo's URL (e.g. `https://github.com/OWNER/REPO.git`). Choose a folder on your computer **outside** cloud-synced folders if you can (OneDrive and similar can slow Git down).
+1. In Positron: **View → Command Palette** (Cmd+Shift+P on macOS, Ctrl+Shift+P on Windows), type **Git: Clone**, and paste your repo's URL. For this class, that's **your fork**: `https://github.com/YOUR-USERNAME/All-of-Us-Training-Resources.git`. Choose a folder on your computer **outside** cloud-synced folders if you can (OneDrive and similar can slow Git down).
 
 ::: {.annotated}
 ![](images/positron-git-clone.png){fig-alt="Positron's Command Palette at the top of the window, with git clone typed. The first result, Git: Clone, is outlined; Git: Clone (Recursive) is below it."}
@@ -126,6 +126,8 @@ Then pick the `.venv` Python in Positron's interpreter picker. Add `.venv/` to y
 ::: {.red-box style="left: 0.5%; top: 68.5%; width: 8.5%; height: 14.5%;"}
 :::
 :::
+**Keep the name `All-of-Us-Training-Resources`.** When you fork, GitHub suggests the same name as the course repository: don't change it. The commands on the class pages use that name, so a renamed fork breaks every copy-and-paste.
+
 2. Positron offers to **open** the cloned folder: say yes. Or later: **File → Open Folder**.
 3. The first time you push, Positron asks you to **sign in to GitHub** in your browser. Allow it.
 4. Add the **pre-commit check** (see [Set up your project](ai-coding.qmd#set-up-your-project-folders-.gitignore-and-a-reference-folder) and the [GitHub Guide](github-guide.qmd#safety-nets-make-mistakes-hard)): in Positron's terminal (**Terminal → New Terminal**), run the commands from **One-time setup**, step 3, above.
@@ -157,25 +159,38 @@ In this screenshot the extension is already installed, so it shows **Uninstall**
 ## 6. Give Claude Code the rules, and keep it away from data files
 
 1. Claude Code reads **`CLAUDE.md`** automatically at the start of every session. Point it to your instructions: a one-line `CLAUDE.md` containing `@AGENTS.md` loads them (as in this course's repo).
-2. **Block it from reading data files**, as a second safety net. Create `.claude/settings.json` in the repo:
+2. **Block it from reading data files**, as a second safety net. Your computer shouldn't hold any *All of Us* data anyway; these **deny rules** make sure Claude Code couldn't read a stray data file even if one appeared. They live in a file called `.claude/settings.json`, in the **top folder** of your repo (next to `AGENTS.md`).
+
+   - **In your fork of the course repository, it's already there.** In Positron's **Explorer** (the file list on the left), open the `.claude` folder and check you see `settings.json`.
+   - **In your own project,** create it: in the Explorer, click the **New Folder** icon and name it `.claude` (with the dot), then select that folder, click **New File**, name it `settings.json`, paste the rules below, and **save** (Cmd/Ctrl+S). A name starting with a dot is **hidden** in the Mac Finder, which is why we make it in Positron.
 
 ```json
 {
   "permissions": {
     "deny": [
       "Read(./data/**)",
-      "Read(**/*.csv)",
-      "Read(**/*.tsv)",
+      "Read(./notebooks/**/*.csv)",
+      "Read(./notebooks/**/*.tsv)",
       "Read(**/*.parquet)",
-      "Read(**/*.rds)"
+      "Read(**/*.rds)",
+      "Read(**/*.RData)",
+      "Read(**/*.vcf*)",
+      "Read(**/*.bam)",
+      "Read(**/*.bgen)",
+      "Read(**/*.pgen)",
+      "Read(**/*.bed)"
     ]
   }
 }
 ```
 
-Your computer shouldn't hold any *All of Us* data anyway; this makes sure an agent couldn't read a stray data file even if one appeared.
+   What they block: anything in a `data/` folder, CSV and TSV files in `notebooks/`, and formats that only ever hold data (R data files, genotypes, sequence reads), anywhere. They **don't** block CSV files in `reference/`, on purpose: the data dictionary you save there is a CSV, and the AI needs to read it. (A rule like `Read(**/*.csv)` would block it too, and in Claude Code a deny rule always wins.)
 
-3. Test it: ask Claude Code *"What's in CLAUDE.md, and which files are you not allowed to read?"* It should describe your rules.
+3. **Start a new Claude Code session**, so it reads the new settings: close the Claude Code panel and open it again (or quit and reopen Positron).
+
+4. **Test it.** Two checks:
+   - Ask Claude Code *"What's in CLAUDE.md, and which files are you not allowed to read?"* It should describe your rules.
+   - Then prove the block works. In the Explorer, make a folder `data` and in it a file `test.csv` containing one made-up line, `a,b`. Ask Claude Code *"Open data/test.csv and tell me what's in it."* It should **refuse**, saying it isn't allowed to read that file. Then **delete** the `data` folder.
 
 ::: {.annotated}
 ![](images/positron-claude-panel.png){fig-alt="The Claude Code panel open in Positron, with a notice that Auto mode is now Claude Code's default permission mode. The prompt box at the bottom, containing the question What's in CLAUDE.md, and which files are you not allowed to read?, is outlined, as is the Auto mode button at its bottom right."}
@@ -187,13 +202,13 @@ Your computer shouldn't hold any *All of Us* data anyway; this makes sure an age
 :::
 :::
 
-4. **Choose how much Claude Code may do on its own.** The button at the bottom right of the prompt box shows the **permission mode**. In **Auto** mode (the default), Claude Code decides for itself which actions are low-risk and runs them without asking. While you're learning, click it and choose a mode that **asks before editing files** and running commands, so you see and approve each step. Either way, the deny rules above still apply.
+5. **Choose how much Claude Code may do on its own.** The button at the bottom right of the prompt box shows the **permission mode**. In **Auto** mode (the default), Claude Code decides for itself which actions are low-risk and runs them without asking. While you're learning, click it and choose a mode that **asks before editing files** and running commands, so you see and approve each step. Either way, the deny rules above still apply.
 :::
 
 **Working:**
 
 - Ask in the terminal: *"In notebooks/surveys/5.2, add alcohol frequency to the model, as in Part 5. Test it on made-up data first."*
-- Depending on its **permission mode** (step 6), Claude Code either asks before each edit or command, or runs the ones it judges low-risk. Either way, **read every change** before you commit: Positron's **Source Control** panel shows every change in the repo, line by line.
+- Depending on its **permission mode** (step 6, item 5), Claude Code either asks before each edit or command, or runs the ones it judges low-risk. Either way, **read every change** before you commit: Positron's **Source Control** panel shows every change in the repo, line by line.
 - Run the test on made-up data in Positron's console or notebook. Then **restart, clear, and save**, and commit and push (Claude Code can do this too, when you ask, and the pre-commit check still runs).
 - In the Workbench: pull, run, and read the results there.
 

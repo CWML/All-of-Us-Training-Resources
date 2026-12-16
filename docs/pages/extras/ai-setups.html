@@ -967,7 +967,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="callout-6" class="callout-6-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <ol type="1">
-<li>In Positron: <strong>View → Command Palette</strong> (Cmd+Shift+P on macOS, Ctrl+Shift+P on Windows), type <strong>Git: Clone</strong>, and paste your repo’s URL (e.g.&nbsp;<code>https://github.com/OWNER/REPO.git</code>). Choose a folder on your computer <strong>outside</strong> cloud-synced folders if you can (OneDrive and similar can slow Git down).</li>
+<li>In Positron: <strong>View → Command Palette</strong> (Cmd+Shift+P on macOS, Ctrl+Shift+P on Windows), type <strong>Git: Clone</strong>, and paste your repo’s URL. For this class, that’s <strong>your fork</strong>: <code>https://github.com/YOUR-USERNAME/All-of-Us-Training-Resources.git</code>. Choose a folder on your computer <strong>outside</strong> cloud-synced folders if you can (OneDrive and similar can slow Git down).</li>
 </ol>
 <div class="annotated">
 <p><a href="images/positron-git-clone.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="images/positron-git-clone.png" class="img-fluid" alt="Positron's Command Palette at the top of the window, with git clone typed. The first result, Git: Clone, is outlined; Git: Clone (Recursive) is below it."></a></p>
@@ -985,6 +985,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </div>
 </div>
+<p><strong>Keep the name <code>All-of-Us-Training-Resources</code>.</strong> When you fork, GitHub suggests the same name as the course repository: don’t change it. The commands on the class pages use that name, so a renamed fork breaks every copy-and-paste.</p>
 <ol start="2" type="1">
 <li>Positron offers to <strong>open</strong> the cloned folder: say yes. Or later: <strong>File → Open Folder</strong>.</li>
 <li>The first time you push, Positron asks you to <strong>sign in to GitHub</strong> in your browser. Allow it.</li>
@@ -1038,23 +1039,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="callout-8" class="callout-8-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <ol type="1">
-<li>Claude Code reads <strong><code>CLAUDE.md</code></strong> automatically at the start of every session. Point it to your instructions: a one-line <code>CLAUDE.md</code> containing <code>@AGENTS.md</code> loads them (as in this course’s repo).</li>
-<li><strong>Block it from reading data files</strong>, as a second safety net. Create <code>.claude/settings.json</code> in the repo:</li>
+<li><p>Claude Code reads <strong><code>CLAUDE.md</code></strong> automatically at the start of every session. Point it to your instructions: a one-line <code>CLAUDE.md</code> containing <code>@AGENTS.md</code> loads them (as in this course’s repo).</p></li>
+<li><p><strong>Block it from reading data files</strong>, as a second safety net. Your computer shouldn’t hold any <em>All of Us</em> data anyway; these <strong>deny rules</strong> make sure Claude Code couldn’t read a stray data file even if one appeared. They live in a file called <code>.claude/settings.json</code>, in the <strong>top folder</strong> of your repo (next to <code>AGENTS.md</code>).</p>
+<ul>
+<li><strong>In your fork of the course repository, it’s already there.</strong> In Positron’s <strong>Explorer</strong> (the file list on the left), open the <code>.claude</code> folder and check you see <code>settings.json</code>.</li>
+<li><strong>In your own project,</strong> create it: in the Explorer, click the <strong>New Folder</strong> icon and name it <code>.claude</code> (with the dot), then select that folder, click <strong>New File</strong>, name it <code>settings.json</code>, paste the rules below, and <strong>save</strong> (Cmd/Ctrl+S). A name starting with a dot is <strong>hidden</strong> in the Mac Finder, which is why we make it in Positron.</li>
+</ul></li>
 </ol>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"permissions"</span><span class="fu">:</span> <span class="fu">{</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"deny"</span><span class="fu">:</span> <span class="ot">[</span></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(./data/**)"</span><span class="ot">,</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(**/*.csv)"</span><span class="ot">,</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(**/*.tsv)"</span><span class="ot">,</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(./notebooks/**/*.csv)"</span><span class="ot">,</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(./notebooks/**/*.tsv)"</span><span class="ot">,</span></span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(**/*.parquet)"</span><span class="ot">,</span></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(**/*.rds)"</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="ot">]</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Your computer shouldn’t hold any <em>All of Us</em> data anyway; this makes sure an agent couldn’t read a stray data file even if one appeared.</p>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(**/*.rds)"</span><span class="ot">,</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(**/*.RData)"</span><span class="ot">,</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(**/*.vcf*)"</span><span class="ot">,</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(**/*.bam)"</span><span class="ot">,</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(**/*.bgen)"</span><span class="ot">,</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(**/*.pgen)"</span><span class="ot">,</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Read(**/*.bed)"</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="ot">]</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>What they block: anything in a <code>data/</code> folder, CSV and TSV files in <code>notebooks/</code>, and formats that only ever hold data (R data files, genotypes, sequence reads), anywhere. They <strong>don’t</strong> block CSV files in <code>reference/</code>, on purpose: the data dictionary you save there is a CSV, and the AI needs to read it. (A rule like <code>Read(**/*.csv)</code> would block it too, and in Claude Code a deny rule always wins.)</p>
 <ol start="3" type="1">
-<li>Test it: ask Claude Code <em>“What’s in CLAUDE.md, and which files are you not allowed to read?”</em> It should describe your rules.</li>
+<li><p><strong>Start a new Claude Code session</strong>, so it reads the new settings: close the Claude Code panel and open it again (or quit and reopen Positron).</p></li>
+<li><p><strong>Test it.</strong> Two checks:</p>
+<ul>
+<li>Ask Claude Code <em>“What’s in CLAUDE.md, and which files are you not allowed to read?”</em> It should describe your rules.</li>
+<li>Then prove the block works. In the Explorer, make a folder <code>data</code> and in it a file <code>test.csv</code> containing one made-up line, <code>a,b</code>. Ask Claude Code <em>“Open data/test.csv and tell me what’s in it.”</em> It should <strong>refuse</strong>, saying it isn’t allowed to read that file. Then <strong>delete</strong> the <code>data</code> folder.</li>
+</ul></li>
 </ol>
 <div class="annotated">
 <p><a href="images/positron-claude-panel.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="images/positron-claude-panel.png" class="img-fluid" alt="The Claude Code panel open in Positron, with a notice that Auto mode is now Claude Code's default permission mode. The prompt box at the bottom, containing the question What's in CLAUDE.md, and which files are you not allowed to read?, is outlined, as is the Auto mode button at its bottom right."></a></p>
@@ -1065,7 +1081,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </div>
 </div>
-<ol start="4" type="1">
+<ol start="5" type="1">
 <li><strong>Choose how much Claude Code may do on its own.</strong> The button at the bottom right of the prompt box shows the <strong>permission mode</strong>. In <strong>Auto</strong> mode (the default), Claude Code decides for itself which actions are low-risk and runs them without asking. While you’re learning, click it and choose a mode that <strong>asks before editing files</strong> and running commands, so you see and approve each step. Either way, the deny rules above still apply.</li>
 </ol>
 </div>
@@ -1074,7 +1090,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Working:</strong></p>
 <ul>
 <li>Ask in the terminal: <em>“In notebooks/surveys/5.2, add alcohol frequency to the model, as in Part 5. Test it on made-up data first.”</em></li>
-<li>Depending on its <strong>permission mode</strong> (step 6), Claude Code either asks before each edit or command, or runs the ones it judges low-risk. Either way, <strong>read every change</strong> before you commit: Positron’s <strong>Source Control</strong> panel shows every change in the repo, line by line.</li>
+<li>Depending on its <strong>permission mode</strong> (step 6, item 5), Claude Code either asks before each edit or command, or runs the ones it judges low-risk. Either way, <strong>read every change</strong> before you commit: Positron’s <strong>Source Control</strong> panel shows every change in the repo, line by line.</li>
 <li>Run the test on made-up data in Positron’s console or notebook. Then <strong>restart, clear, and save</strong>, and commit and push (Claude Code can do this too, when you ask, and the pre-commit check still runs).</li>
 <li>In the Workbench: pull, run, and read the results there.</li>
 </ul>
