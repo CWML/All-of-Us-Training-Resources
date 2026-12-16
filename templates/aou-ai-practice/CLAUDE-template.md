@@ -11,7 +11,9 @@
 - Settings and helper functions are in notebooks/aou_setup.R: run_query(), run_if_cheap(),
   hide_small_counts(), load_cohort_sample(), load_data(), save_data(). Use them; don't rewrite them.
 - The cohort query is notebooks/sql/t2d_cohort.sql.
-- New R scripts go in notebooks/practice/, and start with source("../aou_setup.R").
+- New code goes in notebooks/practice/: Jupyter notebooks (R kernel) for code that runs
+  in the Workbench, and R scripts for tests on made-up data. Notebooks start with
+  source("../aou_setup.R").
 - WORKSPACE_CDR and WORKSPACE_BUCKET are NOT set in Workbench 2.0.
 
 ## The one rule: you never see the data

@@ -63,7 +63,7 @@ Before class, finish the [**Before class** checklist](ai-coding.qmd#before-class
 
 **Paste this prompt** into your AI tool. With Claude Code in the class's practice project (or a fork of the course repository), it can read `notebooks/aou_setup.R` and `CLAUDE.md` itself; with a chat tool, also paste the list of helper functions from the top of `aou_setup.R`.
 
-> *Using the All of Us CDR v9 OMOP tables in BigQuery and the helper functions in `notebooks/aou_setup.R`, write R code that counts how many people in `cohort_sample` have chronic kidney disease, in each cohort. `cohort_sample` has the columns `person_id` and `cohort` (case or control). Include every more specific kind of CKD. Hide small counts. Save it as `notebooks/practice/ckd_counts.R`. Then make a small made-up `cohort_sample` and a made-up list of people with CKD, in `notebooks/practice/test_ckd_counts.R`, so I can test the counting part on my computer.*
+> *Using the All of Us CDR v9 OMOP tables in BigQuery and the helper functions in `notebooks/aou_setup.R`, write R code that counts how many people in `cohort_sample` have chronic kidney disease, in each cohort. `cohort_sample` has the columns `person_id` and `cohort` (case or control). Include every more specific kind of CKD. Hide small counts. Save it as `notebooks/practice/ckd_counts.ipynb`, a Jupyter notebook with the R kernel. Then make a small made-up `cohort_sample` and a made-up list of people with CKD, in `notebooks/practice/test_ckd_counts.R`, so I can test the counting part on my computer.*
 
 Notice that the prompt **doesn't give a concept ID**, on purpose. Does the AI look one up, say it's unsure, or write one from memory?
 
