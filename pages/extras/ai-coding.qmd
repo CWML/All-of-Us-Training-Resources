@@ -1,10 +1,14 @@
 ---
-title: "Coding with AI and GitHub"
+title: "Skills: Tips for Coding with AI"
 description: "Use an AI assistant to write and fix All of Us code safely: the AI works on code on your computer, GitHub carries the code, and the Workbench runs it"
 code-annotations: below
 ---
 
-**A class for anyone who writes code for *All of Us*** · about 90 minutes · no *All of Us* data leaves the Workbench
+**Skills class** · about 2 hours, with a break · no *All of Us* data leaves the Workbench
+
+[Exercises and prompt cards](ai-coding-exercises.qmd){.btn .btn-outline-primary .btn-sm}
+[Set up your computer](ai-setups.qmd){.btn .btn-outline-secondary .btn-sm}
+[Skills: Tips for Coding with AI, overview](skills-ai.qmd){.btn .btn-outline-secondary .btn-sm}
 
 AI assistants (Claude, ChatGPT, Gemini, GitHub Copilot) are very good at writing, explaining, and fixing code. They can make *All of Us* research much faster, especially for people new to R, Python, or SQL. But *All of Us* data **can't leave the Workbench**, and that includes sending it to an AI service.
 
@@ -14,15 +18,37 @@ This class shows a workflow that gets the benefits without the risk: **the AI wo
 
 | Time | Part | You do |
 |---|---|---|
-| 0:00 | [**1. The one rule**, and the AI tools inside the Workbench](#part-1) | listen, ask |
-| 0:10 | [**2. The workflow** and the project setup (checked before class)](#part-2) | fix any setup problems |
-| 0:20 | [**3. Exercise 1**: Safe to share?](#part-3) | ✋ 5 min |
-| 0:25 | [**4. The worked example**: the AI's first answer has a bug, and the test finds it](#part-4) | watch |
-| 0:35 | [**5. Exercise 2**: Explain this code](#part-5) | ✋ 5 min |
-| 0:40 | [**5. Exercise 3**: Fix this error](#part-5) | ✋ 10 min |
-| 0:50 | [**6. Check everything the AI writes**, then **Exercise 4**: Spot the mistakes](#part-6) | ✋ 10 min |
-| 1:00 | [**7. Exercise 5**: The full round trip](#part-7) | ✋ 25 min |
-| 1:25 | [**Wrap-up**: using AI responsibly](#after-class) | discuss |
+| 0:00 | [**1. Check your setup**](#part-1) (installed before class) | fix any problems |
+| 0:10 | [**2. The one rule, and the workflow**](#part-2) | listen; ✋ **Try It Out 1** (5 min) |
+| 0:30 | [**3. Add resources**: your project, the instructions file, and a reference folder](#part-3) | follow along; see the difference |
+| 0:45 | ☕ Break (5 min) | |
+| 0:50 | [**4. Work with the AI**: the worked example, then Exercises 2 and 3](#part-4) | watch; ✋ **Try It Out 2 and 3** (15 min) |
+| 1:15 | [**5. Check everything the AI writes**](#part-5) | ✋ **Try It Out 4** (10 min) |
+| 1:30 | [**6. The full round trip**](#part-6) | ✋ **Try It Out 5** (25 min) |
+| 1:55 | [**Wrap-up**: using AI responsibly](#after-class) | discuss |
+
+::: {.callout-note collapse="true"}
+## About this class: why it matters, goals, time and cost
+
+**Why this class matters.** AI assistants can make *All of Us* coding much faster, but *All of Us* data can't leave the Workbench, and AI tools make it easy to send it out by accident. This class teaches a workflow, and habits, that get the speed without the risk.
+
+**By the end you'll be able to:**
+
+1. Say what an AI may and may **never** see, and why
+2. Use the workflow: the AI on your computer, GitHub in between, the Workbench for the data
+3. Give the AI the **rules** (an instructions file) and the **real documents** (a reference folder), so it checks instead of guessing
+4. Review, test, and check everything the AI writes
+5. Carry a change from your computer to the Workbench and back
+
+**Time and cost**
+
+| | |
+|---|---|
+| **Class time** | about 2 hours, with a 5-minute break. Short on time? Do Exercise 5 as homework: about 90 minutes |
+| **Setup** | 30 to 45 minutes, **before** class (below) |
+| **Cost** | app time (about \$0.27 an hour), plus at most one query under \$1 in Exercise 5 |
+| **Before class** | the setup checklist below; `0.0 setup` in the Workbench |
+:::
 
 ## Before you start {#before-class}
 
@@ -31,11 +57,11 @@ The setup takes about **30 to 45 minutes**, mostly installing. Do it **before** 
 | | What | How | Check it worked |
 |---|---|---|---|
 | ☐ | **A GitHub account**, with two-factor authentication on | [github.com/signup](https://github.com/signup); then **Settings → Password and authentication** | GitHub shows *Two-factor authentication: Enabled* |
-| ☐ | **Git** | [Step 2 below](ai-setups.qmd#claude-code-in-positron) | `git --version` prints a version |
-| ☐ | **R**, and the course packages | [Step 1 below](ai-setups.qmd#claude-code-in-positron), then `install.packages(c("tidyverse", "lubridate", "broom", "survival"))` | `Rscript -e 'library(tidyverse)'` runs without an error |
-| ☐ | **An editor**: Positron (recommended), VS Code, or RStudio | [Step 3 below](ai-setups.qmd#claude-code-in-positron) | It opens, and shows your R version |
-| ☐ | **An AI tool** | **Claude Code** (needs a Claude subscription or API access: [step 5](ai-setups.qmd#claude-code-in-positron)), or **Yale's Clarity** (free for Yale users: [below](ai-setups.qmd#yales-clarity-platform)), or another chat tool | Ask it *"What is a left join in R?"* |
-| ☐ | **Your own copy (fork) of the course repository**, on your computer | On [the course repository](https://github.com/CWML/All-of-Us-Training-Resources), click **Fork**. Then clone **your fork** (step 4) and add the pre-commit check ([One-time setup](#one-time-setup), step 3). In your fork's **Actions** tab, click the button to **enable workflows**, so the GitHub safety check runs there too | `git remote -v` shows **your** GitHub username |
+| ☐ | **Git** | [Setup page, step 2](ai-setups.qmd#claude-code-in-positron) | `git --version` prints a version |
+| ☐ | **R**, and the course packages | [Setup page, step 1](ai-setups.qmd#claude-code-in-positron), then `install.packages(c("tidyverse", "lubridate", "broom", "survival"))` | `Rscript -e 'library(tidyverse)'` runs without an error |
+| ☐ | **An editor**: Positron (recommended), VS Code, or RStudio | [Setup page, step 3](ai-setups.qmd#claude-code-in-positron) | It opens, and shows your R version |
+| ☐ | **An AI tool** | **Claude Code** (needs a Claude subscription or API access: [setup page, step 5](ai-setups.qmd#claude-code-in-positron)), or **Yale's Clarity** (free for Yale users: [setup page](ai-setups.qmd#yales-clarity-platform)), or another chat tool | Ask it *"What is a left join in R?"* |
+| ☐ | **Your own copy (fork) of the course repository**, on your computer | On [the course repository](https://github.com/CWML/All-of-Us-Training-Resources), click **Fork**. Then clone **your fork** ([setup page, step 4](ai-setups.qmd#claude-code-in-positron)) and add the pre-commit check ([One-time setup](#one-time-setup), step 3). In your fork's **Actions** tab, click the button to **enable workflows**, so the GitHub safety check runs there too | `git remote -v` shows **your** GitHub username |
 | ☐ | **In the Workbench:** an app connected to GitHub, with your fork cloned | [GitHub Guide](github-guide.qmd), Steps 1 and 2, with **your fork's** address | `git remote -v` in the app's terminal shows your username |
 | ☐ | **In the Workbench:** `0.0 setup` run in your fork's `notebooks/` folder | Step 2 saves your bucket name in `my_settings.R` | `source("aou_setup.R")` ends with *Setup done* |
 
@@ -43,9 +69,74 @@ The setup takes about **30 to 45 minutes**, mostly installing. Do it **before** 
 
 **No Claude subscription?** Every exercise works with a chat tool such as Clarity: you paste the code in, and copy the answer out.
 
-## Part 1. The one rule: the AI sees code, never data {#part-1}
+**Setting up your computer?** Two tested setups, step by step, are on their own page: [AI coding setups on your computer](ai-setups.qmd).
 
-*0:00 · 10 minutes · listen, ask*
+[]{#one-time-setup}
+
+::: {.callout-note collapse="true"}
+## One-time setup, step by step: the Workbench, your computer, and the pre-commit check
+
+**In the Workbench** (once per app), follow the [GitHub Guide](github-guide.qmd), Steps 1 and 2: connect the app to GitHub, then clone your repo.
+
+**On your computer** (once):
+
+1. **Install Git** ([git-scm.com](https://git-scm.com/downloads)), and sign in to GitHub. Turn on **two-factor authentication** (GitHub requires it for contributors).
+2. **Clone the same repo**: `git clone https://github.com/OWNER/REPO.git`. Cloning code is safe: the repo has no data. For this class, clone **your fork** of the course repository (see [Before class](#before-class)).
+3. **Add the pre-commit check**, so nothing with outputs, data files, large files, or credentials can be committed, from your computer **or** from the Workbench. Run this once in each copy of the repo (on your computer, and in each Workbench app):
+
+```sh
+cd REPO
+mkdir -p tools                                                                       # <1>
+[ -f tools/check_notebooks.py ] || curl -fsSL -o tools/check_notebooks.py \
+  https://raw.githubusercontent.com/CWML/All-of-Us-Training-Resources/main/tools/check_notebooks.py
+
+printf '#!/bin/sh\ngit diff --cached --name-only -z --diff-filter=ACM | xargs -0 python3 tools/check_notebooks.py\n' > .git/hooks/pre-commit   # <2>
+chmod +x .git/hooks/pre-commit                                                       # <3>
+```
+1. Get the course's checker script, if the repo doesn't have it yet. Commit it, so collaborators have it too.
+2. Write a two-line script into Git's **hooks** folder. Git runs `pre-commit` before every commit: it lists the files you're committing and passes them to the checker.
+3. Make it executable. Without this, Git ignores it.
+
+Now every commit is checked. A commit with outputs stops with *✗ notebook with saved outputs: clear them first*. More in the [GitHub Guide](github-guide.qmd#safety-nets-make-mistakes-hard).
+:::
+
+## Part 1. Check your setup {#part-1}
+
+*0:00 · 10 minutes · fix any problems*
+
+Everyone installs **before** class. In class, we take 10 minutes to check it works: go down the **Check it worked** column of the [checklist](#before-class), and raise your hand at the first one that doesn't. If something can't be fixed now, pair with a neighbour for Exercises 2 to 4, and fix it at the break.
+
+### Which kind of AI tool?
+
+| Kind | Examples | Sees |
+|---|---|---|
+| **Chat** | Claude, ChatGPT, Gemini in the browser | only what you paste |
+| **In your editor** | GitHub Copilot or Claude in VS Code; RStudio's Copilot | the files open in your editor |
+| **Coding agent** | Claude Code, Gemini CLI, Codex, run on your computer | the files in the folder you start it in |
+
+All three are safe **on your computer**, because your computer has **no *All of Us* data**. Keep it that way: never download data or outputs from the Workbench, and an agent can't send what isn't there.
+
+### GitHub: the commands this class uses
+
+You need only these. Everything else (connecting the Workbench to GitHub, the safety nets, sharing, troubleshooting) is in [Skills: GitHub](skills-github.qmd).
+
+| Where | Command | What it does |
+|---|---|---|
+| Your computer | `git pull` | Gets the newest code before you start |
+| Your computer | `git checkout -b NAME` | Starts a **branch**: a separate line of changes, so `main` stays safe |
+| Your computer | `git diff` | Shows every line the AI changed |
+| Your computer | `git add …` then `git commit -m "…"` | Saves a change. The **pre-commit check** runs here, and stops anything with outputs or data |
+| Your computer | `git push -u origin NAME` | Sends the branch to GitHub |
+| Workbench terminal | `git fetch`, `git checkout NAME`, `git pull` | Brings the branch into your app |
+| GitHub | **Pull request** → wait for the green ✓ → **Merge** | Adds the change to `main`, after the safety check |
+
+We use each one in [Part 6](#part-6).
+
+## Part 2. The one rule, and the workflow {#part-2}
+
+*0:10 · 20 minutes · listen; ✋ Try It Out 1*
+
+### The one rule: the AI sees code, never data
 
 *All of Us* allows AI tools, as long as you follow its policies. Its User Support Hub FAQ is clear about where they can run:
 
@@ -77,10 +168,6 @@ Since April 2026, Workbench apps come with **Claude Code** and **Gemini CLI** pr
 
 👉 **Don't use them in a workspace with *All of Us* data.** They're fine in a separate practice workspace with only synthetic data (see [Practice with synthetic data](extras.qmd#try-it-practice-with-synthetic-data), on the Practice and tips page).
 
-## Part 2. The workflow and the project setup {#part-2}
-
-*0:10 · 10 minutes · fix any setup problems*
-
 ### The workflow: your computer ⇄ GitHub ⇄ the Workbench
 
 ```
@@ -100,6 +187,24 @@ Why GitHub, and not copy and paste?
 - **Safety nets** check every commit and every pull request for outputs, data files, and credentials (see the [GitHub Guide](github-guide.qmd#safety-nets-make-mistakes-hard)).
 - **No files to move by hand**: `git pull` in the Workbench brings in the new code in seconds.
 - Colleagues and students get the same code the same way.
+
+:::: {.callout-tip icon=false}
+## ✋ Try It Out 1 · 5 minutes · Safe to share?
+
+Sort ten items into "may paste" and "never paste". The exercise is on its own page: [**Exercise 1: Safe to share?**](ai-coding-exercises.qmd#exercise-1-safe-to-share).
+
+::: {.callout-note collapse="true"}
+## Check your answer
+
+See [Exercise 1](ai-coding-exercises.qmd#exercise-1-safe-to-share) on the exercises page.
+:::
+::::
+
+## Part 3. Add resources {#part-3}
+
+*0:30 · 15 minutes · follow along; see the difference*
+
+The AI is only as good as what it knows about **your** project. Give it three things: a tidy project, the **rules** (an instructions file), and the **real documents** (a reference folder).
 
 ### Set up your project: folders, `.gitignore`, and a reference folder
 
@@ -162,6 +267,26 @@ Three things worth knowing:
 - **Anchor folder names with `/`** (`/Notes/`, not `Notes/`). Without it, the rule matches a folder with that name **anywhere**. On a Mac, where names ignore upper and lower case, `Notes/` also matched a `notes/` folder deep inside this course's slide files.
 - **A `.gitignore` doesn't remove files Git already tracks.** If a file was committed before the rule existed, remove it from Git (keeping it on disk) with `git rm --cached <file>`, and commit. If it contained data, see [If something slips through](github-guide.qmd#if-something-slips-through).
 
+
+#### The instructions file: the rules, once
+
+**Give the AI the context once.** Most tools read a project instructions file (e.g. `CLAUDE.md` for Claude Code, `.github/copilot-instructions.md` for Copilot, `AGENTS.md` for several others). Put the rules and the setting in it, so you don't repeat them in every prompt:
+
+```markdown
+# Instructions for AI assistants
+
+This repo holds code for the All of Us Researcher Workbench 2.0 (Verily).
+- Data: Controlled Tier CDR v9 in BigQuery (`wb-silky-artichoke-2408.C2025Q4R6`), OMOP CDM.
+  SQL is BigQuery Standard SQL. R uses the tidyverse and bigrquery; settings and helpers are in notebooks/aou_setup.R.
+- WORKSPACE_CDR and WORKSPACE_BUCKET are NOT set in Workbench 2.0.
+- You will never see the data. Don't ask for data or outputs. Write code I'll run in the Workbench.
+- Never write code that prints participant IDs or individual rows; show only summaries.
+- Before sharing any table, small counts (1 to 20) must be hidden: use hide_small_counts().
+- BigQuery charges by data read: select only the columns needed, and warn me about any query on a large table.
+- Look up concept IDs; never invent them. Public reference documents are in reference/: check table names, column names, and concept IDs there first. Say when you're unsure.
+- Test new code on a small made-up data frame with the same columns.
+```
+
 #### A reference folder: public context for the AI
 
 The AI's most common mistakes in *All of Us* code are **made-up names**: a concept ID from memory, a column that doesn't exist, the wrong table. The fix is to give it the **real documentation**. Keep public documents in `reference/` on your computer, and tell the AI (in `AGENTS.md`) to check them:
@@ -215,78 +340,11 @@ Instead:
 3. **Otherwise, use the GitHub route:** in the Workbench, copy the notebook into your repo folder, **clear its outputs there**, then commit and push it. The pre-commit check confirms no outputs leave the Workbench, and the notebook reaches your computer with `git pull`, like your own code. Before pushing, also **read the text and comments**: clearing outputs doesn't remove results typed into the text, and figures pasted into it.
 :::
 
-### One-time setup
+## Part 4. Work with the AI {#part-4}
 
-**In the Workbench** (once per app), follow the [GitHub Guide](github-guide.qmd), Steps 1 and 2: connect the app to GitHub, then clone your repo.
+*0:50 · 25 minutes · watch; ✋ Try It Out 2 and 3*
 
-**On your computer** (once):
-
-1. **Install Git** ([git-scm.com](https://git-scm.com/downloads)), and sign in to GitHub. Turn on **two-factor authentication** (GitHub requires it for contributors).
-2. **Clone the same repo**: `git clone https://github.com/OWNER/REPO.git`. Cloning code is safe: the repo has no data. For this class, clone **your fork** of the course repository (see [Before class](#before-class)).
-3. **Add the pre-commit check**, so nothing with outputs, data files, large files, or credentials can be committed, from your computer **or** from the Workbench. Run this once in each copy of the repo (on your computer, and in each Workbench app):
-
-```sh
-cd REPO
-mkdir -p tools                                                                       # <1>
-[ -f tools/check_notebooks.py ] || curl -fsSL -o tools/check_notebooks.py \
-  https://raw.githubusercontent.com/CWML/All-of-Us-Training-Resources/main/tools/check_notebooks.py
-
-printf '#!/bin/sh\ngit diff --cached --name-only -z --diff-filter=ACM | xargs -0 python3 tools/check_notebooks.py\n' > .git/hooks/pre-commit   # <2>
-chmod +x .git/hooks/pre-commit                                                       # <3>
-```
-1. Get the course's checker script, if the repo doesn't have it yet. Commit it, so collaborators have it too.
-2. Write a two-line script into Git's **hooks** folder. Git runs `pre-commit` before every commit: it lists the files you're committing and passes them to the checker.
-3. Make it executable. Without this, Git ignores it.
-
-Now every commit is checked. A commit with outputs stops with *✗ notebook with saved outputs: clear them first*. More in the [GitHub Guide](github-guide.qmd#safety-nets-make-mistakes-hard).
-4. **Choose an AI tool:**
-
-| Kind | Examples | Sees |
-|---|---|---|
-| **Chat** | Claude, ChatGPT, Gemini in the browser | only what you paste |
-| **In your editor** | GitHub Copilot or Claude in VS Code; RStudio's Copilot | the files open in your editor |
-| **Coding agent** | Claude Code, Gemini CLI, Codex, run on your computer | the files in the folder you start it in |
-
-All three are safe **on your computer**, because your computer has **no *All of Us* data**. Keep it that way: never download data or outputs from the Workbench, and an agent can't send what isn't there.
-
-5. **Give the AI the context once.** Most tools read a project instructions file (e.g. `CLAUDE.md` for Claude Code, `.github/copilot-instructions.md` for Copilot, `AGENTS.md` for several others). Put the rules and the setting in it, so you don't repeat them in every prompt:
-
-```markdown
-# Instructions for AI assistants
-
-This repo holds code for the All of Us Researcher Workbench 2.0 (Verily).
-- Data: Controlled Tier CDR v9 in BigQuery (`wb-silky-artichoke-2408.C2025Q4R6`), OMOP CDM.
-  SQL is BigQuery Standard SQL. R uses the tidyverse and bigrquery; settings and helpers are in notebooks/aou_setup.R.
-- WORKSPACE_CDR and WORKSPACE_BUCKET are NOT set in Workbench 2.0.
-- You will never see the data. Don't ask for data or outputs. Write code I'll run in the Workbench.
-- Never write code that prints participant IDs or individual rows; show only summaries.
-- Before sharing any table, small counts (1 to 20) must be hidden: use hide_small_counts().
-- BigQuery charges by data read: select only the columns needed, and warn me about any query on a large table.
-- Look up concept IDs; never invent them. Public reference documents are in reference/: check table names, column names, and concept IDs there first. Say when you're unsure.
-- Test new code on a small made-up data frame with the same columns.
-```
-
-**Setting up your computer?** Two tested setups, step by step, are on their own page: [AI coding setups on your computer](ai-setups.qmd).
-
-## Part 3. Exercise 1: Safe to share? {#part-3}
-
-*0:20 · 5 minutes · ✋ Try It Out*
-
-:::: {.callout-tip icon=false}
-## ✋ Try It Out 1 · 5 minutes · Safe to share?
-
-Sort ten items into "may paste" and "never paste". The exercise is on its own page: [**Exercise 1: Safe to share?**](ai-coding-exercises.qmd#exercise-1-safe-to-share).
-
-::: {.callout-note collapse="true"}
-## Check your answer
-
-See [Exercise 1](ai-coding-exercises.qmd#exercise-1-safe-to-share) on the exercises page.
-:::
-::::
-
-## Part 4. The worked example {#part-4}
-
-*0:25 · 10 minutes · watch*
+### The worked example
 
 []{#a-worked-example}
 
@@ -361,10 +419,6 @@ count_by_group(survey_basics, "smoking_status")                                 
 2. The **real** data, read from your bucket: it never leaves the Workbench.
 3. Run it, and read the result **in the Workbench**. If you want to share it, it's an aggregate table that passes the small-count rule, but remember that sharing results publicly needs the **reporting form**.
 
-## Part 5. Exercises 2 and 3 {#part-5}
-
-*0:35 · 15 minutes · ✋ Try It Out*
-
 ### Writing prompts for *All of Us* code
 
 Ready-to-copy prompts, each with what to check in the answer, are on the [prompt cards](ai-coding-exercises.qmd#prompt-cards).
@@ -402,9 +456,9 @@ See [Exercise 3](ai-coding-exercises.qmd#exercise-3-fix-this-error) on the exerc
 :::
 ::::
 
-## Part 6. Check everything the AI writes {#part-6}
+## Part 5. Check everything the AI writes {#part-5}
 
-*0:50 · 10 minutes · ✋ Try It Out*
+*1:15 · 15 minutes · ✋ Try It Out 4*
 
 AI assistants are fluent and confident, and sometimes **wrong**. While building this course, an AI made each of these mistakes; each was caught by a check, not by trusting the answer:
 
@@ -430,9 +484,9 @@ See [Exercise 4](ai-coding-exercises.qmd#exercise-4-spot-the-mistakes) on the ex
 :::
 ::::
 
-## Part 7. Exercise 5: the full round trip {#part-7}
+## Part 6. The full round trip {#part-6}
 
-*1:00 · 25 minutes · ✋ Try It Out*
+*1:30 · 25 minutes · ✋ Try It Out 5*
 
 ### The round trip, step by step
 
@@ -446,7 +500,7 @@ git checkout -b fix-smoking-code  # a branch for this change
 
 - Ask the AI for the change. Give it the **code** and the **goal**: *"In 5.2, add alcohol frequency to the model, coded as in Part 5. Explain each step."*
 - **Read every change** it makes: `git diff` shows them line by line. Don't accept code you don't understand: ask the AI to explain it.
-- **Test on made-up data.** Ask the AI for a small fake data frame with the same columns, and run the code on it. This catches most bugs before you spend any Workbench time (see the [worked example](#a-worked-example) below).
+- **Test on made-up data.** Ask the AI for a small fake data frame with the same columns, and run the code on it. This catches most bugs before you spend any Workbench time (see the [worked example](#a-worked-example) in Part 4).
 
 ::: {.callout-warning}
 ## Before every commit: restart, run, clear, save
