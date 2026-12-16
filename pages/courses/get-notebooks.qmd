@@ -16,8 +16,22 @@ Everything on this page happens in the *All of Us* **Researcher Workbench**: sig
 
 You need:
 
-- An *All of Us* **Controlled Tier** workspace, with a **bucket** (see [Your Workspace](../workspace/workspaces.qmd))
+- An *All of Us* **Controlled Tier** workspace of your own, with a **bucket** (see [Setting Up a Workspace](../workspace/setup.qmd))
 - A **Jupyter app** in that workspace, running (see [Apps](../workspace/apps.qmd))
+
+::: {.callout-important}
+## No workspace yet? Do these first, in this order
+
+Each person needs **their own** workspace: you can't do the classes without one. Steps 1 and 2 can take a while (a Yale billing pod takes 2 to 3 weeks to arrange), so start early.
+
+| Step | What to do | How |
+|---|---|---|
+| 1. Account and access | Register on the *All of Us* Research Hub, and complete the **Controlled Tier training** | [Getting Access](../get-started/access.qmd) |
+| 2. A way to pay | Your initial credits, or a **billing pod** (at Yale, ask 2 to 3 weeks ahead) | [Billing](../get-started/billing.qmd) |
+| 3. A workspace | **Workspaces → + New workspace**, and choose your pod | [Setting Up a Workspace](../workspace/setup.qmd#creating-a-workspace) |
+| 4. The data | Add the **All of Us Controlled Tier** data collection (**cdrv9**), and answer the Research Use Statement | [Adding a Data Collection](../workspace/setup.qmd#adding-a-data-collection) |
+| 5. A bucket | **Resources → + New resource → New Cloud Storage bucket**. A new workspace has none, and the notebooks save their files there | [New Cloud Storage Bucket](../workspace/resources.qmd#new-cloud-storage-bucket) |
+:::
 
 **Your app is stopped?** On the workspace's **Apps** tab, click **Start**. It takes about a minute.
 
