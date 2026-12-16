@@ -1,0 +1,25 @@
+# Data: never in Git (and never on your computer)
+/data/
+*.csv
+*.tsv
+*.parquet
+*.rds
+*.RData
+*.vcf*
+*.bam
+*.xlsx
+
+# Reference documents: for the AI to read, not to publish
+/reference/
+
+# Private notes, and your bucket name (in the Workbench)
+/Notes/
+my_settings.R
+.claude/settings.local.json
+
+# Clutter that Jupyter, Python, and your computer create
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+Untitled*.ipynb
+.DS_Store

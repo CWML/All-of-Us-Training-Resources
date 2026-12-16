@@ -151,7 +151,7 @@ claude         # <3>
 
 Ask it a first question: *"What files are in this project, and what do you know about it?"* It finds the README, and knows almost nothing else. That's the point of Parts 3 and 4.
 
-**Two terminals, side by side.** Keep Claude Code running in this terminal, and open a **second** one (the **+** in the terminal panel) for the `git` and `curl` commands: you'll switch between them. Or ask Claude Code to run a command for you: it asks first.
+**Two terminals, side by side.** Keep Claude Code running in this terminal, and open a **second** one (the **+** in the terminal panel) for the `git` commands: you'll switch between them. Or ask Claude Code to run a command for you: it asks first.
 
 **Read the output:** `pwd` ends in `aou-ai-practice`, and Claude Code describes a project with one README file. Stuck? Check the [checklist](#before-class) row by row, and raise your hand at the first one that doesn't work. If something can't be fixed now, pair with a neighbour, and fix it at the break.
 
@@ -237,57 +237,82 @@ See [Exercise 1](ai-coding-exercises.qmd#exercise-1-safe-to-share) on the exerci
 
 *0:30 · 20 minutes · type along; ✋ Try It Out 2*
 
-The AI is only as good as what it knows about **your** project, and only as safe as what it can reach. In this Part we add, in this order: a `.gitignore` (what Git must never add), the course's helper files, the **rules** (`CLAUDE.md`), and a **lock** (`.claude/settings.json`). Part 4 adds the **documents**.
+The AI is only as good as what it knows about **your** project, and only as safe as what it can reach. In this Part, we look at the project we want, ask Claude Code to **build it from one prompt**, then **read** what it made and **test** it. Part 4 adds the documents.
 
 []{#set-up-your-project-folders-.gitignore-and-a-reference-folder}
 
-### The project we're building
+### What we're building
 
-An AI assistant works much better on a **tidy, predictable** project: it finds the right file, follows your conventions, and guesses less. A clear structure also makes it obvious what belongs in Git and what never does. By the end of class, your practice project looks like this:
+An AI assistant works much better on a **tidy, predictable** project: it finds the right file, follows your conventions, and guesses less. Right now, your project has one file, `README.md`. In a few minutes it will look like this:
 
 ```
 aou-ai-practice/
-├── README.md                    made by GitHub in Part 1
-├── .gitignore                   what Git must never add: commit it FIRST (step 1)
-├── CLAUDE.md                    the rules, for Claude Code (step 3)
+├── README.md                  made by GitHub in Part 1
+├── .gitignore                 what Git must never add
+├── CLAUDE.md                  the rules, for Claude Code
 ├── .claude/
-│   └── settings.json            the deny rules: files Claude Code may never read (step 4)
+│   └── settings.json          the lock: files Claude Code may never read
 ├── .github/workflows/
-│   └── check-notebooks.yml      the safety check GitHub runs on every push (step 2)
+│   └── check-notebooks.yml    a safety check GitHub runs on every push
 ├── tools/
-│   └── check_notebooks.py       the checker the pre-commit check runs (step 2)
+│   └── check_notebooks.py     the safety check that runs before every commit
 ├── notebooks/
-│   ├── aou_setup.R              the course's settings and helper functions (step 2)
+│   ├── aou_setup.R            the course's settings and helper functions
 │   ├── sql/
-│   │   └── t2d_cohort.sql       the course's cohort query (step 2)
-│   └── practice/
-│       ├── ckd_counts.R         written by the AI in Part 5
-│       └── test_ckd_counts.R    its test on made-up data
-└── reference/                   PUBLIC documents, for the AI to read (Part 4)   ← ignored by Git
+│   │   └── t2d_cohort.sql     the course's cohort query
+│   └── practice/              empty for now: the AI's code goes here in Part 5
+└── reference/                 empty for now: public documents, in Part 4   ← ignored by Git
 ```
 
-This is the same layout as this course's repository: settings and helpers in one setup file, code in topic folders, shared SQL in its own folder. Your own projects can follow it; a general version, for any project:
+| Kind | Files | Why |
+|---|---|---|
+| **Safety nets** | `.gitignore`, `tools/check_notebooks.py`, `.github/workflows/…` | Keep data files and notebook outputs out of Git, from the first commit |
+| **The rules** | `CLAUDE.md` | Claude Code reads it at the start of every session, so you don't repeat the rules in every prompt |
+| **The lock** | `.claude/settings.json` | Claude Code can't read data files, whatever it's asked |
+| **The course's code** | `notebooks/aou_setup.R`, `notebooks/sql/t2d_cohort.sql` | Helpers that already hide small counts and price queries: the AI uses them instead of writing its own |
+| **Empty folders** | `notebooks/practice/`, `reference/` | Where the AI's code (Part 5) and the documents (Part 4) go |
 
+It's the same layout as this course's repository: settings and helpers in one setup file, code in topic folders, shared SQL in its own folder.
+
+### Step 1. Ask Claude Code to build it
+
+Copy this prompt into Claude Code (the terminal where it's running), and press Enter:
+
+```text
+Set up this project for the All of Us class. Use the course's files: don't write
+your own versions, and don't change their contents.
+
+Download each file with curl from
+https://raw.githubusercontent.com/CWML/All-of-Us-Training-Resources/main/
+and save it here, making folders as needed:
+- templates/aou-ai-practice/gitignore-template     -> .gitignore
+- templates/aou-ai-practice/CLAUDE-template.md     -> CLAUDE.md
+- templates/aou-ai-practice/settings-template.json -> .claude/settings.json
+- notebooks/aou_setup.R                            -> notebooks/aou_setup.R
+- notebooks/sql/t2d_cohort.sql                     -> notebooks/sql/t2d_cohort.sql
+- tools/check_notebooks.py                         -> tools/check_notebooks.py
+- .github/workflows/check-notebooks.yml            -> .github/workflows/check-notebooks.yml
+
+Then:
+1. Make two empty folders: notebooks/practice and reference.
+2. Install the pre-commit check: write .git/hooks/pre-commit with these two lines,
+   and make it executable (chmod +x):
+   #!/bin/sh
+   git diff --cached --name-only -z --diff-filter=ACM | xargs -0 python3 tools/check_notebooks.py
+3. Show me the folder tree, including hidden files but not .git, and run git status.
+4. In one line each, tell me what each file is for. Don't commit anything.
 ```
-my-aou-project/
-├── README.md              what the project is, and the order to run things in
-├── .gitignore             what Git must never add: commit it FIRST
-├── AGENTS.md              instructions for AI assistants (or CLAUDE.md, or .github/copilot-instructions.md)
-├── notebooks/             your notebooks, outputs always cleared
-│   ├── setup.R            settings (bucket, dataset) and shared helper functions
-│   └── 01_cohort.ipynb …
-├── sql/                   queries kept as .sql files, so they can be read and reused
-├── tools/
-│   └── check_notebooks.py the pre-commit check (below)
-├── reference/             PUBLIC All of Us and OMOP documents, for the AI to read   ← ignored by Git
-└── data/                  never used on your computer: in the Workbench, data lives in your bucket   ← ignored by Git
-```
 
-The course repository's files are working examples to copy: [`.gitignore`](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/.gitignore), [`AGENTS.md`](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/AGENTS.md), and [`reference/README.md`](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/reference/README.md).
+**What happens:** Claude Code plans the steps, then shows each command (`mkdir`, `curl`, `chmod`) **before** it runs it, and asks you to allow it. **Read each one before you say yes**: it's the habit that matters most with a coding agent. (In **Auto** mode it may run some steps without asking: you'll read every file in Step 2 either way.) Writing `.claude/settings.json` and the hook may ask an extra time: those files control Claude Code and Git, so it checks.
 
-### Step 1. The `.gitignore`: your first safety net
+**Why download, and not "write me a `.gitignore`"?** An AI writes a slightly different file each time, and may miss a rule. These are the course's tested files, and everyone in the room gets the same ones. The AI does the typing; the content comes from a source you trust.
 
-A `.gitignore` lists what Git must **never** add. Create it **before** anything else is committed, so nothing slips in on day one. In your second terminal (not the one running Claude Code), paste:
+**Read the output:** a folder tree like the one above, and `git status` listing `.gitignore`, `.claude/`, `.github/`, `CLAUDE.md`, `notebooks/`, and `tools/` as new (*untracked*). `reference/` isn't listed: `.gitignore` already hides it. If a file is missing, ask Claude Code *"Which steps failed, and why?"*
+
+::: {.callout-note collapse="true"}
+## Prefer to type the commands yourself, or no Claude Code? The same steps, by hand
+
+In your second terminal (not the one running Claude Code). First the `.gitignore`, committed on its own: in your own projects, always commit it **before** anything else, so nothing slips in on day one.
 
 ```sh
 cat > .gitignore << 'END'
@@ -328,17 +353,9 @@ git commit -m "Add .gitignore"
 | `/reference/` | Never add the reference folder (Part 4): the documents are public, but they're not yours to republish |
 | `my_settings.R` | Your bucket name, made by `0.0 setup` in the Workbench (Part 7): personal, so it stays out of Git |
 | `Untitled*.ipynb` | Scratch notebooks: in Part 7 we run the code in one, and this keeps it (and its outputs) out of Git |
-| `git add`, `git commit` | Saves the file in Git, as the project's first rule |
+| `git add`, `git commit` | Saves the file in Git, as the project's first rule. (With the prompt, it's committed with the rest, in Step 4: nothing else is in the folder yet) |
 
-Three things worth knowing:
-
-- **Check a rule works:** `git check-ignore -v reference/data_dictionary.csv` prints the rule that ignores the file. Nothing printed means it **isn't** ignored.
-- **Anchor folder names with `/`** (`/Notes/`, not `Notes/`). Without it, the rule matches a folder with that name **anywhere**. On a Mac, where names ignore upper and lower case, `Notes/` also matched a `notes/` folder deep inside this course's slide files.
-- **A `.gitignore` doesn't remove files Git already tracks.** If a file was committed before the rule existed, remove it from Git (keeping it on disk) with `git rm --cached <file>`, and commit. If it contained data, see [If something slips through](github-guide.qmd#if-something-slips-through).
-
-### Step 2. Copy in the course's helper files, and the safety checks
-
-Your code will use the course's helper functions (`run_if_cheap()`, `hide_small_counts()`, `load_cohort_sample()`) and its cohort query. Rather than rewrite them, download them from the course repository on GitHub, into the same folders as in the course:
+Then the course's helper files and the safety checks:
 
 ```sh
 COURSE=https://raw.githubusercontent.com/CWML/All-of-Us-Training-Resources/main   # <1>
@@ -358,13 +375,44 @@ chmod +x .git/hooks/pre-commit
 
 **Read the output:** nothing, if it worked (`curl -s` is silent). Check with `ls notebooks notebooks/sql`: you should see `aou_setup.R`, `practice`, `sql`, and `t2d_cohort.sql`. An error like *curl: (22) … 404*? A typo in the address: copy the line again.
 
-The file in `.github/workflows/` tells GitHub to run the same checker on every push: a second safety net, in case the pre-commit check is skipped. On a private repository it uses a little of your free GitHub Actions minutes (a few seconds a push).
+Then make `CLAUDE.md` and `.claude/settings.json` in Positron: in the Explorer, click **New File** (the page icon at the top of the file list), name it `CLAUDE.md` (capital letters, as shown, in the **top** folder, next to `README.md`), paste its text from Step 2, and **save** (Cmd/Ctrl+S). For the lock, click **New Folder**, name it `.claude` (with the dot), select it, click **New File**, name it `settings.json`, paste its text from Step 2, and save. A name starting with a dot is **hidden** in the Mac Finder, which is why we make it in Positron. Finally, `mkdir -p reference`.
 
-### Step 3. The instructions file: `CLAUDE.md`
+**Using a chat tool such as Clarity?** Do these steps by hand, and paste `CLAUDE.md`'s text at the start of each new chat: a chat tool doesn't read files.
+:::
+
+### Step 2. Read what it made
+
+Never accept files you haven't read, even ones you asked for. Open each one in Positron's Explorer (the `.claude` folder is visible there).
+
+#### `.gitignore`: your first safety net
+
+A `.gitignore` lists what Git must **never** add: data files, the reference folder, your bucket name, and clutter. Check that it has `*.csv`, `/reference/`, and `my_settings.R`.
+
+| Line | What it does |
+|---|---|
+| `*.csv`, `*.rds`, … | Never add files of these kinds, wherever they are: they hold data |
+| `/reference/` | Never add the reference folder (Part 4): the documents are public, but they're not yours to republish |
+| `my_settings.R` | Your bucket name, made by `0.0 setup` in the Workbench (Part 7): personal, so it stays out of Git |
+| `Untitled*.ipynb` | Scratch notebooks: in Part 7 we run the code in one, and this keeps it (and its outputs) out of Git |
+
+Three things worth knowing:
+
+- **Check a rule works:** `git check-ignore -v reference/data_dictionary.csv` prints the rule that ignores the file. Nothing printed means it **isn't** ignored.
+- **Anchor folder names with `/`** (`/Notes/`, not `Notes/`). Without it, the rule matches a folder with that name **anywhere**. On a Mac, where names ignore upper and lower case, `Notes/` also matched a `notes/` folder deep inside this course's slide files.
+- **A `.gitignore` doesn't remove files Git already tracks.** If a file was committed before the rule existed, remove it from Git (keeping it on disk) with `git rm --cached <file>`, and commit. If it contained data, see [If something slips through](github-guide.qmd#if-something-slips-through).
+
+**The two checks.** `tools/check_notebooks.py` runs before every commit (the pre-commit check, from the hook Claude Code wrote): it stops any commit with notebook outputs, data files, large files, or credentials. It needs **Python 3** (macOS has it with Git; on Windows, it's the optional Python install); no Python, and Git shows an error at each commit: delete `.git/hooks/pre-commit`, and rely on the GitHub check. The file in `.github/workflows/` tells GitHub to run the same checker on every push: a second safety net, in case the pre-commit check is skipped. On a private repository it uses a little of your free GitHub Actions minutes (a few seconds a push).
+
+[]{#step-3.-the-instructions-file-claude.md}
+
+#### `CLAUDE.md`: the rules
 
 **Give the AI the context once.** An AI starts every session knowing nothing about your project. Most tools read a project instructions file: `CLAUDE.md` for Claude Code, `.github/copilot-instructions.md` for Copilot, `AGENTS.md` for several others. Put the rules and the setting in it, so you don't repeat them in every prompt (and forget some).
 
-**Make it:** in Positron's Explorer, click **New File** (the page icon at the top of the file list), name it `CLAUDE.md` (capital letters, as shown, in the **top** folder, next to `README.md`), paste the text below, and **save** (Cmd/Ctrl+S).
+Read it: it says what the project is, where the data is, which helpers to use, and the rules. It's the [template on the setup page](ai-setups.qmd#claude-code-in-positron), filled in for this project. For your own projects, copy the template and change the parts in `<angle brackets>`.
+
+::: {.callout-note collapse="true"}
+## What `CLAUDE.md` should contain
 
 ```markdown
 # Instructions for AI assistants
@@ -405,8 +453,7 @@ The file in `.github/workflows/` tells GitHub to run the same checker on every p
 - I'm learning: explain what each step does, and why, in plain language.
 - Keep changes small, and tell me what you changed.
 ```
-
-It's the [template on the setup page](ai-setups.qmd#claude-code-in-positron), filled in for this project. For your own projects, copy the template and change the parts in `<angle brackets>`.
+:::
 
 **Why each rule is there:** each one prevents a mistake an AI really makes. You'll find most of them in [Exercise 5](ai-coding-exercises.qmd#exercise-5-spot-the-mistakes), in Part 6.
 
@@ -425,11 +472,16 @@ It's the [template on the setup page](ai-setups.qmd#claude-code-in-positron), fi
 
 **Instructions aren't a lock.** The AI follows these rules most of the time, but not always: you still check its work (Part 6). The lock is next.
 
-### Step 4. The lock: `.claude/settings.json`
+[]{#step-4.-the-lock-.claudesettings.json}
+
+#### `.claude/settings.json`: the lock
 
 The **deny rules** list files Claude Code is **never** allowed to read. Unlike `CLAUDE.md`, they're not advice: Claude Code enforces them, whatever it's asked. Your computer shouldn't hold any *All of Us* data anyway; these make sure Claude Code couldn't read a stray data file even if one appeared.
 
-**Make it:** in the Explorer, click **New Folder**, and name it `.claude` (with the dot). Select that folder, click **New File**, name it `settings.json`, paste the text below, and **save**. A name starting with a dot is **hidden** in the Mac Finder, which is why we make it in Positron.
+What they block: anything in a `data/` folder, CSV and TSV files in `notebooks/`, and formats that only ever hold data (R data files, genotypes, sequence reads), anywhere. They **don't** block CSV files in `reference/`, on purpose: the data dictionary we save there in Part 4 is a CSV, and the AI needs to read it. (In Claude Code a deny rule always wins, so a rule like `Read(**/*.csv)` would block the dictionary too.)
+
+::: {.callout-note collapse="true"}
+## What `.claude/settings.json` should contain
 
 ```json
 {
@@ -450,10 +502,11 @@ The **deny rules** list files Claude Code is **never** allowed to read. Unlike `
   }
 }
 ```
+:::
 
-What they block: anything in a `data/` folder, CSV and TSV files in `notebooks/`, and formats that only ever hold data (R data files, genotypes, sequence reads), anywhere. They **don't** block CSV files in `reference/`, on purpose: the data dictionary we save there in Part 4 is a CSV, and the AI needs to read it. (In Claude Code a deny rule always wins, so a rule like `Read(**/*.csv)` would block the dictionary too.)
+### Step 3. Restart Claude Code, and test the rules
 
-**Restart Claude Code**, so it reads the new files: in its terminal, type `/exit` (or press Ctrl+C twice), then `claude` again.
+Claude Code reads `CLAUDE.md` and `.claude/settings.json` when it **starts**, so it doesn't know them yet. In its terminal, type `/exit` (or press Ctrl+C twice), then `claude` again.
 
 :::: {.callout-tip icon=false}
 ## ✋ Try It Out 2 · 5 minutes · Does the AI know the rules, and does the lock work?
@@ -472,17 +525,44 @@ Same idea in a chat tool such as Clarity: there's no lock, so the only protectio
 :::
 ::::
 
-**Save the setup in Git**, and send it to GitHub:
+### Step 4. Save the setup in Git
+
+In your second terminal, save the setup and send it to GitHub:
 
 ```sh
 git status                                       # <1>
-git add CLAUDE.md .claude/settings.json notebooks tools .github
+git add .gitignore CLAUDE.md .claude/settings.json notebooks tools .github
 git commit -m "Set up the project: rules, deny rules, course helpers, checks"   # <2>
 git push                                         # <3>
 ```
-1. Lists the new files. You should see `CLAUDE.md`, `.claude/`, `notebooks/`, `tools/`, and `.github/`, and **no** `data/` folder.
-2. The pre-commit check runs here: *✓* for each file.
+1. Lists the new files. You should see `.gitignore`, `CLAUDE.md`, `.claude/`, `notebooks/`, `tools/`, and `.github/`, and **no** `data/` or `reference/` folder.
+2. The pre-commit check runs here: *✓ Checked 7 file(s)*.
 3. Sends the commit to GitHub. Refresh your repository's page on GitHub: the files are there.
+
+Or ask Claude Code: *"Commit these files with a short message, and push."* It shows the commands first.
+
+::: {.callout-note collapse="true"}
+## For your own projects: a general layout, and examples to copy
+
+The same prompt works for a new project of your own: change the `CLAUDE.md` template's *About this project*, and keep the rest. A general layout, for any project:
+
+```
+my-aou-project/
+├── README.md              what the project is, and the order to run things in
+├── .gitignore             what Git must never add: commit it FIRST
+├── AGENTS.md              instructions for AI assistants (or CLAUDE.md, or .github/copilot-instructions.md)
+├── notebooks/             your notebooks, outputs always cleared
+│   ├── setup.R            settings (bucket, dataset) and shared helper functions
+│   └── 01_cohort.ipynb …
+├── sql/                   queries kept as .sql files, so they can be read and reused
+├── tools/
+│   └── check_notebooks.py the pre-commit check (below)
+├── reference/             PUBLIC All of Us and OMOP documents, for the AI to read   ← ignored by Git
+└── data/                  never used on your computer: in the Workbench, data lives in your bucket   ← ignored by Git
+```
+
+The course repository's files are working examples to copy: [`.gitignore`](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/.gitignore), [`AGENTS.md`](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/AGENTS.md), and [`reference/README.md`](https://github.com/CWML/All-of-Us-Training-Resources/blob/main/reference/README.md).
+:::
 
 ## Part 4. Give the AI the documents {#part-4}
 
@@ -492,13 +572,16 @@ The AI's most common mistakes in *All of Us* code are **made-up names**: a conce
 
 **First, a "before" test.** Ask Claude Code: *"What's the OMOP concept ID for type 2 diabetes? Say where the answer comes from."* Note its answer: with no references, it answers from memory, or says it can't check. We ask again at the end of this Part.
 
-### Step 1. Make the folder
+### Step 1. Check the folder is private
+
+Claude Code made `reference/` in Part 3. Check that Git will never add it:
 
 ```sh
-mkdir -p reference
-git check-ignore -v reference/    # <1>
+mkdir -p reference                # <1>
+git check-ignore -v reference/    # <2>
 ```
-1. Should print `.gitignore:…:/reference/`: Git will never add this folder. These documents are public, but they're not ours to republish.
+1. Makes the folder, if it isn't there yet. If it is, this does nothing.
+2. Should print `.gitignore:…:/reference/`: Git will never add this folder. These documents are public, but they're not ours to republish.
 
 ### Step 2. The data dictionary: every table and column
 

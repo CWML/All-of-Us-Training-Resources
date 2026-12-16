@@ -146,7 +146,7 @@ Then pick the `.venv` Python in Positron's interpreter picker. Add `.venv/` to y
 
    Close the terminal, open a new one, and type `claude --version`: it prints a version number. Then type `claude`, and sign in when it asks (the same account as the extension). Type `/exit` to leave. *Command not found?* Follow the message the installer printed (it may ask you to add a folder to your PATH), or see the setup page's troubleshooting.
 
-   **On Windows,** the class's other commands (`cat`, `curl`, `printf`) need **Git Bash**, which comes with Git: in Positron's terminal panel, click the **⌄** next to **+** and choose **Git Bash**. Claude Code runs there too.
+   **On Windows,** the class's commands are written for **Git Bash**, which comes with Git: in Positron's terminal panel, click the **⌄** next to **+** and choose **Git Bash**. Claude Code runs there too.
 
 ::: {.annotated}
 ![](images/positron-claude-extension.png){fig-alt="Positron's Extensions view, searched for claude. The first result, Claude Code for VS Code, published by Anthropic with a verified tick, is outlined; other AI extensions from other publishers are listed below it. The Extensions icon in the left bar is also outlined. On the right, the extension's page shows it is from open-vsx.org, with Restart Extensions, Disable, and Uninstall buttons, because it is already installed."}
