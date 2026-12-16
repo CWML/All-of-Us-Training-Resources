@@ -819,7 +819,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><a href="../../pages/extras/ai-coding-exercises.html" class="btn btn-outline-primary btn-sm">Exercises and prompt cards</a> <a href="../../pages/extras/ai-setups.html" class="btn btn-outline-secondary btn-sm">Set up your computer</a> <a href="../../pages/extras/skills-ai.html" class="btn btn-outline-secondary btn-sm">Skills: Tips for Coding with AI (R), overview</a></p>
 <p>AI assistants (Claude, ChatGPT, Gemini, GitHub Copilot) are very good at writing, explaining, and fixing code. They can make <em>All of Us</em> research much faster, especially for people new to R, Python, or SQL. But <em>All of Us</em> data <strong>can’t leave the Workbench</strong>, and that includes sending it to an AI service.</p>
 <p>This class shows a workflow that gets the benefits without the risk: <strong>the AI works on code on your own computer, GitHub carries the code, and the Workbench runs it.</strong> It’s the workflow we used to build every notebook in this course. This class uses <strong>R</strong>; a Python version will follow.</p>
-<p><strong>Hands-on:</strong> five exercises and copy-ready prompts are on <a href="../../pages/extras/ai-coding-exercises.html">Coding with AI: Exercises and Prompt Cards</a>.</p>
+<p><strong>Hands-on:</strong> six exercises and copy-ready prompts are on <a href="../../pages/extras/ai-coding-exercises.html">Coding with AI: Exercises and Prompt Cards</a>.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -840,29 +840,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>listen; ✋ <strong>Try It Out 1</strong> (5 min)</td>
 </tr>
 <tr class="odd">
-<td>0:30</td>
+<td>0:25</td>
 <td><a href="#part-3"><strong>3. Add resources</strong>: your project, the instructions file, and a reference folder</a></td>
 <td>follow along; see the difference</td>
 </tr>
 <tr class="even">
-<td>0:45</td>
+<td>0:40</td>
 <td>☕ Break (5 min)</td>
 <td></td>
 </tr>
 <tr class="odd">
-<td>0:50</td>
-<td><a href="#part-4"><strong>4. Work with the AI</strong>: the worked example, then Exercises 2 and 3</a></td>
-<td>watch; ✋ <strong>Try It Out 2 and 3</strong> (15 min)</td>
+<td>0:45</td>
+<td><a href="#part-4"><strong>4. Work with the AI</strong>: the worked example, then ask for new code, explain, and fix</a></td>
+<td>watch; ✋ <strong>Try It Out 2, 3, and 4</strong> (25 min)</td>
 </tr>
 <tr class="even">
 <td>1:15</td>
 <td><a href="#part-5"><strong>5. Check everything the AI writes</strong></a></td>
-<td>✋ <strong>Try It Out 4</strong> (10 min)</td>
+<td>✋ <strong>Try It Out 5</strong> (10 min)</td>
 </tr>
 <tr class="odd">
 <td>1:30</td>
 <td><a href="#part-6"><strong>6. The full round trip</strong></a></td>
-<td>✋ <strong>Try It Out 5</strong> (25 min)</td>
+<td>✋ <strong>Try It Out 6</strong> (25 min)</td>
 </tr>
 <tr class="even">
 <td>1:55</td>
@@ -901,7 +901,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td><strong>Class time</strong></td>
-<td>about 2 hours, with a 5-minute break. Short on time? Do Exercise 5 as homework: about 90 minutes</td>
+<td>about 2 hours, with a 5-minute break. Short on time? Do Exercise 6 as homework: about 90 minutes</td>
 </tr>
 <tr class="even">
 <td><strong>Setup</strong></td>
@@ -909,7 +909,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td><strong>Cost</strong></td>
-<td>app time (about $0.27 an hour), plus at most one query under $1 in Exercise 5</td>
+<td>app time (about $0.27 an hour), plus a query or two, each under $1 (Exercises 2 and 6)</td>
 </tr>
 <tr class="even">
 <td><strong>Before class</strong></td>
@@ -1035,7 +1035,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="part-1" class="level2">
 <h2 class="anchored" data-anchor-id="part-1">Part 1. Check your setup</h2>
 <p><em>0:00 · 10 minutes · fix any problems</em></p>
-<p>Everyone installs <strong>before</strong> class. In class, we take 10 minutes to check it works: go down the <strong>Check it worked</strong> column of the <a href="#before-class">checklist</a>, and raise your hand at the first one that doesn’t. If something can’t be fixed now, pair with a neighbour for Exercises 2 to 4, and fix it at the break.</p>
+<p>Everyone installs <strong>before</strong> class. In class, we take 10 minutes to check it works: go down the <strong>Check it worked</strong> column of the <a href="#before-class">checklist</a>, and raise your hand at the first one that doesn’t. If something can’t be fixed now, pair with a neighbour for Exercises 2 to 5, and fix it at the break.</p>
 <section id="which-kind-of-ai-tool" class="level3">
 <h3 class="anchored" data-anchor-id="which-kind-of-ai-tool">Which kind of AI tool?</h3>
 <table class="caption-top table">
@@ -1130,7 +1130,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="part-2" class="level2">
 <h2 class="anchored" data-anchor-id="part-2">Part 2. The one rule, and the workflow</h2>
-<p><em>0:10 · 20 minutes · listen; ✋ Try It Out 1</em></p>
+<p><em>0:10 · 15 minutes · listen; ✋ Try It Out 1</em></p>
 <section id="the-one-rule-the-ai-sees-code-never-data" class="level3">
 <h3 class="anchored" data-anchor-id="the-one-rule-the-ai-sees-code-never-data">The one rule: the AI sees code, never data</h3>
 <p><em>All of Us</em> allows AI tools, as long as you follow its policies. Its User Support Hub FAQ is clear about where they can run:</p>
@@ -1237,7 +1237,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="part-3" class="level2">
 <h2 class="anchored" data-anchor-id="part-3">Part 3. Add resources</h2>
-<p><em>0:30 · 15 minutes · follow along; see the difference</em></p>
+<p><em>0:25 · 15 minutes · follow along; see the difference</em></p>
 <p>The AI is only as good as what it knows about <strong>your</strong> project. Give it three things: a tidy project, the <strong>rules</strong> (an instructions file), and the <strong>real documents</strong> (a reference folder).</p>
 <section id="set-up-your-project-folders-.gitignore-and-a-reference-folder" class="level3">
 <h3 class="anchored" data-anchor-id="set-up-your-project-folders-.gitignore-and-a-reference-folder">Set up your project: folders, <code>.gitignore</code>, and a reference folder</h3>
@@ -1366,7 +1366,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 └── talks/
     └── 2026-07-24 CDR v9 release.md            a talk's transcript</code></pre>
 <p><strong>Formats:</strong> plain text is easiest for an AI to read and search: <strong>CSV</strong> for tables, <strong>Markdown</strong> (<code>.md</code>) for notes and transcripts. Most coding agents can read PDFs too. Write down <strong>where each file came from and when</strong> (a line in <code>reference/README.md</code>): the documents change with each CDR version, and the AI can only be as current as its references.</p>
-<p><strong>See the difference.</strong> Ask an AI <em>“What’s the OMOP concept ID for type 2 diabetes?”</em> with no references, and it may answer <strong>201820</strong> from memory: that’s diabetes of <strong>all</strong> types (Exercise 4, mistake 2). With the dictionary and <code>concepts.md</code> in <code>reference/</code>, and the <code>AGENTS.md</code> line above, it looks the ID up and gives <strong>201826</strong>, or says it can’t find it. It’s the same AI: the difference is what it can check.</p>
+<p><strong>See the difference.</strong> Ask an AI <em>“What’s the OMOP concept ID for type 2 diabetes?”</em> with no references, and it may answer <strong>201820</strong> from memory: that’s diabetes of <strong>all</strong> types (Exercise 5, mistake 2). With the dictionary and <code>concepts.md</code> in <code>reference/</code>, and the <code>AGENTS.md</code> line above, it looks the ID up and gives <strong>201826</strong>, or says it can’t find it. It’s the same AI: the difference is what it can check.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1379,7 +1379,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>Demonstrate the difference live (5 minutes).</strong> In a folder with <strong>no</strong> <code>reference/</code> and no <code>AGENTS.md</code>, ask a coding agent for the concept ID of type 2 diabetes, and for the column holding a measurement’s unit. Then open the course repository, with its <code>AGENTS.md</code> and a <code>reference/</code> folder holding the data dictionary and <code>concepts.md</code>, and ask the same questions. Ask it to <strong>say which file</strong> it found each answer in. Answers vary from run to run: if the first try gets the ID right, ask for something rarer (e.g.&nbsp;a specific lab test), or show Exercise 4’s answers instead. Prepare the reference folder before class: downloading the dictionary takes a few minutes.</p>
+<p><strong>Demonstrate the difference live (5 minutes).</strong> In a folder with <strong>no</strong> <code>reference/</code> and no <code>AGENTS.md</code>, ask a coding agent for the concept ID of type 2 diabetes, and for the column holding a measurement’s unit. Then open the course repository, with its <code>AGENTS.md</code> and a <code>reference/</code> folder holding the data dictionary and <code>concepts.md</code>, and ask the same questions. Ask it to <strong>say which file</strong> it found each answer in. Answers vary from run to run: if the first try gets the ID right, ask for something rarer (e.g.&nbsp;a specific lab test), or show Exercise 5’s answers instead. Prepare the reference folder before class: downloading the dictionary takes a few minutes.</p>
 </div>
 </div>
 </div>
@@ -1411,7 +1411,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="part-4" class="level2">
 <h2 class="anchored" data-anchor-id="part-4">Part 4. Work with the AI</h2>
-<p><em>0:50 · 25 minutes · watch; ✋ Try It Out 2 and 3</em></p>
+<p><em>0:45 · 30 minutes · watch; ✋ Try It Out 2, 3, and 4</em></p>
 <section id="the-worked-example" class="level3">
 <h3 class="anchored" data-anchor-id="the-worked-example">The worked example</h3>
 <p><span id="a-worked-example"></span></p>
@@ -1507,6 +1507,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span data-code-cell="annotated-cell-8" data-code-lines="3" data-code-annotation="3">Run it, and read the result <strong>in the Workbench</strong>. If you want to share it, it’s an aggregate table that passes the small-count rule, but remember that sharing results publicly needs the <strong>reporting form</strong>.</span>
 </dd>
 </dl>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>✋ Try It Out 2 · 10 minutes · Ask for new code
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Describe a simple cohort in plain words: <em>how many people in our cohort sample have chronic kidney disease, among the cases and the controls?</em> Let the AI write the code, then check it, row by row, against a short list: the concept ID, every kind of CKD, the cost, people not rows, small counts hidden, and a test on made-up data. The exercise is on its own page: <a href="../../pages/extras/ai-coding-exercises.html#exercise-2-ask-for-new-code"><strong>Exercise 2: Ask for new code</strong></a>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The concept ID is <strong>46271022</strong> (<em>Chronic kidney disease</em>, checked in 1.2); the query uses <code>concept_ancestor</code>, selects only <code>person_id</code>, runs through <code>run_if_cheap()</code>, counts each person once, and the table ends with <code>hide_small_counts()</code>. Full answer, and the made-up test, under <em>Show one answer</em> on the <a href="../../pages/extras/ai-coding-exercises.html#exercise-2-ask-for-new-code">exercises page</a>. In the Workbench, 1.2 found CKD in 28% of cases and 7% of controls.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="writing-prompts-for-all-of-us-code" class="level3">
 <h3 class="anchored" data-anchor-id="writing-prompts-for-all-of-us-code">Writing prompts for <em>All of Us</em> code</h3>
@@ -1555,40 +1584,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>✋ Try It Out 2 · 5 minutes · Explain this code
+<span class="screen-reader-only">Tip</span>✋ Try It Out 3 · 5 minutes · Explain this code
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>An AI explains the cohort query’s first step; you check it against the comments. The exercise is on its own page: <a href="../../pages/extras/ai-coding-exercises.html#exercise-2-explain-this-code"><strong>Exercise 2: Explain this code</strong></a>.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Check your answer
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>See <a href="../../pages/extras/ai-coding-exercises.html#exercise-2-explain-this-code">Exercise 2</a> on the exercises page.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>✋ Try It Out 3 · 10 minutes · Fix this error
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>A real join error from the course, on made-up data. The exercise is on its own page: <a href="../../pages/extras/ai-coding-exercises.html#exercise-3-fix-this-error"><strong>Exercise 3: Fix this error</strong></a>.</p>
+<p>An AI explains the cohort query’s first step; you check it against the comments. The exercise is on its own page: <a href="../../pages/extras/ai-coding-exercises.html#exercise-3-explain-this-code"><strong>Exercise 3: Explain this code</strong></a>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1601,7 +1601,36 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>See <a href="../../pages/extras/ai-coding-exercises.html#exercise-3-fix-this-error">Exercise 3</a> on the exercises page.</p>
+<p>See <a href="../../pages/extras/ai-coding-exercises.html#exercise-3-explain-this-code">Exercise 3</a> on the exercises page.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>✋ Try It Out 4 · 10 minutes · Fix this error
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A real join error from the course, on made-up data. The exercise is on its own page: <a href="../../pages/extras/ai-coding-exercises.html#exercise-4-fix-this-error"><strong>Exercise 4: Fix this error</strong></a>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>See <a href="../../pages/extras/ai-coding-exercises.html#exercise-4-fix-this-error">Exercise 4</a> on the exercises page.</p>
 </div>
 </div>
 </div>
@@ -1611,7 +1640,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="part-5" class="level2">
 <h2 class="anchored" data-anchor-id="part-5">Part 5. Check everything the AI writes</h2>
-<p><em>1:15 · 15 minutes · ✋ Try It Out 4</em></p>
+<p><em>1:15 · 15 minutes · ✋ Try It Out 5</em></p>
 <p>AI assistants are fluent and confident, and sometimes <strong>wrong</strong>. While building this course, an AI made each of these mistakes; each was caught by a check, not by trusting the answer:</p>
 <table class="caption-top table">
 <colgroup>
@@ -1661,13 +1690,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>✋ Try It Out 4 · 10 minutes · Spot the mistakes
+<span class="screen-reader-only">Tip</span>✋ Try It Out 5 · 10 minutes · Spot the mistakes
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>An AI’s answer that looks right and breaks at least seven rules. The exercise is on its own page: <a href="../../pages/extras/ai-coding-exercises.html#exercise-4-spot-the-mistakes"><strong>Exercise 4: Spot the mistakes</strong></a>.</p>
+<p>An AI’s answer that looks right and breaks at least seven rules. The exercise is on its own page: <a href="../../pages/extras/ai-coding-exercises.html#exercise-5-spot-the-mistakes"><strong>Exercise 5: Spot the mistakes</strong></a>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1676,9 +1705,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>See <a href="../../pages/extras/ai-coding-exercises.html#exercise-4-spot-the-mistakes">Exercise 4</a> on the exercises page.</p>
+<p>See <a href="../../pages/extras/ai-coding-exercises.html#exercise-5-spot-the-mistakes">Exercise 5</a> on the exercises page.</p>
 </div>
 </div>
 </div>
@@ -1687,7 +1716,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="part-6" class="level2">
 <h2 class="anchored" data-anchor-id="part-6">Part 6. The full round trip</h2>
-<p><em>1:30 · 25 minutes · ✋ Try It Out 5</em></p>
+<p><em>1:30 · 25 minutes · ✋ Try It Out 6</em></p>
 <section id="the-round-trip-step-by-step" class="level3">
 <h3 class="anchored" data-anchor-id="the-round-trip-step-by-step">The round trip, step by step</h3>
 <section id="on-your-computer-ask-review-test" class="level4">
@@ -1763,13 +1792,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>✋ Try It Out 5 · 25 minutes · The full round trip
+<span class="screen-reader-only">Tip</span>✋ Try It Out 6 · 25 minutes · The full round trip
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Improve <code>count_by_group()</code> on your computer, push it, and run it on real data in the Workbench. The exercise is on its own page: <a href="../../pages/extras/ai-coding-exercises.html#exercise-5-the-full-round-trip"><strong>Exercise 5: The full round trip</strong></a>.</p>
+<p>Improve <code>count_by_group()</code> on your computer, push it, and run it on real data in the Workbench. The exercise is on its own page: <a href="../../pages/extras/ai-coding-exercises.html#exercise-6-the-full-round-trip"><strong>Exercise 6: The full round trip</strong></a>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1778,7 +1807,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>The function works on both the fake and the real data; the real result never left the Workbench.</p>
 </div>
