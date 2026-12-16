@@ -1603,12 +1603,14 @@ Then:
 <span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Never invent concept IDs, table names, or column names. Public reference documents</span>
 <span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>  are in reference/ (the data dictionary, concepts.md): check there first, say which</span>
 <span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>  file you used, and say when something isn't there.</span>
-<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>BigQuery charges by data read: select only the columns needed, run queries through</span>
-<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>  run_if_cheap(), and warn me about any query on a large table.</span>
-<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a><span class="fu">## How to help me</span></span>
-<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>I'm learning: explain what each step does, and why, in plain language.</span>
-<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Keep changes small, and tell me what you changed.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Example All of Us code (the tutorial notebooks, outputs cleared) is in</span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>  reference/aou_tutorials/: follow its patterns, but use our helpers in aou_setup.R.</span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>BigQuery charges by data read: select only the columns needed, run queries through</span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a>  run_if_cheap(), and warn me about any query on a large table.</span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a><span class="fu">## How to help me</span></span>
+<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>I'm learning: explain what each step does, and why, in plain language.</span>
+<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Keep changes small, and tell me what you changed.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -1860,8 +1862,11 @@ Then:
 <ol type="1">
 <li>On GitHub, open the course’s cleaned copy of the <em>All of Us</em> tutorial code: <a href="https://github.com/CWML/All-of-Us-Training-Resources/tree/main/notebooks/aou_tutorials"><code>notebooks/aou_tutorials/</code></a>. Read its README: what it is, and the permission to republish it.</li>
 <li>Click into <strong>02_How to Get Started with Controlled Tier Data</strong>, and open <strong>02_Data 101 - Fundamentals - R.ipynb</strong>.</li>
-<li>At the top right of the file, click <strong>Download raw file</strong> (the ⤓ icon). Make a folder <code>reference/examples/</code>, and move the file into it.</li>
+<li>At the top right of the file, click <strong>Download raw file</strong> (the ⤓ icon). It goes to your <strong>Downloads</strong> folder.</li>
+<li>In Positron’s Explorer, click the <code>reference</code> folder, then <strong>New Folder</strong>. Name it <code>aou_tutorials</code> (the same name as in the course repository, so you know where it came from) and press Enter.</li>
+<li>Move the downloaded file into <code>reference/aou_tutorials/</code>: drag it onto that folder in Positron’s Explorer, or use Finder or File Explorer.</li>
 </ol>
+<p><code>CLAUDE.md</code> already tells Claude Code to look there for example code.</p>
 <p>Now the AI has working <em>All of Us</em> R code to learn from. Never download tutorial notebooks from the Workbench instead: see the warning below.</p>
 <p><strong>See the difference.</strong> Ask Claude Code the same question again: <em>“What’s the OMOP concept ID for type 2 diabetes? Say where the answer comes from.”</em> Now it should answer <strong>201826</strong>, and name <code>reference/concepts.md</code>. Without references, an AI may answer <strong>201820</strong> from memory (that’s <a href="../../pages/extras/ai-coding-exercises.html#exercise-5-spot-the-mistakes">Exercise 5</a>’s mistake 2), or a different number. It’s the same AI: the difference is what it can check. Then ask it a column question: <em>“Which column of measurement holds the unit? Check the data dictionary.”</em></p>
 <p><span id="more-documents-for-your-own-projects"></span></p>
@@ -1882,8 +1887,8 @@ Then:
 ├── cdr_v9_dictionary_genomics_file_paths.csv   another tab, if you need it
 ├── genomic_multiomics_data_organization.pdf
 ├── concepts.md                                 the concept IDs you use, with their names
-├── examples/
-│   └── 02_Data 101 - Fundamentals - R.ipynb    tutorial code, from GitHub
+├── aou_tutorials/
+│   └── 02_Data 101 - Fundamentals - R.ipynb    All of Us tutorial code, from the course's GitHub
 └── talks/
     └── 2026-07-24 CDR v9 release.md            a talk's transcript</code></pre>
 <table class="caption-top table">
@@ -1918,7 +1923,7 @@ Then:
 <tr class="odd">
 <td><strong>Example code</strong></td>
 <td>working <em>All of Us</em> code to learn from</td>
-<td>this course’s <a href="https://github.com/CWML/All-of-Us-Training-Resources">notebooks</a> (public, outputs cleared), and the code of the <em>All of Us</em> tutorial notebooks, in <a href="https://github.com/CWML/All-of-Us-Training-Resources/tree/main/notebooks/aou_tutorials"><code>notebooks/aou_tutorials/</code></a> (step 4). With a fork or clone of the course, copy or link that whole folder into <code>reference/</code></td>
+<td>this course’s <a href="https://github.com/CWML/All-of-Us-Training-Resources">notebooks</a> (public, outputs cleared), and the code of the <em>All of Us</em> tutorial notebooks, in <a href="https://github.com/CWML/All-of-Us-Training-Resources/tree/main/notebooks/aou_tutorials"><code>notebooks/aou_tutorials/</code></a> (step 4). With a fork or clone of the course, copy or link that whole folder into <code>reference/aou_tutorials/</code></td>
 </tr>
 <tr class="even">
 <td><strong>Talks and webinars</strong></td>

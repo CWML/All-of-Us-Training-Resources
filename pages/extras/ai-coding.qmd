@@ -486,6 +486,8 @@ Read it: it says what the project is, where the data is, which helpers to use, a
 - Never invent concept IDs, table names, or column names. Public reference documents
   are in reference/ (the data dictionary, concepts.md): check there first, say which
   file you used, and say when something isn't there.
+- Example All of Us code (the tutorial notebooks, outputs cleared) is in
+  reference/aou_tutorials/: follow its patterns, but use our helpers in aou_setup.R.
 - BigQuery charges by data read: select only the columns needed, run queries through
   run_if_cheap(), and warn me about any query on a large table.
 
@@ -658,7 +660,11 @@ Don't download Athena's vocabulary files into a project: they're very large, and
 
 1. On GitHub, open the course's cleaned copy of the *All of Us* tutorial code: [`notebooks/aou_tutorials/`](https://github.com/CWML/All-of-Us-Training-Resources/tree/main/notebooks/aou_tutorials). Read its README: what it is, and the permission to republish it.
 2. Click into **02_How to Get Started with Controlled Tier Data**, and open **02_Data 101 - Fundamentals - R.ipynb**.
-3. At the top right of the file, click **Download raw file** (the ⤓ icon). Make a folder `reference/examples/`, and move the file into it.
+3. At the top right of the file, click **Download raw file** (the ⤓ icon). It goes to your **Downloads** folder.
+4. In Positron's Explorer, click the `reference` folder, then **New Folder**. Name it `aou_tutorials` (the same name as in the course repository, so you know where it came from) and press Enter.
+5. Move the downloaded file into `reference/aou_tutorials/`: drag it onto that folder in Positron's Explorer, or use Finder or File Explorer.
+
+`CLAUDE.md` already tells Claude Code to look there for example code.
 
 Now the AI has working *All of Us* R code to learn from. Never download tutorial notebooks from the Workbench instead: see the warning below.
 
@@ -678,8 +684,8 @@ reference/
 ├── cdr_v9_dictionary_genomics_file_paths.csv   another tab, if you need it
 ├── genomic_multiomics_data_organization.pdf
 ├── concepts.md                                 the concept IDs you use, with their names
-├── examples/
-│   └── 02_Data 101 - Fundamentals - R.ipynb    tutorial code, from GitHub
+├── aou_tutorials/
+│   └── 02_Data 101 - Fundamentals - R.ipynb    All of Us tutorial code, from the course's GitHub
 └── talks/
     └── 2026-07-24 CDR v9 release.md            a talk's transcript
 ```
@@ -690,7 +696,7 @@ reference/
 | **How the genomic and multi-omics data are organized** | every genomic, RNA, and protein file: folders, formats, and columns | the PDF from the [User Support Hub article](https://support.researchallofus.org/hc/en-us/articles/49999549117588-How-the-All-of-Us-Genomic-and-multi-omics-data-are-organized); see also [Where the omics data lives](../courses/omics/omics-data-map.qmd) |
 | **OMOP Common Data Model** | how the tables fit together (`person`, `condition_occurrence`, `concept_ancestor`, …) | the [CDM documentation](https://ohdsi.github.io/CommonDataModel/) and the [CDM wiki](https://github.com/OHDSI/CommonDataModel/wiki): save the pages for your CDM version |
 | **Concepts** | real concept IDs and names | look them up in [Athena](https://athena.ohdsi.org/search-terms/start) or the [Data Browser](https://databrowser.researchallofus.org/), and paste the ones you use into a small `reference/concepts.md` (step 3) |
-| **Example code** | working *All of Us* code to learn from | this course's [notebooks](https://github.com/CWML/All-of-Us-Training-Resources) (public, outputs cleared), and the code of the *All of Us* tutorial notebooks, in [`notebooks/aou_tutorials/`](https://github.com/CWML/All-of-Us-Training-Resources/tree/main/notebooks/aou_tutorials) (step 4). With a fork or clone of the course, copy or link that whole folder into `reference/` |
+| **Example code** | working *All of Us* code to learn from | this course's [notebooks](https://github.com/CWML/All-of-Us-Training-Resources) (public, outputs cleared), and the code of the *All of Us* tutorial notebooks, in [`notebooks/aou_tutorials/`](https://github.com/CWML/All-of-Us-Training-Resources/tree/main/notebooks/aou_tutorials) (step 4). With a fork or clone of the course, copy or link that whole folder into `reference/aou_tutorials/` |
 | **Talks and webinars** | what's new in a release, how a dataset was built, what the experts recommend | the *All of Us* talks on YouTube: copy the video's **transcript** (under the video: **…more → Show transcript**) into a text file, e.g. `reference/talks/2026-07-24 CDR v9 release.md`, with the title, date, and link at the top. An AI can read a transcript, but it can't watch a video |
 
 **Formats:** plain text is easiest for an AI to read and search: **CSV** for tables, **Markdown** (`.md`) for notes and transcripts. Most coding agents can read PDFs too. Write down **where each file came from and when** (a line in `reference/README.md`): the documents change with each CDR version, and the AI can only be as current as its references.
