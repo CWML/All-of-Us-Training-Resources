@@ -1037,25 +1037,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Add the pre-commit check</strong>, so nothing with outputs, data files, large files, or credentials can be committed, from your computer <strong>or</strong> from the Workbench. Run this once in each copy of the repo (on your computer, and in each Workbench app).</li>
 </ol>
 <p><strong>Type in: Positron’s terminal</strong> (on your computer), <strong>or the Workbench terminal</strong> (in each app), in the repository’s folder.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-8"><pre class="sourceCode sh code-annotation-code code-with-copy code-annotated"><code class="sourceCode bash"><span id="annotated-cell-8-1"><a href="#annotated-cell-8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> REPO                                                                              <span class="co"># e.g. All-of-Us-Training-Resources</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-8-2" class="code-annotation-target"><a href="#annotated-cell-8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> tools</span>
-<span id="annotated-cell-8-3"><a href="#annotated-cell-8-3" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span> <span class="ot">-f</span> tools/check_notebooks.py <span class="bu">]</span> <span class="kw">||</span> <span class="ex">curl</span> <span class="at">-fsSL</span> <span class="at">-o</span> tools/check_notebooks.py <span class="dt">\</span></span>
-<span id="annotated-cell-8-4"><a href="#annotated-cell-8-4" aria-hidden="true" tabindex="-1"></a>  https://raw.githubusercontent.com/CWML/All-of-Us-Training-Resources/main/tools/check_notebooks.py</span>
-<span id="annotated-cell-8-5"><a href="#annotated-cell-8-5" aria-hidden="true" tabindex="-1"></a></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-8-6" class="code-annotation-target"><a href="#annotated-cell-8-6" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'#!/bin/sh\ngit diff --cached --name-only -z --diff-filter=ACM | xargs -0 python3 tools/check_notebooks.py\n'</span> <span class="op">&gt;</span> .git/hooks/pre-commit</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-8-7" class="code-annotation-target"><a href="#annotated-cell-8-7" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> +x .git/hooks/pre-commit</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-7"><pre class="sourceCode sh code-annotation-code code-with-copy code-annotated"><code class="sourceCode bash"><span id="annotated-cell-7-1"><a href="#annotated-cell-7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> REPO                                                                              <span class="co"># e.g. All-of-Us-Training-Resources</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-7" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-7-2" class="code-annotation-target"><a href="#annotated-cell-7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> tools</span>
+<span id="annotated-cell-7-3"><a href="#annotated-cell-7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span> <span class="ot">-f</span> tools/check_notebooks.py <span class="bu">]</span> <span class="kw">||</span> <span class="ex">curl</span> <span class="at">-fsSL</span> <span class="at">-o</span> tools/check_notebooks.py <span class="dt">\</span></span>
+<span id="annotated-cell-7-4"><a href="#annotated-cell-7-4" aria-hidden="true" tabindex="-1"></a>  https://raw.githubusercontent.com/CWML/All-of-Us-Training-Resources/main/tools/check_notebooks.py</span>
+<span id="annotated-cell-7-5"><a href="#annotated-cell-7-5" aria-hidden="true" tabindex="-1"></a></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-7" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-7-6" class="code-annotation-target"><a href="#annotated-cell-7-6" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'#!/bin/sh\ngit diff --cached --name-only -z --diff-filter=ACM | xargs -0 python3 tools/check_notebooks.py\n'</span> <span class="op">&gt;</span> .git/hooks/pre-commit</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-7" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-7-7" class="code-annotation-target"><a href="#annotated-cell-7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> +x .git/hooks/pre-commit</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <dl class="code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-8" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-7" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-8" data-code-lines="2" data-code-annotation="1">Get the course’s checker script, if the repo doesn’t have it yet. Commit it, so collaborators have it too.</span>
+<span data-code-cell="annotated-cell-7" data-code-lines="2" data-code-annotation="1">Get the course’s checker script, if the repo doesn’t have it yet. Commit it, so collaborators have it too.</span>
 </dd>
-<dt data-target-cell="annotated-cell-8" data-target-annotation="2">2</dt>
+<dt data-target-cell="annotated-cell-7" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-8" data-code-lines="6" data-code-annotation="2">Write a two-line script into Git’s <strong>hooks</strong> folder. Git runs <code>pre-commit</code> before every commit: it lists the files you’re committing and passes them to the checker.</span>
+<span data-code-cell="annotated-cell-7" data-code-lines="6" data-code-annotation="2">Write a two-line script into Git’s <strong>hooks</strong> folder. Git runs <code>pre-commit</code> before every commit: it lists the files you’re committing and passes them to the checker.</span>
 </dd>
-<dt data-target-cell="annotated-cell-8" data-target-annotation="3">3</dt>
+<dt data-target-cell="annotated-cell-7" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-8" data-code-lines="7" data-code-annotation="3">Make it executable. Without this, Git ignores it.</span>
+<span data-code-cell="annotated-cell-7" data-code-lines="7" data-code-annotation="3">Make it executable. Without this, Git ignores it.</span>
 </dd>
 </dl>
 <p>Now every commit is checked. A commit with outputs stops with <em>✗ notebook with saved outputs: clear them first</em>. More in the <a href="../../pages/extras/github-guide.html#safety-nets-make-mistakes-hard">GitHub Guide</a>.</p>
@@ -1495,7 +1495,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td><code>Untitled*.ipynb</code></td>
-<td>Scratch notebooks: in Part 7 we run the code in one, and this keeps it (and its outputs) out of Git</td>
+<td>Scratch notebooks: keeps them (and their outputs) out of Git</td>
 </tr>
 <tr class="even">
 <td><code>git add</code>, <code>git commit</code></td>
@@ -1504,31 +1504,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <p>Then the course’s helper files and the safety checks. <strong>Type in: Positron’s terminal</strong> (on your computer, in the <code>aou-ai-practice</code> folder).</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-11"><pre class="sourceCode sh code-annotation-code code-with-copy code-annotated"><code class="sourceCode bash"><a class="code-annotation-anchor" data-target-cell="annotated-cell-11" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-11-1" class="code-annotation-target"><a href="#annotated-cell-11-1" aria-hidden="true" tabindex="-1"></a><span class="va">COURSE</span><span class="op">=</span>https://raw.githubusercontent.com/CWML/All-of-Us-Training-Resources/main</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-11" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-11-2" class="code-annotation-target"><a href="#annotated-cell-11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> notebooks/sql notebooks/practice tools .github/workflows</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-11" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-11-3" class="code-annotation-target"><a href="#annotated-cell-11-3" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> <span class="at">-o</span> notebooks/aou_setup.R          <span class="va">$COURSE</span>/notebooks/aou_setup.R</span>
-<span id="annotated-cell-11-4"><a href="#annotated-cell-11-4" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> <span class="at">-o</span> notebooks/sql/t2d_cohort.sql   <span class="va">$COURSE</span>/notebooks/sql/t2d_cohort.sql</span>
-<span id="annotated-cell-11-5"><a href="#annotated-cell-11-5" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> <span class="at">-o</span> tools/check_notebooks.py       <span class="va">$COURSE</span>/tools/check_notebooks.py</span>
-<span id="annotated-cell-11-6"><a href="#annotated-cell-11-6" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> <span class="at">-o</span> .github/workflows/check-notebooks.yml <span class="va">$COURSE</span>/.github/workflows/check-notebooks.yml</span>
-<span id="annotated-cell-11-7"><a href="#annotated-cell-11-7" aria-hidden="true" tabindex="-1"></a></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-11" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-11-8" class="code-annotation-target"><a href="#annotated-cell-11-8" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'#!/bin/sh\ngit diff --cached --name-only -z --diff-filter=ACM | xargs -0 python3 tools/check_notebooks.py\n'</span> <span class="op">&gt;</span> .git/hooks/pre-commit</span>
-<span id="annotated-cell-11-9"><a href="#annotated-cell-11-9" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> +x .git/hooks/pre-commit</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-10"><pre class="sourceCode sh code-annotation-code code-with-copy code-annotated"><code class="sourceCode bash"><a class="code-annotation-anchor" data-target-cell="annotated-cell-10" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-10-1" class="code-annotation-target"><a href="#annotated-cell-10-1" aria-hidden="true" tabindex="-1"></a><span class="va">COURSE</span><span class="op">=</span>https://raw.githubusercontent.com/CWML/All-of-Us-Training-Resources/main</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-10" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-10-2" class="code-annotation-target"><a href="#annotated-cell-10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> notebooks/sql notebooks/practice tools .github/workflows</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-10" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-10-3" class="code-annotation-target"><a href="#annotated-cell-10-3" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> <span class="at">-o</span> notebooks/aou_setup.R          <span class="va">$COURSE</span>/notebooks/aou_setup.R</span>
+<span id="annotated-cell-10-4"><a href="#annotated-cell-10-4" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> <span class="at">-o</span> notebooks/sql/t2d_cohort.sql   <span class="va">$COURSE</span>/notebooks/sql/t2d_cohort.sql</span>
+<span id="annotated-cell-10-5"><a href="#annotated-cell-10-5" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> <span class="at">-o</span> tools/check_notebooks.py       <span class="va">$COURSE</span>/tools/check_notebooks.py</span>
+<span id="annotated-cell-10-6"><a href="#annotated-cell-10-6" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> <span class="at">-o</span> .github/workflows/check-notebooks.yml <span class="va">$COURSE</span>/.github/workflows/check-notebooks.yml</span>
+<span id="annotated-cell-10-7"><a href="#annotated-cell-10-7" aria-hidden="true" tabindex="-1"></a></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-10" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-10-8" class="code-annotation-target"><a href="#annotated-cell-10-8" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'#!/bin/sh\ngit diff --cached --name-only -z --diff-filter=ACM | xargs -0 python3 tools/check_notebooks.py\n'</span> <span class="op">&gt;</span> .git/hooks/pre-commit</span>
+<span id="annotated-cell-10-9"><a href="#annotated-cell-10-9" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> +x .git/hooks/pre-commit</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <dl class="code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-11" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-10" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-11" data-code-lines="1" data-code-annotation="1">Saves the start of the course’s web address in a <strong>variable</strong>, <code>COURSE</code>, so the lines below stay short. <code>$COURSE</code> means “the address saved in <code>COURSE</code>”.</span>
+<span data-code-cell="annotated-cell-10" data-code-lines="1" data-code-annotation="1">Saves the start of the course’s web address in a <strong>variable</strong>, <code>COURSE</code>, so the lines below stay short. <code>$COURSE</code> means “the address saved in <code>COURSE</code>”.</span>
 </dd>
-<dt data-target-cell="annotated-cell-11" data-target-annotation="2">2</dt>
+<dt data-target-cell="annotated-cell-10" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-11" data-code-lines="2" data-code-annotation="2">Makes the folders. <code>-p</code> makes the folders inside folders too, with no error if one is already there.</span>
+<span data-code-cell="annotated-cell-10" data-code-lines="2" data-code-annotation="2">Makes the folders. <code>-p</code> makes the folders inside folders too, with no error if one is already there.</span>
 </dd>
-<dt data-target-cell="annotated-cell-11" data-target-annotation="3">3</dt>
+<dt data-target-cell="annotated-cell-10" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-11" data-code-lines="3" data-code-annotation="3"><code>curl</code> downloads a file from the web: <code>-o</code> says where to save it. <code>-fsSL</code> means: stop on an error, don’t show a progress bar, and follow redirects. These are <strong>code</strong> files from the public course repository: no data.</span>
+<span data-code-cell="annotated-cell-10" data-code-lines="3" data-code-annotation="3"><code>curl</code> downloads a file from the web: <code>-o</code> says where to save it. <code>-fsSL</code> means: stop on an error, don’t show a progress bar, and follow redirects. These are <strong>code</strong> files from the public course repository: no data.</span>
 </dd>
-<dt data-target-cell="annotated-cell-11" data-target-annotation="4">4</dt>
+<dt data-target-cell="annotated-cell-10" data-target-annotation="4">4</dt>
 <dd>
-<span data-code-cell="annotated-cell-11" data-code-lines="8" data-code-annotation="4">The <strong>pre-commit check</strong>: Git now runs the course’s checker before every commit, and stops any commit with notebook outputs, data files, large files, or credentials. It needs <strong>Python 3</strong> (macOS has it with Git; on Windows, it’s the optional Python install). No Python? Skip these two lines: the GitHub check below still runs after every push.</span>
+<span data-code-cell="annotated-cell-10" data-code-lines="8" data-code-annotation="4">The <strong>pre-commit check</strong>: Git now runs the course’s checker before every commit, and stops any commit with notebook outputs, data files, large files, or credentials. It needs <strong>Python 3</strong> (macOS has it with Git; on Windows, it’s the optional Python install). No Python? Skip these two lines: the GitHub check below still runs after every push.</span>
 </dd>
 </dl>
 <p><strong>Read the output:</strong> nothing, if it worked (<code>curl -s</code> is silent). Check with <code>ls notebooks notebooks/sql</code>: you should see <code>aou_setup.R</code>, <code>practice</code>, <code>sql</code>, and <code>t2d_cohort.sql</code>. An error like <em>curl: (22) … 404</em>? A typo in the address: copy the line again.</p>
@@ -1626,7 +1626,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td><code>Untitled*.ipynb</code></td>
-<td>Scratch notebooks: in Part 7 we run the code in one, and this keeps it (and its outputs) out of Git</td>
+<td>Scratch notebooks: keeps them (and their outputs) out of Git</td>
 </tr>
 </tbody>
 </table>
@@ -1668,32 +1668,34 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Settings and helper functions are in notebooks/aou_setup.R: run_query(), run_if_cheap(),</span>
 <span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  hide_small_counts(), load_cohort_sample(), load_data(), save_data(). Use them; don't rewrite them.</span>
 <span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The cohort query is notebooks/sql/t2d_cohort.sql.</span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>New R scripts go in notebooks/practice/, and start with source("../aou_setup.R").</span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>WORKSPACE_CDR and WORKSPACE_BUCKET are NOT set in Workbench 2.0.</span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a><span class="fu">## The one rule: you never see the data</span></span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Don't ask for data, query results, or notebook outputs.</span>
-<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Never write code that prints participant IDs, dates, or individual rows: show only summaries.</span>
-<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Test new code on a small made-up data frame with the same column names.</span>
-<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## Before anything is shared</span></span>
-<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>No counts of 1 to 20, and none that can be worked out from other numbers:</span>
-<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>  use hide_small_counts(), or combine small groups.</span>
-<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>No single-person values: maxima, minima, outliers, or plots of one person's data.</span>
-<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Notebooks are committed with outputs cleared.</span>
-<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a><span class="fu">## Check, don't guess</span></span>
-<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Never invent concept IDs, table names, or column names. Public reference documents</span>
-<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>  are in reference/ (the data dictionary, concepts.md): check there first, say which</span>
-<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>  file you used, and say when something isn't there.</span>
-<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Example All of Us code (the tutorial notebooks, outputs cleared) is in</span>
-<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>  reference/aou_tutorials/: follow its patterns, but use our helpers in aou_setup.R.</span>
-<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>BigQuery charges by data read: select only the columns needed, run queries through</span>
-<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a>  run_if_cheap(), and warn me about any query on a large table.</span>
-<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a><span class="fu">## How to help me</span></span>
-<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>I'm learning: explain what each step does, and why, in plain language.</span>
-<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Keep changes small, and tell me what you changed.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>New code goes in notebooks/practice/: Jupyter notebooks (R kernel) for code that runs</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  in the Workbench, and R scripts for tests on made-up data. Notebooks start with</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  source("../aou_setup.R").</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>WORKSPACE_CDR and WORKSPACE_BUCKET are NOT set in Workbench 2.0.</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a><span class="fu">## The one rule: you never see the data</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Don't ask for data, query results, or notebook outputs.</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Never write code that prints participant IDs, dates, or individual rows: show only summaries.</span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Test new code on a small made-up data frame with the same column names.</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a><span class="fu">## Before anything is shared</span></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>No counts of 1 to 20, and none that can be worked out from other numbers:</span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>  use hide_small_counts(), or combine small groups.</span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>No single-person values: maxima, minima, outliers, or plots of one person's data.</span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Notebooks are committed with outputs cleared.</span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a><span class="fu">## Check, don't guess</span></span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Never invent concept IDs, table names, or column names. Public reference documents</span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>  are in reference/ (the data dictionary, concepts.md): check there first, say which</span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>  file you used, and say when something isn't there.</span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Example All of Us code (the tutorial notebooks, outputs cleared) is in</span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a>  reference/aou_tutorials/: follow its patterns, but use our helpers in aou_setup.R.</span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>BigQuery charges by data read: select only the columns needed, run queries through</span>
+<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a>  run_if_cheap(), and warn me about any query on a large table.</span>
+<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a><span class="fu">## How to help me</span></span>
+<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>I'm learning: explain what each step does, and why, in plain language.</span>
+<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Keep changes small, and tell me what you changed.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -2081,14 +2083,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>See the difference.</strong> Ask Claude Code the same question again: <em>“What’s the OMOP concept ID for type 2 diabetes? Say where the answer comes from.”</em> Now it should answer <strong>201826</strong>, and name <code>reference/concepts.md</code>. Without references, an AI may answer <strong>201820</strong> from memory (that’s <a href="../../pages/extras/ai-coding-exercises.html#exercise-5-spot-the-mistakes">Exercise 5</a>’s mistake 2), or a different number. It’s the same AI: the difference is what it can check. Then ask it a column question: <em>“Which column of measurement holds the unit? Check the data dictionary.”</em></p>
 <p><span id="more-documents-for-your-own-projects"></span></p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Note: more documents, for your own projects
+<span class="screen-reader-only">Note</span>After class: more documents for your own projects (not needed in class)
 </div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Not needed in class. As your own project grows, add other public documents to <code>reference/</code>. A reference folder might grow to look like this:</p>
 <pre><code>reference/
@@ -2146,6 +2150,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The deny rules leave <code>reference/</code> readable <strong>on purpose</strong>, so the AI can read the dictionary’s CSV files.</p>
 </div>
 </div>
+</div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -2190,7 +2195,48 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="part-5" class="level2">
 <h2 class="anchored" data-anchor-id="part-5">Part 5. Generate code together</h2>
 <p><em>1:10 · 20 minutes · ✋ Try It Out 3</em></p>
-<p>This is what most people want an AI for: describe what you want in plain words, and get the code. With the rules and the documents in place, we ask for new code, then check it.</p>
+<p>This is what most people want an AI for: describe what you want in plain words, and get the code. Because <code>CLAUDE.md</code> already holds the setting and the rules, a <strong>short, plain question is enough</strong>: you don’t repeat the dataset, the helpers, or the privacy rules. We work as a short <strong>conversation</strong>: a plan first, then the code, a test, and an explanation. Each step is short, and easy to check.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Our cohort: where <code>cohort_sample</code> comes from
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Every class in this course uses the same cohort, defined in <code>notebooks/sql/t2d_cohort.sql</code> (Claude Code downloaded it in Part 3). It includes adults with health record (EHR) data:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Group</th>
+<th>Who</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>case</strong></td>
+<td>type 2 diabetes, and no type 1 diabetes</td>
+</tr>
+<tr class="even">
+<td><strong>control</strong></td>
+<td>no diabetes of any type</td>
+</tr>
+<tr class="odd">
+<td>excluded</td>
+<td>everyone else (e.g.&nbsp;type 1): not in the sample</td>
+</tr>
+</tbody>
+</table>
+<p><code>cohort_sample</code> is a random sample of <strong>5,000 cases and 5,000 controls</strong>, made by the helper <code>load_cohort_sample()</code> in <code>aou_setup.R</code>:</p>
+<ul>
+<li><strong>Took class 1.1?</strong> Your saved sample loads from your bucket in a few seconds.</li>
+<li><strong>Didn’t?</strong> It runs the cohort query, takes the same sample as 1.1, and saves it to your bucket for next time: 1 to 2 minutes, under $1, once.</li>
+</ul>
+<p>Either way, it only runs <strong>in the Workbench</strong>. On your computer there’s no cohort at all: that’s why we test on made-up data.</p>
+</div>
+</div>
 <div class="callout callout-style-default callout-tip no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -2202,46 +2248,130 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-body-container callout-body">
 <p><strong>The question:</strong> <em>how many people in our cohort sample have <strong>chronic kidney disease</strong> (CKD), among the cases and among the controls?</em></p>
-<ol type="1">
-<li><strong>Type in: the Claude Code panel.</strong> One prompt: Claude Code starts a branch, writes the code and a test, runs the test, and checks its own work against <code>CLAUDE.md</code>.</li>
-</ol>
+<p><strong>Type in: the Claude Code panel</strong>, one prompt at a time. Read each answer before you send the next.</p>
+<p><strong>1. Ask for a plan first.</strong> A plan in plain words is easy to check, before any code exists.</p>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Prompt: count CKD in the cohort
+<span class="screen-reader-only">Note</span>Prompt: 1. the plan
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p>Click the <strong>copy</strong> icon at the top right of the box, paste into the Claude Code panel’s prompt box, and press Enter.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode md code-with-copy"><code class="sourceCode markdown"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>First, create and switch to a new Git branch called ckd-counts.</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>Then, using the All of Us CDR v9 OMOP tables in BigQuery and the helper functions in</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>notebooks/aou_setup.R, write R code that counts how many people in cohort_sample have</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>chronic kidney disease, in each cohort. cohort_sample has the columns person_id and</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>cohort (case or control). Include every more specific kind of CKD. Hide small counts.</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>Save it as notebooks/practice/ckd_counts.R.</span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>Then make a small made-up cohort_sample and a made-up list of people with CKD, in</span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>notebooks/practice/test_ckd_counts.R, so I can test the counting part on my computer.</span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>The test must not source aou_setup.R (it needs BigQuery): copy hide_small_counts()</span>
-<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>into the test. Run the test with Rscript, and show me the result.</span>
-<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>Finally, check ckd_counts.R against the rules in CLAUDE.md, one rule at a time, and</span>
-<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>tell me where it follows each one.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode md code-with-copy"><code class="sourceCode markdown"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>How many people in our cohort sample have chronic kidney disease, among the cases</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>and among the controls?</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>Before writing any code, tell me your plan in plain language: which tables you'll use,</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>which concept ID and where you found it, how you'll get the cohort sample (see</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>load_cohort_sample() in aou_setup.R), and how you'll keep the cost down and hide</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>small counts.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<p>The prompt <strong>doesn’t give a concept ID</strong>, on purpose. Does the AI look one up, say it’s unsure, or write one from memory? CKD isn’t in your <code>concepts.md</code> yet.</p>
-<p>A <strong>branch</strong> (<code>ckd-counts</code>) is a separate line of changes: if the AI’s code is wrong, <code>main</code> is untouched.</p>
-<ol start="2" type="1">
-<li>If it asks for a concept ID, or isn’t sure: look up <strong>chronic kidney disease</strong> in Athena together (Standard, Condition), and ask Claude Code to add it to <code>reference/concepts.md</code>.</li>
-<li><strong>Read the test result.</strong> Claude Code ran the test on made-up data. Do the counts match the made-up data it wrote? (If it made 30 cases with CKD, the table should say 30.) Want to run it yourself? Open <code>test_ckd_counts.R</code> in Positron and click <strong>Source</strong>.</li>
-<li><strong>Check</strong> the code yourself, row by row, against the table in <a href="../../pages/extras/ai-coding-exercises.html#exercise-2-ask-for-new-code"><strong>Exercise 2: Ask for new code</strong></a>: the concept ID, every kind of CKD, only the columns it needs, the cost, people not rows, small counts hidden, no rows printed, and the test. Claude Code’s own check is a good start, <strong>not</strong> a replacement: it marks its own homework.</li>
-</ol>
+<p><strong>Read the plan:</strong> which tables (<code>condition_occurrence</code>, and <code>concept_ancestor</code> for every kind of CKD)? <strong>Which concept ID, and where did it find it?</strong> CKD isn’t in your <code>concepts.md</code> yet, so it should say it’s unsure, or name where it looked. If it gives a number from memory, or isn’t sure: look up <strong>chronic kidney disease</strong> in Athena together (Standard, Condition), and reply *“Use concept ID ___, and add it to reference/concepts.md.”*</p>
+<p><strong>2. Write the notebook.</strong> A short follow-up is enough: Claude Code remembers the conversation.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Prompt: 2. write the notebook
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Click the <strong>copy</strong> icon at the top right of the box, paste into the Claude Code panel’s prompt box, and press Enter.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode md code-with-copy"><code class="sourceCode markdown"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>Good. Create and switch to a new Git branch called ckd-counts. Then write the plan as</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>a Jupyter notebook with the R kernel: notebooks/practice/ckd_counts.ipynb. Put a short</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>markdown cell before each code cell, saying what it does and why, in plain language.</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>Start with source("../aou_setup.R") and cohort_sample &lt;- load_cohort_sample().</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>Don't run it: it needs BigQuery, which only works in the Workbench.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<p>A <strong>branch</strong> (<code>ckd-counts</code>) is a separate line of changes: if the AI’s code is wrong, <code>main</code> is untouched. <strong>Read the output:</strong> <code>notebooks/practice/ckd_counts.ipynb</code> opens in Positron, with an explanation above each code cell. It has no outputs: it hasn’t been run.</p>
+<p><strong>3. Test it on made-up data.</strong></p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Prompt: 3. the test
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Click the <strong>copy</strong> icon at the top right of the box, paste into the Claude Code panel’s prompt box, and press Enter.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode md code-with-copy"><code class="sourceCode markdown"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>Now test the counting part on made-up data, on my computer. Write</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>notebooks/practice/test_ckd_counts.R with a small made-up cohort_sample and a made-up</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>list of people with CKD. Don't source aou_setup.R (it needs BigQuery): copy</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>hide_small_counts() into the test. Run it with Rscript, and show me the result.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<p><strong>Read the output:</strong> a small table of counts by <code>cohort</code> and <code>has_ckd</code>. Do the counts match the made-up data it wrote? (If it made 30 cases with CKD, the table should say 30.) Want to run it yourself? Open <code>test_ckd_counts.R</code> in Positron and click <strong>Source</strong>.</p>
+<p><strong>4. Explain it, and check it against the rules.</strong></p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Prompt: 4. explain and self-check
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Click the <strong>copy</strong> icon at the top right of the box, paste into the Claude Code panel’s prompt box, and press Enter.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode md code-with-copy"><code class="sourceCode markdown"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>Explain ckd_counts.ipynb cell by cell, for someone new to R. Then check it against</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>the rules in CLAUDE.md, one rule at a time, and tell me where it follows each one.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<p><strong>5. Now check it yourself.</strong> Claude Code’s self-check is a good start, <strong>not</strong> a replacement: it marks its own homework. Open <code>ckd_counts.ipynb</code>, and go down this list:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>What to look for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>The concept ID</strong></td>
+<td><strong>46271022</strong>, <em>Chronic kidney disease</em> (checked in class <a href="../../pages/courses/core/1-2-survival-data.html">1.2</a>), and it says where the ID came from</td>
+</tr>
+<tr class="even">
+<td><strong>Every kind of CKD</strong></td>
+<td>It joins <code>concept_ancestor</code> (<code>ancestor_concept_id = 46271022</code>), not just <code>condition_concept_id = 46271022</code>, which would miss the more specific codes</td>
+</tr>
+<tr class="odd">
+<td><strong>Only the columns it needs</strong></td>
+<td><code>SELECT DISTINCT person_id</code>, not <code>SELECT *</code></td>
+</tr>
+<tr class="even">
+<td><strong>The cost</strong></td>
+<td>The query runs through <code>run_if_cheap()</code></td>
+</tr>
+<tr class="odd">
+<td><strong>People, not rows</strong></td>
+<td>Each person is counted once (<code>DISTINCT</code>, or <code>person_id %in% …</code>), however many CKD records they have</td>
+</tr>
+<tr class="even">
+<td><strong>Small counts</strong></td>
+<td>The table ends with <code>hide_small_counts()</code></td>
+</tr>
+<tr class="odd">
+<td><strong>No rows printed</strong></td>
+<td>No <code>head()</code>, and no cell that shows <code>cohort_sample</code> or the list of people: only the counts table</td>
+</tr>
+<tr class="even">
+<td><strong>The test</strong></td>
+<td>It ran on your computer, and gave the counts you expected</td>
+</tr>
+</tbody>
+</table>
+<p>Something fails? Tell Claude Code what’s wrong, in plain words (<em>“it uses condition_concept_id = 46271022, so it misses the more specific codes”</em>), and check again. The same list, with one full answer, is <a href="../../pages/extras/ai-coding-exercises.html#exercise-2-ask-for-new-code">Exercise 2</a>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2250,22 +2380,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-19" class="callout-19-contents callout-collapse collapse">
+<div id="callout-23" class="callout-23-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Start the branch. <strong>Type in: Positron’s terminal</strong> (on your computer, in the <code>aou-ai-practice</code> folder).</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-21"><pre class="sourceCode sh code-annotation-code code-with-copy code-annotated"><code class="sourceCode bash"><a class="code-annotation-anchor" data-target-cell="annotated-cell-21" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-21-1" class="code-annotation-target"><a href="#annotated-cell-21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout <span class="at">-b</span> ckd-counts</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-23"><pre class="sourceCode sh code-annotation-code code-with-copy code-annotated"><code class="sourceCode bash"><a class="code-annotation-anchor" data-target-cell="annotated-cell-23" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-23-1" class="code-annotation-target"><a href="#annotated-cell-23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout <span class="at">-b</span> ckd-counts</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <dl class="code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-21" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-23" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-21" data-code-lines="1" data-code-annotation="1">Makes a <strong>branch</strong> called <code>ckd-counts</code> and switches to it: a separate line of changes. If the AI’s code is wrong, <code>main</code> is untouched.</span>
+<span data-code-cell="annotated-cell-23" data-code-lines="1" data-code-annotation="1">Makes a <strong>branch</strong> called <code>ckd-counts</code> and switches to it: a separate line of changes. If the AI’s code is wrong, <code>main</code> is untouched.</span>
 </dd>
 </dl>
-<p>Then paste the prompt into a chat tool such as Clarity, with the list of helper functions from the top of <code>aou_setup.R</code> (a chat tool can’t read your files). Save its two files in <code>notebooks/practice/</code> yourself, and run the test: open <code>test_ckd_counts.R</code> in Positron and click <strong>Source</strong>.</p>
+<p>Then paste the four prompts into a chat tool such as Clarity, one at a time, with the list of helper functions from the top of <code>aou_setup.R</code> (a chat tool can’t read your files). For the notebook: in Positron, <strong>File → New File → Jupyter Notebook</strong>, choose the <strong>R</strong> kernel, paste each code cell the chat tool gives you, and save it as <code>notebooks/practice/ckd_counts.ipynb</code>. Save the test as <code>notebooks/practice/test_ckd_counts.R</code>, open it, and click <strong>Source</strong>.</p>
 </div>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2274,15 +2404,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-20" class="callout-20-contents callout-collapse collapse">
+<div id="callout-24" class="callout-24-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>The concept ID is <strong>46271022</strong> (<em>Chronic kidney disease</em>, checked in 1.2); the query uses <code>concept_ancestor</code>, selects only <code>person_id</code>, runs through <code>run_if_cheap()</code>, counts each person once, and the table ends with <code>hide_small_counts()</code>. Full answer, and the made-up test, under <em>Show one answer</em> on the <a href="../../pages/extras/ai-coding-exercises.html#exercise-2-ask-for-new-code">exercises page</a>. We run it on the real data in Part 7: class 1.2 found CKD in 28% of cases and 7% of controls.</p>
+<p>The concept ID is <strong>46271022</strong> (<em>Chronic kidney disease</em>, checked in 1.2); the query uses <code>concept_ancestor</code>, selects only <code>person_id</code>, runs through <code>run_if_cheap()</code>, counts each person once, and the table ends with <code>hide_small_counts()</code>. Full answer (as R code: in the notebook it’s split into cells), and the made-up test, under <em>Show one answer</em> on the <a href="../../pages/extras/ai-coding-exercises.html#exercise-2-ask-for-new-code">exercises page</a>. We run it on the real data in Part 7: class 1.2 found CKD in 28% of cases and 7% of controls.</p>
 </div>
 </div>
 </div>
 </div>
 </div>
-<p><strong>Read every change.</strong> <code>git status</code> lists the new files; open each one. Don’t accept code you don’t understand: ask the AI <em>“Explain each line of ckd_counts.R, as for someone new to R.”</em> If a check fails, tell the AI what’s wrong (<em>“it uses condition_concept_id = 46271022, so it misses the more specific codes”</em>), and check again.</p>
+<p><strong>Read every change.</strong> <code>git status</code> lists the new files; open each one. Don’t accept code you don’t understand: ask <em>“Why does cell 3 use concept_ancestor?”</em>, or <em>“What would happen without DISTINCT?”</em></p>
 <section id="writing-prompts-for-all-of-us-code" class="level3">
 <h3 class="anchored" data-anchor-id="writing-prompts-for-all-of-us-code">Writing prompts for <em>All of Us</em> code</h3>
 <p>Ready-to-copy prompts, each with what to check in the answer, are on the <a href="../../pages/extras/ai-coding-exercises.html#prompt-cards">prompt cards</a>.</p>
@@ -2303,8 +2433,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><em>“BigQuery Standard SQL, OMOP CDM, All of Us CDR v9”</em> (or put it in the instructions file, as we did)</td>
 </tr>
 <tr class="even">
+<td>Ask for a plan first</td>
+<td><em>“Before writing any code, tell me your plan in plain language.”</em></td>
+</tr>
+<tr class="odd">
+<td>Follow up in short steps</td>
+<td><em>“Good. Now write it as a notebook.”</em> It remembers the conversation</td>
+</tr>
+<tr class="even">
 <td>Say where to save it</td>
-<td><em>“Save it as notebooks/practice/ckd_counts.R.”</em></td>
+<td><em>“Save it as notebooks/practice/ckd_counts.ipynb.”</em></td>
 </tr>
 <tr class="odd">
 <td>Ask for explanations</td>
@@ -2402,14 +2540,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-body-container callout-body">
 <p>Click the <strong>copy</strong> icon at the top right of the box, paste into the Claude Code panel’s prompt box, paste the exercise’s code after it, and press Enter.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode md code-with-copy"><code class="sourceCode markdown"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>Review the R code below against the rules in CLAUDE.md. List every problem: the line, the rule it breaks, and why it matters. Don't change any files.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode md code-with-copy"><code class="sourceCode markdown"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>Review the R code below against the rules in CLAUDE.md. List every problem: the line, the rule it breaks, and why it matters. Don't change any files.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <ol start="3" type="1">
 <li><strong>Compare</strong> your list, Claude Code’s, and the answer. Did either of you miss one? Which of your <code>CLAUDE.md</code> rules would have prevented each mistake?</li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-27-contents" aria-controls="callout-27" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2418,7 +2556,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-23" class="callout-23-contents callout-collapse collapse">
+<div id="callout-27" class="callout-27-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>See <a href="../../pages/extras/ai-coding-exercises.html#exercise-5-spot-the-mistakes">Exercise 5</a> on the exercises page, and the <a href="#part-3">why-each-rule table</a> in Part 3.</p>
 </div>
@@ -2446,13 +2584,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-body-container callout-body">
 <p>Click the <strong>copy</strong> icon at the top right of the box, paste into the Claude Code panel’s prompt box, and press Enter.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode md code-with-copy"><code class="sourceCode markdown"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>Commit the two files in notebooks/practice with a short, clear message, and push the</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>ckd-counts branch to GitHub. Show me git status first, and each command before you run it.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode md code-with-copy"><code class="sourceCode markdown"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>Commit the two files in notebooks/practice with a short, clear message, and push the</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>ckd-counts branch to GitHub. Show me git status first, and each command before you run it.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<p><strong>Read the output:</strong> <code>git status</code> lists only <code>ckd_counts.R</code> and <code>test_ckd_counts.R</code>; the pre-commit check says <em>✓ Checked 2 file(s)</em>; and the push ends with the branch’s address on GitHub. Refresh your repository’s page: GitHub offers <strong>Compare &amp; pull request</strong> for <code>ckd-counts</code>.</p>
+<p><strong>Read the output:</strong> <code>git status</code> lists only <code>ckd_counts.ipynb</code> and <code>test_ckd_counts.R</code> (and <code>concepts.md</code> isn’t there: <code>reference/</code> is ignored); the pre-commit check says <em>✓ Checked 2 file(s)</em>, confirming the notebook has no outputs; and the push ends with the branch’s address on GitHub. Refresh your repository’s page: GitHub offers <strong>Compare &amp; pull request</strong> for <code>ckd-counts</code>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-30-contents" aria-controls="callout-30" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2461,25 +2599,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-26" class="callout-26-contents callout-collapse collapse">
+<div id="callout-30" class="callout-30-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>Type in: Positron’s terminal</strong> (on your computer, in the <code>aou-ai-practice</code> folder).</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-24"><pre class="sourceCode sh code-annotation-code code-with-copy code-annotated"><code class="sourceCode bash"><a class="code-annotation-anchor" data-target-cell="annotated-cell-24" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-24-1" class="code-annotation-target"><a href="#annotated-cell-24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status</span>
-<span id="annotated-cell-24-2"><a href="#annotated-cell-24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add notebooks/practice</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-24" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-24-3" class="code-annotation-target"><a href="#annotated-cell-24-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Count CKD in the cohort sample, with a test on made-up data"</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-24" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-24-4" class="code-annotation-target"><a href="#annotated-cell-24-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">-u</span> origin ckd-counts</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-26"><pre class="sourceCode sh code-annotation-code code-with-copy code-annotated"><code class="sourceCode bash"><a class="code-annotation-anchor" data-target-cell="annotated-cell-26" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-26-1" class="code-annotation-target"><a href="#annotated-cell-26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status</span>
+<span id="annotated-cell-26-2"><a href="#annotated-cell-26-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add notebooks/practice</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-26" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-26-3" class="code-annotation-target"><a href="#annotated-cell-26-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Count CKD in the cohort sample, with a test on made-up data"</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-26" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-26-4" class="code-annotation-target"><a href="#annotated-cell-26-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">-u</span> origin ckd-counts</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <dl class="code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-24" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-26" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-24" data-code-lines="1" data-code-annotation="1">Lists what changed: <code>ckd_counts.R</code> and <code>test_ckd_counts.R</code> in <code>notebooks/practice/</code>. Nothing else.</span>
+<span data-code-cell="annotated-cell-26" data-code-lines="1" data-code-annotation="1">Lists what changed: <code>ckd_counts.ipynb</code> and <code>test_ckd_counts.R</code> in <code>notebooks/practice/</code>. Nothing else.</span>
 </dd>
-<dt data-target-cell="annotated-cell-24" data-target-annotation="2">2</dt>
+<dt data-target-cell="annotated-cell-26" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-24" data-code-lines="3" data-code-annotation="2">The pre-commit check runs here.</span>
+<span data-code-cell="annotated-cell-26" data-code-lines="3" data-code-annotation="2">The pre-commit check runs here.</span>
 </dd>
-<dt data-target-cell="annotated-cell-24" data-target-annotation="3">3</dt>
+<dt data-target-cell="annotated-cell-26" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-24" data-code-lines="4" data-code-annotation="3">Sends the branch to GitHub. <code>-u origin ckd-counts</code> links your branch to the one on GitHub, so next time <code>git push</code> is enough.</span>
+<span data-code-cell="annotated-cell-26" data-code-lines="4" data-code-annotation="3">Sends the branch to GitHub. <code>-u origin ckd-counts</code> links your branch to the one on GitHub, so next time <code>git push</code> is enough.</span>
 </dd>
 </dl>
 </div>
@@ -2497,10 +2635,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-body-container callout-body">
 <p>Click the <strong>copy</strong> icon at the top right of the box, paste into the Claude Code panel’s prompt box, and press Enter.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode md code-with-copy"><code class="sourceCode markdown"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="an">Write the commands I should type in the Workbench terminal to:</span><span class="co"> clone this repository</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>with SSH into my home folder, switch to the ckd-counts branch, and copy my_settings.R</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>from ~/repos/All-of-Us-Training-Resources/notebooks/ into the clone's notebooks/</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>folder. Don't run them: I'll type them in the Workbench.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode md code-with-copy"><code class="sourceCode markdown"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="an">Write the commands I should type in the Workbench terminal to:</span><span class="co"> clone this repository</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>with SSH into my home folder, switch to the ckd-counts branch, and copy my_settings.R</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>from ~/repos/All-of-Us-Training-Resources/notebooks/ into the clone's notebooks/</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>folder. Don't run them: I'll type them in the Workbench.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <p>Compare its commands with Step 2’s. They should do the same things; if they differ, ask it why.</p>
@@ -2542,18 +2680,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="step-3.-in-the-workbench-run-it-and-read-the-result-there" class="level3">
 <h3 class="anchored" data-anchor-id="step-3.-in-the-workbench-run-it-and-read-the-result-there">Step 3. In the Workbench: run it, and read the result there</h3>
 <ol type="1">
-<li>In JupyterLab’s file browser, open <code>aou-ai-practice/notebooks/practice/</code>.</li>
-<li><strong>File → New → Notebook</strong>, and choose the <strong>R</strong> kernel. It opens as <code>Untitled.ipynb</code>, in that folder. Leave the name: <code>.gitignore</code> keeps <code>Untitled*.ipynb</code> out of Git, outputs and all.</li>
-<li>In the first cell, type and run:</li>
+<li>In JupyterLab’s file browser, open <code>aou-ai-practice/notebooks/practice/</code>, and double-click <strong><code>ckd_counts.ipynb</code></strong>.</li>
+<li>Check the kernel at the top right says <strong>R</strong>. If it asks you to choose one, choose <strong>R</strong>.</li>
+<li><strong>Run → Run All Cells.</strong> The first cell loads the helpers and your bucket name; the second loads <code>cohort_sample</code>. If you didn’t take class 1.1, that cell builds the sample first: 1 to 2 minutes, under $1 (see <em>Our cohort</em>, in Part 5).</li>
 </ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-7"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><a class="code-annotation-anchor" data-target-cell="annotated-cell-7" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-7-1" class="code-annotation-target"><a href="#annotated-cell-7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"ckd_counts.R"</span>, <span class="at">echo =</span> <span class="cn">TRUE</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Read the output:</strong> <code>run_if_cheap()</code> prints the query’s estimated cost, then a table of counts by cohort, with and without CKD, with any count of 20 or fewer shown as <code>NA</code>. Class 1.2 found CKD in about <strong>28%</strong> of cases and <strong>7%</strong> of controls: is yours close? <strong>The results stay here.</strong> Don’t copy them, screenshot them, or paste them into an AI.</p>
+<p><strong>Don’t push from the Workbench now.</strong> The notebook has outputs: <em>All of Us</em> results. It stays here. If you ever need to push from the Workbench, clear the outputs first (<strong>Kernel → Restart Kernel and Clear Outputs of All Cells</strong>, then save); the pre-commit check stops the commit if you forget.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-32-contents" aria-controls="callout-32" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>The old way: running an R script from a scratch notebook
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-32" class="callout-32-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>If the AI wrote an R script (<code>ckd_counts.R</code>) instead of a notebook: <strong>File → New → Notebook</strong>, in <code>notebooks/practice/</code>, with the <strong>R</strong> kernel. It opens as <code>Untitled.ipynb</code>: leave the name, so <code>.gitignore</code> keeps it (and its outputs) out of Git. In the first cell, run:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-28"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><a class="code-annotation-anchor" data-target-cell="annotated-cell-28" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-28-1" class="code-annotation-target"><a href="#annotated-cell-28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"ckd_counts.R"</span>, <span class="at">echo =</span> <span class="cn">TRUE</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <dl class="code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-7" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-28" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-7" data-code-lines="1" data-code-annotation="1">Runs the script line by line, showing each line and its result. The script starts with <code>source("../aou_setup.R")</code>, which loads the helpers and your bucket name. If <code>cohort_sample.csv</code> isn’t in your bucket yet (from class 1.1), <code>load_cohort_sample()</code> builds it: one query, 1 to 2 minutes, under $1.</span>
+<span data-code-cell="annotated-cell-28" data-code-lines="1" data-code-annotation="1">Runs the script line by line, showing each line and its result. The script starts with <code>source("../aou_setup.R")</code>, which loads the helpers and your bucket name.</span>
 </dd>
 </dl>
-<p><strong>Read the output:</strong> <code>run_if_cheap()</code> prints the query’s estimated cost, then a table of counts by <code>cohort</code> and <code>has_ckd</code>, with any count of 20 or fewer shown as <code>NA</code>. Class 1.2 found CKD in about <strong>28%</strong> of cases and <strong>7%</strong> of controls: is yours close? <strong>The results stay here.</strong> Don’t copy them, screenshot them, or paste them into an AI.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="if-something-fails-bring-back-only-whats-safe" class="level3">
 <h3 class="anchored" data-anchor-id="if-something-fails-bring-back-only-whats-safe">If something fails: bring back only what’s safe</h3>
@@ -2635,7 +2790,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-28-contents" aria-controls="callout-28" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-33-contents" aria-controls="callout-33" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2644,7 +2799,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-28" class="callout-28-contents callout-collapse collapse">
+<div id="callout-33" class="callout-33-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>Before every commit of a notebook: restart, run, clear, save.</strong> Wherever you ran the notebook (on your computer or in the Workbench):</p>
 <ol type="1">
@@ -2658,24 +2813,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>⚠️ Two people (or you and an AI, in two places) editing the <strong>same notebook</strong> at once leads to merge conflicts that are hard to fix in notebooks. Pull before you start, and push when you stop.</p>
 <p><strong>The same round trip, in your fork of the course repository</strong> (for changes to the course notebooks, and <a href="../../pages/extras/ai-coding-exercises.html#exercise-6-the-full-round-trip">Exercise 7</a>):</p>
 <p><strong>Type in: Positron’s terminal</strong> (on your computer, in your fork’s folder).</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> All-of-Us-Training-Resources    <span class="co"># your fork, on your computer</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull                          <span class="co"># start from the newest code</span></span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout <span class="at">-b</span> fix-smoking-code  <span class="co"># a branch for this change</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> All-of-Us-Training-Resources    <span class="co"># your fork, on your computer</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull                          <span class="co"># start from the newest code</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout <span class="at">-b</span> fix-smoking-code  <span class="co"># a branch for this change</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Ask the AI for the change. Give it the <strong>code</strong> and the <strong>goal</strong>: <em>“In 5.2, add alcohol frequency to the model, coded as in Part 5. Explain each step.”</em></li>
 <li><strong>Read every change</strong> it makes: <code>git diff</code> shows them line by line. Don’t accept code you don’t understand: ask the AI to explain it.</li>
 <li><strong>Test on made-up data.</strong> Ask the AI for a small fake data frame with the same columns, and run the code on it. This catches most bugs before you spend any Workbench time (see the <a href="#a-worked-example">worked example</a>).</li>
 </ul>
 <p><strong>Type in: Positron’s terminal</strong> (on your computer, in your fork’s folder).</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="ex">jupyter</span> nbconvert <span class="at">--clear-output</span> <span class="at">--inplace</span> notebooks/<span class="pp">*</span>.ipynb   <span class="co"># clear outputs (if not done in the menu)</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add notebooks</span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"5.2: add alcohol frequency to the model"</span>         <span class="co"># the pre-commit check runs here</span></span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">-u</span> origin fix-smoking-code</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="ex">jupyter</span> nbconvert <span class="at">--clear-output</span> <span class="at">--inplace</span> notebooks/<span class="pp">*</span>.ipynb   <span class="co"># clear outputs (if not done in the menu)</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add notebooks</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"5.2: add alcohol frequency to the model"</span>         <span class="co"># the pre-commit check runs here</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">-u</span> origin fix-smoking-code</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Type in: the Workbench terminal</strong> (in your app: in JupyterLab, <strong>File → New → Terminal</strong>).</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/All-of-Us-Training-Resources   <span class="co"># your fork, in the Workbench</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout fix-smoking-code     <span class="co"># your bucket name is in my_settings.R, which Git ignores</span></span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/All-of-Us-Training-Resources   <span class="co"># your fork, in the Workbench</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout fix-smoking-code     <span class="co"># your bucket name is in my_settings.R, which Git ignores</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Open the notebook and run it. <strong>The results stay here.</strong> New to this? The GitHub Guide walks through it slowly, with real output: <a href="../../pages/extras/test-a-branch.html#try-someone-elses-branch-in-the-workbench-step-by-step">Try someone else’s branch in the Workbench</a>.</p>
 </div>
 </div>
@@ -2726,7 +2881,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="callout-body-container callout-body">
 <p>An AI explains the cohort query’s first step; you check it against the comments. You already have the query: <code>notebooks/sql/t2d_cohort.sql</code>. The exercise is on its own page: <a href="../../pages/extras/ai-coding-exercises.html#exercise-3-explain-this-code"><strong>Exercise 3: Explain this code</strong></a>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-29-contents" aria-controls="callout-29" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-34-contents" aria-controls="callout-34" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2735,7 +2890,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-29" class="callout-29-contents callout-collapse collapse">
+<div id="callout-34" class="callout-34-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>See <a href="../../pages/extras/ai-coding-exercises.html#exercise-3-explain-this-code">Exercise 3</a> on the exercises page.</p>
 </div>
@@ -2755,7 +2910,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="callout-body-container callout-body">
 <p>A real join error from the course, on made-up data. The exercise is on its own page: <a href="../../pages/extras/ai-coding-exercises.html#exercise-4-fix-this-error"><strong>Exercise 4: Fix this error</strong></a>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-31-contents" aria-controls="callout-31" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-36-contents" aria-controls="callout-36" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2764,7 +2919,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-31" class="callout-31-contents callout-collapse collapse">
+<div id="callout-36" class="callout-36-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>See <a href="../../pages/extras/ai-coding-exercises.html#exercise-4-fix-this-error">Exercise 4</a> on the exercises page.</p>
 </div>
@@ -2784,7 +2939,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="callout-body-container callout-body">
 <p>Improve <code>count_by_group()</code> (the worked example below) on your computer, push it, and run it on real data in the Workbench. The exercise is on its own page: <a href="../../pages/extras/ai-coding-exercises.html#exercise-6-the-full-round-trip"><strong>Exercise 6: The full round trip</strong></a>. It’s written for a fork of the course repository; in your practice project, save the function in <code>notebooks/practice/</code> instead.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-33-contents" aria-controls="callout-33" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-38-contents" aria-controls="callout-38" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2793,7 +2948,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-33" class="callout-33-contents callout-collapse collapse">
+<div id="callout-38" class="callout-38-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>The function works on both the fake and the real data; the real result never left the Workbench.</p>
 </div>
@@ -2803,7 +2958,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p><span id="a-worked-example"></span></p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-35-contents" aria-controls="callout-35" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-40-contents" aria-controls="callout-40" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2812,98 +2967,98 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-35" class="callout-35-contents callout-collapse collapse">
+<div id="callout-40" class="callout-40-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>The full round trip, for a small task. <strong>The prompt</strong> (on your computer, with the instructions file in place):</p>
 <blockquote class="blockquote">
 <p><em>Write an R function <code>count_by_group(data, var)</code> that counts the levels of <code>var</code> in each <code>cohort</code>, shows the percent within each cohort, and hides counts of 1 to 20 (show them as NA). Then make a small fake data frame to test it.</em></p>
 </blockquote>
 <p><strong>What the AI wrote first:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-29"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-29-1"><a href="#annotated-cell-29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="annotated-cell-29-2"><a href="#annotated-cell-29-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-29-3"><a href="#annotated-cell-29-3" aria-hidden="true" tabindex="-1"></a>count_by_group <span class="ot">&lt;-</span> <span class="cf">function</span>(data, var) {</span>
-<span id="annotated-cell-29-4"><a href="#annotated-cell-29-4" aria-hidden="true" tabindex="-1"></a>  data <span class="sc">%&gt;%</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-29" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-29-5" class="code-annotation-target"><a href="#annotated-cell-29-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(.data[[var]])) <span class="sc">%&gt;%</span></span>
-<span id="annotated-cell-29-6"><a href="#annotated-cell-29-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">count</span>(cohort, <span class="at">level =</span> .data[[var]]) <span class="sc">%&gt;%</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-29" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-29-7" class="code-annotation-target"><a href="#annotated-cell-29-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">n =</span> <span class="fu">if_else</span>(n <span class="sc">&lt;=</span> <span class="dv">20</span>, <span class="cn">NA_integer_</span>, n)) <span class="sc">%&gt;%</span></span>
-<span id="annotated-cell-29-8"><a href="#annotated-cell-29-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(cohort) <span class="sc">%&gt;%</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-29" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-29-9" class="code-annotation-target"><a href="#annotated-cell-29-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">percent =</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">1</span>)) <span class="sc">%&gt;%</span></span>
-<span id="annotated-cell-29-10"><a href="#annotated-cell-29-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ungroup</span>()</span>
-<span id="annotated-cell-29-11"><a href="#annotated-cell-29-11" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="annotated-cell-29-12"><a href="#annotated-cell-29-12" aria-hidden="true" tabindex="-1"></a></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-29" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-29-13" class="code-annotation-target"><a href="#annotated-cell-29-13" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="annotated-cell-29-14"><a href="#annotated-cell-29-14" aria-hidden="true" tabindex="-1"></a>fake <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="annotated-cell-29-15"><a href="#annotated-cell-29-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">person_id      =</span> <span class="fu">as.character</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">120</span>),</span>
-<span id="annotated-cell-29-16"><a href="#annotated-cell-29-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">cohort         =</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"case"</span>, <span class="st">"control"</span>), <span class="dv">120</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>),</span>
-<span id="annotated-cell-29-17"><a href="#annotated-cell-29-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">smoking_status =</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"Never"</span>, <span class="st">"Former"</span>, <span class="st">"Current"</span>, <span class="cn">NA</span>), <span class="dv">120</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>,</span>
-<span id="annotated-cell-29-18"><a href="#annotated-cell-29-18" aria-hidden="true" tabindex="-1"></a>                          <span class="at">prob =</span> <span class="fu">c</span>(<span class="fl">0.55</span>, <span class="fl">0.25</span>, <span class="fl">0.17</span>, <span class="fl">0.03</span>))</span>
-<span id="annotated-cell-29-19"><a href="#annotated-cell-29-19" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="annotated-cell-29-20"><a href="#annotated-cell-29-20" aria-hidden="true" tabindex="-1"></a></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-29" data-target-annotation="5" onclick="event.preventDefault();">5</a><span id="annotated-cell-29-21" class="code-annotation-target"><a href="#annotated-cell-29-21" aria-hidden="true" tabindex="-1"></a><span class="fu">count_by_group</span>(fake, <span class="st">"smoking_status"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-32"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-32-1"><a href="#annotated-cell-32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="annotated-cell-32-2"><a href="#annotated-cell-32-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-32-3"><a href="#annotated-cell-32-3" aria-hidden="true" tabindex="-1"></a>count_by_group <span class="ot">&lt;-</span> <span class="cf">function</span>(data, var) {</span>
+<span id="annotated-cell-32-4"><a href="#annotated-cell-32-4" aria-hidden="true" tabindex="-1"></a>  data <span class="sc">%&gt;%</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-32" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-32-5" class="code-annotation-target"><a href="#annotated-cell-32-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(.data[[var]])) <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-32-6"><a href="#annotated-cell-32-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">count</span>(cohort, <span class="at">level =</span> .data[[var]]) <span class="sc">%&gt;%</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-32" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-32-7" class="code-annotation-target"><a href="#annotated-cell-32-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">n =</span> <span class="fu">if_else</span>(n <span class="sc">&lt;=</span> <span class="dv">20</span>, <span class="cn">NA_integer_</span>, n)) <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-32-8"><a href="#annotated-cell-32-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(cohort) <span class="sc">%&gt;%</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-32" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-32-9" class="code-annotation-target"><a href="#annotated-cell-32-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">percent =</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">1</span>)) <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-32-10"><a href="#annotated-cell-32-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ungroup</span>()</span>
+<span id="annotated-cell-32-11"><a href="#annotated-cell-32-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="annotated-cell-32-12"><a href="#annotated-cell-32-12" aria-hidden="true" tabindex="-1"></a></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-32" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-32-13" class="code-annotation-target"><a href="#annotated-cell-32-13" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="annotated-cell-32-14"><a href="#annotated-cell-32-14" aria-hidden="true" tabindex="-1"></a>fake <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="annotated-cell-32-15"><a href="#annotated-cell-32-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">person_id      =</span> <span class="fu">as.character</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">120</span>),</span>
+<span id="annotated-cell-32-16"><a href="#annotated-cell-32-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">cohort         =</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"case"</span>, <span class="st">"control"</span>), <span class="dv">120</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>),</span>
+<span id="annotated-cell-32-17"><a href="#annotated-cell-32-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">smoking_status =</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"Never"</span>, <span class="st">"Former"</span>, <span class="st">"Current"</span>, <span class="cn">NA</span>), <span class="dv">120</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>,</span>
+<span id="annotated-cell-32-18"><a href="#annotated-cell-32-18" aria-hidden="true" tabindex="-1"></a>                          <span class="at">prob =</span> <span class="fu">c</span>(<span class="fl">0.55</span>, <span class="fl">0.25</span>, <span class="fl">0.17</span>, <span class="fl">0.03</span>))</span>
+<span id="annotated-cell-32-19"><a href="#annotated-cell-32-19" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="annotated-cell-32-20"><a href="#annotated-cell-32-20" aria-hidden="true" tabindex="-1"></a></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-32" data-target-annotation="5" onclick="event.preventDefault();">5</a><span id="annotated-cell-32-21" class="code-annotation-target"><a href="#annotated-cell-32-21" aria-hidden="true" tabindex="-1"></a><span class="fu">count_by_group</span>(fake, <span class="st">"smoking_status"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <dl class="code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-29" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-32" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-29" data-code-lines="5" data-code-annotation="1">Leave out missing answers, so they aren’t counted as a level.</span>
+<span data-code-cell="annotated-cell-32" data-code-lines="5" data-code-annotation="1">Leave out missing answers, so they aren’t counted as a level.</span>
 </dd>
-<dt data-target-cell="annotated-cell-29" data-target-annotation="2">2</dt>
+<dt data-target-cell="annotated-cell-32" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-29" data-code-lines="7" data-code-annotation="2">Hide counts of 1 to 20 (shown as <code>NA</code>), as <em>All of Us</em> policy requires.</span>
+<span data-code-cell="annotated-cell-32" data-code-lines="7" data-code-annotation="2">Hide counts of 1 to 20 (shown as <code>NA</code>), as <em>All of Us</em> policy requires.</span>
 </dd>
-<dt data-target-cell="annotated-cell-29" data-target-annotation="3">3</dt>
+<dt data-target-cell="annotated-cell-32" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-29" data-code-lines="9" data-code-annotation="3">The percent of each cohort in each level.</span>
+<span data-code-cell="annotated-cell-32" data-code-lines="9" data-code-annotation="3">The percent of each cohort in each level.</span>
 </dd>
-<dt data-target-cell="annotated-cell-29" data-target-annotation="4">4</dt>
+<dt data-target-cell="annotated-cell-32" data-target-annotation="4">4</dt>
 <dd>
-<span data-code-cell="annotated-cell-29" data-code-lines="13" data-code-annotation="4"><strong>Made-up data</strong> with the same column names as the real file: no <em>All of Us</em> data is involved. <code>set.seed()</code> makes the fake data the same every time. Only 120 people, <strong>on purpose</strong>, so some counts are small enough to be hidden.</span>
+<span data-code-cell="annotated-cell-32" data-code-lines="13" data-code-annotation="4"><strong>Made-up data</strong> with the same column names as the real file: no <em>All of Us</em> data is involved. <code>set.seed()</code> makes the fake data the same every time. Only 120 people, <strong>on purpose</strong>, so some counts are small enough to be hidden.</span>
 </dd>
-<dt data-target-cell="annotated-cell-29" data-target-annotation="5">5</dt>
+<dt data-target-cell="annotated-cell-32" data-target-annotation="5">5</dt>
 <dd>
-<span data-code-cell="annotated-cell-29" data-code-lines="21" data-code-annotation="5">Test it.</span>
+<span data-code-cell="annotated-cell-32" data-code-lines="21" data-code-annotation="5">Test it.</span>
 </dd>
 </dl>
 <p><strong>The test finds a bug.</strong> <em>Current</em> and <em>Former</em> are hidden, as they should be, but <em>Never</em> shows <strong>100%</strong> in both groups: the percents were calculated only from the cells left <strong>showing</strong>. Looks fine, runs fine, wrong. With the real data (larger counts) you might never have noticed.</p>
 <p><strong>The fix</strong>, after telling the AI what the test showed: calculate the percents from <strong>all</strong> the counts, <strong>then</strong> hide both the small counts and their percents:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-30"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-30-1"><a href="#annotated-cell-30-1" aria-hidden="true" tabindex="-1"></a>count_by_group <span class="ot">&lt;-</span> <span class="cf">function</span>(data, var) {</span>
-<span id="annotated-cell-30-2"><a href="#annotated-cell-30-2" aria-hidden="true" tabindex="-1"></a>  data <span class="sc">%&gt;%</span></span>
-<span id="annotated-cell-30-3"><a href="#annotated-cell-30-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(.data[[var]])) <span class="sc">%&gt;%</span></span>
-<span id="annotated-cell-30-4"><a href="#annotated-cell-30-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">count</span>(cohort, <span class="at">level =</span> .data[[var]]) <span class="sc">%&gt;%</span></span>
-<span id="annotated-cell-30-5"><a href="#annotated-cell-30-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(cohort) <span class="sc">%&gt;%</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-30" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-30-6" class="code-annotation-target"><a href="#annotated-cell-30-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">percent =</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n), <span class="dv">1</span>)) <span class="sc">%&gt;%</span></span>
-<span id="annotated-cell-30-7"><a href="#annotated-cell-30-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ungroup</span>() <span class="sc">%&gt;%</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-30" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-30-8" class="code-annotation-target"><a href="#annotated-cell-30-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">percent =</span> <span class="fu">if_else</span>(n <span class="sc">&lt;=</span> <span class="dv">20</span>, <span class="cn">NA_real_</span>, percent),</span>
-<span id="annotated-cell-30-9"><a href="#annotated-cell-30-9" aria-hidden="true" tabindex="-1"></a>           <span class="at">n       =</span> <span class="fu">if_else</span>(n <span class="sc">&lt;=</span> <span class="dv">20</span>, <span class="cn">NA_integer_</span>, n))</span>
-<span id="annotated-cell-30-10"><a href="#annotated-cell-30-10" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="annotated-cell-30-11"><a href="#annotated-cell-30-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-30-12"><a href="#annotated-cell-30-12" aria-hidden="true" tabindex="-1"></a><span class="fu">count_by_group</span>(fake, <span class="st">"smoking_status"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-33"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-33-1"><a href="#annotated-cell-33-1" aria-hidden="true" tabindex="-1"></a>count_by_group <span class="ot">&lt;-</span> <span class="cf">function</span>(data, var) {</span>
+<span id="annotated-cell-33-2"><a href="#annotated-cell-33-2" aria-hidden="true" tabindex="-1"></a>  data <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-33-3"><a href="#annotated-cell-33-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(.data[[var]])) <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-33-4"><a href="#annotated-cell-33-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">count</span>(cohort, <span class="at">level =</span> .data[[var]]) <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-33-5"><a href="#annotated-cell-33-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(cohort) <span class="sc">%&gt;%</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-33" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-33-6" class="code-annotation-target"><a href="#annotated-cell-33-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">percent =</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> n <span class="sc">/</span> <span class="fu">sum</span>(n), <span class="dv">1</span>)) <span class="sc">%&gt;%</span></span>
+<span id="annotated-cell-33-7"><a href="#annotated-cell-33-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ungroup</span>() <span class="sc">%&gt;%</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-33" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-33-8" class="code-annotation-target"><a href="#annotated-cell-33-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">percent =</span> <span class="fu">if_else</span>(n <span class="sc">&lt;=</span> <span class="dv">20</span>, <span class="cn">NA_real_</span>, percent),</span>
+<span id="annotated-cell-33-9"><a href="#annotated-cell-33-9" aria-hidden="true" tabindex="-1"></a>           <span class="at">n       =</span> <span class="fu">if_else</span>(n <span class="sc">&lt;=</span> <span class="dv">20</span>, <span class="cn">NA_integer_</span>, n))</span>
+<span id="annotated-cell-33-10"><a href="#annotated-cell-33-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="annotated-cell-33-11"><a href="#annotated-cell-33-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-33-12"><a href="#annotated-cell-33-12" aria-hidden="true" tabindex="-1"></a><span class="fu">count_by_group</span>(fake, <span class="st">"smoking_status"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <dl class="code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-30" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-33" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-30" data-code-lines="6" data-code-annotation="1">Percents from <strong>all</strong> counts, so <em>Never</em> gets its true share.</span>
+<span data-code-cell="annotated-cell-33" data-code-lines="6" data-code-annotation="1">Percents from <strong>all</strong> counts, so <em>Never</em> gets its true share.</span>
 </dd>
-<dt data-target-cell="annotated-cell-30" data-target-annotation="2">2</dt>
+<dt data-target-cell="annotated-cell-33" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-30" data-code-lines="8" data-code-annotation="2">Then hide small counts <strong>and</strong> their percents: a percent next to a known total would reveal the count.</span>
+<span data-code-cell="annotated-cell-33" data-code-lines="8" data-code-annotation="2">Then hide small counts <strong>and</strong> their percents: a percent next to a known total would reveal the count.</span>
 </dd>
 </dl>
 <p>Run the test again: <em>Never</em> now shows its real share, and the hidden rows show <code>NA</code> for both.</p>
 <p><strong>More review questions to ask</strong> before accepting it: <em>What happens if <code>var</code> is a factor? If a cohort has no rows? Could anyone work out a hidden count from the others?</em> The last is the <strong>derived-counts</strong> rule from <strong>3.1</strong>: with only one hidden row in a group, its count can be worked out from the percents of the others. If that happens, combine small levels first (e.g.&nbsp;<em>Current</em> and <em>Former</em> into <em>Ever smoked</em>).</p>
 <p><strong>Then:</strong> save it in <code>notebooks/helpers.R</code>, restart and clear, commit (the check runs), push, and in the Workbench:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-31"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><a class="code-annotation-anchor" data-target-cell="annotated-cell-31" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-31-1" class="code-annotation-target"><a href="#annotated-cell-31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"~/All-of-Us-Training-Resources/notebooks/helpers.R"</span>)</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-31" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-31-2" class="code-annotation-target"><a href="#annotated-cell-31-2" aria-hidden="true" tabindex="-1"></a>survey_basics <span class="ot">&lt;-</span> <span class="fu">load_data</span>(<span class="st">"survey_basics.csv"</span>, <span class="at">col_types =</span> <span class="fu">cols</span>(<span class="at">person_id =</span> <span class="st">"c"</span>))</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-31" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-31-3" class="code-annotation-target"><a href="#annotated-cell-31-3" aria-hidden="true" tabindex="-1"></a><span class="fu">count_by_group</span>(survey_basics, <span class="st">"smoking_status"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-34"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><a class="code-annotation-anchor" data-target-cell="annotated-cell-34" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-34-1" class="code-annotation-target"><a href="#annotated-cell-34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"~/All-of-Us-Training-Resources/notebooks/helpers.R"</span>)</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-34" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-34-2" class="code-annotation-target"><a href="#annotated-cell-34-2" aria-hidden="true" tabindex="-1"></a>survey_basics <span class="ot">&lt;-</span> <span class="fu">load_data</span>(<span class="st">"survey_basics.csv"</span>, <span class="at">col_types =</span> <span class="fu">cols</span>(<span class="at">person_id =</span> <span class="st">"c"</span>))</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-34" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-34-3" class="code-annotation-target"><a href="#annotated-cell-34-3" aria-hidden="true" tabindex="-1"></a><span class="fu">count_by_group</span>(survey_basics, <span class="st">"smoking_status"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <dl class="code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-31" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-34" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-31" data-code-lines="1" data-code-annotation="1">The function, pulled from GitHub into the Workbench.</span>
+<span data-code-cell="annotated-cell-34" data-code-lines="1" data-code-annotation="1">The function, pulled from GitHub into the Workbench.</span>
 </dd>
-<dt data-target-cell="annotated-cell-31" data-target-annotation="2">2</dt>
+<dt data-target-cell="annotated-cell-34" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-31" data-code-lines="2" data-code-annotation="2">The <strong>real</strong> data, read from your bucket: it never leaves the Workbench.</span>
+<span data-code-cell="annotated-cell-34" data-code-lines="2" data-code-annotation="2">The <strong>real</strong> data, read from your bucket: it never leaves the Workbench.</span>
 </dd>
-<dt data-target-cell="annotated-cell-31" data-target-annotation="3">3</dt>
+<dt data-target-cell="annotated-cell-34" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-31" data-code-lines="3" data-code-annotation="3">Run it, and read the result <strong>in the Workbench</strong>. If you want to share it, it’s an aggregate table that passes the small-count rule, but remember that sharing results publicly needs the <strong>reporting form</strong>.</span>
+<span data-code-cell="annotated-cell-34" data-code-lines="3" data-code-annotation="3">Run it, and read the result <strong>in the Workbench</strong>. If you want to share it, it’s an aggregate table that passes the small-count rule, but remember that sharing results publicly needs the <strong>reporting form</strong>.</span>
 </dd>
 </dl>
 </div>

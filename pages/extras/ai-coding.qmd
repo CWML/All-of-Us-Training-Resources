@@ -420,7 +420,7 @@ git commit -m "Add .gitignore"
 | `*.csv`, `*.rds`, … | Never add files of these kinds, wherever they are: they hold data |
 | `/reference/` | Never add the reference folder (Part 4): the documents are public, but they're not yours to republish |
 | `my_settings.R` | Your bucket name, made by `0.0 setup` in the Workbench (Part 7): personal, so it stays out of Git |
-| `Untitled*.ipynb` | Scratch notebooks: in Part 7 we run the code in one, and this keeps it (and its outputs) out of Git |
+| `Untitled*.ipynb` | Scratch notebooks: keeps them (and their outputs) out of Git |
 | `git add`, `git commit` | Saves the file in Git, as the project's first rule. (With the prompt, it's committed with the rest, in Step 4: nothing else is in the folder yet) |
 
 Then the course's helper files and the safety checks. **Type in: Positron's terminal** (on your computer, in the `aou-ai-practice` folder).
@@ -493,7 +493,7 @@ A `.gitignore` lists what Git must **never** add: data files, the reference fold
 | `*.csv`, `*.rds`, … | Never add files of these kinds, wherever they are: they hold data |
 | `/reference/` | Never add the reference folder (Part 4): the documents are public, but they're not yours to republish |
 | `my_settings.R` | Your bucket name, made by `0.0 setup` in the Workbench (Part 7): personal, so it stays out of Git |
-| `Untitled*.ipynb` | Scratch notebooks: in Part 7 we run the code in one, and this keeps it (and its outputs) out of Git |
+| `Untitled*.ipynb` | Scratch notebooks: keeps them (and their outputs) out of Git |
 
 Three things worth knowing:
 
@@ -528,7 +528,9 @@ Read it: it says what the project is, where the data is, which helpers to use, a
 - Settings and helper functions are in notebooks/aou_setup.R: run_query(), run_if_cheap(),
   hide_small_counts(), load_cohort_sample(), load_data(), save_data(). Use them; don't rewrite them.
 - The cohort query is notebooks/sql/t2d_cohort.sql.
-- New R scripts go in notebooks/practice/, and start with source("../aou_setup.R").
+- New code goes in notebooks/practice/: Jupyter notebooks (R kernel) for code that runs
+  in the Workbench, and R scripts for tests on made-up data. Notebooks start with
+  source("../aou_setup.R").
 - WORKSPACE_CDR and WORKSPACE_BUCKET are NOT set in Workbench 2.0.
 
 ## The one rule: you never see the data
@@ -863,8 +865,8 @@ Now the AI has working *All of Us* R code to learn from. Never download tutorial
 
 []{#more-documents-for-your-own-projects}
 
-::: {.callout-note}
-## Note: more documents, for your own projects
+::: {.callout-note collapse="true"}
+## After class: more documents for your own projects (not needed in class)
 
 Not needed in class. As your own project grows, add other public documents to `reference/`. A reference folder might grow to look like this:
 
@@ -920,46 +922,116 @@ Instead:
 
 *1:10 · 20 minutes · ✋ Try It Out 3*
 
-This is what most people want an AI for: describe what you want in plain words, and get the code. With the rules and the documents in place, we ask for new code, then check it.
+This is what most people want an AI for: describe what you want in plain words, and get the code. Because `CLAUDE.md` already holds the setting and the rules, a **short, plain question is enough**: you don't repeat the dataset, the helpers, or the privacy rules. We work as a short **conversation**: a plan first, then the code, a test, and an explanation. Each step is short, and easy to check.
+
+::: {.callout-note}
+## Our cohort: where `cohort_sample` comes from
+
+Every class in this course uses the same cohort, defined in `notebooks/sql/t2d_cohort.sql` (Claude Code downloaded it in Part 3). It includes adults with health record (EHR) data:
+
+| Group | Who |
+|---|---|
+| **case** | type 2 diabetes, and no type 1 diabetes |
+| **control** | no diabetes of any type |
+| excluded | everyone else (e.g. type 1): not in the sample |
+
+`cohort_sample` is a random sample of **5,000 cases and 5,000 controls**, made by the helper `load_cohort_sample()` in `aou_setup.R`:
+
+- **Took class 1.1?** Your saved sample loads from your bucket in a few seconds.
+- **Didn't?** It runs the cohort query, takes the same sample as 1.1, and saves it to your bucket for next time: 1 to 2 minutes, under \$1, once.
+
+Either way, it only runs **in the Workbench**. On your computer there's no cohort at all: that's why we test on made-up data.
+:::
 
 :::: {.callout-tip icon=false}
 ## ✋ Try It Out 3 · 15 minutes · Ask for new code
 
 **The question:** *how many people in our cohort sample have **chronic kidney disease** (CKD), among the cases and among the controls?*
 
-1. **Type in: the Claude Code panel.** One prompt: Claude Code starts a branch, writes the code and a test, runs the test, and checks its own work against `CLAUDE.md`.
+**Type in: the Claude Code panel**, one prompt at a time. Read each answer before you send the next.
+
+**1. Ask for a plan first.** A plan in plain words is easy to check, before any code exists.
 
 ::: {.callout-note icon=false}
-## Prompt: count CKD in the cohort
+## Prompt: 1. the plan
 
 Click the **copy** icon at the top right of the box, paste into the Claude Code panel's prompt box, and press Enter.
 
 ```md
-First, create and switch to a new Git branch called ckd-counts.
+How many people in our cohort sample have chronic kidney disease, among the cases
+and among the controls?
 
-Then, using the All of Us CDR v9 OMOP tables in BigQuery and the helper functions in
-notebooks/aou_setup.R, write R code that counts how many people in cohort_sample have
-chronic kidney disease, in each cohort. cohort_sample has the columns person_id and
-cohort (case or control). Include every more specific kind of CKD. Hide small counts.
-Save it as notebooks/practice/ckd_counts.R.
-
-Then make a small made-up cohort_sample and a made-up list of people with CKD, in
-notebooks/practice/test_ckd_counts.R, so I can test the counting part on my computer.
-The test must not source aou_setup.R (it needs BigQuery): copy hide_small_counts()
-into the test. Run the test with Rscript, and show me the result.
-
-Finally, check ckd_counts.R against the rules in CLAUDE.md, one rule at a time, and
-tell me where it follows each one.
+Before writing any code, tell me your plan in plain language: which tables you'll use,
+which concept ID and where you found it, how you'll get the cohort sample (see
+load_cohort_sample() in aou_setup.R), and how you'll keep the cost down and hide
+small counts.
 ```
 :::
 
-   The prompt **doesn't give a concept ID**, on purpose. Does the AI look one up, say it's unsure, or write one from memory? CKD isn't in your `concepts.md` yet.
+**Read the plan:** which tables (`condition_occurrence`, and `concept_ancestor` for every kind of CKD)? **Which concept ID, and where did it find it?** CKD isn't in your `concepts.md` yet, so it should say it's unsure, or name where it looked. If it gives a number from memory, or isn't sure: look up **chronic kidney disease** in Athena together (Standard, Condition), and reply *"Use concept ID ___, and add it to reference/concepts.md."*
 
-   A **branch** (`ckd-counts`) is a separate line of changes: if the AI's code is wrong, `main` is untouched.
+**2. Write the notebook.** A short follow-up is enough: Claude Code remembers the conversation.
 
-2. If it asks for a concept ID, or isn't sure: look up **chronic kidney disease** in Athena together (Standard, Condition), and ask Claude Code to add it to `reference/concepts.md`.
-3. **Read the test result.** Claude Code ran the test on made-up data. Do the counts match the made-up data it wrote? (If it made 30 cases with CKD, the table should say 30.) Want to run it yourself? Open `test_ckd_counts.R` in Positron and click **Source**.
-4. **Check** the code yourself, row by row, against the table in [**Exercise 2: Ask for new code**](ai-coding-exercises.qmd#exercise-2-ask-for-new-code): the concept ID, every kind of CKD, only the columns it needs, the cost, people not rows, small counts hidden, no rows printed, and the test. Claude Code's own check is a good start, **not** a replacement: it marks its own homework.
+::: {.callout-note icon=false}
+## Prompt: 2. write the notebook
+
+Click the **copy** icon at the top right of the box, paste into the Claude Code panel's prompt box, and press Enter.
+
+```md
+Good. Create and switch to a new Git branch called ckd-counts. Then write the plan as
+a Jupyter notebook with the R kernel: notebooks/practice/ckd_counts.ipynb. Put a short
+markdown cell before each code cell, saying what it does and why, in plain language.
+Start with source("../aou_setup.R") and cohort_sample <- load_cohort_sample().
+Don't run it: it needs BigQuery, which only works in the Workbench.
+```
+:::
+
+A **branch** (`ckd-counts`) is a separate line of changes: if the AI's code is wrong, `main` is untouched. **Read the output:** `notebooks/practice/ckd_counts.ipynb` opens in Positron, with an explanation above each code cell. It has no outputs: it hasn't been run.
+
+**3. Test it on made-up data.**
+
+::: {.callout-note icon=false}
+## Prompt: 3. the test
+
+Click the **copy** icon at the top right of the box, paste into the Claude Code panel's prompt box, and press Enter.
+
+```md
+Now test the counting part on made-up data, on my computer. Write
+notebooks/practice/test_ckd_counts.R with a small made-up cohort_sample and a made-up
+list of people with CKD. Don't source aou_setup.R (it needs BigQuery): copy
+hide_small_counts() into the test. Run it with Rscript, and show me the result.
+```
+:::
+
+**Read the output:** a small table of counts by `cohort` and `has_ckd`. Do the counts match the made-up data it wrote? (If it made 30 cases with CKD, the table should say 30.) Want to run it yourself? Open `test_ckd_counts.R` in Positron and click **Source**.
+
+**4. Explain it, and check it against the rules.**
+
+::: {.callout-note icon=false}
+## Prompt: 4. explain and self-check
+
+Click the **copy** icon at the top right of the box, paste into the Claude Code panel's prompt box, and press Enter.
+
+```md
+Explain ckd_counts.ipynb cell by cell, for someone new to R. Then check it against
+the rules in CLAUDE.md, one rule at a time, and tell me where it follows each one.
+```
+:::
+
+**5. Now check it yourself.** Claude Code's self-check is a good start, **not** a replacement: it marks its own homework. Open `ckd_counts.ipynb`, and go down this list:
+
+| Check | What to look for |
+|---|---|
+| **The concept ID** | **46271022**, *Chronic kidney disease* (checked in class [1.2](../courses/core/1-2-survival-data.qmd)), and it says where the ID came from |
+| **Every kind of CKD** | It joins `concept_ancestor` (`ancestor_concept_id = 46271022`), not just `condition_concept_id = 46271022`, which would miss the more specific codes |
+| **Only the columns it needs** | `SELECT DISTINCT person_id`, not `SELECT *` |
+| **The cost** | The query runs through `run_if_cheap()` |
+| **People, not rows** | Each person is counted once (`DISTINCT`, or `person_id %in% …`), however many CKD records they have |
+| **Small counts** | The table ends with `hide_small_counts()` |
+| **No rows printed** | No `head()`, and no cell that shows `cohort_sample` or the list of people: only the counts table |
+| **The test** | It ran on your computer, and gave the counts you expected |
+
+Something fails? Tell Claude Code what's wrong, in plain words (*"it uses condition_concept_id = 46271022, so it misses the more specific codes"*), and check again. The same list, with one full answer, is [Exercise 2](ai-coding-exercises.qmd#exercise-2-ask-for-new-code).
 
 ::: {.callout-note collapse="true"}
 ## Without Claude Code: type it yourself
@@ -971,17 +1043,17 @@ git checkout -b ckd-counts     # <1>
 ```
 1. Makes a **branch** called `ckd-counts` and switches to it: a separate line of changes. If the AI's code is wrong, `main` is untouched.
 
-Then paste the prompt into a chat tool such as Clarity, with the list of helper functions from the top of `aou_setup.R` (a chat tool can't read your files). Save its two files in `notebooks/practice/` yourself, and run the test: open `test_ckd_counts.R` in Positron and click **Source**.
+Then paste the four prompts into a chat tool such as Clarity, one at a time, with the list of helper functions from the top of `aou_setup.R` (a chat tool can't read your files). For the notebook: in Positron, **File → New File → Jupyter Notebook**, choose the **R** kernel, paste each code cell the chat tool gives you, and save it as `notebooks/practice/ckd_counts.ipynb`. Save the test as `notebooks/practice/test_ckd_counts.R`, open it, and click **Source**.
 :::
 
 ::: {.callout-note collapse="true"}
 ## Check your answer
 
-The concept ID is **46271022** (*Chronic kidney disease*, checked in 1.2); the query uses `concept_ancestor`, selects only `person_id`, runs through `run_if_cheap()`, counts each person once, and the table ends with `hide_small_counts()`. Full answer, and the made-up test, under *Show one answer* on the [exercises page](ai-coding-exercises.qmd#exercise-2-ask-for-new-code). We run it on the real data in Part 7: class 1.2 found CKD in 28% of cases and 7% of controls.
+The concept ID is **46271022** (*Chronic kidney disease*, checked in 1.2); the query uses `concept_ancestor`, selects only `person_id`, runs through `run_if_cheap()`, counts each person once, and the table ends with `hide_small_counts()`. Full answer (as R code: in the notebook it's split into cells), and the made-up test, under *Show one answer* on the [exercises page](ai-coding-exercises.qmd#exercise-2-ask-for-new-code). We run it on the real data in Part 7: class 1.2 found CKD in 28% of cases and 7% of controls.
 :::
 ::::
 
-**Read every change.** `git status` lists the new files; open each one. Don't accept code you don't understand: ask the AI *"Explain each line of ckd_counts.R, as for someone new to R."* If a check fails, tell the AI what's wrong (*"it uses condition_concept_id = 46271022, so it misses the more specific codes"*), and check again.
+**Read every change.** `git status` lists the new files; open each one. Don't accept code you don't understand: ask *"Why does cell 3 use concept_ancestor?"*, or *"What would happen without DISTINCT?"*
 
 ### Writing prompts for *All of Us* code
 
@@ -990,7 +1062,9 @@ Ready-to-copy prompts, each with what to check in the answer, are on the [prompt
 | Do | Example |
 |---|---|
 | Give the setting | *"BigQuery Standard SQL, OMOP CDM, All of Us CDR v9"* (or put it in the instructions file, as we did) |
-| Say where to save it | *"Save it as notebooks/practice/ckd_counts.R."* |
+| Ask for a plan first | *"Before writing any code, tell me your plan in plain language."* |
+| Follow up in short steps | *"Good. Now write it as a notebook."* It remembers the conversation |
+| Say where to save it | *"Save it as notebooks/practice/ckd_counts.ipynb."* |
 | Ask for explanations | *"Explain each line, as for someone new to R."* |
 | Ask for tests | *"Make a fake data frame with these columns to test it."* |
 | Ask about cost | *"Which columns does this query read? Can it read less?"* |
@@ -1063,7 +1137,7 @@ ckd-counts branch to GitHub. Show me git status first, and each command before y
 ```
 :::
 
-**Read the output:** `git status` lists only `ckd_counts.R` and `test_ckd_counts.R`; the pre-commit check says *✓ Checked 2 file(s)*; and the push ends with the branch's address on GitHub. Refresh your repository's page: GitHub offers **Compare & pull request** for `ckd-counts`.
+**Read the output:** `git status` lists only `ckd_counts.ipynb` and `test_ckd_counts.R` (and `concepts.md` isn't there: `reference/` is ignored); the pre-commit check says *✓ Checked 2 file(s)*, confirming the notebook has no outputs; and the push ends with the branch's address on GitHub. Refresh your repository's page: GitHub offers **Compare & pull request** for `ckd-counts`.
 
 ::: {.callout-note collapse="true"}
 ## Without Claude Code: type it yourself
@@ -1076,7 +1150,7 @@ git add notebooks/practice
 git commit -m "Count CKD in the cohort sample, with a test on made-up data"   # <2>
 git push -u origin ckd-counts                       # <3>
 ```
-1. Lists what changed: `ckd_counts.R` and `test_ckd_counts.R` in `notebooks/practice/`. Nothing else.
+1. Lists what changed: `ckd_counts.ipynb` and `test_ckd_counts.R` in `notebooks/practice/`. Nothing else.
 2. The pre-commit check runs here.
 3. Sends the branch to GitHub. `-u origin ckd-counts` links your branch to the one on GitHub, so next time `git push` is enough.
 
@@ -1123,16 +1197,24 @@ git status                                                              # <5>
 
 ### Step 3. In the Workbench: run it, and read the result there
 
-1. In JupyterLab's file browser, open `aou-ai-practice/notebooks/practice/`.
-2. **File → New → Notebook**, and choose the **R** kernel. It opens as `Untitled.ipynb`, in that folder. Leave the name: `.gitignore` keeps `Untitled*.ipynb` out of Git, outputs and all.
-3. In the first cell, type and run:
+1. In JupyterLab's file browser, open `aou-ai-practice/notebooks/practice/`, and double-click **`ckd_counts.ipynb`**.
+2. Check the kernel at the top right says **R**. If it asks you to choose one, choose **R**.
+3. **Run → Run All Cells.** The first cell loads the helpers and your bucket name; the second loads `cohort_sample`. If you didn't take class 1.1, that cell builds the sample first: 1 to 2 minutes, under \$1 (see *Our cohort*, in Part 5).
+
+**Read the output:** `run_if_cheap()` prints the query's estimated cost, then a table of counts by cohort, with and without CKD, with any count of 20 or fewer shown as `NA`. Class 1.2 found CKD in about **28%** of cases and **7%** of controls: is yours close? **The results stay here.** Don't copy them, screenshot them, or paste them into an AI.
+
+**Don't push from the Workbench now.** The notebook has outputs: *All of Us* results. It stays here. If you ever need to push from the Workbench, clear the outputs first (**Kernel → Restart Kernel and Clear Outputs of All Cells**, then save); the pre-commit check stops the commit if you forget.
+
+::: {.callout-note collapse="true"}
+## The old way: running an R script from a scratch notebook
+
+If the AI wrote an R script (`ckd_counts.R`) instead of a notebook: **File → New → Notebook**, in `notebooks/practice/`, with the **R** kernel. It opens as `Untitled.ipynb`: leave the name, so `.gitignore` keeps it (and its outputs) out of Git. In the first cell, run:
 
 ```r
 source("ckd_counts.R", echo = TRUE)     # <1>
 ```
-1. Runs the script line by line, showing each line and its result. The script starts with `source("../aou_setup.R")`, which loads the helpers and your bucket name. If `cohort_sample.csv` isn't in your bucket yet (from class 1.1), `load_cohort_sample()` builds it: one query, 1 to 2 minutes, under \$1.
-
-**Read the output:** `run_if_cheap()` prints the query's estimated cost, then a table of counts by `cohort` and `has_ckd`, with any count of 20 or fewer shown as `NA`. Class 1.2 found CKD in about **28%** of cases and **7%** of controls: is yours close? **The results stay here.** Don't copy them, screenshot them, or paste them into an AI.
+1. Runs the script line by line, showing each line and its result. The script starts with `source("../aou_setup.R")`, which loads the helpers and your bucket name.
+:::
 
 ### If something fails: bring back only what's safe
 
