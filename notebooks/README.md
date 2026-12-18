@@ -15,8 +15,7 @@ notebooks/
 ├── omics/                 4.1 – 4.7: genomes, GWAS, PheWAS, RNA-seq, proteomics
 ├── surveys/               5.1 – 5.3 (coming soon)
 ├── wearables/             6.1 – 6.3 (coming soon)
-├── workflows/             a skills class: run one analysis on many files with dsub
-└── archive/               earlier versions
+└── workflows/             a skills class: run one analysis on many files with dsub
 ```
 
 Notebooks in a series folder load the shared files from the folder above (`source("../aou_setup.R")`), so **keep this layout**: cloning the repository does that for you.
@@ -108,7 +107,7 @@ The **Data Explorer**, Workbench 2.0's point-and-click tool, can build a similar
 
 ## Files from earlier versions of these notebooks
 
-Files saved by earlier versions (`person_study.csv`, `final_analysis.csv` with diabetes of any type, …) **don't work** with the current notebooks: the cohort, file names, and columns have changed. Files saved from CDR v8 also can't be combined with CDR v9 data, because participant IDs changed between v8 and v9. The earlier notebooks are in [`archive/`](https://github.com/CWML/All-of-Us-Training-Resources/tree/main/notebooks/archive) and in the repository's history.
+Files saved by earlier versions (`person_study.csv`, `final_analysis.csv` with diabetes of any type, …) **don't work** with the current notebooks: the cohort, file names, and columns have changed. Files saved from CDR v8 also can't be combined with CDR v9 data, because participant IDs changed between v8 and v9. The earlier notebooks are in the repository's history.
 
 ## Data use
 
