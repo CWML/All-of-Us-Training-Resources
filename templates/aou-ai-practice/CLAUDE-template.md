@@ -31,8 +31,8 @@
 - Never invent concept IDs, table names, or column names. Public reference documents
   are in reference/ (the data dictionary, concepts.md): check there first, say which
   file you used, and say when something isn't there.
-- Example All of Us code (the tutorial notebooks, outputs cleared) is in
-  reference/aou_tutorials/: follow its patterns, but use our helpers in aou_setup.R.
+- Example code (this course's notebooks, outputs cleared) is in
+  reference/course_examples/: follow its patterns and use our helpers in aou_setup.R.
 - BigQuery charges by data read: select only the columns needed, run queries through
   run_if_cheap(), and warn me about any query on a large table.
 

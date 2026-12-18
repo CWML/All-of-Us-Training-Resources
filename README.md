@@ -106,8 +106,6 @@ The core series:
 
 **Full instructions** and the omics series are in [`notebooks/README.md`](notebooks/README.md).
 
-The earlier versions of the notebooks (classic Workbench) are in `notebooks/archive/`.
-
 ### Running the notebooks
 
 The notebooks only run **inside an *All of Us* workspace** (Workbench 2.0). They query the *All of Us* data with BigQuery and save files in your bucket.
