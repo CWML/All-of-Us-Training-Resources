@@ -9,4 +9,4 @@ names, and concept IDs instead of guessing. Git ignores this folder (see .gitign
 |---|---|---|
 | cdr_v9_dictionary_omop_tables.csv | CDR v9 data dictionary (Google Sheet, linked from the User Support Hub's Data Dictionaries article), tab "OMOP-Compatible Tables": File → Download → CSV | |
 | concepts.md | concept IDs looked up in Athena (https://athena.ohdsi.org) | |
-| aou_tutorials/ | All of Us tutorial code, cleaned copy: https://github.com/CWML/All-of-Us-Training-Resources/tree/main/notebooks/aou_tutorials | |
+| course_examples/ | example code: this course's notebooks (outputs cleared), https://github.com/CWML/All-of-Us-Training-Resources/tree/main/notebooks | |

@@ -12,4 +12,4 @@ This folder is for **public** *All of Us* and OMOP documentation, kept on your o
 | `talks/<date> <title>.md` | transcripts of *All of Us* talks on YouTube: under the video, **…more → Show transcript**, copy it into a text file with the title, date, and link at the top |
 | `concepts.md` | the concept IDs this project uses, looked up in [Athena](https://athena.ohdsi.org/search-terms/start) or the [Data Browser](https://databrowser.researchallofus.org/) (don't download Athena's vocabulary files) |
 
-Example notebooks: this repository's `notebooks/` (outputs cleared). *All of Us* tutorial notebooks: never download them from the Workbench (it's logged as egress, and many are saved with outputs). A cleaned copy of the tutorial code is in `notebooks/aou_tutorials/` (see its README). For others, use a public copy, or clear them in the Workbench and push them through GitHub.
+Example notebooks: this repository's `notebooks/` (outputs cleared). *All of Us* tutorial notebooks: never download them from the Workbench (it's logged as egress, and many are saved with outputs). Use a public copy instead, or clear them in the Workbench and push them through GitHub.

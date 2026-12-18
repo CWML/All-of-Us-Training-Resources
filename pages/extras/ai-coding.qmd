@@ -250,7 +250,7 @@ So:
 **Example prompts** that share no data:
 
 - *"Using these OMOP tables from the data dictionary, write a BigQuery query that finds everyone with concept 201820 or any of its descendants."*
-- *"Here's the All of Us tutorial notebook for loading RNA-seq data. Rewrite it in R."* (public example code, with outputs cleared)
+- *"Here's a public example notebook for loading RNA-seq data. Rewrite it in R."* (public example code, with outputs cleared)
 - *"Here's my R code and the error message. What's wrong?"*
 - *"Make a fake data frame with columns person_id, age, and diabetes so I can test this code."*
 
@@ -548,8 +548,8 @@ Read it: it says what the project is, where the data is, which helpers to use, a
 - Never invent concept IDs, table names, or column names. Public reference documents
   are in reference/ (the data dictionary, concepts.md): check there first, say which
   file you used, and say when something isn't there.
-- Example All of Us code (the tutorial notebooks, outputs cleared) is in
-  reference/aou_tutorials/: follow its patterns, but use our helpers in aou_setup.R.
+- Example code (this course's notebooks, outputs cleared) is in
+  reference/course_examples/: follow its patterns and use our helpers in aou_setup.R.
 - BigQuery charges by data read: select only the columns needed, run queries through
   run_if_cheap(), and warn me about any query on a large table.
 
@@ -766,10 +766,10 @@ Concept IDs aren't in the dictionary. Look them up in [Athena](https://athena.oh
 1. Search **type 2 diabetes**. On the left, filter **Standard concept: Standard** and **Domain: Condition**.
 2. Find **Type 2 diabetes mellitus**, SNOMED: its ID is **201826**. (Note **201820**, *Diabetes mellitus*: that's diabetes of **all** types.)
 
-**Example code: the tutorial notebooks**
+**Example code: a course notebook**
 
-1. On GitHub, open the course's cleaned copy of the *All of Us* tutorial code: [`notebooks/aou_tutorials/`](https://github.com/CWML/All-of-Us-Training-Resources/tree/main/notebooks/aou_tutorials). Read its README: what it is, and the permission to republish it.
-2. Click into **02_How to Get Started with Controlled Tier Data**, and open **02_Data 101 - Fundamentals - R.ipynb**.
+1. On GitHub, open this course's [`notebooks/core/`](https://github.com/CWML/All-of-Us-Training-Resources/tree/main/notebooks/core) folder: the notebooks you run in the core classes, public, with outputs cleared.
+2. Open **1.1 build_cohorts.ipynb**. It runs the shared cohort query with our helpers (`run_query()`, `save_data()`, `hide_small_counts()`): the patterns we want the AI to copy. (We don't use 1.2: it already counts kidney disease, the answer to Part 5.)
 
 ### Step 2. Ask Claude Code to fetch and file them
 
@@ -787,9 +787,9 @@ files' contents.
 1. Download the "OMOP-Compatible Tables" tab of the CDR v9 data dictionary, as CSV:
    https://docs.google.com/spreadsheets/d/1GKvrdnvOfzFW4yFveJL__c5mlZk_y6o7Pn8-8DZyYWs/export?format=csv&gid=1815943286
    Save it as reference/cdr_v9_dictionary_omop_tables.csv.
-2. Download this All of Us tutorial notebook (outputs already cleared) into a new
-   folder, reference/aou_tutorials/, keeping its file name:
-   https://raw.githubusercontent.com/CWML/All-of-Us-Training-Resources/main/notebooks/aou_tutorials/02_How%20to%20Get%20Started%20with%20Controlled%20Tier%20Data/02_Data%20101%20-%20Fundamentals%20-%20R.ipynb
+2. Download this course notebook (outputs already cleared) into a new folder,
+   reference/course_examples/, keeping its file name:
+   https://raw.githubusercontent.com/CWML/All-of-Us-Training-Resources/main/notebooks/core/1.1%20build_cohorts.ipynb
 3. Create reference/concepts.md: a table (concept_id, name, vocabulary, note) of the
    concepts I looked up in Athena today:
    - 201826, Type 2 diabetes mellitus, SNOMED, the cohort's diagnosis
@@ -797,13 +797,13 @@ files' contents.
    Add a line saying they were looked up in Athena (https://athena.ohdsi.org), with today's date.
 4. In reference/README.md, fill in today's date for each file.
 5. Then tell me: how many tables and columns the dictionary describes; the columns of
-   condition_occurrence; and, in five bullets, what the tutorial notebook shows.
+   condition_occurrence; and, in five bullets, what the example notebook shows.
 ```
 :::
 
 **What happens:** Claude Code asks to run `curl` twice (allow each one after reading it), writes `concepts.md`, and edits the README. Then it **reads** the dictionary to answer your questions: the deny rules leave `reference/` readable on purpose.
 
-**Read the output:** a short summary: the number of tables and columns in the dictionary, the columns of `condition_occurrence` (`person_id`, `condition_concept_id`, `condition_start_date`, …), and five bullets about the tutorial notebook. In a few seconds, it read a 350-row table and a long notebook: that's what a coding agent is good at.
+**Read the output:** a short summary: the number of tables and columns in the dictionary, the columns of `condition_occurrence` (`person_id`, `condition_concept_id`, `condition_start_date`, …), and five bullets about the example notebook. In a few seconds, it read a 350-row table and a long notebook: that's what a coding agent is good at.
 
 ::: {.callout-note collapse="true"}
 ## Without Claude Code: type it yourself
@@ -831,11 +831,11 @@ Looked up in Athena (https://athena.ohdsi.org), <today's date>.
 ```
 
 
-**The tutorial notebook**, open on GitHub:
+**The course notebook**, open on GitHub:
 
 1. At the top right of the file, click **Download raw file** (the ⤓ icon). It goes to your **Downloads** folder.
-2. In Positron's Explorer, click the `reference` folder, then **New Folder**. Name it `aou_tutorials` (the same name as in the course repository, so you know where it came from) and press Enter.
-3. Move the downloaded file into `reference/aou_tutorials/`: drag it onto that folder in Positron's Explorer, or use Finder or File Explorer.
+2. In Positron's Explorer, click the `reference` folder, then **New Folder**. Name it `course_examples` (so you know it's the course's code) and press Enter.
+3. Move the downloaded file into `reference/course_examples/`: drag it onto that folder in Positron's Explorer, or use Finder or File Explorer.
 
 :::
 
@@ -844,7 +844,7 @@ Looked up in Athena (https://athena.ohdsi.org), <today's date>.
 1. Open `reference/concepts.md`. Do the IDs and names match what **you** found in Athena? (Claude Code wrote down what you told it: checking IDs is your job.)
 2. Open `reference/cdr_v9_dictionary_omop_tables.csv`: the first column is *Relevant OMOP Table*, the second *Field Name*. Find a row for `condition_occurrence`.
 
-3. Open `reference/aou_tutorials/`: the notebook is there, with its original name.
+3. Open `reference/course_examples/`: the notebook is there, with its original name.
 4. Check that Git will never add any of it. **Type in: Positron's terminal** (on your computer, in the `aou-ai-practice` folder).
 
 ```sh
@@ -857,9 +857,9 @@ git check-ignore -v reference/    # <2>
 
 Don't download Athena's vocabulary files into a project: they're very large, and some vocabularies (e.g. CPT4) have licence terms. A short list of the concepts **you** use is enough.
 
-`CLAUDE.md` already tells Claude Code to look in `reference/aou_tutorials/` for example code.
+`CLAUDE.md` already tells Claude Code to look in `reference/course_examples/` for example code.
 
-Now the AI has working *All of Us* R code to learn from. Never download tutorial notebooks from the Workbench instead: see the warning below.
+Now the AI has working *All of Us* R code to learn from, written with our helpers. Never download tutorial notebooks from the Workbench: see the warning below.
 
 **See the difference.** Ask Claude Code the same question again: *"What's the OMOP concept ID for type 2 diabetes? Say where the answer comes from."* Now it should answer **201826**, and name `reference/concepts.md`. Without references, an AI may answer **201820** from memory (that's [Exercise 5](ai-coding-exercises.qmd#exercise-5-spot-the-mistakes)'s mistake 2), or a different number. It's the same AI: the difference is what it can check. Then ask it a column question: *"Which column of measurement holds the unit? Check the data dictionary."*
 
@@ -877,8 +877,8 @@ reference/
 ├── cdr_v9_dictionary_genomics_file_paths.csv   another tab, if you need it
 ├── genomic_multiomics_data_organization.pdf
 ├── concepts.md                                 the concept IDs you use, with their names
-├── aou_tutorials/
-│   └── 02_Data 101 - Fundamentals - R.ipynb    All of Us tutorial code, from the course's GitHub
+├── course_examples/
+│   └── 1.1 build_cohorts.ipynb                 a course notebook, from the course's GitHub
 └── talks/
     └── 2026-07-24 CDR v9 release.md            a talk's transcript
 ```
@@ -889,7 +889,7 @@ reference/
 | **How the genomic and multi-omics data are organized** | every genomic, RNA, and protein file: folders, formats, and columns | the PDF from the [User Support Hub article](https://support.researchallofus.org/hc/en-us/articles/49999549117588-How-the-All-of-Us-Genomic-and-multi-omics-data-are-organized); see also [Where the omics data lives](../courses/omics/omics-data-map.qmd) |
 | **OMOP Common Data Model** | how the tables fit together (`person`, `condition_occurrence`, `concept_ancestor`, …) | the [CDM documentation](https://ohdsi.github.io/CommonDataModel/) and the [CDM wiki](https://github.com/OHDSI/CommonDataModel/wiki): save the pages for your CDM version |
 | **Concepts** | real concept IDs and names | look them up in [Athena](https://athena.ohdsi.org/search-terms/start) or the [Data Browser](https://databrowser.researchallofus.org/), and paste the ones you use into a small `reference/concepts.md` (step 3) |
-| **Example code** | working *All of Us* code to learn from | this course's [notebooks](https://github.com/CWML/All-of-Us-Training-Resources) (public, outputs cleared), and the code of the *All of Us* tutorial notebooks, in [`notebooks/aou_tutorials/`](https://github.com/CWML/All-of-Us-Training-Resources/tree/main/notebooks/aou_tutorials) (step 4). With a fork or clone of the course, copy or link that whole folder into `reference/aou_tutorials/` |
+| **Example code** | working *All of Us* code to learn from | this course's [notebooks](https://github.com/CWML/All-of-Us-Training-Resources/tree/main/notebooks) (public, outputs cleared): download the ones you need into `reference/course_examples/` (Step 2), or, with a fork or clone of the course, copy the whole `notebooks/` folder there. For the *All of Us* tutorial notebooks, see the warning below |
 | **Talks and webinars** | what's new in a release, how a dataset was built, what the experts recommend | the *All of Us* talks on YouTube: copy the video's **transcript** (under the video: **…more → Show transcript**) into a text file, e.g. `reference/talks/2026-07-24 CDR v9 release.md`, with the title, date, and link at the top. An AI can read a transcript, but it can't watch a video |
 
 **Formats:** plain text is easiest for an AI to read and search: **CSV** for tables, **Markdown** (`.md`) for notes and transcripts. Most coding agents can read PDFs too. Write down **where each file came from and when** (a line in `reference/README.md`): the documents change with each CDR version, and the AI can only be as current as its references.
@@ -913,7 +913,7 @@ The tutorial and featured workspace notebooks are excellent examples, but:
 
 Instead:
 
-1. **Use our cleaned copy.** The code of the *Getting Started with Controlled Tier Data* tutorial workspace (v9: the Workbench basics, Data 101, genomic, multi-omics, and workflow tutorials) is in this course's repository, in [`notebooks/aou_tutorials/`](https://github.com/CWML/All-of-Us-Training-Resources/tree/main/notebooks/aou_tutorials). We cleared the outputs, removed figures made from *All of Us* data, and replaced workspace and user names, with the *All of Us* Research Program's OK (December 2026). It reaches your computer from GitHub (step 4): nothing is downloaded from the Workbench. It was copied on October 8, 2026, so the Workbench versions may be newer.
+1. **Use this course's notebooks** as examples. They're public, with outputs cleared, and they use our helpers: they reach your computer from GitHub (Step 2), and nothing is downloaded from the Workbench.
 2. **Look for a public copy** of any other example notebook. A public copy never touches the perimeter.
 3. **Otherwise, use the GitHub route:** in the Workbench, copy the notebook into your repo folder, **clear its outputs there**, then commit and push it. The pre-commit check confirms no outputs leave the Workbench, and the notebook reaches your computer with `git pull`, like your own code. Before pushing, also **read the text and comments**: clearing outputs doesn't remove results typed into the text, and figures pasted into it.
 :::
@@ -1325,7 +1325,7 @@ Open the notebook and run it. **The results stay here.** New to this? The GitHub
 - Start every project the same way: a **private repository**, a **`.gitignore`**, and a **predictable folder structure**. An AI can build them from one prompt and **tested templates**; you read every file it makes
 - Give the AI the **rules** (`CLAUDE.md` or `AGENTS.md`) and a **lock** on data files (`.claude/settings.json`); the rules are advice, the lock is enforced
 - Keep **public reference documents** (data dictionary, concepts, example code) in `reference/`, so the AI checks names instead of guessing
-- Never **download** tutorial notebooks from the Workbench: use our cleaned copy (`notebooks/aou_tutorials/`), a public copy, or clear them and push through GitHub
+- Never **download** tutorial notebooks from the Workbench: use this course's notebooks, a public copy, or clear them and push through GitHub
 - **Claude Code in Positron** and **Yale's Clarity** both fit the round trip: Claude Code edits your project on your computer; Clarity answers questions about code you paste. Neither ever sees *All of Us* data
 - **GitHub** carries the code both ways; the **Workbench** runs it and keeps the results
 - Don't use AI coding agents (including the pre-installed ones) in a workspace with *All of Us* data
